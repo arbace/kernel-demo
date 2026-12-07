@@ -1,4 +1,4 @@
-# The demo's status, K0-K8 (2026-12-07, 21:05 UTC)
+# The demo's status, K0-K8 (2026-12-07, K0 judged)
 
 The quest (the user, 2026-12-07): the minimal Linux 7.3.8 kernel read into forms by Arbace and translated to Rust, booting in
 KVM exactly as the C does. Decisions KDS1-KDS15: `plan/DECISIONS.md`. Every number below is `bin/demo check`'s own output
@@ -6,7 +6,7 @@ over the committed records, not copied from a plan.
 
 | milestone | what it is | judge | judged result | missing |
 |---|---|---|---|---|
-| K0 | the subject and the reference | `bin/judge-boot`, `bin/judge-boot --controls`, `--records` | the reference: 129 lines, `ref/boot-k0.txt`; its second boot and the build at another path (tree b) **122 of 129 lines byte for byte, 7 in classes, each checked against its source, 0 problems**; tree b's vmlinux and bzImage **equal to tree a's** (and to the survey's, built at a third path); **5 of 5 records** agree with the pins; controls: tampered, masked size, masked clock and masked address **fail as they must** | the crossed and mutant controls' builds: configured in the store (`work/k0/crossed`, `work/k0/mutant`), held off the big lock for today's essential gate at the main session's request; then `bin/ref-k0 --tree crossed build boot record`, the same for `mutant`, and `bin/judge-boot --controls` (10 of 10) |
+| K0 | the subject and the reference | `bin/judge-boot`, `bin/judge-boot --controls`, `--records` (`bin/demo check`: 4 of 4 rows pass) | **done**: the reference, 129 lines, `ref/boot-k0.txt`; its second boot and the build at another path (tree b) **122 of 129 lines byte for byte, 7 in classes, each checked against its source, 0 problems**; tree b's vmlinux and bzImage **equal to tree a's** (and to the survey's, built at a third path); **9 of 9 records** agree with the pins; **controls 10 of 10 as they must be**: crossed (PRINTK_TIME=y) 0 of 129 lines equal, the seeded mutant first differs at line 103 "Ran /sbin/init as init process" (118 of 129 equal), tampered, masked size, masked clock and masked address all fail | nothing (KDS2's keyring open, below) |
 | K1 | Arbace reads all 539 TUs; the kernel built from its printed C boots the same | `bin/run-k1` (to come) | not started here; Arbace's repr/c side in progress (another agent) | `plan/K1.md` |
 | K2-K8 | c2r, the ladder, goto and asm, the whole kernel, the assembler, Arbace's tools, safety | | not started | the survey's §8 |
 

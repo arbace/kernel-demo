@@ -1,0 +1,18 @@
+;; K0's build record, tree mutant (bin/ref-k0 record): the facts of one build of the pinned kernel, none of its products.
+{:tree "mutant"
+ :kernel {:pin "pin/linux.edn" :version "7.3.8" :sha256 "92e118f37ec9971bb20f91144cc5907fac4af7899f60109681ce2462e0e22eec"}
+ :work "work/k0/mutant"  ;; in the store (KERNEL_DEMO_STORE)
+ :config {:fragment "plan/k0.config" :fragment-sha256 "345090f8fe6ee89813fb7a785c6785363b776415305c7958a430ff305782706f"
+          :changed-line nil
+          :options-y 499 :dotconfig-sha256 "e935b3050161835f7ad6bf28a952db58da65b4a2c58c20a9ec5f4ecc79ea88d4"}
+ :mutant {:file "init/main.c" :sed "s/pr_info(\"Run %s as init process\\\\n\"/pr_info(\"Ran %s as init process\\\\n\"/"}
+ :toolchain {:gcc "gcc (Alpine 15.2.0) 15.2.0" :ld "GNU ld (GNU Binutils) 2.45.1" :make "GNU Make 4.4.1"
+             :pin "pin/toolchain.edn" :pin-sha256 "95a564a0b0f3d49aa51dc9e67c1f426376fe7ca2a0cc04af53ab24dc08aa856c"}
+ :knobs {:KBUILD_BUILD_TIMESTAMP "2026-12-06" :KBUILD_BUILD_USER "kd" :KBUILD_BUILD_HOST "kd" :KBUILD_BUILD_VERSION "1"}
+ :seconds 158
+ :banner "Linux version 7.3.8 (kd@kd) (gcc (Alpine 15.2.0) 15.2.0, GNU ld (GNU Binutils) 2.45.1) #1 PREEMPT 2026-12-06"
+ :vmlinux {:bytes 8369328 :sha256 "0becb49115b5fc91d2bc1e61e625081b7257df29ff4ff49e3117f440c2e188c0" :text 1667428 :data 1512744 :bss 335872
+           :objects 568}
+ :bzImage {:bytes 918528 :sha256 "66fd7204b106f72929ad60a4c3f284c90a7ccf8be4b6a36a8e82507406715bcc"}
+ :system-map-sha256 "4a0b79893ffeda45ce6ca9e34cc266163280d4c97a61f1ef451b8907705986eb"
+ :symbols {"_text" "ffffffff81000000" "_stext" "ffffffff81000000" "_etext" "ffffffff8116b840" "_sinittext" "ffffffff814bd000" "_einittext" "ffffffff814e0557" "__start_rodata" "ffffffff81200000" "__end_rodata" "ffffffff81251000" "__end_rodata_hpage_align" "ffffffff81400000" "_sdata" "ffffffff81400000" "_edata" "ffffffff814bc3c0" "__init_begin" "ffffffff814bd000" "__init_end" "ffffffff8154f000" "__bss_start" "ffffffff8154f000" "__bss_stop" "ffffffff81589000" "_brk_end" "ffffffff814305c0" "kvm_guest_apic_eoi_write" "ffffffff8102ad70"}}
