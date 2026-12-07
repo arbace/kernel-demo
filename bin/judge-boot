@@ -1,0 +1,12 @@
+#!/bin/bash
+# bin/judge-boot REF.txt RESULT.txt | --controls: the boot judge (KDS6 (a); bin/lib/judge_boot.py, test/classes-k0.edn).
+#   REF.txt RESULT.txt  a transcript against the reference, each with its boot record beside it (X.edn) and the build record
+#                       that names: byte for byte but the recorded classes, each classed number checked against its own
+#                       source (the clock, the image's symbols, the host). Exit 0 pass, 1 fail.
+#   --controls          over the committed records: the reference's second boot and the build at another path must pass;
+#                       the crossed, mutant and tampered transcripts and the masked-number mutants (size, clock, address)
+#                       must fail; tree b's vmlinux and bzImage must be tree a's. Exit 0 when every check is as it must be.
+# Light: reads ref/ and test/ only.
+set -euo pipefail
+repo=$(cd "$(dirname "$0")/.." && pwd)
+exec python3 -I "$repo/bin/lib/judge_boot.py" "$@"

@@ -1,0 +1,227 @@
+#!/bin/bash
+# bin/ref-k0 [--tree NAME] STEP...: K0's reference, the oracle tier (by hand): the pinned kernel configured by plan/k0.config,
+# built by the host's gcc and binutils, booted by the reference VMM, the transcript and the build recorded. STEPs:
+#   config    `make ARCH=x86_64 tinyconfig` in WORK/out (O=, out of tree), plan/k0.config merged (merge_config.sh -m), then
+#             olddefconfig; every line of the fragment checked to hold in the result (else refused)
+#   build     `make -j8 bzImage` under Arbace's bin/heavy-lock (HEAVY_MEM_GIB=4: about 81 s, 213 MB at its largest), with the
+#             reproducibility knobs (KBUILD_BUILD_TIMESTAMP, _USER, _HOST, _VERSION)
+# config and build first check the host's toolchain against pin/toolchain.edn (apk's installed versions, gcc's and ld's
+# banners) and refuse another.
+#   boot      the bzImage booted by bin/kdvmm (console=ttyS0, 128 MiB) BOOTS times (default 1), each transcript WORK/boot-N.txt
+#             and the VMM's report WORK/boot-N.err; a boot that does not reach the panic's end marker fails
+#   record    the build's record and every boot's transcript and record into ref/ (below)
+#   controls  the controls' trees (b, crossed, mutant), each config build boot record, then bin/judge-boot --controls
+#   all       config build boot record for the tree, BOOTS=2 for the reference
+# Trees (--tree, default a), each WORK = the store's work/k0/NAME:
+#   a         the reference: plan/k0.config. Recorded as ref/boot-k0.txt (its first boot), ref/boot-k0.edn, ref/build-k0.edn;
+#             its further boots as ref/k0/boot-a-N.txt and .edn
+#   b         the same configuration built at another path: its vmlinux and bzImage must equal a's, its transcript judge equal
+#   crossed   plan/k0.config with one line more, CONFIG_PRINTK_TIME=y: its transcript must differ (the crossed control)
+#   mutant    the reference's configuration on a copy of the tree with one printk's string changed in init/main.c (the seeded
+#             mutant: $mutant_sed below): its transcript must differ, at that line
+# The other trees record ref/k0/build-NAME.edn and ref/k0/boot-NAME-N.txt and .edn. Each record names its inputs (the pins,
+# the fragment's digest, the toolchain's versions, the VMM's digest) and is rewritten only by this script.
+# Environment: KERNEL_DEMO_STORE (bin/lib/store.bash), ARBACE (its bin/heavy-lock), BOOTS, JOBS (default 8).
+set -euo pipefail
+export LC_ALL=C
+repo=$(cd "$(dirname "$0")/.." && pwd)
+. "$repo/bin/lib/store.bash"
+usage() { sed -n '2,/^set -/p' "$0" | sed '$d; s/^# \{0,1\}//' >&2; exit 2; }
+say() { echo "ref-k0: $*"; }
+die() { echo "ref-k0: $*" >&2; exit 1; }
+
+tree=a
+if [ "${1:-}" = --tree ]; then tree=$2; shift 2; fi
+[ $# -gt 0 ] || usage
+case $tree in a|b|crossed|mutant) ;; *) die "unknown tree $tree (a, b, crossed, mutant)" ;; esac
+
+pin=$repo/pin/linux.edn
+top=$(edn_str "$pin" top)
+pristine=$KERNEL_DEMO_STORE/src/$top
+frag=$repo/plan/k0.config
+crossed_line='CONFIG_PRINTK_TIME=y'
+mutant_file=init/main.c
+mutant_sed='s/pr_info("Run %s as init process\\n"/pr_info("Ran %s as init process\\n"/'
+heavy=${KERNEL_DEMO_HEAVY:-$ARBACE/bin/heavy-lock}
+
+work=$KERNEL_DEMO_STORE/work/k0/$tree
+out=$work/out
+
+# the tree's source: the pinned tree, or for the mutant a hard-linked copy with the one file replaced
+srctree() {
+  if [ "$tree" != mutant ]; then echo "$pristine"; return; fi
+  local m=$work/src
+  if [ ! -f "$m/.kd-mutant" ]; then
+    rm -rf "$m"; mkdir -p "$work"
+    cp -al "$pristine" "$m"
+    rm -f "$m/$mutant_file"
+    sed "$mutant_sed" "$pristine/$mutant_file" > "$m/$mutant_file"
+    local n
+    n=$(diff "$pristine/$mutant_file" "$m/$mutant_file" | grep -c '^>' || true)
+    [ "$n" = 1 ] || die "the mutant changed $n lines of $mutant_file, not 1"
+    echo "$mutant_sed" > "$m/.kd-mutant"
+  fi
+  echo "$m"
+}
+
+fragment() { # the tree's fragment
+  if [ "$tree" = crossed ]; then cat "$frag"; echo "$crossed_line"; else cat "$frag"; fi
+}
+
+kmake() { # kmake ARGS...: the kernel's make in the tree, with the knobs and the host packages
+  local s
+  s=$(srctree)
+  KBUILD_BUILD_TIMESTAMP=2026-12-06 KBUILD_BUILD_USER=kd KBUILD_BUILD_HOST=kd KBUILD_BUILD_VERSION=1 \
+    make -C "$s" O="$out" ARCH=x86_64 "$@"
+}
+
+# check_toolchain: the host's packages and banners are pin/toolchain.edn's, else refused
+check_toolchain() {
+  local tp=$repo/pin/toolchain.edn p inst bad=0 g l
+  inst=$(apk list --installed 2>/dev/null | cut -d' ' -f1)
+  for p in $(sed -n '/:apk \[/,/\]/p' "$tp" | grep -o '"[^"]*"' | tr -d '"'); do
+    grep -qxF "$p" <<< "$inst" || { echo "ref-k0: toolchain: $p is not installed (installed: $(grep -E "^${p%%-[0-9]*}-[0-9]" <<< "$inst" | paste -sd' ' || true))" >&2; bad=1; }
+  done
+  g=$(gcc --version | head -1); l=$(ld --version | head -1)
+  [ "$g" = "$(edn_str "$tp" gcc)" ] || { echo "ref-k0: toolchain: gcc says '$g'" >&2; bad=1; }
+  [ "$l" = "$(edn_str "$tp" ld)" ] || { echo "ref-k0: toolchain: ld says '$l'" >&2; bad=1; }
+  [ $bad = 0 ] || die "the host's toolchain is not pin/toolchain.edn's: refused"
+}
+
+step_config() {
+  [ -d "$pristine" ] || die "no $pristine (bin/fetch)"
+  check_toolchain
+  rm -rf "$out"; mkdir -p "$out"
+  fragment > "$work/k0.config"
+  kmake -s tinyconfig
+  (cd "$out" && "$(srctree)/scripts/kconfig/merge_config.sh" -m -O "$out" "$out/.config" "$work/k0.config") > "$work/merge.log" 2>&1
+  kmake -s olddefconfig
+  local l bad=0 name
+  while IFS= read -r l; do
+    case $l in
+      CONFIG_*) grep -qxF "$l" "$out/.config" || { echo "ref-k0: not taken: $l" >&2; bad=1; } ;;
+      "# CONFIG_"*" is not set")
+        name=${l#\# }; name=${name%% *}
+        ! grep -q "^$name=" "$out/.config" || { echo "ref-k0: not taken: $l" >&2; bad=1; } ;;
+    esac
+  done < "$work/k0.config"
+  [ $bad = 0 ] || die "the fragment does not hold in $out/.config"
+  say "config: $tree: $(grep -c '=y$' "$out/.config") options =y, .config sha256 $(sha256sum "$out/.config" | cut -c1-16)..."
+}
+
+step_build() {
+  [ -f "$out/.config" ] || die "no $out/.config (config first)"
+  check_toolchain
+  local t0 t1
+  t0=$(date +%s)
+  say "build: $tree under $heavy (HEAVY_MEM_GIB=4)"
+  export -f kmake srctree; export tree out work pristine mutant_file mutant_sed
+  HEAVY_MEM_GIB=4 "$heavy" bash -c "kmake -j${JOBS:-8} bzImage" > "$work/build.log" 2>&1 \
+    || { tail -20 "$work/build.log" >&2; die "build: $tree failed (${work}/build.log)"; }
+  t1=$(date +%s)
+  echo $((t1 - t0)) > "$work/build.seconds"
+  say "build: $tree in $((t1 - t0)) s: bzImage $(stat -c %s "$out/arch/x86/boot/bzImage") bytes"
+}
+
+step_boot() {
+  local img=$out/arch/x86/boot/bzImage n i st
+  [ -f "$img" ] || die "no $img (build first)"
+  n=$(find "$work" -maxdepth 1 -name "boot-*.txt" | wc -l)
+  for i in $(seq $((n + 1)) $((n + ${BOOTS:-1}))); do
+    st=0
+    "$repo/bin/kdvmm" -mem 128 -cmdline console=ttyS0 "$img" > "$work/boot-$i.txt" 2> "$work/boot-$i.err" || st=$?
+    [ $st = 0 ] || { cat "$work/boot-$i.err" >&2; die "boot $i: $tree: the VMM exited $st"; }
+    say "boot $i: $tree: $(grep -c '' "$work/boot-$i.txt") lines; $(cat "$work/boot-$i.err")"
+  done
+}
+
+# ---- the records
+sym() { # sym NAME: NAME's address in the build's System.map
+  local a
+  a=$(awk -v n="$1" '$3 == n { print $1; exit }' "$out/System.map")
+  [ -n "$a" ] || die "no symbol $1 in $out/System.map"
+  echo "$a"
+}
+# the symbols the judge checks the classed lines against (bin/lib/judge_boot.py, test/classes-k0.edn)
+syms="_text _stext _etext _sinittext _einittext __start_rodata __end_rodata __end_rodata_hpage_align _sdata _edata __init_begin __init_end __bss_start __bss_stop _brk_end kvm_guest_apic_eoi_write"
+
+build_record() { # build_record FILE
+  local f=$1 v=$out/vmlinux b=$out/arch/x86/boot/bzImage s
+  read -r text data bss _ < <(size "$v" | awk 'NR==2')
+  {
+    echo ";; K0's build record, tree $tree (bin/ref-k0 record): the facts of one build of the pinned kernel, none of its products."
+    echo "{:tree \"$tree\""
+    echo " :kernel {:pin \"pin/linux.edn\" :version \"$(edn_str "$pin" version)\" :sha256 \"$(edn_str "$pin" sha256)\"}"
+    echo " :work \"${work#$KERNEL_DEMO_STORE/}\"  ;; in the store (KERNEL_DEMO_STORE)"
+    echo " :config {:fragment \"plan/k0.config\" :fragment-sha256 \"$(sha256sum "$frag" | cut -d' ' -f1)\""
+    echo "          :extra-line $([ "$tree" = crossed ] && echo "\"$crossed_line\"" || echo nil)"
+    echo "          :options-y $(grep -c '=y$' "$out/.config") :dotconfig-sha256 \"$(sha256sum "$out/.config" | cut -d' ' -f1)\"}"
+    echo " :mutant $([ "$tree" = mutant ] && echo "{:file \"$mutant_file\" :sed \"$(sed 's/\\/\\\\/g; s/"/\\"/g' <<< "$mutant_sed")\"}" || echo nil)"
+    echo " :toolchain {:gcc \"$(gcc --version | head -1)\" :ld \"$(ld --version | head -1)\" :make \"$(make --version | head -1)\""
+    echo "             :pin \"pin/toolchain.edn\" :pin-sha256 \"$(sha256sum "$repo/pin/toolchain.edn" | cut -d' ' -f1)\"}"
+    echo " :knobs {:KBUILD_BUILD_TIMESTAMP \"2026-12-06\" :KBUILD_BUILD_USER \"kd\" :KBUILD_BUILD_HOST \"kd\" :KBUILD_BUILD_VERSION \"1\"}"
+    echo " :seconds $(cat "$work/build.seconds" 2>/dev/null || echo nil)"
+    s=$(strings -a "$v" | grep '^Linux version ' | sed -n 1p | sed 's/\\/\\\\/g; s/"/\\"/g')
+    echo " :banner \"$s\""
+    echo " :vmlinux {:bytes $(stat -c %s "$v") :sha256 \"$(sha256sum "$v" | cut -d' ' -f1)\" :text $text :data $data :bss $bss"
+    echo "           :objects $(ar t "$out/vmlinux.a" | wc -l)}"
+    echo " :bzImage {:bytes $(stat -c %s "$b") :sha256 \"$(sha256sum "$b" | cut -d' ' -f1)\"}"
+    echo " :system-map-sha256 \"$(sha256sum "$out/System.map" | cut -d' ' -f1)\""
+    echo " :symbols {$(for n in $syms; do printf '"%s" "%s" ' "$n" "$(sym "$n")"; done | sed 's/ $//')}}"
+  } > "$f"
+}
+
+boot_record() { # boot_record N TXT EDN BUILD-EDN
+  local i=$1 txt=$2 f=$3 be=$4 err=$work/boot-$1.err
+  local why elapsed exits
+  why=$(sed -n 's/^kdvmm: \([^;]*\);.*/\1/p' "$err")
+  elapsed=$(sed -n 's/.*; elapsed_ns \([0-9]*\);.*/\1/p' "$err")
+  exits=$(sed -n 's/.*; exits map\[\(.*\)\]$/\1/p' "$err" | sed 's/\([0-9]*\):\([0-9]*\)/\1 \2/g')
+  {
+    echo ";; K0's boot record, tree $tree, boot $i (bin/ref-k0 record): the VMM's run of the build ${be#$repo/}."
+    echo "{:tree \"$tree\" :boot $i :build \"${be#$repo/}\" :transcript \"${txt#$repo/}\""
+    echo " :bzImage-sha256 \"$(sha256sum "$out/arch/x86/boot/bzImage" | cut -d' ' -f1)\""
+    echo " :vmm {:source \"vmm/\" :build \"$("$repo/bin/kdvmm" --build | cut -d' ' -f2-)\"}"
+    echo " :cmdline \"console=ttyS0\" :mem-mib 128"
+    echo " :stop \"$why\" :elapsed-ns $elapsed :exits {$exits}"
+    echo " :lines $(grep -c '' "$work/boot-$i.txt") :bytes $(stat -c %s "$work/boot-$i.txt") :sha256 \"$(sha256sum "$work/boot-$i.txt" | cut -d' ' -f1)\""
+    echo " :host {:cpu \"$(grep -m1 '^model name' /proc/cpuinfo | sed 's/.*: //')\" :kernel \"$(uname -r)\"}}"
+  } > "$f"
+}
+
+step_record() {
+  [ -f "$out/vmlinux" ] || die "no build in $work"
+  ls "$work"/boot-*.txt >/dev/null 2>&1 || die "no boot in $work"
+  mkdir -p "$repo/ref/k0"
+  local be i txt edn
+  if [ "$tree" = a ]; then be=$repo/ref/build-k0.edn; else be=$repo/ref/k0/build-$tree.edn; fi
+  build_record "$be"
+  for i in $(ls "$work"/boot-*.txt | sed 's/.*boot-\([0-9]*\)\.txt/\1/' | sort -n); do
+    if [ "$tree" = a ] && [ "$i" = 1 ]; then txt=$repo/ref/boot-k0.txt; edn=$repo/ref/boot-k0.edn
+    else txt=$repo/ref/k0/boot-$tree-$i.txt; edn=$repo/ref/k0/boot-$tree-$i.edn; fi
+    cp "$work/boot-$i.txt" "$txt"
+    boot_record "$i" "$txt" "$edn" "$be"
+    say "record: ${txt#$repo/}, ${edn#$repo/}"
+  done
+  say "record: ${be#$repo/}"
+}
+
+step_controls() {
+  local t
+  for t in b crossed mutant; do
+    "$0" --tree "$t" config build boot record
+  done
+  "$repo/bin/judge-boot" --controls
+}
+
+for s in "$@"; do
+  case $s in
+    config) step_config ;;
+    build) step_build ;;
+    boot) step_boot ;;
+    record) step_record ;;
+    controls) step_controls ;;
+    all) step_config; step_build; [ "$tree" = a ] && BOOTS=${BOOTS:-2}; step_boot; step_record ;;
+    *) usage ;;
+  esac
+done

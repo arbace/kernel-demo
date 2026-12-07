@@ -1,0 +1,116 @@
+#!/bin/bash
+# bin/demo STEP...: the demonstration of README.md ("The demonstration"), in its levels. STEPs:
+#   check     Level 1, light (seconds; no build, no network, no KVM): every judge over the committed records with its
+#             negative controls, then a summary table. Exit 0 when nothing fails.
+#   fetch     the pinned kernel into the store, every byte checked (bin/fetch, then bin/fetch --check). Network
+#   k0        Level 2 for K0: bin/ref-k0's all and controls run from a copy of HEAD in WORK/k0-side (so the committed ref/
+#             stays as it is; the builds in the store's work/k0/), then the fresh reference and its second boot judged
+#             against the committed reference (bin/judge-boot), and the copy's controls (bin/judge-boot --controls). Needs
+#             the toolchain of pin/toolchain.edn, TamaGo's go and /dev/kvm; four kernel builds, about 10 minutes
+#   all       fetch k0, then check
+#   status    what WORK holds: each step done, with its date
+# Resumable: each sub-step's log is WORK/STEP/NN-NAME.log and its mark WORK/STEP/NN-NAME.done; a marked sub-step is skipped
+# (DEMO_FORCE=1, or rm the mark, runs it again). check always runs.
+# Environment: KERNEL_DEMO_STORE (bin/lib/store.bash), DEMO_WORK (default the store's demo/).
+set -euo pipefail
+export LC_ALL=C
+repo=$(cd "$(dirname "$0")/.." && pwd)
+cd "$repo"
+usage() { sed -n '2,/^set -/p' "$0" | sed '$d; s/^# \{0,1\}//' >&2; exit 2; }
+[ $# -gt 0 ] || usage
+KERNEL_DEMO_RESOLVE_ONLY=1 . "$repo/bin/lib/store.bash"
+unset KERNEL_DEMO_RESOLVE_ONLY
+work=${DEMO_WORK:-$KERNEL_DEMO_STORE/demo}
+
+say() { echo "demo: $*"; }
+die() { echo "demo: $*" >&2; exit 1; }
+
+# ----------------------------------------------------------------------------------------------------------- Level 1
+rows=() nfail=0 nrow=0
+# check_row MILESTONE WHAT CMD...: one judge, its output in CWORK/N.log; exit 0 pass, else FAIL
+check_row() {
+  local m=$1 what=$2 st=0 line log
+  shift 2
+  nrow=$((nrow + 1)); log=$cwork/$(printf %02d $nrow).log
+  echo "== $m: $what: $*" > "$log"
+  "$@" >> "$log" 2>&1 || st=$?
+  line=$(grep -E '[0-9] of [0-9]' "$log" | tail -1 || true)
+  [ -n "$line" ] || line=$(tail -1 "$log")
+  echo "-- $m: $what"; sed -n '2,$p' "$log" | sed 's/^/   /'
+  if [ "$st" = 0 ]; then rows+=("$m|$what|pass|$line")
+  else rows+=("$m|$what|FAIL (exit $st)|$line"); nfail=$((nfail + 1)); fi
+}
+
+step_check() {
+  cwork=$repo/.tmp/demo-check; rm -rf "$cwork"; mkdir -p "$cwork"
+  say "check: Level 1, the judges over the committed records"
+  check_row K0 "the pins and the records agree" bin/judge-boot --records
+  check_row K0 "the reference's second boot against the reference" bin/judge-boot ref/boot-k0.txt ref/k0/boot-a-2.txt
+  check_row K0 "the build at another path (tree b) against the reference" bin/judge-boot ref/boot-k0.txt ref/k0/boot-b-1.txt
+  check_row K0 "the judge's controls (crossed, mutant, tampered, masked numbers, reproducibility)" bin/judge-boot --controls
+  echo
+  echo "| milestone | check | verdict | the judge's line |"
+  echo "|---|---|---|---|"
+  local r a b c d
+  for r in "${rows[@]}"; do IFS='|' read -r a b c d <<< "$r"; echo "| $a | $b | $c | $d |"; done
+  echo
+  say "check: ${#rows[@]} checks, $nfail failing (logs in ${cwork#$repo/})"
+  [ "$nfail" = 0 ]
+}
+
+# ----------------------------------------------------------------------------------------------------------- Level 2
+# sub STEP NN NAME CMD...: one resumable sub-step of STEP
+sub() {
+  local step=$1 nn=$2 name=$3 d log mark st=0
+  shift 3
+  d=$work/$step; mkdir -p "$d"; log=$d/$nn-$name.log; mark=$d/$nn-$name.done
+  if [ -f "$mark" ] && [ -z "${DEMO_FORCE:-}" ]; then say "$step $nn $name: done $(cat "$mark") (skipped)"; return 0; fi
+  say "$step $nn $name: $*"
+  echo "== $(date -u +%FT%TZ) $*" > "$log"
+  "$@" >> "$log" 2>&1 || st=$?
+  if [ $st != 0 ]; then tail -20 "$log" >&2; die "$step $nn $name: failed (exit $st; $log)"; fi
+  date -u +%FT%TZ > "$mark"
+  tail -3 "$log" | sed "s/^/  /"
+}
+
+# side CMD...: CMD in a copy of HEAD (WORK/k0-side), whose ref/ the reference steps rewrite
+side() {
+  local c=$work/k0-side
+  if [ ! -x "$c/bin/ref-k0" ]; then rm -rf "$c"; mkdir -p "$c"; git -C "$repo" archive HEAD | tar -x -C "$c"; fi
+  (cd "$c" && "$@")
+}
+
+step_fetch() {
+  sub fetch 01 kernel bin/fetch
+  sub fetch 02 kernel-check bin/fetch --check
+}
+
+step_k0() {
+  local c=$work/k0-side
+  [ -e /dev/kvm ] || die "no /dev/kvm"
+  sub k0 01 reference side env BOOTS=2 bin/ref-k0 all
+  sub k0 02 judge-fresh bin/judge-boot ref/boot-k0.txt "$c/ref/boot-k0.txt"
+  sub k0 03 judge-fresh-2 bin/judge-boot ref/boot-k0.txt "$c/ref/k0/boot-a-2.txt"
+  sub k0 04 controls side bin/ref-k0 controls
+  sub k0 05 judge-controls side bin/judge-boot --controls
+}
+
+step_status() {
+  local f
+  [ -d "$work" ] || { say "status: nothing in $work yet"; return 0; }
+  for f in "$work"/*/*.done; do
+    [ -e "$f" ] || continue
+    echo "$(basename "$(dirname "$f")") $(basename "$f" .done): $(cat "$f")"
+  done
+}
+
+for s in "$@"; do
+  case $s in
+    check) step_check ;;
+    fetch) step_fetch ;;
+    k0) step_k0 ;;
+    all) step_fetch; step_k0; step_check ;;
+    status) step_status ;;
+    *) usage ;;
+  esac
+done

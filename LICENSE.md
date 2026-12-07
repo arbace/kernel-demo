@@ -15,10 +15,8 @@ ghidra-demo (text below).
   product (`.config`, objects, `vmlinux`, `System.map`, `bzImage`) and no translation of the kernel (Arbace's forms, printed C
   or Rust) is in this repository, now or later. The seeded mutant's change (`bin/ref-k0`'s `controls`) is made in the store's
   copy and is described here by its one-line `sed` expression only.
-- **The host's build packages** flex, bison and elfutils-dev (`pin/hosttools.edn`): Alpine's packages, fetched by pin into
-  the store and unpacked there, never installed and never committed. flex is under BSD-2-Clause, bison under GPL-3.0-or-later
-  (its generated parsers with the Bison exception), elfutils-dev under GPL-3.0-or-later AND (GPL-2.0-or-later OR
-  LGPL-3.0-or-later), as each package's `.PKGINFO` states.
+- **The host's build toolchain** (`pin/toolchain.edn`): Alpine's packages (gcc, binutils, flex, bison, elfutils-dev and
+  the rest), installed on the host, each under its own license. Nothing of them is in this repository.
 - **TamaGo's Go** (https://github.com/usbarmory/tamago-go, go1.27.1, as Arbace pins it), which builds the reference VMM, and
   **Arbace**, which reads and translates the kernel. Each is a checkout of its own, under its own license.
 

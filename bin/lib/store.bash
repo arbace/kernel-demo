@@ -2,7 +2,7 @@
 #   ARBACE              Arbace's checkout (github.com/arbace/arbace). Default: the nearest directory above this clone that
 #                       is an Arbace checkout (a clone kept inside Arbace's .tmp/), else ../arbace beside this clone.
 #   KERNEL_DEMO_STORE   the shared store of pinned inputs and work (never committed): the kernel's tarball and tree under
-#                       src/, the host packages under hosttools/, the reference VMM's build under vmm/, the builds and boots
+#                       src/, the reference VMM's build under vmm/, the builds and boots
 #                       under work/. Default: $ARBACE/.tmp/kernel-demo.
 #   KERNEL_DEMO_GO      the Go toolchain that builds the reference VMM: TamaGo's go1.27.1, as Arbace pins it
 #                       ($ARBACE_GOROOT/bin/go, else /root/tamago-go's sibling of Arbace's checkout: $(dirname $ARBACE)/tamago-go).

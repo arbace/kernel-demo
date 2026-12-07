@@ -1,0 +1,16 @@
+;; The reference build's toolchain: the host's Alpine packages, by name and exact version (KDS3, the user, 2026-12-07: the
+;; packages installed on the host by `apk add flex bison elfutils-dev`, which also brought libasm and xz-dev; the rest were
+;; there). bin/ref-k0 checks each against `apk list --installed` before it configures or builds, and refuses another
+;; version. gcc and ld are also checked by their banners, which the kernel's "Linux version" line prints.
+;; kconfig needs flex and bison (the kernel ships lexer.l and parser.y, no generated parser), objtool needs libelf's headers
+;; (elfutils-dev). Arbace's doc/ALPINE.md gains flex, bison and elfutils-dev in the main session's later merge (KDS3 (a)).
+;; A fresh host: `apk add` these names (Alpine edge, x86_64); a version that has moved on is a re-pin, by decision.
+{:distribution "Alpine Linux edge" :arch "x86_64"
+ :banners {:gcc "gcc (Alpine 15.2.0) 15.2.0" :ld "GNU ld (GNU Binutils) 2.45.1"}
+ :apk ["gcc-15.2.0-r9" "binutils-2.45.1-r1" "musl-dev-1.2.6-r7" "make-4.4.1-r4" "perl-5.44.0-r0" "busybox-1.38.0-r9"
+       "xz-5.8.5-r0" "flex-2.6.4-r8" "bison-3.8.2-r3" "elfutils-dev-0.195-r0" "libelf-0.195-r0" "libdw-0.195-r0"
+       "libasm-0.195-r0" "libdebuginfod-0.195-r0" "xz-dev-5.8.5-r0"]
+ ;; why each: gcc, binutils (as, ld, objcopy, nm, size), musl-dev (the host tools' libc headers), make, perl (the build's
+ ;; scripts), busybox (bc and the shell utilities), xz (KERNEL_XZ, the bzImage's payload), flex and bison (kconfig),
+ ;; elfutils-dev with libelf, libdw, libasm and libdebuginfod (objtool), xz-dev (elfutils-dev's dependency)
+ }
