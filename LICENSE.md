@@ -26,7 +26,7 @@ ghidra-demo (text below).
   demo's VMM: the kernel's own boot messages, a few kilobytes each, recorded as the judge's evidence. They are the kernel's
   output, not its source; they are kept byte for byte (CR LF line ends included) because the judge compares them so.
 - `ref/build-k0.edn` and the `ref/k0/build-*.edn` records hold digests, sizes, the kernel's version string and the values of
-  fifteen symbols of each build's `System.map`: facts about the build, not its products.
+  sixteen symbols of each build's `System.map`: facts about the build, not its products.
 
 ## The demo: Eclipse Public License 1.0
 

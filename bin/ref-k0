@@ -16,7 +16,8 @@
 #   a         the reference: plan/k0.config. Recorded as ref/boot-k0.txt (its first boot), ref/boot-k0.edn, ref/build-k0.edn;
 #             its further boots as ref/k0/boot-a-N.txt and .edn
 #   b         the same configuration built at another path: its vmlinux and bzImage must equal a's, its transcript judge equal
-#   crossed   plan/k0.config with one line more, CONFIG_PRINTK_TIME=y: its transcript must differ (the crossed control)
+#   crossed   plan/k0.config with one line changed, "# CONFIG_PRINTK_TIME is not set" -> CONFIG_PRINTK_TIME=y: its
+#             transcript must differ (the crossed control)
 #   mutant    the reference's configuration on a copy of the tree with one printk's string changed in init/main.c (the seeded
 #             mutant: $mutant_sed below): its transcript must differ, at that line
 # The other trees record ref/k0/build-NAME.edn and ref/k0/boot-NAME-N.txt and .edn. Each record names its inputs (the pins,
@@ -65,7 +66,7 @@ srctree() {
 }
 
 fragment() { # the tree's fragment
-  if [ "$tree" = crossed ]; then cat "$frag"; echo "$crossed_line"; else cat "$frag"; fi
+  if [ "$tree" = crossed ]; then sed "s/^# ${crossed_line%%=*} is not set\$/$crossed_line/" "$frag"; else cat "$frag"; fi
 }
 
 kmake() { # kmake ARGS...: the kernel's make in the tree, with the knobs and the host packages
@@ -154,7 +155,7 @@ build_record() { # build_record FILE
     echo " :kernel {:pin \"pin/linux.edn\" :version \"$(edn_str "$pin" version)\" :sha256 \"$(edn_str "$pin" sha256)\"}"
     echo " :work \"${work#$KERNEL_DEMO_STORE/}\"  ;; in the store (KERNEL_DEMO_STORE)"
     echo " :config {:fragment \"plan/k0.config\" :fragment-sha256 \"$(sha256sum "$frag" | cut -d' ' -f1)\""
-    echo "          :extra-line $([ "$tree" = crossed ] && echo "\"$crossed_line\"" || echo nil)"
+    echo "          :changed-line $([ "$tree" = crossed ] && echo "\"$crossed_line\"" || echo nil)"
     echo "          :options-y $(grep -c '=y$' "$out/.config") :dotconfig-sha256 \"$(sha256sum "$out/.config" | cut -d' ' -f1)\"}"
     echo " :mutant $([ "$tree" = mutant ] && echo "{:file \"$mutant_file\" :sed \"$(sed 's/\\/\\\\/g; s/"/\\"/g' <<< "$mutant_sed")\"}" || echo nil)"
     echo " :toolchain {:gcc \"$(gcc --version | head -1)\" :ld \"$(ld --version | head -1)\" :make \"$(make --version | head -1)\""
