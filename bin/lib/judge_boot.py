@@ -284,9 +284,16 @@ def controls(classes):
     row('the reference, boot 2', True, Side(a2))
     row('the reference built at another path (tree b), boot 1', True, Side(R('ref/k0/boot-b-1.txt')))
     # the negative controls
-    row('control crossed: plan/k0.config with one line changed (CONFIG_PRINTK_TIME=y)', False, Side(R('ref/k0/boot-crossed-1.txt')))
-    row('control mutant: init/main.c\'s "Run %s as init process" -> "Ran ..."', False,
-        Side(R('ref/k0/boot-mutant-1.txt')), expect_line='Ran /sbin/init as init process')
+    for name, path, line in (
+            ('control crossed: plan/k0.config with one line changed (CONFIG_PRINTK_TIME=y)', 'ref/k0/boot-crossed-1.txt', None),
+            ('control mutant: init/main.c\'s "Run %s as init process" -> "Ran ..."', 'ref/k0/boot-mutant-1.txt',
+             'Ran /sbin/init as init process')):
+        if not os.path.exists(R(path)):
+            bad += 1
+            rows.append(False)
+            print('NOT RECORDED: %s: %s is absent (bin/ref-k0 controls)' % (name, path))
+            continue
+        row(name, False, Side(R(path)), expect_line=line)
     row('control tampered: one byte of an unclassed line (ttyS0 -> ttys0 in the Kernel command line)', False,
         copy_with('tampered', b'Kernel command line: console=ttyS0', b'Kernel command line: console=ttys0'))
     a2d = open(a2, 'rb').read()

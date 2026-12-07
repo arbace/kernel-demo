@@ -36,7 +36,7 @@ from the survey (Arbace's `doc/KERNEL-DEMO-SURVEY.md` §8; its decisions KDS1-KD
 
 | | milestone | exit criteria | estimate | judged result |
 |---|---|---|---|---|
-| **K0** | the subject and the reference | the pins, the reference build (twice, two paths, equal images), the VMM, the boots recorded, the judge and its controls, `bin/demo check` | 1-2 | **done** (2026-12-07): see `plan/STATUS.md` |
+| **K0** | the subject and the reference | the pins, the reference build (twice, two paths, equal images), the VMM, the boots recorded, the judge and its controls, `bin/demo check` | 1-2 | built 2026-12-07; two control builds pending (`plan/STATUS.md`) |
 | **K1** | read and check every TU (Arbace: repr/c) | repr/c's gaps fixed; extended asm as forms; 539 of 539 TUs read and checked; the kernel built from repr/c's printed C boots to the reference transcript | 4-6 | |
 | **K2** | c2r's core (Arbace) | types, layout, integers, pointers, bit-fields, statics, symbols, goto's tiers 1-2, varargs; gcc's torture programs through c2r by their own verdicts | 8-10 | |
 | **K3** | the ladder | the per-TU driver, core.o, the executed set; the first 10 leaf TUs in Rust, the transcript identical; the Rust mutant fails | 3-5 | |
