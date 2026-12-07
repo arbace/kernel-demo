@@ -1,0 +1,25 @@
+#!/bin/bash
+# bin/kdvmm [--build] [KDVMM-ARGS... bzImage]: the reference VMM (vmm/, KDS4 (c)), built when its sources changed, then run.
+# Built by TamaGo's go1.27.1 (KERNEL_DEMO_GO, bin/lib/store.bash; never the host's go) with CGO_ENABLED=0, -trimpath and no
+# build ID, into the store's vmm/kdvmm, kept by the digest of vmm/'s files and the toolchain's version (vmm/kdvmm.key).
+# --build: build only and print the executable's path and SHA-256. Otherwise runs it with the arguments (vmm/main.go's header:
+# -mem MiB, -cmdline S, -timeout D, then the bzImage): the transcript on stdout, its one-line report on stderr. Needs /dev/kvm.
+set -euo pipefail
+repo=$(cd "$(dirname "$0")/.." && pwd)
+. "$repo/bin/lib/store.bash"
+[ -x "$KERNEL_DEMO_GO" ] || { echo "kdvmm: no Go toolchain at $KERNEL_DEMO_GO (KERNEL_DEMO_GO, ARBACE_GOROOT)" >&2; exit 1; }
+out=$KERNEL_DEMO_STORE/vmm-bin
+mkdir -p "$out"
+gov=$("$KERNEL_DEMO_GO" env GOVERSION)
+key=$( (cd "$repo/vmm" && sha256sum go.mod main.go; echo "$gov") | sha256sum | cut -d' ' -f1)
+if [ ! -x "$out/kdvmm" ] || [ "$(cat "$out/kdvmm.key" 2>/dev/null)" != "$key" ]; then
+  rm -f "$out/kdvmm" "$out/kdvmm.key"
+  (cd "$repo/vmm" && CGO_ENABLED=0 GOOS=linux GOARCH=amd64 GOFLAGS= GOCACHE=$KERNEL_DEMO_STORE/gocache GOTOOLCHAIN=local \
+    "$KERNEL_DEMO_GO" build -trimpath -ldflags=-buildid= -o "$out/kdvmm.new" .) >&2
+  mv "$out/kdvmm.new" "$out/kdvmm"; echo "$key" > "$out/kdvmm.key"
+fi
+if [ "${1:-}" = --build ]; then
+  echo "$out/kdvmm $(sha256sum "$out/kdvmm" | cut -d' ' -f1) $gov"
+  exit 0
+fi
+exec "$out/kdvmm" "$@"

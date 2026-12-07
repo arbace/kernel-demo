@@ -1,0 +1,74 @@
+#!/bin/bash
+# bin/fetch [--check]: the pinned inputs into the store, every byte checked:
+#   - Linux's tarball by pin/linux.edn into src/ (curl, only when missing), its size and SHA-256 the pin's (a fresh download
+#     that differs is deleted), then extracted as src/TOP, its regular files counted against the pin. The PGP signature is
+#     not checked: pin/linux.edn's :signature (KDS2) says why, and this prints it.
+#   - the host packages of pin/hosttools.edn into hosttools/apk/ (`apk fetch`, only when missing), each size and SHA-256 the
+#     pin's, then unpacked into hosttools/root/ (never installed), each package's :provides present.
+# --check: no network and nothing written; checks what the store holds.
+set -euo pipefail
+repo=$(cd "$(dirname "$0")/.." && pwd)
+. "$repo/bin/lib/store.bash"
+check=0; [ "${1:-}" = --check ] && check=1
+say() { echo "fetch: $*"; }
+die() { echo "fetch: $*" >&2; exit 1; }
+
+# verify FILE SIZE SHA256: 0 when FILE has them
+verify() {
+  local s h
+  s=$(stat -c %s "$1"); [ "$s" = "$2" ] || { echo "fetch: $1: size $s, pinned $2" >&2; return 1; }
+  h=$(sha256sum "$1" | cut -d' ' -f1); [ "$h" = "$3" ] || { echo "fetch: $1: sha256 $h, pinned $3" >&2; return 1; }
+}
+
+# ---- the kernel
+pin=$repo/pin/linux.edn
+url=$(edn_str "$pin" url); file=$(edn_str "$pin" file); sha=$(edn_str "$pin" sha256)
+size=$(edn_num "$pin" size); top=$(edn_str "$pin" top)
+nfiles=$(sed -n 's/.*:tree {:files \([0-9]*\)}.*/\1/p' "$pin")
+src=$KERNEL_DEMO_STORE/src
+mkdir -p "$src"
+if [ ! -f "$src/$file" ]; then
+  [ $check = 1 ] && die "$src/$file missing"
+  tmp=$(mktemp "$src/.fetch.XXXXXX")
+  say "fetching $url"
+  curl -fsSL -o "$tmp" "$url"
+  verify "$tmp" "$size" "$sha" || { rm -f "$tmp"; die "refused"; }
+  mv "$tmp" "$src/$file"
+fi
+verify "$src/$file" "$size" "$sha" || die "the stored tarball is not the pin"
+say "$file ok ($size bytes, sha256 $sha); signature NOT checked: $(edn_str "$pin" needs)"
+if [ ! -d "$src/$top" ]; then
+  [ $check = 1 ] && die "$src/$top not extracted"
+  tmpd=$(mktemp -d "$src/.extract.XXXXXX")
+  say "extracting into $src/$top"
+  tar -xJf "$src/$file" -C "$tmpd"
+  mv "$tmpd/$top" "$src/$top"; rmdir "$tmpd"
+fi
+n=$(find "$src/$top" -type f | wc -l)
+[ "$n" = "$nfiles" ] || die "$src/$top has $n files, pinned $nfiles (remove it to extract again)"
+say "$src/$top ok ($n files)"
+
+# ---- the host packages
+hp=$repo/pin/hosttools.edn
+repo_url=$(edn_str "$hp" repository)
+apkd=$KERNEL_DEMO_STORE/hosttools/apk root=$KERNEL_DEMO_STORE/hosttools/root
+mkdir -p "$apkd" "$root"
+grep -o '{:name "[^}]*:provides \[[^]]*\]}' "$hp" | while read -r row; do
+  name=$(sed 's/.*:name "\([^"]*\)".*/\1/' <<< "$row"); ver=$(sed 's/.*:version "\([^"]*\)".*/\1/' <<< "$row")
+  f=$(sed 's/.*:file "\([^"]*\)".*/\1/' <<< "$row"); s=$(sed 's/.*:size \([0-9]*\).*/\1/' <<< "$row")
+  h=$(sed 's/.*:sha256 "\([^"]*\)".*/\1/' <<< "$row"); prov=$(sed 's/.*:provides \[\([^]]*\)\].*/\1/; s/"//g' <<< "$row")
+  if [ ! -f "$apkd/$f" ]; then
+    [ $check = 1 ] && die "$apkd/$f missing"
+    say "fetching $name=$ver from $repo_url"
+    apk fetch --no-cache --repository "$repo_url" -o "$apkd" "$name=$ver" >/dev/null
+    verify "$apkd/$f" "$s" "$h" || { rm -f "$apkd/$f"; die "refused $f"; }
+  fi
+  verify "$apkd/$f" "$s" "$h" || die "the stored $f is not the pin"
+  missing=0; for p in $prov; do [ -e "$root/$p" ] || missing=1; done
+  if [ $missing = 1 ]; then
+    [ $check = 1 ] && die "$f is not unpacked in $root"
+    tar -xzf "$apkd/$f" -C "$root" 2>/dev/null || true
+    for p in $prov; do [ -e "$root/$p" ] || die "$f: $p missing after unpacking"; done
+  fi
+  say "$f ok ($s bytes, sha256 $h; unpacked: $prov)"
+done

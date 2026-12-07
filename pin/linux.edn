@@ -1,0 +1,25 @@
+;; The pin of the subject: Linux 7.3.8, kernel.org's latest stable on 2026-12-07 (releases.json's latest_stable; released
+;; 2026-12-06), its release tarball. bin/fetch fetches it into the store's src/, refuses any byte that differs, and extracts it.
+;; Measured by the survey (Arbace's doc/KERNEL-DEMO-SURVEY.md §1.1, P1, on branch kernel-demo-survey-1207): the SHA-256 equal
+;; to the tarball's line in kernel.org's sha256sums.asc. Frozen for the quest (KDS2 (a), the user, 2026-12-07); a re-pin to a
+;; newer stable only between milestones, by decision.
+;;
+;; The signature is NOT checked yet. KDS2 (a) asks for kernel.org's PGP signature (linux-7.3.8.tar.sign, over the
+;; uncompressed tar) checked by a pinned keyring: Greg Kroah-Hartman's and Linus Torvalds's keys fetched once and pinned by
+;; fingerprint. The host has no gpg or gpgv and no keyring, so until the keyring is approved and pinned the pin is the SHA-256
+;; alone (KDS2 (b)'s fallback), which :signature says. bin/fetch prints that it did not check one.
+{:name "linux"
+ :version "7.3.8"
+ :released "2026-12-06"
+ :license "GPL-2.0 WITH Linux-syscall-note"
+ :url "https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-7.3.8.tar.xz"
+ :file "linux-7.3.8.tar.xz"
+ :size 162697748
+ :sha256 "92e118f37ec9971bb20f91144cc5907fac4af7899f60109681ce2462e0e22eec"
+ :sums-url "https://cdn.kernel.org/pub/linux/kernel/v7.x/sha256sums.asc"
+ :top "linux-7.3.8"
+ ;; the extracted tree, for a quick check that it is whole: regular files
+ :tree {:files 96006}
+ :signature {:checked false
+             :url "https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-7.3.8.tar.sign"
+             :needs "a pinned keyring (gregkh's and torvalds's keys by fingerprint) and gpgv: KDS2 (a), not done"}}
