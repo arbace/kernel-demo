@@ -1,0 +1,10 @@
+#!/bin/bash
+# bin/run-k1 STEP [ARGS...]: K1's driver (plan/K1.md; bin/lib/k1.py's header lists the steps and the environment): every
+# vmlinux C unit read by Arbace's repr/c from gcc -E's output and printed back, the printed C compiled by the unit's own
+# command into an object compared with K0's reference build's, the kernel relinked from those objects, booted by bin/kdvmm
+# and judged by bin/judge-boot against ref/boot-k0.txt. Steps: prepare, run, summary, control, link, boot, record, judge.
+# Heavy: `run` reads each unit in 1-7 GiB; set K1_HEAVY_CMD to Arbace's bin/heavy-lock (HEAVY_MEM_GIB=8): one unit a process, in turn.
+set -euo pipefail
+repo=$(cd "$(dirname "$0")/.." && pwd)
+. "$repo/bin/lib/store.bash"
+exec python3 -I "$repo/bin/lib/k1.py" "$@"

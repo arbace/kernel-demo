@@ -1,7 +1,7 @@
 # A familiar interface to the demo, nothing more: each target runs a script of bin/, which holds the logic (as Arbace's
 # Makefile does). `make help` lists them; `make check-makefile` checks that every script a target runs exists.
 
-.PHONY: help check judge controls fetch k0 demo status vmm ref-k0 ref-k0-controls check-makefile
+.PHONY: help check judge controls fetch k0 demo status vmm ref-k0 ref-k0-controls k1-judge k1-summary check-makefile
 
 help: ## this list
 	@grep -E '^[a-z0-9-]+:.*## ' $(MAKEFILE_LIST) | sed 's/:.*## /\t/' | expand -t 18
@@ -14,6 +14,12 @@ judge: ## K0's judge alone: the reference's second boot against the reference (l
 
 controls: ## K0's judge's negative controls over the committed records (light)
 	bin/judge-boot --controls
+
+k1-judge: ## K1's judge alone: the kernel from repr/c's printed C (results/k1/) against the reference (light)
+	bin/judge-boot ref/boot-k0.txt results/k1/boot-k1-1.txt
+
+k1-summary: ## K1's run: the counts and classes of the store's results (bin/run-k1 summary; light)
+	bin/run-k1 summary
 
 fetch: ## the pinned kernel into the store, every byte checked (network)
 	bin/demo fetch

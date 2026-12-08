@@ -48,6 +48,9 @@ step_check() {
   check_row K0 "the reference's second boot against the reference" bin/judge-boot ref/boot-k0.txt ref/k0/boot-a-2.txt
   check_row K0 "the build at another path (tree b) against the reference" bin/judge-boot ref/boot-k0.txt ref/k0/boot-b-1.txt
   check_row K0 "the judge's controls (crossed, mutant, tampered, masked numbers, reproducibility)" bin/judge-boot --controls
+  if [ -f results/k1/boot-k1-1.txt ]; then
+    check_row K1 "the kernel from repr/c's printed C against the reference" bin/judge-boot ref/boot-k0.txt results/k1/boot-k1-1.txt
+  fi
   echo
   echo "| milestone | check | verdict | the judge's line |"
   echo "|---|---|---|---|"
