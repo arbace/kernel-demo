@@ -1,0 +1,34 @@
+#!/bin/bash
+# bin/arm64-kernel [-c] KIT LIST OUT [NVHE.o]: Alpine's arm64 kernel linked by Arbace's own linker, from the units in Rust that LIST has and gcc's objects for the rest
+#   KIT     the unpacked kit of an arm64 build (kit/: gcc's objects, the linker's script, the steps behind the link; plan/ARM64.md says what it is). GPL-2.0, under .tmp
+#   LIST    a line a unit, by tabs: ID, gcc's object, ours with C's names and C's order of the tables, the Rust text (bin/lib/named64.py's list)
+#   OUT     a new folder: Image, vmlinux, System.map, tables.txt (each table's length against C's), a53.txt (what the linker says of the processor's fault 843419), log; early/: the units before the kernel
+#   NVHE.o  the hypervisor's object, linked before; without it gcc's
+#   -c      the control: gcc's objects alone, with the C build's build id. The Image must be C's, byte for byte (sha256 in KIT/../IMAGE or C_IMAGE)
+# ARBACE, ARBACE_HOST_EXE, LLVM_BIN, HOSTBIN (kallsyms, sorttable, resolve_btfids, relacheck: compiled from the kernel's tree, flags in KIT/COMMANDS). AS=llvm for a trial.
+# Where memory is shared: KERNEL_DEMO_HEAVY, a command to put before the link (8 GiB; 5 to 9 minutes). Exit 1: a step failed, a unit is unknown to the kit, or a table differs that isn't in KNOWN.
+set -euo pipefail
+repo=$(cd "$(dirname "$0")/.." && pwd); ctl=; [ "${1:-}" != -c ] || { ctl=1; shift; }; [ $# -ge 3 ] || { sed -n '2,10s/^# //p' "$0" >&2; exit 2; }
+kit=$(cd "$1" && pwd) list=$(realpath -e "$2"); [ ! -e "$3" ] || { echo "arm64-kernel: $3 is there" >&2; exit 2; }; mkdir -p "$3"; out=$(cd "$3" && pwd); nvhe=${4:+$(realpath -e "$4")}
+: "${ARBACE:?}" "${LLVM_BIN:?}" "${HOSTBIN:?}"; export CROSS=$repo/bin/lib/arm64-tools/a64- TMPDIR=${TMPDIR:-$out} LC_ALL=C
+KNOWN='__start___dyndbg|__hyp_reloc_begin|__kvm_nvhe___hyp_(rodata|text)_start' # one entry more in net/ipv4/tcp_output, for a call that gcc drops; the hypervisor's own code
+heavy() { ${KERNEL_DEMO_HEAVY:-} "$kit/bin/link.sh" "$@" > "$out/log" 2>&1 || { grep -v 'Reflection warning\|recur arg\|Auto-boxing' "$out/log" | tail -5 >&2; exit 1; }; }
+if [ -n "$ctl" ]; then
+  heavy -n "${C_BUILD_ID:-0x13a1a974a97d148064f39f5416fda296755c2928}" "$out"; want=${C_IMAGE:?sha256 of the Image of C}; got=$(sha256sum "$out/Image" | cut -d' ' -f1)
+  [ "$got" = "$want" ] && cmp "$out/System.map" "$kit/tree/System.map" && echo "control: the C kernel's Image and System.map, byte for byte" && exit 0
+  echo "control: another Image than C's: $got" >&2; exit 1
+fi
+# the lists by the build's paths; what runs before or beside the kernel apart
+awk -F'\t' 'NR == FNR { o = $2; sub(/\.o$/, "", o); p[$1] = o; next } !($1 in p) { print "arm64-kernel: no unit of the kit: " $1 > "/dev/stderr"; bad = 1; next } n[$1]++ { print "arm64-kernel: twice: " $1 > "/dev/stderr"; bad = 1 }
+  { print p[$1], $3 } END { exit bad }' "$kit/lists/ids.tsv" "$list" | sort > "$out/all"
+sed -i -E 's/^(\S+)\.(pi|stub) /\1 /' "$out/all"; E='^(arch/arm64/kernel/pi/|drivers/firmware/efi/libstub/|arch/arm64/kernel/vdso/|init/version-timestamp )'
+{ grep -E "$E" "$out/all" || :; } > "$out/early.list"; { grep -vE "$E" "$out/all" || :; } > "$out/units.list"; rm "$out/all"; a=()
+if [ -s "$out/early.list" ]; then "$kit/bin/early.sh" "$out/early.list" "$out/early" > "$out/early.log" 2>&1 || { grep -v 'Reflection warning\|recur arg\|Auto-boxing' "$out/early.log" | tail -5 >&2; exit 1; }
+  a+=(-u "$out/early/list" -l "$out/early/lib.a"); s=$(awk '$1 == "init/version-timestamp" { print $2 }' "$out/early.list"); [ -z "$s" ] || a+=(-s "$s"); fi
+heavy -u "$out/units.list" ${a[@]+"${a[@]}"} "$out" ${nvhe:+"arch/arm64/kvm/hyp/nvhe/kvm_nvhe=$nvhe"}
+grep -o "the sequence of Cortex-A53's erratum 843419 at .*" "$out/log" | sort -u | sed -E 's|at (0x[0-9a-f]+), \S*/([^/ ]+): (\S+), .*|\1 \2 \3|; s/^the seq.*843419 //' > "$out/a53.txt" || :
+python3 -I "$kit/bin/tables.py" "$kit/tree/System.map" "$out/System.map" "$kit/tree/arch/arm64/kernel/vmlinux.lds" "$out/Image" > "$out/tables.txt" || :
+echo "Image $(sha256sum "$out/Image" | cut -d' ' -f1), $(stat -c %s "$out/Image") bytes: $(wc -l < "$out/units.list") units and $(wc -l < "$out/early.list") early ones in Rust${nvhe:+, NVHE.o given}; $(wc -l < "$out/a53.txt") places of the fault 843419 as ld leaves them"
+grep -q '^[0-9]* tables compared' "$out/tables.txt" || { echo "arm64-kernel: no table compared" >&2; exit 1; }
+diff <(grep -o 'initcall__\S*' "$kit/tree/System.map") <(grep -o 'initcall__\S*' "$out/System.map") > /dev/null || { echo "arm64-kernel: other initcalls than C's, or another order" >&2; exit 1; }
+if grep '^differs: ' "$out/tables.txt" | grep -vE "^differs: ($KNOWN) " >&2; then exit 1; fi

@@ -1,0 +1,9 @@
+;; bin/boot-reach's boot remount, of B4's kernel.
+{:build "ref/build-b4.edn" :transcript "remount.txt" :bzImage-sha256 "1d9abf3a45b7124ee0671ed38d9786a4e20bc176fe4b676b24eb3fbf3efac083"
+ :vmm {:source "vmm/" :build "6f33861dcf736c4f175e84b82443f298fa95b70e8c930363d274d7eef4266d8b go1.27.1"}
+ :cmdline "console=ttyS0 rdinit=/init initramfs_async=0" :mem-mib 128
+ :irq true :initrd {:source "init/reach-remount.c" :archive-sha256 "7cfcf69fc72a896adba6bba711f3b1b4ee304b0ae1983bea251a0b145dbb8940" :program-sha256 "0da2dae643dd96388911c638a61351f0bdfa075c52292c65d1a23cf66ce128ab"}
+ :disk {:image-sha256 "6e08242097168dab8057feca5fb10784da1565182f0a1301f0c434cd59270665" :after "clean, by e2fsck -fn"}
+ :stop "system halted" :elapsed-ns 857929175
+ :lines 126 :bytes 9127 :sha256 "3d3c22c0498b813b4d7dbb569b965c199820b9e33d8d6d9777db0a74b6c751f1"
+ :host {:cpu "AMD EPYC 7763 64-Core Processor" :kernel "7.3.11-0-virt"}}

@@ -1,0 +1,10 @@
+;; bin/boot-batch's boot acpi of the batch alp-8.
+{:build "results/k4/build-alp-8.edn" :transcript "results/k4/boots/alp-8/acpi.txt" :bzImage-sha256 "fc912cd6a413367b652d034e0e2ee2a6be678a14ab0bda1ad4a425747fe9c0c6"
+ :vmm {:source "vmm/" :build "6f33861dcf736c4f175e84b82443f298fa95b70e8c930363d274d7eef4266d8b go1.27.1"}
+ :cmdline "console=ttyS0 nokaslr initramfs_async=0 kexec_load_disabled=0 lsm=landlock,lockdown,yama,loadpin,safesetid,integrity,bpf,apparmor UNITS=acpi" :mem-mib 1024
+ :started "1798433763.480077948"  ;; the host's clock, in seconds
+ :irq true :rtc true :acpi "full" :initrd {:source "init/units.c" :archive-sha256 "54a0f44599eefdf975c85124a82fa7601ee4511c05ad91b7d1b6b1b95de4c251" :program-sha256 "74ca79376e2fbb89916d6e64f9af759262a532268f7479d5ab793b35289eb53d"}
+ :disk {:image-sha256 "a085558f61b29a1d1cf1a524f4777d2c8d704d8e324dc79e25052265e4d8071f" :after "clean, by e2fsck -fn"}
+ :stop "powered off" :elapsed-ns 5300062608
+ :lines 282 :bytes 18513 :sha256 "80be736fa293bc53f1c3f04ee9403b7f0b6ccb289b1df1578545683a6aa51a3f"
+ :host {:cpu "AMD EPYC 7763 64-Core Processor" :kernel "7.3.11-0-virt"}}

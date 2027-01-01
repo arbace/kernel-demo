@@ -1,0 +1,9 @@
+;; bin/boot-reach's boot line, of B4's kernel.
+{:build "ref/build-b4.edn" :transcript "line-2.txt" :bzImage-sha256 "1d9abf3a45b7124ee0671ed38d9786a4e20bc176fe4b676b24eb3fbf3efac083"
+ :vmm {:source "vmm/" :build "494730ae4feca61221cd4c5a37aca596f4565f833a3cb299f8c66c1914ba8436 go1.27.1"}
+ :cmdline "console=ttyS0 rdinit=/init initramfs_async=0 hostname=kd sev=debug nolapic" :mem-mib 128
+ :irq true :initrd {:source "init/init4.c" :archive-sha256 "faa370dac4325891a16471bdbdfb255a9a6f4a6e1b140a247da8f1aee8b8fb21" :program-sha256 "3d479869b7118fa78aa24fa3faf6c3b29404aac207427b6955816d3a0051445b"}
+ :disk {:image-sha256 "6e08242097168dab8057feca5fb10784da1565182f0a1301f0c434cd59270665" :after "clean, by e2fsck -fn"}
+ :stop "system halted" :elapsed-ns 1246364770
+ :lines 135 :bytes 9204 :sha256 "40f1023891b2e16f874e0f1ef5f46150725ea8a5294f73080f490d8500f7f431"
+ :host {:cpu "AMD EPYC 7763 64-Core Processor" :kernel "7.3.11-0-virt"}}

@@ -1,0 +1,5 @@
+#!/bin/bash
+# bin/ref-b2 [--tree NAME] STEP...: the second reference (plan/B2.md): the pinned kernel in C with plan/b2.config, an initramfs and a
+# first program of our own (init/init.c, bin/initramfs), booted by bin/kdvmm to its halt. bin/ref-k0's steps and trees, with B2's names:
+# the header there says what each is; what differs stands under "The second reference".
+exec "$(dirname "$0")/ref-k0" --ref b2 "$@"

@@ -1,0 +1,22 @@
+;; K4's build record (bin/ladder batch): the reference build with the units of :rust replaced by their Rust (c2r, rustc), relinked
+;; by Kbuild: the facts of the build, none of its products.
+{:tree "k4/alp-two" :rust ["kernel__rcu__tree" "mm__slub"]
+ :c2r {"4209171b32266da08d4de12cde59ca3c0ce2c826" ["kernel__rcu__tree"] "62d8b9867ccbb46666106165ddef693af97d33db" ["mm__slub"]}  ;; Arbace's commit that printed each
+ :origin {:rustc 364 :rustc-bytes 119571 :gcc 29 :gcc-bytes 11077 :replaced 0}  ;; the units' functions in vmlinux, by the object their bytes came from
+ :units {  ;; :gcc the shim's; :c-whole a function of the unit that is C whole; :replaced a weak one, by a strong one elsewhere
+  "kernel__rcu__tree" {:rs "0313bde315eee104c59d4a11fb97873ba71f7e3e2155d96f78793806bf80a5d8" :shim "-" :rustc 161 :gcc 0}
+  "mm__slub" {:rs "2d8905f38b4043c24117e51586204042800b15eba1aa990e7f00306c06e3cf9d" :shim "255a215cf944256a51e7ec58c5285a742f767b0d44f05c4844f6c51ed39f263f" :rustc 203 :gcc 29}}
+ :kernel {:pin "pin/linux.edn" :version "7.3.11" :sha256 "8113b22d40f3b971283e134e5c666b3ad7f3874d9c1e9bbc0356ca3ff6cfc65e"}
+ :work "alp-two"  ;; a scratch outside the store
+ :reference "work/7.3.11/alp/a/out"
+ :config {:fragment "plan/alp.config" :fragment-sha256 "99fe8a8776a1918ef5a05030b47f4fa10dca46120789291c1d24f2117b4df824"
+          :options-y 1723 :dotconfig-sha256 "dda7ed336b617d360b567a1ea9e57b9419801f2597a589559d8f5fad8fd8a79b"}
+ :toolchain {:gcc "gcc (Alpine 15.2.0) 15.2.0" :ld "GNU ld (GNU Binutils) 2.45.1" :make "GNU Make 4.4.1"
+             :pin "pin/toolchain.edn" :pin-sha256 "d8fb7e47e7dd8fcc9d546ef4647fa41901c718b6212d2f48a7b6560f8374cbed"}
+ :knobs {:KBUILD_BUILD_TIMESTAMP "2026-12-23 12:06:21" :KBUILD_BUILD_USER "kd" :KBUILD_BUILD_HOST "kd" :KBUILD_BUILD_VERSION "1-Alpine"}
+ :banner "Linux version 7.3.11-0-virt (kd@kd) (gcc (Alpine 15.2.0) 15.2.0, GNU ld (GNU Binutils) 2.45.1) #1-Alpine SMP PREEMPT_DYNAMIC 2026-12-23 12:06:21"
+ :vmlinux {:bytes 346597576 :sha256 "e066290b3fccab833f34f459ddb3c09c6c9a0e33cbe6f4114457bbafd4093a0b" :text 28908393 :data 11319158 :bss 3609780
+           :objects 2284}
+ :bzImage {:bytes 13173248 :sha256 "a26995a9cbc4c508f35b4e7c42da1897c3f254f36d37063ad9215878ffc174e0"}
+ :system-map-sha256 "6f0400bd7a88e920faed5fac23fc50f103c9d03ad3539b682873d0400367a1ef"
+ :symbols {"_text" "ffffffff81000000" "_stext" "ffffffff81000000" "_etext" "ffffffff81f12ba8" "_sinittext" "ffffffff83248000" "_einittext" "ffffffff832cd58f" "__start_rodata" "ffffffff82000000" "__end_rodata" "ffffffff82a90000" "__end_rodata_hpage_align" "ffffffff82c00000" "_sdata" "ffffffff82c00000" "_edata" "ffffffff82e1d680" "__init_begin" "ffffffff83248000" "__init_end" "ffffffff834fb000" "__bss_start" "ffffffff834fb000" "__bss_stop" "ffffffff83800000" "_brk_end" "ffffffff82c42ba0" "kvm_guest_apic_eoi_write" "ffffffff812e2cb0"}}

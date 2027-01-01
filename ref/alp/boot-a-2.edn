@@ -1,0 +1,13 @@
+;; ALP's boot record, tree a, boot 2 (bin/ref-alp record): the VMM's run of the build ref/build-alp.edn.
+{:tree "a" :boot 2 :build "ref/build-alp.edn" :transcript "ref/alp/boot-a-2.txt"
+ :bzImage-sha256 "3a8f82c3efb73f5a9b8bbfd43f705370cb30018ba1e5c0d3110614b19c14999b"
+ :vmm {:source "vmm/" :build "14ead6d8e8b8ba097dcdf0c6f78d2350714ee077bfbd44dddfc2a5aa6944b5f3 go1.27.1"}
+ :cmdline "console=ttyS0 nokaslr initramfs_async=0" :mem-mib 1024
+ :started "1798262966.627137258"  ;; the host's clock, in seconds
+ :irq true :rtc true :initrd {:source "init/" :source-sha256 "9ecd6e8dfc25021d20587412ddeadc3a7e1b749377da11006ed3cbde340e844c"
+          :archive-sha256 "fc3da64c9b807407b63ee4e45d23bdf312a993879f409d6f49003e3b1f0a6b97"
+          :modules-sha256 ["ext2.ko" "9a1041d51572b9a70be3c4e95ad20a1c0211f140d135fb863f35948e1cce5d2e" "mbcache.ko" "8984db4b7d6ae7568a89b1bda04cfbb8fb922ec70fede7c8e8d16d22fba0fa00" "virtio_blk.ko" "1d4fdf434de027f9aed25b18b0cb8b82009b249698e98416dddf6a0bfaaba73f"]}
+ :disk {:image-sha256 "703b6624ccb21dc2571c35c05492a805e34faf66fd4a1b9dd44f0cea70a2e903" :after "clean, by e2fsck -fn"}
+ :stop "system halted" :elapsed-ns 8041433274 :exits {2 34297 6 1035}
+ :lines 288 :bytes 17272 :sha256 "8ab42d3b4e3319096b8cf30a768753e058ad61a2a2c57a5a422f1aa92db4d902"
+ :host {:cpu "AMD EPYC 7763 64-Core Processor" :kernel "7.3.11-0-virt"}}

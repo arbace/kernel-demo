@@ -1,0 +1,22 @@
+;; bin/run-k3 unentered b-5: a unit of which the boot of results/k3/b-5.entered.tsv enters no Rust function, its Rust functions in the image, and what enters or would enter it.
+;; boot: these boots of the C kernels do, with the number of functions (bin/reach: k0, options: this kernel; b2, b3, b4, b4c: other configurations, each with a first program; alpine: Alpine's userspace;
+;; calls, line, oom: a first program's calls, words on the command line, memory run out; input: a keyboard; clock: no KVM clock, a CMOS one). The others by plan/unreached-117.tsv: cpu: another CPU than the
+;; host's; program, line, monitor: a call, a word or a device not there yet; harness: nothing in these images calls it, so a caller of our own.
+lib__ctype	0	no function	data alone, or nothing in this configuration
+lib__hexdump	5	boot	b2 2, b3 1, b4 1, alpine 1, calls 2, line 1, oom 1, b4c 1, input 1, clock 1
+drivers__hid__hid-quirks	4	harness	its callers are drivers, tracing or a broken state that these images do not have
+fs__attr	7	boot	b2 8, b3 6, b4 7, alpine 7, calls 7, line 7, oom 7, b4c 7, input 6, clock 7
+fs__ramfs__file-mmu	1	boot	calls 1
+fs__select	20	boot	b2 4, b3 4, alpine 7, b4c 6, input 5
+fs__splice	44	boot	alpine 6, calls 19, b4c 7
+kernel__entry__syscall-common	2	harness	its callers are drivers, tracing or a broken state that these images do not have
+kernel__exec_domain	1	boot	b2 1, b3 1, b4 1, alpine 1, calls 1, line 1, oom 1, b4c 1, input 1, clock 1
+kernel__ksyms_common	1	boot	b3 1
+mm__fadvise	2	boot	b3 2
+mm__folio	32	boot	b2 21, b3 14, b4 10, alpine 19, calls 11, line 10, oom 10, b4c 11, input 4, clock 10
+mm__folio-compat	11	boot	b2 1, b3 1, b4 1, alpine 1, calls 1, line 1, oom 1, b4c 1, input 1, clock 1
+mm__highmem	0	no function	data alone, or nothing in this configuration
+mm__mincore	6	boot	calls 4
+mm__msync	1	boot	b2 1, b3 1, calls 1
+mm__pagewalk	16	boot	b3 6, calls 4
+mm__show_mem	3	boot	b2 2, b3 2, b4 1, alpine 1, calls 1, line 1, oom 3, b4c 1, input 1, clock 1

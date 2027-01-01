@@ -1,0 +1,349 @@
+;; bin/ladder batch b4-552: a unit; changed (a static function whose arguments or result LLVM or Rust's convention has otherwise than C's prototype: NAME.isra.0 in the image) or unread (a function whose unread arguments a call of its unit gives nothing for); the function; what (bin/lib/llvm_args.py)
+arch__x86__events__intel__knc	unread	__WARN_validate_printf	fmt
+arch__x86__events__intel__p4	unread	__WARN_validate_printf	fmt
+arch__x86__kernel__apic__apic	changed	apic_bsp_setup	upmode gone
+arch__x86__kernel__apic__apic	changed	try_to_enable_x2apic	remap_mode gone
+arch__x86__kernel__apic__apic	unread	__spurious_interrupt	regs
+arch__x86__kernel__apic__apic	unread	__sysvec_error_interrupt	regs
+arch__x86__kernel__apic__apic	unread	__sysvec_spurious_apic_interrupt	regs
+arch__x86__kernel__apic__apic	unread	lapic_cal_handler	dev
+arch__x86__kernel__apic__io_apic	changed	alloc_isa_irq_from_domain	pin gone
+arch__x86__kernel__apic__io_apic	changed	find_irq_entry	type gone
+arch__x86__kernel__apic__io_apic	changed	lapic_register_intr	irq gone
+arch__x86__kernel__apic__io_apic	changed	mp_alloc_timer_irq	result gone
+arch__x86__kernel__apic__io_apic	changed	replace_pin_at_irq_node	node gone
+arch__x86__kernel__apic__io_apic	unread	__WARN_validate_printf	fmt
+arch__x86__kernel__apic__vector	unread	x86_vector_free_irqs	domain
+arch__x86__kernel__cpu__vmware	unread	__WARN_validate_printf	fmt
+arch__x86__kernel__dumpstack	unread	oops_end	regs
+arch__x86__kernel__fpu__xstate	changed	check_xtile_data_against_struct	result gone
+arch__x86__kernel__fpu__xstate	unread	__WARN_validate_printf	fmt
+arch__x86__kernel__irq_work	unread	__sysvec_irq_work	regs
+arch__x86__kernel__ldt	unread	__WARN_validate_printf	fmt
+arch__x86__kernel__nmi	unread	__WARN_validate_printf	fmt
+arch__x86__kernel__process	unread	__WARN_validate_printf	fmt
+arch__x86__kernel__static_call	changed	__static_call_transform	modinit gone
+arch__x86__kernel__sys_x86_64	unread	arch_get_unmapped_area	vm_flags
+arch__x86__kernel__traps	changed	gp_user_force_sig_segv	trapnr gone
+arch__x86__kernel__traps	unread	__WARN_validate_printf	fmt
+arch__x86__kernel__tsc	changed	__set_cyc2ns_scale	cpu gone
+arch__x86__kernel__tsc	unread	__WARN_validate_printf	fmt
+arch__x86__mm__cpu_entry_area	changed	percpu_setup_debug_store	cpu gone
+arch__x86__mm__cpu_entry_area	changed	percpu_setup_exception_stacks	cpu gone
+arch__x86__mm__cpu_entry_area	changed	setup_cpu_entry_area	cpu gone
+arch__x86__mm__cpu_entry_area	unread	get_cpu_entry_area	cpu
+arch__x86__mm__extable	unread	__WARN_validate_printf	fmt
+arch__x86__mm__extable	unread	early_printk	s
+arch__x86__mm__extable	unread	fixup_exception	error_code
+arch__x86__mm__init	changed	memory_map_top_down	map_start gone
+arch__x86__mm__init	changed	split_mem_range	nr_range gone
+arch__x86__mm__init_64	changed	p4d_populate_init	mm gone
+arch__x86__mm__init_64	changed	pgd_populate_init	mm gone
+arch__x86__mm__init_64	changed	pmd_populate_kernel_init	mm gone
+arch__x86__mm__init_64	changed	pud_populate_init	mm gone
+arch__x86__mm__ioremap	changed	__ioremap_caller	encrypted gone
+arch__x86__mm__ioremap	unread	__WARN_validate_printf	fmt
+arch__x86__mm__pat__memtype	unread	__WARN_validate_printf	fmt
+arch__x86__mm__pat__set_memory	unread	__WARN_validate_printf	fmt
+arch__x86__mm__tlb	unread	switch_mm_irqs_off	unused
+drivers__base__cpu	unread	__WARN_validate_printf	fmt
+drivers__base__cpu	unread	print_cpu_modalias	dev attr
+drivers__base__devres	changed	remove_nodes	first gone
+drivers__base__devres	unread	__WARN_validate_printf	fmt
+drivers__base__driver	unread	__WARN_validate_printf	fmt
+drivers__input__mouse__cypress_ps2	changed	cypress_process_packet	zero_pkt gone
+drivers__input__mouse__cypress_ps2	changed	cypress_ps2_ext_cmd	result gone; prefix gone
+drivers__tty__n_tty	unread	__WARN_validate_printf	fmt
+drivers__tty__serial__8250__8250_port	unread	__WARN_validate_printf	fmt
+drivers__tty__serial__8250__8250_port	unread	serial8250_do_pm	oldstate
+drivers__tty__tty_io	changed	file_tty_write	iocb gone
+drivers__tty__tty_io	unread	__WARN_validate_printf	fmt
+fs__char_dev	changed	request_module	result gone
+fs__char_dev	unread	request_module	name
+fs__iomap__ioend	changed	iomap_finish_ioend_buffered_write	result gone
+fs__namespace	changed	copy_mnt_id_req	c2r_os1_0 gone; c2r_os1_1 gone
+fs__namespace	unread	__WARN_validate_printf	fmt
+fs__open	unread	__WARN_validate_printf	fmt
+fs__proc__fd	unread	__WARN_validate_printf	fmt
+fs__proc__generic	unread	__WARN_validate_printf	fmt
+fs__remap_range	unread	__generic_remap_file_range_prep	dax_read_ops
+init__do_mounts	changed	create_dev	name gone
+init__do_mounts	changed	parse_root_device	root_device_name gone
+init__do_mounts	changed	split_fs_names	size gone
+init__do_mounts	changed	wait_for_root	root_device_name gone
+init__initramfs	changed	unpack_initramfs	cookie gone
+init__initramfs	changed	xwrite	pos gone
+init__main	changed	get_boot_config_from_initrd	result gone; _size gone
+init__main	changed	trace_initcall_finish_cb	data gone
+init__main	changed	trace_initcall_start_cb	data gone
+init__main	unread	__WARN_validate_printf	fmt
+kernel__context_tracking	unread	__WARN_validate_printf	fmt
+kernel__cpu	unread	__WARN_validate_printf	fmt
+kernel__dma__remap	unread	__WARN_validate_printf	fmt
+kernel__fork	changed	mm_init	p gone
+kernel__fork	changed	set_max_threads	max_threads_suggested gone
+kernel__fork	unread	__WARN_validate_printf	fmt
+kernel__fork	unread	exit_task_stack_account	tsk
+kernel__futex__waitwake	unread	__WARN_validate_printf	fmt
+kernel__iomem	unread	__WARN_validate_printf	fmt
+kernel__irq__chip	unread	__WARN_validate_printf	fmt
+kernel__irq__chip	unread	irq_startup	force
+kernel__irq__handle	unread	__WARN_validate_printf	fmt
+kernel__irq__irqdesc	changed	alloc_desc	affinity gone
+kernel__irq__irqdomain	unread	__WARN_validate_printf	fmt
+kernel__irq__irqdomain	unread	of_phandle_args_to_fwspec	np
+kernel__irq__manage	unread	__WARN_validate_printf	fmt
+kernel__kthread	changed	__kthread_create_on_node	args, 24 bytes, by its place
+kernel__locking__mutex	changed	__mutex_lock	subclass gone; nest_lock gone; ip gone
+kernel__locking__mutex	changed	__mutex_unlock_slowpath	ip gone
+kernel__locking__mutex	changed	__ww_mutex_lock	subclass gone; ip gone
+kernel__locking__rtmutex_api	changed	rt_mutex_slowlock	ww_ctx gone
+kernel__locking__rtmutex_api	changed	rt_mutex_slowlock_block	ww_ctx gone
+kernel__locking__rtmutex_api	changed	task_blocks_on_rt_mutex	ww_ctx gone
+kernel__locking__rtmutex_api	unread	__WARN_validate_printf	fmt
+kernel__notifier	unread	__WARN_validate_printf	fmt
+kernel__panic	unread	__simple_attr_check_format	fmt
+kernel__rseq	unread	__WARN_validate_printf	fmt
+kernel__sched__core	changed	__sched_fork	clone_flags gone
+kernel__sched__core	changed	__set_cpus_allowed_ptr_locked	rq gone
+kernel__sched__core	changed	hrtick_schedule_exit	rq gone
+kernel__sched__core	changed	move_queued_task	result gone; rq gone
+kernel__sched__core	changed	task_rq_unlock	p gone
+kernel__sched__core	changed	ttwu_do_activate	rq gone
+kernel__sched__core	unread	__WARN_validate_printf	fmt
+kernel__signal	changed	do_sigaltstack	min_ss_size gone
+kernel__softirq	unread	__WARN_validate_printf	fmt
+kernel__static_call_inline	unread	__WARN_validate_printf	fmt
+kernel__sysctl	changed	proc_get_long	perm_tr_len gone
+kernel__sysctl	unread	__WARN_validate_printf	fmt
+kernel__time__clockevents	unread	__WARN_validate_printf	fmt
+kernel__time__clocksource	changed	watchdog_check_skew	wd gone
+kernel__time__clocksource	unread	__WARN_validate_printf	fmt
+kernel__time__hrtimer	changed	__hrtimer_run_queues	cpu_base gone
+kernel__time__hrtimer	unread	__WARN_validate_printf	fmt
+kernel__time__namespace_vdso	unread	__WARN_validate_printf	fmt
+kernel__time__tick-broadcast	changed	tick_broadcast_set_event	cpu gone
+kernel__time__timekeeping	changed	__timekeeping_advance	tkd gone
+kernel__time__timekeeping	changed	__timekeeping_inject_offset	tkd gone
+kernel__time__timekeeping	changed	accumulate_nsecs_to_secs	tk gone
+kernel__time__timekeeping	changed	timekeeping_update_from_shadow	tkd gone
+kernel__time__timekeeping	changed	tk_setup_internals	tk gone
+kernel__time__timekeeping	unread	__WARN_validate_printf	fmt
+kernel__time__timer	unread	__WARN_validate_printf	fmt
+lib__crypto__sha256	unread	__WARN_validate_printf	fmt
+lib__decompress_unlzma	changed	process_bit0	pos_state gone
+lib__iomap	unread	__WARN_validate_printf	fmt
+lib__kasprintf	unread	__WARN_validate_printf	fmt
+lib__kobject	unread	__WARN_validate_printf	fmt
+lib__percpu-refcount	unread	__WARN_validate_printf	fmt
+lib__stackdepot	unread	__WARN_validate_printf	fmt
+mm__memblock	changed	memblock_add_range	nid gone
+mm__memblock	changed	memblock_find_in_range	align gone
+mm__memblock	changed	memblock_insert_region	nid gone
+mm__memblock	changed	memmap_init_reserved_range	nid gone
+mm__memblock	unread	__free_reserved_area	poison
+mm__memblock	unread	__next_mem_range	nid
+mm__memblock	unread	__next_mem_range_rev	nid
+mm__memblock	unread	memblock_reserved_kern_size	nid
+mm__mm_init	changed	calculate_node_totalpages	pgdat gone
+mm__mm_init	changed	free_area_init_core	pgdat gone
+mm__mm_init	changed	free_area_init_node	nid gone
+mm__mm_init	changed	pgdat_init_internals	pgdat gone
+mm__mm_init	changed	reset_memoryless_node_totalpages	pgdat gone
+mm__mm_init	unread	__WARN_validate_printf	fmt
+mm__mm_init	unread	memmap_init_range	nid zone_end_pfn altmap
+mm__mm_init	unread	mminit_dprintk	level prefix fmt
+mm__mmap	unread	__WARN_validate_printf	fmt
+mm__mmu_gather	changed	__tlb_remove_folio_pages_size	page_size gone
+mm__page-writeback	changed	__wb_update_bandwidth	mdtc gone
+mm__page_alloc	changed	zone_watermark_fast	gfp_mask gone
+mm__page_alloc	unread	__alloc_frozen_pages_noprof	preferred_nid
+mm__percpu	unread	__WARN_validate_printf	fmt
+mm__shmem	changed	folio_swap	result gone
+mm__shmem	changed	shmem_get_folio_gfp	write_end gone
+mm__shmem	changed	shmem_replace_folio	info gone; index gone; vma gone
+mm__shmem	unread	__WARN_validate_printf	fmt
+mm__shmem	unread	shmem_writeout	folio_list
+mm__slab_common	unread	__WARN_validate_printf	fmt
+mm__slab_common	unread	create_boot_cache	useroffset usersize
+mm__sparse-vmemmap	changed	vmemmap_alloc_block_zero	size gone
+mm__util	unread	__WARN_validate_printf	fmt
+mm__vmalloc	changed	addr_to_node	result gone
+mm__vmalloc	changed	insert_vmap_area_augment	root gone; head gone
+mm__vmalloc	unread	__WARN_validate_printf	fmt
+mm__vmscan	changed	shrink_folio_list	memcg gone
+security__lsm_init	unread	__WARN_validate_printf	fmt
+security__yama__yama_lsm	unread	__WARN_validate_printf	fmt
+arch__x86__events__amd__core	changed	amd_core_pmu_init	result gone
+arch__x86__events__amd__core	unread	__WARN_validate_printf	fmt
+arch__x86__events__core	changed	static_key_fast_inc_not_disabled	result gone
+arch__x86__events__core	unread	__WARN_validate_printf	fmt
+arch__x86__kernel__cpu__amd	unread	__WARN_validate_printf	fmt
+arch__x86__kernel__cpu__bugs	changed	cpu_show_common	dev gone; attr gone
+arch__x86__kernel__cpu__bugs	unread	__WARN_validate_printf	fmt
+arch__x86__kernel__cpu__common	changed	cpu_set_bug_bits	c gone
+arch__x86__kernel__cpu__common	changed	early_identify_cpu	c gone
+arch__x86__kernel__cpu__common	unread	__WARN_validate_printf	fmt
+arch__x86__kernel__cpu__cpuid_parser	changed	__cpuid_fill_table	entries gone; nr_entries gone
+arch__x86__kernel__e820	changed	-	1 functions
+arch__x86__kernel__hw_breakpoint	unread	__WARN_validate_printf	fmt
+arch__x86__kernel__idt	changed	idt_setup_from_table	t gone
+arch__x86__kernel__kvm	unread	__WARN_validate_printf	fmt
+arch__x86__kernel__mpparse	changed	replace_intsrc_all	result gone
+arch__x86__kernel__mpparse	unread	__WARN_validate_printf	fmt
+arch__x86__lib__insn-eval	changed	get_reg_offset	regs gone
+arch__x86__lib__insn-eval	unread	__WARN_validate_printf	fmt
+arch__x86__mm__fault	changed	__bad_area_nosemaphore	pkey gone
+arch__x86__mm__fault	changed	bad_area_access_error	vma gone
+arch__x86__mm__fault	changed	do_sigbus	fault gone
+arch__x86__mm__fault	changed	is_prefetch	addr gone
+arch__x86__mm__fault	changed	kernelmode_fixup_or_oops	signal gone; si_code gone; pkey gone
+arch__x86__mm__fault	unread	__WARN_validate_printf	fmt
+block__bio	changed	bio_alloc_cache_prune	nr gone
+block__bio	unread	__WARN_validate_printf	fmt
+block__blk-merge	changed	ll_merge_requests_fn	q gone
+block__blk-mq	changed	blk_mq_dispatch_queue_requests	depth gone
+block__blk-mq	changed	blk_mq_rq_late_init	alloc_time_ns gone
+block__blk-mq	changed	blk_time_get_ns	result gone
+block__elevator	changed	request_module	result gone
+block__elevator	unread	request_module	name
+block__genhd	changed	request_module	result gone
+block__genhd	unread	__alloc_disk_node	lkclass
+block__genhd	unread	request_module	name
+block__mq-deadline	unread	__WARN_validate_printf	fmt
+drivers__base__bus	changed	bus_find_device_by_name	start gone
+drivers__base__class	unread	__WARN_validate_printf	fmt
+drivers__base__core	changed	device_check_offline	not_used gone
+drivers__base__core	changed	device_create_groups_vargs	args, 24 bytes, by its place
+drivers__base__core	changed	device_reorder_to_tail	result gone; not_used gone
+drivers__base__core	unread	__WARN_validate_printf	fmt
+drivers__base__platform	unread	__WARN_validate_printf	fmt
+drivers__block__virtio_blk	changed	virtblk_name_format	result gone; prefix gone; buflen gone
+drivers__block__virtio_blk	changed	virtblk_prep_rq	hctx gone; vblk gone
+drivers__char__misc	changed	request_module	result gone
+drivers__char__misc	unread	request_module	name
+drivers__char__random	changed	extract_entropy	len gone
+drivers__char__random	unread	__WARN_validate_printf	fmt
+drivers__char__random	unread	crng_reseed	work
+drivers__char__random	unread	crng_set_ready	work
+drivers__hid__hid-core	changed	__hid_input_report	source gone; from_bpf gone; lock_already_taken gone
+drivers__input__input	changed	input_attach_handler	result gone
+drivers__input__serio__i8042	changed	i8042_controller_reset	s2r_wants_reset gone
+drivers__input__serio__i8042	unread	i8042_kbd_write	port
+drivers__tty__serial__earlycon	changed	earlycon_init	device gone
+drivers__tty__serial__earlycon	changed	earlycon_print_info	device gone
+drivers__tty__serial__earlycon	changed	parse_options	options gone
+drivers__tty__serial__serial_core	changed	uart_get_lsr_info	tty gone
+drivers__tty__serial__serial_core	changed	uart_rs485_config	result gone
+drivers__tty__serial__serial_core	unread	__WARN_validate_printf	fmt
+drivers__tty__tty_buffer	unread	__WARN_validate_printf	fmt
+drivers__tty__tty_ldisc	changed	request_module	result gone
+drivers__tty__tty_ldisc	unread	request_module	name
+drivers__tty__vt__keyboard	changed	k_brlcommit	up_flag gone
+drivers__tty__vt__vt	changed	do_bind_con_driver	result gone
+drivers__virtio__virtio_ring	changed	vring_map_single	direction gone
+drivers__virtio__virtio_ring	unread	__WARN_validate_printf	fmt
+fs__aio	changed	aio_read	compat gone
+fs__aio	changed	aio_write	compat gone
+fs__attr	changed	try_break_deleg	flags gone
+fs__buffer	changed	__bh_submit	wbc gone
+fs__buffer	changed	bh_read	op_flags gone
+fs__buffer	unread	__WARN_validate_printf	fmt
+fs__coredump	changed	cn_vprintf	arg, 24 bytes, by its place
+fs__coredump	unread	__WARN_validate_printf	fmt
+fs__dcache	unread	__WARN_validate_printf	fmt
+fs__ext2__balloc	unread	__WARN_validate_printf	fmt
+fs__ext2__dir	changed	ext2_get_folio	quiet gone
+fs__file	changed	__file_ref_put_badval	result gone
+fs__file	unread	__WARN_validate_printf	fmt
+fs__filesystems	changed	filesystems_proc_show_fallback	result gone; v gone
+fs__filesystems	changed	request_module	result gone
+fs__filesystems	unread	request_module	name
+fs__fs-writeback	changed	wb_writeback	result gone
+fs__init	unread	__WARN_validate_printf	fmt
+fs__inode	changed	relatime_need_update	a part of now gone
+fs__inode	unread	__WARN_validate_printf	fmt
+fs__kernfs__dir	unread	__WARN_validate_printf	fmt
+fs__libfs	changed	simple_attr_write_xsigned	ppos gone
+fs__namei	changed	do_getname	incomplete gone
+fs__namei	changed	do_getname_kernel	incomplete gone
+fs__namei	unread	__WARN_validate_printf	fmt
+fs__notify__inotify__inotify_user	unread	__WARN_validate_printf	fmt
+fs__notify__mark	unread	fsnotify_add_mark_locked	add_flags
+fs__proc__base	unread	proc_pid_instantiate	ptr
+fs__proc__base	unread	proc_task_instantiate	ptr
+fs__proc__inode	unread	__WARN_validate_printf	fmt
+fs__proc__proc_sysctl	changed	sysctl_err	result gone
+fs__super	changed	shrinker_debugfs_rename	result gone
+fs__super	unread	__WARN_validate_printf	fmt
+fs__super	unread	shrinker_debugfs_rename	shrinker fmt
+fs__sysfs__file	unread	__WARN_validate_printf	fmt
+fs__sysfs__group	unread	__WARN_validate_printf	fmt
+ipc__shm	unread	__WARN_validate_printf	fmt
+kernel__dma__swiotlb	changed	swiotlb_init_io_tlb_pool	mem gone
+kernel__dma__swiotlb	unread	__WARN_validate_printf	fmt
+kernel__dma__swiotlb	unread	swiotlb_tbl_map_single	dir
+kernel__events__hw_breakpoint	changed	task_bp_pinned	type gone
+kernel__events__hw_breakpoint	changed	toggle_bp_slot	type gone; weight gone
+kernel__events__hw_breakpoint	unread	__WARN_validate_printf	fmt
+kernel__kallsyms	changed	__sprint_symbol	add_buildid gone
+kernel__printk__printk	changed	__add_preferred_console	result gone; brl_options gone
+kernel__printk__printk	changed	add_to_rb	rb gone
+kernel__printk__printk	changed	devkmsg_emit	result gone
+kernel__printk__printk	unread	__WARN_validate_printf	fmt
+kernel__printk__printk	unread	devkmsg_emit	fmt
+kernel__ptrace	unread	__WARN_validate_printf	fmt
+kernel__sched__build_utility	changed	cpu_attach_domain	cpu gone
+kernel__sched__build_utility	changed	membarrier_register_global_expedited	result gone
+kernel__sched__build_utility	changed	membarrier_register_private_expedited	result gone
+kernel__sched__build_utility	changed	static_key_fast_inc_not_disabled	result gone
+kernel__sched__build_utility	changed	wait_for_common_io	state gone
+kernel__sched__build_utility	unread	__WARN_validate_printf	fmt
+kernel__sched__fair	changed	__active_load_balance_cpu_stop	result gone
+kernel__sched__fair	changed	attach_entity_load_avg	cfs_rq gone
+kernel__sched__fair	changed	update_cfs_rq_load_avg	result gone
+kernel__sched__fair	changed	update_curr	cfs_rq gone
+kernel__sched__fair	changed	update_load_avg	cfs_rq gone
+kernel__sched__fair	unread	update_group_capacity	cpu
+lib__crypto__blake2s	unread	__WARN_validate_printf	fmt
+lib__errseq	unread	__WARN_validate_printf	fmt
+lib__idr	unread	__WARN_validate_printf	fmt
+lib__kobject_uevent	unread	__WARN_validate_printf	fmt
+lib__maple_tree	changed	cp_data_write	mas gone
+lib__maple_tree	changed	mas_insert	result gone
+lib__maple_tree	changed	mt_destroy_walk	mt gone
+lib__maple_tree	changed	node_copy	mas gone
+lib__once	unread	__WARN_validate_printf	fmt
+lib__rhashtable	changed	rhashtable_rehash_alloc	ht gone
+lib__rhashtable	unread	__rhashtable_init_noprof	key
+lib__rhashtable	unread	rht_bucket_nested_insert	ht
+lib__sort	changed	__sort_r	may_schedule gone
+lib__vsprintf	changed	-	12 functions
+lib__vsprintf	unread	-	1 functions
+mm__early_ioremap	unread	__WARN_validate_printf	fmt
+mm__filemap	unread	__WARN_validate_printf	fmt
+mm__filemap	unread	__filemap_get_folio_mpol	policy
+mm__folio	unread	lru_add_drain_cpu	cpu
+mm__gup	changed	follow_pmd_mask	page_mask gone
+mm__list_lru	changed	__list_lru_walk_one	isolate gone
+mm__memory	changed	finish_mkwrite_fault	folio gone
+mm__memory	changed	folio_swap	result gone
+mm__memory	changed	print_bad_page_map	entry_size gone; level gone
+mm__memory	unread	__WARN_validate_printf	fmt
+mm__memory	unread	__p4d_alloc	address
+mm__memory	unread	__pmd_alloc	address
+mm__memory	unread	__pud_alloc	address
+mm__memory	unread	map_anon_folio_pte_nopf	uffd_wp
+mm__mempool	unread	__WARN_validate_printf	fmt
+mm__mlock	changed	apply_mlockall_flags	result gone
+mm__mlock	changed	mlock_folio_batch	fbatch gone
+mm__sparse	unread	mminit_dprintk	level prefix fmt
+mm__sparse	unread	sparse_init_early_section	nid
+mm__swap_state	unread	__swap_cache_del_folio	swapout
+mm__swap_state	unread	swap_cache_alloc_folio	vmf mpol ilx
+mm__swap_state	unread	swap_cluster_readahead	mpol ilx
+mm__swapfile	changed	read_swap_header	si gone
+mm__vma	unread	__WARN_validate_printf	fmt
+mm__vma	unread	do_vmi_align_munmap	mm
+security__landlock__fs	changed	is_access_to_paths_allowed	log_request_parent1 gone; log_request_parent2 gone
+security__lockdown__lockdown	unread	__WARN_validate_printf	fmt

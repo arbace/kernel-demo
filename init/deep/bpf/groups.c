@@ -1,0 +1,10 @@
+/* Programs of a control group: devices, settings under /proc/sys, socket options, their storage. Ours. */
+#include "deep.h"
+struct bpf_cgroup_storage_key u1; MAP(store, BPF_MAP_TYPE_CGROUP_STORAGE, 16, 8, 0); MAP(pstore, BPF_MAP_TYPE_PERCPU_CGROUP_STORAGE, 16, 8, 0); u64 g_dev[6], g_ctl[8], g_opt[8], g_lsm[2]; char w_name[32], w_cur[32], w_new[32];
+SEC("cgroup/dev") int c_dev(struct bpf_cgroup_dev_ctx *c) { u64 *p = bpf_get_local_storage(&store, 0); __sync_fetch_and_add(p, 1); g_dev[0] = *p; g_dev[1] = c->access_type; g_dev[2] = c->major; g_dev[3] = c->minor; u64 *q = bpf_get_local_storage(&pstore, 0); *q += 1; g_dev[4] = *q; if (c->major == 1 && c->minor == 5) { g_dev[5] = bpf_get_retval(); bpf_set_retval(-6); return 0; } return !(c->major == 1 && c->minor == 7); }
+SEC("cgroup/sysctl") int c_ctl(struct bpf_sysctl *c) { g_ctl[0]++; g_ctl[1] = c->write; g_ctl[2] = c->file_pos; g_ctl[3] = bpf_sysctl_get_name(c, w_name, 32, 0); g_ctl[4] = bpf_sysctl_get_current_value(c, w_cur, 32); if (c->write) { g_ctl[5] = bpf_sysctl_get_new_value(c, w_new, 32); if (w_new[0] == '7') g_ctl[6] = bpf_sysctl_set_new_value(c, "11", 2); if (w_new[0] == '9') return 0; } return 1; }
+SEC("cgroup/getsockopt") int c_get(struct bpf_sockopt *c) { u8 *p = c->optval, *e = c->optval_end; g_opt[0]++; g_opt[1] = (u32)c->level; g_opt[2] = (u32)c->optname; g_opt[3] = (u32)c->optlen; if (c->optname == 77 && p + 4 <= e) { *(u32 *)p = 4711; *(volatile int *)&c->retval = 0; *(volatile int *)&c->optlen = 4; } return 1; }
+SEC("cgroup/setsockopt") int c_set(struct bpf_sockopt *c) { u8 *p = c->optval, *e = c->optval_end; g_opt[4]++; if (p + 4 <= e) g_opt[5] = *(u32 *)p; if (c->optname == 77) { c->optlen = -1; return 1; } if (c->optname == 78) return 0; return 1; }
+SEC("lsm_cgroup/socket_bind") int c_lsm(u64 *c) { g_lsm[0]++; bpf_set_retval(-22); return 0; }
+SEC("cgroup/dev") int bad_dev(struct bpf_cgroup_dev_ctx *c) { return *(u64 *)((void *)c + 8); }
+SEC("cgroup/sysctl") int bad_ctl(struct bpf_sysctl *c) { c->write = 1; return 1; }

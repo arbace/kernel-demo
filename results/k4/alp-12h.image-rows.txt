@@ -1,0 +1,38 @@
+;; bin/lib/image_rows.py of two linked kernels: the Rust's plain one and the hardened one; then its controls on the last
+== alp-12 ba9fee2402a908a98a0c030e18cc18bd6c605cdd1537c01972e993d367a9e6c2
+  50991 .return_sites
+   9008 .retpoline_sites
+ 191748 .call_sites
+  12998 .ibt_endbr_seal
+  29449 endbr that stay
+     52 returns without a thunk, assembly's and the thunks' own
+   5133 calls through pv_ops
+   8032 static calls
+  12072 calls without a row in .init.text
+     51 sealed, in the kprobes' blacklist
+image_rows: 0 wrong
+== alp-12h e1243028d2a9f163ac8e2fddcd449e70ba61ef7d45f5298f8c7b1128dcc042d9
+  38941 .return_sites
+   9002 .retpoline_sites
+ 202437 .call_sites
+  12998 .ibt_endbr_seal
+  29449 endbr that stay
+     52 returns without a thunk, assembly's and the thunks' own
+   5133 calls through pv_ops
+   6488 returns by a piece
+   8032 static calls
+  12603 calls without a row in .init.text
+     51 sealed, in the kprobes' blacklist
+image_rows: 0 wrong
+== controls on alp-12h
+ok: .return_sites: a row taken out: ['.return_sites: no row for ffffffff81209020: jmp __x86_return_thunk perf_trace_initcall_level .text']
+ok: .retpoline_sites: a row taken out: ['.retpoline_sites: no row for ffffffff8120bbdf: jmp __x86_indirect_thunk_r11 _RNvMsa_NtCsepF9NWpjgsC_4core3fmtNtB5_9Formatter12pad_integral .text']
+ok: .call_sites: a row taken out: ['.call_sites: no row for ffffffff81209018: call perf_trace_initcall_level.c2r_ra perf_trace_initcall_level .text']
+ok: .return_sites: a row more, beside its instruction: ['.return_sites: a row names ffffffff81209021: no such instruction']
+ok: .retpoline_sites: a row more, beside its instruction: ['.retpoline_sites: a row names ffffffff8120bbe0: no such instruction']
+ok: .call_sites: a row more, beside its instruction: ['.call_sites: a row names ffffffff81209019: no such instruction']
+ok: .ibt_endbr_seal: a row more, beside its instruction: ['.ibt_endbr_seal: a row names ffffffff812091f1: no such instruction']
+ok: a return by a jump with a condition: ['a return by a jump with a condition: ffffffff81209020: je __x86_return_thunk perf_trace_initcall_level .text']
+ok: the address of a sealed function in data: ['sealed, and its address stands in .planted at 8: perf_trace_initcall_start.c2r_ra']
+ok: the address of a sealed function in an instruction: ['sealed, and its address is an operand at ffffffff81209020: perf_trace_initcall_start.c2r_ra']
+ok: an indirect call without a thunk: ['an indirect call or jump without a thunk: ffffffff8120bbdf: * *%rax _RNvMsa_NtCsepF9NWpjgsC_4core3fmtNtB5_9Formatter12pad_integral .text']

@@ -1,0 +1,21 @@
+; faults planted in alp-8 (as init/net/tools/plant.py does, seed 28, among 3,395 functions only the devices program enters), one start of 33 parts each: number, unit, function, kind, instruction, place, noticed (yes, stops: the kernel complains, a part does not end or the machine does not start, no), what shows it or why not; WRITTEN AFTERWARDS: a line added since shows it and doesn't count
+01	drivers__acpi__cppc_acpi	pcc_data_alloc	condition	jne ffffffff81a3527c <pcc_data_alloc+0x2c>	+0xe	stops	the machine does not start
+02	drivers__iommu__io-pgfault	iopf_queue_remove_device	condition	je ffffffff81af6f74 <iopf_queue_remove_device+0x1f4>	+0x1e3	stops	the kernel complains
+03	drivers__base__swnode	swnode_register	number	movq $0x0,0x50(%rbx)	+0x8e	yes	waiting_for_supplier
+04	drivers__acpi__cppc_acpi	cppc_set_auto_act_window	condition	jb ffffffff81a38bcc <cppc_set_auto_act_window+0x6c>	+0x44	yes	a value read back
+05	drivers__pci__access	pci_user_read_config_word	condition	je ffffffff81998f96 <pci_user_read_config_word+0x46>	+0x3c	no	WRITTEN AFTERWARDS, walls: a read waits while the card is locked; seen
+06	drivers__ata__libata-scsi	ata_scsi_get_phys_element_status_xlat	number	mov $0x5,%edx	+0x80	yes	the answer about a disk's elements
+07	drivers__pci__pci	pcie_reset_flr	condition	je ffffffff819a9953 <pcie_reset_flr+0x23>	+0x16	yes	a reset that is refused
+08	drivers__base__power__generic_ops	pm_generic_freeze_noirq	condition	je ffffffff81b18a18 <pm_generic_freeze_noirq+0x28>	+0x20	yes	a call that does not come
+09	drivers__base__power__qos	dev_pm_qos_hide_latency_tolerance	number	mov $0x5,%esi	+0x9a	no	unseen: the wrong name of a request that is then dropped all the same
+10	drivers__dma__dmaengine	devm_dma_request_chan	condition	ja ffffffff81a46e68 <devm_dma_request_chan+0x48>	+0x14	no	unseen: only for a channel found by name, which no part has
+11	drivers__ptp__ptp_chardev	ptp_open	condition	je ffffffff81bf41e2 <ptp_open+0xe2>	+0xc7	stops	a part does not end, the kernel complains
+12	drivers__ata__libata-eh	ata_link_abort	number	mov $0x21,%r12d	+0x31	no	unseen: one tag more is looked at than there are
+13	kernel__power__qos	freq_qos_read_value	condition	je ffffffff813798b0 <freq_qos_read_value+0x30>	+0x3	stops	frequencies, and the kernel complains
+14	drivers__acpi__cppc_acpi	cppc_set_epp	condition	jbe ffffffff81a38c58 <cppc_set_epp+0x18>	+0xb	yes	which value is refused
+15	drivers__video__hdmi	hdmi_audio_infoframe_init	number	mov $0x1c,%edx	+0x8	no	WRITTEN AFTERWARDS, deeper: a byte past the frame is written; seen
+16	drivers__dma-buf__dma-fence-chain	dma_fence_chain_release	condition	je ffffffff81b6fd32 <dma_fence_chain_release+0xd2>	+0xab	yes	fences freed
+17	drivers__tty__vt__keyboard	fn_num	condition	jne ffffffff81a8ad10 <fn_num+0x20>	+0xf	yes	what is typed
+18	drivers__tty__tty_port	tty_port_register_device	number	cmpq $0x0,0x8(%rdi)	+0x17	no	unseen: a check of a pointer that is never empty
+19	drivers__tty__serial__8250__8250_mxpcie	mxpcie8250_remove	condition	je ffffffff81ab3265 <mxpcie8250_remove+0x35>	+0x12	stops	the kernel complains, two parts do not end
+20	drivers__thermal__thermal_core	thermal_build_list_of_policies	condition	je ffffffff81bfcd9f <thermal_build_list_of_policies+0x5f>	+0x27	yes	the policies of a thermal zone

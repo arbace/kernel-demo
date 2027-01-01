@@ -1,0 +1,396 @@
+;; bin/ladder batch alp-2: what gcc gives the C of a unit against attacks and rustc has no option for: a unit, a function of it that is Rust, what it lacks
+lib__extable	all 9	registers zeroed at a return
+lib__find_bit	all 28	registers zeroed at a return
+lib__flex_proportions	all 44	registers zeroed at a return
+lib__lockref	all 20	registers zeroed at a return
+lib__once	all 16	registers zeroed at a return
+lib__plist	all 18	registers zeroed at a return
+lib__rbtree	all 25	registers zeroed at a return
+lib__refcount	all 35	registers zeroed at a return
+lib__siphash	all 15	registers zeroed at a return
+lib__timerqueue	all 13	registers zeroed at a return
+arch__x86__entry__common	all 18	registers zeroed at a return
+arch__x86__entry__vdso__extable	all 2	registers zeroed at a return
+arch__x86__entry__vdso__vma	map_vdso_once	stack protector
+arch__x86__entry__vdso__vma	all 70	registers zeroed at a return
+arch__x86__events__intel__p6	all 20	registers zeroed at a return
+arch__x86__hyperv__nested	all 42	registers zeroed at a return
+arch__x86__kernel__apic__apic_common	all 18	registers zeroed at a return
+arch__x86__kernel__apic__ipi	all 64	registers zeroed at a return
+arch__x86__kernel__cpu__capflags	all 0	registers zeroed at a return
+arch__x86__kernel__cpu__topology_amd	cpu_parse_topology_amd	stack protector
+arch__x86__kernel__cpu__topology_amd	all 28	registers zeroed at a return
+arch__x86__kernel__fpu__init	all 29	registers zeroed at a return
+arch__x86__kernel__irq	perf_trace_vector_activate	stack protector
+arch__x86__kernel__irq	perf_trace_vector_alloc	stack protector
+arch__x86__kernel__irq	perf_trace_vector_alloc_managed	stack protector
+arch__x86__kernel__irq	perf_trace_vector_config	stack protector
+arch__x86__kernel__irq	perf_trace_vector_free_moved	stack protector
+arch__x86__kernel__irq	perf_trace_vector_mod	stack protector
+arch__x86__kernel__irq	perf_trace_vector_reserve	stack protector
+arch__x86__kernel__irq	perf_trace_vector_setup	stack protector
+arch__x86__kernel__irq	perf_trace_vector_teardown	stack protector
+arch__x86__kernel__irq	perf_trace_x86_irq_vector	stack protector
+arch__x86__kernel__irq	trace_event_raw_event_vector_activate	stack protector
+arch__x86__kernel__irq	trace_event_raw_event_vector_alloc	stack protector
+arch__x86__kernel__irq	trace_event_raw_event_vector_alloc_managed	stack protector
+arch__x86__kernel__irq	trace_event_raw_event_vector_config	stack protector
+arch__x86__kernel__irq	trace_event_raw_event_vector_free_moved	stack protector
+arch__x86__kernel__irq	trace_event_raw_event_vector_mod	stack protector
+arch__x86__kernel__irq	trace_event_raw_event_vector_reserve	stack protector
+arch__x86__kernel__irq	trace_event_raw_event_vector_setup	stack protector
+arch__x86__kernel__irq	trace_event_raw_event_vector_teardown	stack protector
+arch__x86__kernel__irq	trace_event_raw_event_x86_irq_vector	stack protector
+arch__x86__kernel__irq	all 239	registers zeroed at a return
+arch__x86__kernel__nmi	perf_trace_nmi_handler	stack protector
+arch__x86__kernel__nmi	trace_event_raw_event_nmi_handler	stack protector
+arch__x86__kernel__nmi	all 90	registers zeroed at a return
+arch__x86__kernel__process	__get_wchan	stack protector
+arch__x86__kernel__process	native_tss_update_io_bitmap	stack protector
+arch__x86__kernel__process	select_idle_routine	stack protector
+arch__x86__kernel__process	all 228	registers zeroed at a return
+arch__x86__kernel__pvclock	all 29	registers zeroed at a return
+arch__x86__lib__kaslr	all 12	registers zeroed at a return
+arch__x86__mm__kaslr	kernel_randomize_memory	stack protector
+arch__x86__mm__kaslr	all 27	registers zeroed at a return
+arch__x86__mm__mem_encrypt_amd	__set_clr_pte_enc	stack protector
+arch__x86__mm__mem_encrypt_amd	early_set_memory_enc_dec	stack protector
+arch__x86__mm__mem_encrypt_amd	enc_dec_hypercall	stack protector
+arch__x86__mm__mem_encrypt_amd	prepare_pte_enc	stack protector
+arch__x86__mm__mem_encrypt_amd	all 66	registers zeroed at a return
+arch__x86__mm__srat	all 14	registers zeroed at a return
+arch__x86__pci__direct	pci_sanity_check	stack protector
+arch__x86__pci__direct	all 21	registers zeroed at a return
+arch__x86__platform__efi__efi	efi_init	stack protector
+arch__x86__platform__efi__efi	efi_memblock_x86_reserve_range	stack protector
+arch__x86__platform__efi__efi	efi_memmap_entry_valid	stack protector
+arch__x86__platform__efi__efi	efi_print_memmap	stack protector
+arch__x86__platform__efi__efi	x86_efi_config_table_is_usable	stack protector
+arch__x86__platform__efi__efi	all 52	registers zeroed at a return
+arch__x86__xen__spinlock	all 25	registers zeroed at a return
+block__badblocks	badblocks_store	stack protector
+block__badblocks	_badblocks_set	stack protector, a function that is not in Rust
+block__badblocks	all 59	registers zeroed at a return
+block__blk-mq-dma	__blk_rq_map_sg	stack protector
+block__blk-mq-dma	blk_dma_map_iter_start	stack protector
+block__blk-mq-dma	blk_map_iter_next	stack protector
+block__blk-mq-dma	blk_rq_dma_map_iter_next	stack protector
+block__blk-mq-dma	blk_rq_integrity_dma_map_iter_next	stack protector
+block__blk-mq-dma	blk_rq_map_integrity_sg	stack protector
+block__blk-mq-dma	all 54	registers zeroed at a return
+crypto__sha512	__crypto_sha512_export	stack protector, a function that is not in Rust
+crypto__sha512	all 46	registers zeroed at a return
+drivers__acpi__acpi_memhotplug	acpi_memory_device_add	stack protector
+drivers__acpi__acpi_memhotplug	acpi_memory_get_resource	stack protector
+drivers__acpi__acpi_memhotplug	all 32	registers zeroed at a return
+drivers__acpi__acpica__dsdebug	all 1	registers zeroed at a return
+drivers__acpi__acpica__dsfield	acpi_ds_create_bank_field	stack protector
+drivers__acpi__acpica__dsfield	acpi_ds_create_buffer_field	stack protector
+drivers__acpi__acpica__dsfield	acpi_ds_create_field	stack protector
+drivers__acpi__acpica__dsfield	acpi_ds_create_index_field	stack protector
+drivers__acpi__acpica__dsfield	acpi_ds_init_field_objects	stack protector
+drivers__acpi__acpica__dsfield	all 12	registers zeroed at a return
+drivers__acpi__acpica__excreate	all 7	registers zeroed at a return
+drivers__acpi__acpica__nsaccess	acpi_ns_lookup	stack protector
+drivers__acpi__acpica__nsaccess	acpi_ns_root_initialize	stack protector
+drivers__acpi__acpica__nsaccess	all 5	registers zeroed at a return
+drivers__acpi__acpica__nsarguments	all 3	registers zeroed at a return
+drivers__acpi__acpica__nsprepkg	acpi_ns_check_package_list	stack protector
+drivers__acpi__acpica__nsprepkg	all 4	registers zeroed at a return
+drivers__acpi__acpica__pswalk	all 1	registers zeroed at a return
+drivers__acpi__acpica__rsmisc	all 5	registers zeroed at a return
+drivers__acpi__acpica__utdebug	all 0	registers zeroed at a return
+drivers__acpi__acpica__utmath	all 5	registers zeroed at a return
+drivers__acpi__acpica__utresrc	acpi_ut_walk_aml_resources	stack protector
+drivers__acpi__acpica__utresrc	all 7	registers zeroed at a return
+drivers__acpi__debugfs	all 1	registers zeroed at a return
+drivers__acpi__numa__srat	acpi_get_node	stack protector
+drivers__acpi__numa__srat	acpi_numa_init	stack protector
+drivers__acpi__numa__srat	all 41	registers zeroed at a return
+drivers__ata__libata-core	ata_dev_configure	stack protector
+drivers__ata__libata-core	ata_dev_get_max_sec_quirk_value	stack protector
+drivers__ata__libata-core	ata_dev_power_is_active	stack protector
+drivers__ata__libata-core	ata_dev_power_set_active	stack protector
+drivers__ata__libata-core	ata_dev_power_set_standby	stack protector
+drivers__ata__libata-core	ata_dev_quirks	stack protector
+drivers__ata__libata-core	ata_dev_read_id	stack protector
+drivers__ata__libata-core	ata_dev_reread_id	stack protector
+drivers__ata__libata-core	ata_dev_same_device	stack protector
+drivers__ata__libata-core	ata_dev_set_feature	stack protector
+drivers__ata__libata-core	ata_down_xfermask_limit	stack protector
+drivers__ata__libata-core	ata_exec_internal	stack protector
+drivers__ata__libata-core	ata_hpa_resize	stack protector
+drivers__ata__libata-core	ata_init	stack protector
+drivers__ata__libata-core	ata_link_offline	stack protector
+drivers__ata__libata-core	ata_link_online	stack protector
+drivers__ata__libata-core	ata_phys_link_offline	stack protector
+drivers__ata__libata-core	ata_phys_link_online	stack protector
+drivers__ata__libata-core	ata_read_log_page	stack protector
+drivers__ata__libata-core	ata_set_mode	stack protector
+drivers__ata__libata-core	ata_std_postreset	stack protector
+drivers__ata__libata-core	ata_std_prereset	stack protector
+drivers__ata__libata-core	ata_wait_ready	stack protector
+drivers__ata__libata-core	pci_test_config_bits	stack protector
+drivers__ata__libata-core	perf_trace_ata_bmdma_status	stack protector
+drivers__ata__libata-core	perf_trace_ata_eh_action_template	stack protector
+drivers__ata__libata-core	perf_trace_ata_eh_link_autopsy	stack protector
+drivers__ata__libata-core	perf_trace_ata_eh_link_autopsy_qc	stack protector
+drivers__ata__libata-core	perf_trace_ata_exec_command_template	stack protector
+drivers__ata__libata-core	perf_trace_ata_link_reset_begin_template	stack protector
+drivers__ata__libata-core	perf_trace_ata_link_reset_end_template	stack protector
+drivers__ata__libata-core	perf_trace_ata_port_eh_begin_template	stack protector
+drivers__ata__libata-core	perf_trace_ata_qc_complete_template	stack protector
+drivers__ata__libata-core	perf_trace_ata_qc_issue_template	stack protector
+drivers__ata__libata-core	perf_trace_ata_sff_hsm_template	stack protector
+drivers__ata__libata-core	perf_trace_ata_sff_template	stack protector
+drivers__ata__libata-core	perf_trace_ata_tf_load	stack protector
+drivers__ata__libata-core	perf_trace_ata_transfer_data_template	stack protector
+drivers__ata__libata-core	trace_event_raw_event_ata_bmdma_status	stack protector
+drivers__ata__libata-core	trace_event_raw_event_ata_eh_action_template	stack protector
+drivers__ata__libata-core	trace_event_raw_event_ata_eh_link_autopsy	stack protector
+drivers__ata__libata-core	trace_event_raw_event_ata_eh_link_autopsy_qc	stack protector
+drivers__ata__libata-core	trace_event_raw_event_ata_exec_command_template	stack protector
+drivers__ata__libata-core	trace_event_raw_event_ata_link_reset_begin_template	stack protector
+drivers__ata__libata-core	trace_event_raw_event_ata_link_reset_end_template	stack protector
+drivers__ata__libata-core	trace_event_raw_event_ata_port_eh_begin_template	stack protector
+drivers__ata__libata-core	trace_event_raw_event_ata_qc_complete_template	stack protector
+drivers__ata__libata-core	trace_event_raw_event_ata_qc_issue_template	stack protector
+drivers__ata__libata-core	trace_event_raw_event_ata_sff_hsm_template	stack protector
+drivers__ata__libata-core	trace_event_raw_event_ata_sff_template	stack protector
+drivers__ata__libata-core	trace_event_raw_event_ata_tf_load	stack protector
+drivers__ata__libata-core	trace_event_raw_event_ata_transfer_data_template	stack protector
+drivers__ata__libata-core	all 488	registers zeroed at a return
+drivers__ata__libata-pata-timings	ata_timing_compute	stack protector, a function that is not in Rust
+drivers__ata__libata-pata-timings	all 6	registers zeroed at a return
+drivers__base__power__wakeup	pm_get_wakeup_count	stack protector
+drivers__base__power__wakeup	all 136	registers zeroed at a return
+drivers__connector__cn_queue	all 52	registers zeroed at a return
+drivers__pci__hotplug__pciehp_core	pciehp_probe	stack protector
+drivers__pci__hotplug__pciehp_core	all 33	registers zeroed at a return
+drivers__pps__sysfs	all 7	registers zeroed at a return
+drivers__thermal__thermal_trip	all 8	registers zeroed at a return
+drivers__tty__hvc__hvc_irq	all 5	registers zeroed at a return
+drivers__tty__serial__8250__8250_core	univ8250_console_match	stack protector
+drivers__tty__serial__8250__8250_core	all 109	registers zeroed at a return
+drivers__tty__serial__8250__8250_dma	__dma_rx_complete	stack protector
+drivers__tty__serial__8250__8250_dma	serial8250_request_dma	stack protector
+drivers__tty__serial__8250__8250_dma	serial8250_rx_dma	stack protector
+drivers__tty__serial__8250__8250_dma	serial8250_tx_dma	stack protector
+drivers__tty__serial__8250__8250_dma	all 83	registers zeroed at a return
+drivers__tty__serial__8250__8250_pcilib	all 2	registers zeroed at a return
+drivers__tty__serial__serial_port	__uart_read_properties	stack protector
+drivers__tty__serial__serial_port	all 38	registers zeroed at a return
+drivers__tty__tty_ldsem	ldsem_down_read	stack protector
+drivers__tty__tty_ldsem	ldsem_down_write	stack protector
+drivers__tty__tty_ldsem	all 65	registers zeroed at a return
+drivers__watchdog__watchdog_core	perf_trace_watchdog_set_timeout	stack protector
+drivers__watchdog__watchdog_core	perf_trace_watchdog_template	stack protector
+drivers__watchdog__watchdog_core	trace_event_raw_event_watchdog_set_timeout	stack protector
+drivers__watchdog__watchdog_core	trace_event_raw_event_watchdog_template	stack protector
+drivers__watchdog__watchdog_core	watchdog_init_timeout	stack protector
+drivers__watchdog__watchdog_core	all 96	registers zeroed at a return
+fs__fcntl	do_compat_fcntl64	stack protector
+fs__fcntl	do_fcntl	stack protector
+fs__fcntl	fcntl_init	stack protector
+fs__fcntl	send_sigio_to_task	stack protector
+fs__fcntl	all 97	registers zeroed at a return
+fs__iomap__iter	all 36	registers zeroed at a return
+fs__nfs_common__nfs_ssc	all 4	registers zeroed at a return
+fs__read_write	__do_sys_copy_file_range	stack protector
+fs__read_write	__ia32_compat_sys_sendfile	stack protector
+fs__read_write	__ia32_compat_sys_sendfile64	stack protector
+fs__read_write	__ia32_sys_llseek	stack protector
+fs__read_write	__ia32_sys_pread64	stack protector
+fs__read_write	__ia32_sys_pwrite64	stack protector
+fs__read_write	__ia32_sys_sendfile	stack protector
+fs__read_write	__ia32_sys_sendfile64	stack protector
+fs__read_write	__kernel_read	stack protector
+fs__read_write	__kernel_write	stack protector
+fs__read_write	__kernel_write_iter	stack protector
+fs__read_write	__x64_sys_llseek	stack protector
+fs__read_write	__x64_sys_pread64	stack protector
+fs__read_write	__x64_sys_pwrite64	stack protector
+fs__read_write	__x64_sys_sendfile	stack protector
+fs__read_write	__x64_sys_sendfile64	stack protector
+fs__read_write	do_iter_readv_writev	stack protector
+fs__read_write	do_readv	stack protector
+fs__read_write	do_sendfile	stack protector
+fs__read_write	do_writev	stack protector
+fs__read_write	generic_write_checks	stack protector
+fs__read_write	kernel_write	stack protector
+fs__read_write	ksys_read	stack protector
+fs__read_write	ksys_write	stack protector
+fs__read_write	vfs_copy_file_range	stack protector
+fs__read_write	vfs_read	stack protector
+fs__read_write	vfs_readv	stack protector
+fs__read_write	vfs_write	stack protector
+fs__read_write	vfs_writev	stack protector
+fs__read_write	all 232	registers zeroed at a return
+fs__splice	__do_splice	stack protector
+fs__splice	__do_sys_vmsplice	stack protector
+fs__splice	copy_splice_read	stack protector
+fs__splice	do_splice	stack protector
+fs__splice	do_splice_direct	stack protector
+fs__splice	iter_file_splice_write	stack protector
+fs__splice	splice_file_range	stack protector
+fs__splice	splice_from_pipe	stack protector
+fs__splice	splice_to_socket	stack protector
+fs__splice	splice_direct_to_actor	stack protector, a function that is not in Rust
+fs__splice	all 172	registers zeroed at a return
+fs__verity__measure	bpf_get_fsverity_digest_filter	stack protector
+fs__verity__measure	fsverity_ioctl_measure	stack protector
+fs__verity__measure	all 20	registers zeroed at a return
+fs__verity__open	__fsverity_file_open	stack protector
+fs__verity__open	fsverity_init_info_cache	stack protector
+fs__verity__open	fsverity_init_merkle_tree_params	stack protector, a function that is not in Rust
+fs__verity__open	all 100	registers zeroed at a return
+io_uring__bpf-ops	all 30	registers zeroed at a return
+io_uring__filetable	io_register_file_alloc_range	stack protector
+io_uring__filetable	all 38	registers zeroed at a return
+kernel__bpf__memalloc	all 140	registers zeroed at a return
+kernel__bpf__stackmap	__bpf_get_stack	stack protector
+kernel__bpf__stackmap	bpf_get_stackid	stack protector
+kernel__bpf__stackmap	bpf_get_stackid_pe	stack protector
+kernel__bpf__stackmap	stack_map_get_build_id_offset	stack protector, a function that is not in Rust
+kernel__bpf__stackmap	stack_map_get_build_id_offset_sleepable	stack protector, a function that is not in Rust
+kernel__bpf__stackmap	all 134	registers zeroed at a return
+kernel__iomem	all 34	registers zeroed at a return
+kernel__irq__kexec	all 4	registers zeroed at a return
+kernel__ksysfs	vmcoreinfo_show	stack protector
+kernel__ksysfs	all 26	registers zeroed at a return
+kernel__module__tree_lookup	all 29	registers zeroed at a return
+kernel__module__version	check_modstruct_version	stack protector
+kernel__module__version	check_version	stack protector
+kernel__module__version	all 15	registers zeroed at a return
+kernel__nscommon	all 33	registers zeroed at a return
+kernel__time__timekeeping	__timekeeping_inject_sleeptime	stack protector
+kernel__time__timekeeping	get_device_system_crosststamp	stack protector
+kernel__time__timekeeping	ktime_get_snapshot_id	stack protector
+kernel__time__timekeeping	timekeeping_warp_clock	stack protector
+kernel__time__timekeeping	tk_set_wall_to_mono	stack protector
+kernel__time__timekeeping	__timekeeping_advance	stack protector, a function that is not in Rust
+kernel__time__timekeeping	__timekeeping_inject_offset	stack protector, a function that is not in Rust
+kernel__time__timekeeping	do_adjtimex	stack protector, a function that is not in Rust
+kernel__time__timekeeping	do_settimeofday64	stack protector, a function that is not in Rust
+kernel__time__timekeeping	timekeeping_init	stack protector, a function that is not in Rust
+kernel__time__timekeeping	timekeeping_resume	stack protector, a function that is not in Rust
+kernel__time__timekeeping	timekeeping_suspend	stack protector, a function that is not in Rust
+kernel__time__timekeeping	all 189	registers zeroed at a return
+kernel__trace__trace_events_trigger	event_enable_trigger_parse	stack protector
+kernel__trace__trace_events_trigger	event_trigger_parse	stack protector
+kernel__trace__trace_events_trigger	set_trigger_filter	stack protector
+kernel__trace__trace_events_trigger	trigger_process_regex	stack protector
+kernel__trace__trace_events_trigger	all 155	registers zeroed at a return
+kernel__unwind__deferred	process_unwind_deferred	stack protector
+kernel__unwind__deferred	all 98	registers zeroed at a return
+lib__assoc_array	assoc_array_delete	stack protector
+lib__assoc_array	assoc_array_find	stack protector
+lib__assoc_array	assoc_array_insert	stack protector
+lib__assoc_array	assoc_array_gc	stack protector, a function that is not in Rust
+lib__assoc_array	all 42	registers zeroed at a return
+lib__bcd	all 2	registers zeroed at a return
+lib__ctype	all 0	registers zeroed at a return
+lib__irq_regs	all 0	registers zeroed at a return
+lib__kasprintf	kasprintf	stack protector
+lib__kasprintf	kvasprintf	stack protector
+lib__kasprintf	all 5	registers zeroed at a return
+lib__list_sort	list_sort	stack protector
+lib__list_sort	merge	stack protector
+lib__list_sort	all 3	registers zeroed at a return
+lib__xz__xz_dec_syms	all 0	registers zeroed at a return
+lib__zstd__common__debug	all 0	registers zeroed at a return
+lib__zstd__zstd_decompress_module	all 17	registers zeroed at a return
+mm__hugetlb_sysfs	demote_store	stack protector
+mm__hugetlb_sysfs	free_hugepages_show	stack protector
+mm__hugetlb_sysfs	nr_hugepages_mempolicy_show	stack protector
+mm__hugetlb_sysfs	nr_hugepages_mempolicy_store	stack protector
+mm__hugetlb_sysfs	nr_hugepages_show	stack protector
+mm__hugetlb_sysfs	nr_hugepages_store	stack protector
+mm__hugetlb_sysfs	nr_overcommit_hugepages_store	stack protector
+mm__hugetlb_sysfs	surplus_hugepages_show	stack protector
+mm__hugetlb_sysfs	all 46	registers zeroed at a return
+mm__ksm	advisor_max_cpu_store	stack protector
+mm__ksm	advisor_max_pages_to_scan_store	stack protector
+mm__ksm	advisor_min_pages_to_scan_store	stack protector
+mm__ksm	advisor_target_scan_time_store	stack protector
+mm__ksm	break_ksm_pmd_entry	stack protector
+mm__ksm	ksm_add_vmas	stack protector
+mm__ksm	ksm_compatible	stack protector
+mm__ksm	ksm_del_vmas	stack protector
+mm__ksm	ksm_next_page_pmd_entry	stack protector
+mm__ksm	ksm_process_mergeable	stack protector
+mm__ksm	ksm_scan_thread	stack protector
+mm__ksm	ksm_slab_init	stack protector
+mm__ksm	ksm_vma_flags	stack protector
+mm__ksm	max_page_sharing_store	stack protector
+mm__ksm	merge_across_nodes_store	stack protector
+mm__ksm	pages_to_scan_store	stack protector
+mm__ksm	perf_trace_ksm_advisor	stack protector
+mm__ksm	perf_trace_ksm_enter_exit_template	stack protector
+mm__ksm	perf_trace_ksm_merge_one_page	stack protector
+mm__ksm	perf_trace_ksm_merge_with_ksm_page	stack protector
+mm__ksm	perf_trace_ksm_remove_ksm_page	stack protector
+mm__ksm	perf_trace_ksm_remove_rmap_item	stack protector
+mm__ksm	perf_trace_ksm_scan_template	stack protector
+mm__ksm	run_store	stack protector
+mm__ksm	sleep_millisecs_store	stack protector
+mm__ksm	smart_scan_store	stack protector
+mm__ksm	stable_node_chains_prune_millisecs_store	stack protector
+mm__ksm	trace_event_raw_event_ksm_advisor	stack protector
+mm__ksm	trace_event_raw_event_ksm_enter_exit_template	stack protector
+mm__ksm	trace_event_raw_event_ksm_merge_one_page	stack protector
+mm__ksm	trace_event_raw_event_ksm_merge_with_ksm_page	stack protector
+mm__ksm	trace_event_raw_event_ksm_remove_ksm_page	stack protector
+mm__ksm	trace_event_raw_event_ksm_remove_rmap_item	stack protector
+mm__ksm	trace_event_raw_event_ksm_scan_template	stack protector
+mm__ksm	try_to_merge_one_page	stack protector
+mm__ksm	use_zero_pages_store	stack protector
+mm__ksm	write_protect_page	stack protector
+mm__ksm	all 589	registers zeroed at a return
+mm__process_vm_access	process_vm_rw	stack protector
+mm__process_vm_access	process_vm_rw_core	stack protector
+mm__process_vm_access	all 38	registers zeroed at a return
+mm__usercopy	all 35	registers zeroed at a return
+net__core__bpf_ksock	bpf_ksock_connect	stack protector
+net__core__bpf_ksock	bpf_ksock_kfunc_filter	stack protector
+net__core__bpf_ksock	bpf_ksock_kfunc_init	stack protector
+net__core__bpf_ksock	bpf_ksock_send	stack protector
+net__core__bpf_ksock	all 51	registers zeroed at a return
+net__core__dev_ioctl	dev_ifconf	stack protector
+net__core__dev_ioctl	dev_ifsioc	stack protector
+net__core__dev_ioctl	dev_set_hwtstamp	stack protector
+net__core__dev_ioctl	dev_set_hwtstamp_phylib	stack protector
+net__core__dev_ioctl	all 60	registers zeroed at a return
+net__core__netdev_queues	all 19	registers zeroed at a return
+net__core__tso	all 44	registers zeroed at a return
+net__ethtool__mm	__ethtool_dev_mm_supported	stack protector
+net__ethtool__mm	ethnl_set_mm	stack protector
+net__ethtool__mm	ethtool_dev_mm_supported	stack protector
+net__ethtool__mm	mm_fill_reply	stack protector
+net__ethtool__mm	all 56	registers zeroed at a return
+net__ethtool__pause	ethnl_set_pause	stack protector
+net__ethtool__pause	pause_fill_reply	stack protector
+net__ethtool__pause	all 25	registers zeroed at a return
+net__ipv4__inet_timewait_sock	all 114	registers zeroed at a return
+net__ipv4__proc	icmpmsg_put	stack protector
+net__ipv4__proc	snmp_seq_show_ipstats	stack protector
+net__ipv4__proc	snmp_seq_show_tcp_udp	stack protector
+net__ipv4__proc	all 36	registers zeroed at a return
+net__ipv6__protocol	all 8	registers zeroed at a return
+net__mptcp__diag	subflow_get_info	stack protector
+net__mptcp__diag	all 22	registers zeroed at a return
+net__mptcp__pm_userspace	mptcp_pm_nl_announce_doit	stack protector
+net__mptcp__pm_userspace	mptcp_pm_nl_remove_doit	stack protector
+net__mptcp__pm_userspace	mptcp_pm_nl_subflow_create_doit	stack protector
+net__mptcp__pm_userspace	mptcp_pm_nl_subflow_destroy_doit	stack protector
+net__mptcp__pm_userspace	mptcp_userspace_pm_append_new_local_addr	stack protector
+net__mptcp__pm_userspace	mptcp_userspace_pm_free_local_addr_list	stack protector
+net__mptcp__pm_userspace	mptcp_userspace_pm_set_flags	stack protector
+net__mptcp__pm_userspace	all 78	registers zeroed at a return
+net__sysctl_net	all 18	registers zeroed at a return
+security__integrity__iint	all 8	registers zeroed at a return
+security__landlock__domain	merge_tree	stack protector
+security__landlock__domain	all 85	registers zeroed at a return
+security__security	security_getselfattr	stack protector
+security__security	security_inode_init_security	stack protector
+security__security	all 313	registers zeroed at a return

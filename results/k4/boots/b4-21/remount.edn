@@ -1,0 +1,9 @@
+;; bin/boot-batch's boot remount of the batch b4-21.
+{:build "results/k4/build-b4-21.edn" :transcript "results/k4/boots/b4-21/remount.txt" :bzImage-sha256 "368c65904572f2a872dab5e4d7cda40cdf123433d7efee32fdc0d54bf0a8ec0d"
+ :vmm {:source "vmm/" :build "6f33861dcf736c4f175e84b82443f298fa95b70e8c930363d274d7eef4266d8b go1.27.1"}
+ :cmdline "console=ttyS0 rdinit=/init initramfs_async=0" :mem-mib 128
+ :irq true :initrd {:source "init/reach-remount.c" :archive-sha256 "7cfcf69fc72a896adba6bba711f3b1b4ee304b0ae1983bea251a0b145dbb8940" :program-sha256 "0da2dae643dd96388911c638a61351f0bdfa075c52292c65d1a23cf66ce128ab"}
+ :disk {:image-sha256 "6e08242097168dab8057feca5fb10784da1565182f0a1301f0c434cd59270665" :after "clean, by e2fsck -fn"}
+ :stop "system halted" :elapsed-ns 1085201335
+ :lines 126 :bytes 9127 :sha256 "bf8ff8b5fbdd209cdd365f252725f8e00f16ce8303226956cf40f023e6147f1b"
+ :host {:cpu "AMD EPYC 7763 64-Core Processor" :kernel "7.3.11-0-virt"}}

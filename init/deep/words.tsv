@@ -1,0 +1,38 @@
+# starts with words of their own (bin/boot-deep words): name, machine, words; WAKE=SECONDS: a byte on the serial line so often; RTC=host: a clock that goes on while the machine sleeps; SMP=: how the processors lie; LOAD=64@ADDRESS: what mkcore.py makes, put into memory there
+sleep	q1	RTC=host only=x_sleep no_console_suspend
+sleep2	q2	RTC=host only=x_sleep no_console_suspend
+doze	q1	WAKE=6 only=x_doze no_console_suspend
+doze2	q2	WAKE=6 only=x_doze no_console_suspend
+sysrq	q1	only=x_sysrq loglevel=7
+next	q1	only=x_next kexec_load_disabled=0
+crash	q1	only=x_crash kexec_load_disabled=0 crashkernel=64M
+crash2	q2	only=x_crash kexec_load_disabled=0 crashkernel=256M,high crashkernel=32M,low crash_kexec_post_notifiers
+restart	q1	only=x_restart reboot=warm,acpi
+warm	q2	only=x_warm reboot=t,force hw_protection=shutdown
+oops	q1	only=x_oops panic_on_warn=1 panic_sys_info=tasks,mem,locks
+fall	q1	only=x_fall oops=panic panic_print=0x3f
+fall2	q2	only=x_fall oops=panic panic_force_cpu=0
+quiet	q2	only=x_words,core,signals nohz_full=1 rcu_nocbs=1 rcu_nocb_poll isolcpus=nohz,domain,managed_irq,1 irqaffinity=0 skew_tick=1 threadirqs workqueue.unbound_cpus=0 sched_verbose relax_domain_level=1 noautogroup
+single	q2	only=x_words nr_cpus=1 lpj=4000000 highres=off clocksource=hpet nowatchdog rootwait ro noinitrd
+few	q2	only=x_words maxcpus=1 nohz=off clock=tsc nosoftlockup nmi_watchdog=panic watchdog_thresh=5 softlockup_panic=1 ntp_tick_adj=100 cpuhp.parallel=0 mitigations=off
+alone	q2	only=x_words nosmp irqpoll noirqdebug clocksource=jiffies
+large	q1	only=x_words,huge,thp default_hugepagesz=2M hugepagesz=2M hugepages=8 hugepagesz=1G hugepages=0 hugepagesz=3M hugepages=1 hugetlb_free_vmemmap=on hugepage_alloc_threads=1 transparent_hugepage=always thp_anon=64K:always;128K-1M:madvise transparent_hugepage_shmem=within_size transparent_hugepage_tmpfs=advise thp_shmem=64K:always hashdist=0
+nodes	n2	only=x_words,huge,policy hugepagesz=2M hugepages=0:4,1:6 movable_node numa_balancing=enable kernelcore=40% memhp_default_state=online_movable
+slabs	q1	only=x_words,core,locks slab_debug=FZPU slab_nomerge init_on_alloc=1 init_on_free=1 page_alloc.shuffle=1 hardened_usercopy=on mempool_debug check_pages=1 kfence.sample_interval=5 kfence.fault=report
+slabs2	q1	only=x_words,core slab_merge slab_max_order=0 slab_min_objects=8 hardened_usercopy=off stack_depot_disable=on kfence.sample_interval=0
+places	q1	only=x_words memblock=debug kernelcore=300M percpu_alloc=page reserve_mem=4M:4096:one reserve=0x10000000,0x100000 iomem=relaxed swiotlb=force coherent_pool=2M log_buf_len=2M cma=16M early_ioremap_debug ihash_entries=4096 dhash_entries=4096 mhash_entries=1024 mphash_entries=1024 numa=off
+places2	q1	only=x_words movablecore=200M percpu_alloc=embed swiotlb=noforce,2 retain_initrd nokaslr nohugevmalloc nohugeiomap kernelcore=mirror memblock=debug crashkernel=512M-2G:32M,2G-:64M
+traces	q1	only=x_words trace_event=sched:sched_process_fork,sched:sched_process_exec trace_options=stacktrace,sym-offset trace_clock=global trace_buf_size=100k tp_printk trace_instance=one^traceoff,sched:sched_process_exit trace_instance=two,signal kprobe_event=p:mine,do_sys_openat2;r:back,do_sys_openat2 trace_trigger=sched_switch.stacktrace:1 tracing_thresh=100 traceoff_on_warning ftrace_dump_on_oops=orig_cpu initcall_debug
+traces2	q2	only=x_words ftrace=blk trace_event=initcall:* tp_printk tp_printk_stop_on_boot traceoff_after_boot ftrace_dump_on_oops trace_instance=boot@0x12000000:1M trace_clock=wrong trace_options=nothing trace_buf_size=x initcall_blacklist=init_sr,bsg_init
+rights	q1	only=x_words,core,sec audit=1 audit_backlog_limit=300 cgroup_no_v1=all cgroup_disable=pids,rdma cgroup_favordynmods=1 cgroup.memory=nokmem,nosocket,nobpf swapaccount=0 no_file_caps lsm.debug lockdown=integrity integrity_audit=1 proc_mem.force_override=never coredump_filter=0x7f print-fatal-signals=1 stack_guard_gap=16 delayacct hostname=ours console_msg_format=syslog printk.devkmsg=ratelimit dyndbg=file,kernel/module/*,+p
+rights2	q1	only=x_words,ns security=apparmor audit=off apparmor=0 cgroup_disable=memory cgroup_no_v1=cpu cgroup_v1_proc=1 debugfs=no-mount bdev_allow_write_mounted=0 elevator=none printk.devkmsg=on ignore_loglevel randomize_kstack_offset=on rodata=on ia32_emulation=1 rseq_debug=1 strict_sas_size=1 loadpin.enforce=0 log_buf_len=16K lockdown=confidentiality delayacct
+noroot	q1	rdinit=/none root=/dev/none rootfstype=tmpfs,ext4 rootflags=mode=0755 rootdelay=1 rootwait=2 ro init=/none
+noroot2	q1	rdinit=/none root=8:1 rw noinitrd panic=-1 reset_devices debug bootconfig init=/none reboot=bios
+nodevroot	q1	rdinit=/none root=tmpfs rootfstype=tmpfs rootflags=size=1M init=/none quiet
+rootpart	q1	rdinit=/none root=PARTUUID=00112233-4455-6677-8899-aabbccddeeff/PARTNROFF=1 rootwait=1 rootflags=x
+cores	q2	SMP=2,sockets=1,cores=1,threads=2 only=x_cores,sched sched_verbose
+cores2	q2	SMP=2,sockets=1,cores=1,threads=2 only=x_cores,x_words nosmt=force mitigations=auto,nosmt
+core	q1	LOAD=64@0x30000000 only=x_core memmap=256K$0x30000000 elfcorehdr=0x30000000
+core32	q1	LOAD=32@0x30000000 only=x_core memmap=256K$0x30000000 elfcorehdr=0x30000000
+given	q1	only=x_given slab_debug=UFP kfence.sample_interval=2 reserve_mem=4M:4096:one reserve_mem=1M:4096:two
+given2	q1	only=x_given slab_debug=U,dentry,filp,kmalloc-64 slab_strict_numa kfence.sample_interval=5 kfence.deferrable=1 swiotlb=force

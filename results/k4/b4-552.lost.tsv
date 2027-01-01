@@ -1,0 +1,9 @@
+;; bin/ladder batch b4-552: a unit, a function of it in Rust, a question for an object's size (or the function called that asks it) that c2r can't answer though gcc may, its type: a check may be missing there (c2r's `lost`, Arbace's doc/core/SPEC.md 15.83)
+block__ioctl	blkdev_pr_read_keys	copy_to_user	0
+drivers__tty__vt__consolemap	con_get_unimap	copy_to_user	0
+fs__d_path	__do_sys_getcwd	copy_to_user	0
+fs__ioctl	ioctl_file_dedupe_range	copy_to_user	0
+fs__proc__base	get_mm_proctitle	copy_to_user	0
+ipc__sem	semctl_main	copy_to_user	0
+ipc__sem	semctl_main	copy_from_user	0
+ipc__sem	do_semtimedop	copy_from_user	0

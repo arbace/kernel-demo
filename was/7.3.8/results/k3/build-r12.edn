@@ -1,0 +1,18 @@
+;; K3's build record (bin/run-k3 boot): the reference build with the units of :rust replaced by their Rust (c2r, rustc), relinked
+;; by Kbuild: the facts of the build, none of its products.
+{:tree "k3/r12" :rust ["lib__ctype" "lib__hexdump" "lib__cmdline" "lib__sort" "lib__string" "lib__kstrtox" "lib__bitmap" "kernel__printk__printk_ringbuffer" "init__do_mounts" "kernel__panic" "arch__x86__boot__startup__gdt_idt" "arch__x86__boot__startup__map_kernel" "arch__x86__kernel__e820" "kernel__params" "arch__x86__kernel__head64" "kernel__printk__nbcon" "kernel__printk__printk" "drivers__tty__serial__8250__8250_port" "drivers__tty__serial__8250__8250_core" "drivers__tty__serial__serial_core" "init__main"]
+ :c2r-switches {"C2R_ASSERT_FOLD" ["drivers__tty__serial__serial_core"]}  ;; Arbace's K3-D27: not ruled, off by default
+ :kernel {:pin "pin/linux.edn" :version "7.3.8" :sha256 "92e118f37ec9971bb20f91144cc5907fac4af7899f60109681ce2462e0e22eec"}
+ :work "r12"  ;; a scratch outside the store
+ :reference "ref/out"
+ :config {:fragment "plan/k0.config" :fragment-sha256 "345090f8fe6ee89813fb7a785c6785363b776415305c7958a430ff305782706f"
+          :options-y 493 :dotconfig-sha256 "3776bc6b6b916cf812997c8c6c773baf82de976bdfe65cd6e593ffff9e39fe57"}
+ :toolchain {:gcc "gcc (Alpine 15.2.0) 15.2.0" :ld "GNU ld (GNU Binutils) 2.45.1" :make "GNU Make 4.4.1"
+             :pin "pin/toolchain.edn" :pin-sha256 "95a564a0b0f3d49aa51dc9e67c1f426376fe7ca2a0cc04af53ab24dc08aa856c"}
+ :knobs {:KBUILD_BUILD_TIMESTAMP "2026-12-06" :KBUILD_BUILD_USER "kd" :KBUILD_BUILD_HOST "kd" :KBUILD_BUILD_VERSION "1"}
+ :banner "Linux version 7.3.8 (kd@kd) (gcc (Alpine 15.2.0) 15.2.0, GNU ld (GNU Binutils) 2.45.1) #1 PREEMPT 2026-12-06"
+ :vmlinux {:bytes 8463104 :sha256 "e6b53d306722670ca60a06d8f7e553a47559cd9773757570e8739f9661f62d39" :text 1685282 :data 1522016 :bss 335872
+           :objects 568}
+ :bzImage {:bytes 930816 :sha256 "8a26be6c05157a752b6a42624194a4aefb55901194685bc7fb1c75d90dd47789"}
+ :system-map-sha256 "f9696f64b0860f0e8cf5fdf76b95bbbe1a17f51665f3734d0bab46cf2d9c6943"
+ :symbols {"_text" "ffffffff81000000" "_stext" "ffffffff81000000" "_etext" "ffffffff8116fa70" "_sinittext" "ffffffff814bd000" "_einittext" "ffffffff814e1047" "__start_rodata" "ffffffff81200000" "__end_rodata" "ffffffff81252000" "__end_rodata_hpage_align" "ffffffff81400000" "_sdata" "ffffffff81400000" "_edata" "ffffffff814bcc40" "__init_begin" "ffffffff814bd000" "__init_end" "ffffffff81550000" "__bss_start" "ffffffff81550000" "__bss_stop" "ffffffff8158a000" "_brk_end" "ffffffff814305c0" "kvm_guest_apic_eoi_write" "ffffffff8102b090"}}

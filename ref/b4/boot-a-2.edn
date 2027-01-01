@@ -1,0 +1,12 @@
+;; B4's boot record, tree a, boot 2 (bin/ref-b4 record): the VMM's run of the build ref/build-b4.edn.
+{:tree "a" :boot 2 :build "ref/build-b4.edn" :transcript "ref/b4/boot-a-2.txt"
+ :bzImage-sha256 "1d9abf3a45b7124ee0671ed38d9786a4e20bc176fe4b676b24eb3fbf3efac083"
+ :vmm {:source "vmm/" :build "f03f9633ee3ba5cfbf756f813086b2c9fc61bf875dc55686460aae73d7ae307b go1.27.1"}
+ :cmdline "console=ttyS0 rdinit=/init initramfs_async=0" :mem-mib 128
+ :irq true :initrd {:source "init/" :source-sha256 "51609f59002ff483aae53411aaa892b7f742085596c71590d7cf247cc0887eee"
+          :archive-sha256 "faa370dac4325891a16471bdbdfb255a9a6f4a6e1b140a247da8f1aee8b8fb21"
+          :program-sha256 "3d479869b7118fa78aa24fa3faf6c3b29404aac207427b6955816d3a0051445b"}
+ :disk {:image-sha256 "6e08242097168dab8057feca5fb10784da1565182f0a1301f0c434cd59270665" :after "clean, by e2fsck -fn"}
+ :stop "system halted" :elapsed-ns 1026963298 :exits {2 17683 6 165}
+ :lines 130 :bytes 8972 :sha256 "904c2c7074111f4cf418bdd3b1a05ad76ab3325ee1a323411e27a23f4b750273"
+ :host {:cpu "AMD EPYC 7763 64-Core Processor" :kernel "7.3.11-0-virt"}}

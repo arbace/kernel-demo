@@ -1,0 +1,8 @@
+;; K0's boot record, tree crossed, boot 1 (bin/ref-k0 record): the VMM's run of the build ref/k0/build-crossed.edn.
+{:tree "crossed" :boot 1 :build "ref/k0/build-crossed.edn" :transcript "ref/k0/boot-crossed-1.txt"
+ :bzImage-sha256 "0b7ca1223b7931a84701005307c244382aad394150241bb2f46098330d3e2e0f"
+ :vmm {:source "vmm/" :build "9e1d4f933322c51b7b93623d50738deb65a955d0b59efad265f05fc0b1951359 go1.27.1"}
+ :cmdline "console=ttyS0" :mem-mib 128
+ :stop "panic end marker" :elapsed-ns 683548662 :exits {2 15758}
+ :lines 129 :bytes 8280 :sha256 "483964f53ab14d8822f074e500b2518095ccc745bb496c315279eca5768d8a28"
+ :host {:cpu "AMD EPYC 7763 64-Core Processor" :kernel "7.3.7-2-virt"}}

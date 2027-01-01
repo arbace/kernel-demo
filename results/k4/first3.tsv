@@ -1,0 +1,4 @@
+;; bin/ladder batch first3 (2026-12-25 22:46 UTC), Linux 7.3.11, reference k0: a unit, what became of it, how, c2r's commit (+ the digest of what differed from it)
+lib__ctype	boots	0 functions in Rust, 0 in C	09af921d9540592ca851ceddb89aa1ffed624caf
+lib__cmdline	boots	7 functions in Rust, 0 in C	09af921d9540592ca851ceddb89aa1ffed624caf
+lib__sort	boots	14 functions in Rust, 1 in C	09af921d9540592ca851ceddb89aa1ffed624caf

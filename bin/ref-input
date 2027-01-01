@@ -1,0 +1,20 @@
+#!/bin/bash
+# bin/ref-input STEP...: the boot with a keyboard and a mouse (plan/INPUT.md): B3's kernel, tree a's bzImage as bin/ref-b3 built it, with a first
+# program of its own (init/input.c) on a machine that has an 8042 (bin/kdvmm -ps2), whose keys and mouse follow init/input.ps2. STEPs:
+#   boot       BOOTS boots (default 3), and the controls' two: the script with one key changed, and no keyboard and mouse at all; recorded in
+#              ref/input/ (boot-N, key-1, none-1: .txt and .edn)
+#   controls   every record judged (seconds; no kernel): the boots against the first, the two that must differ, results changed
+#   entered    which units under drivers/input the boot enters (.tmp/input/entered.tsv): one boot more, under bin/kdvmm -trace
+# Environment: KERNEL_DEMO_STORE (bin/lib/store.bash), BOOTS.
+set -euo pipefail
+export LC_ALL=C
+repo=$(cd "$(dirname "$0")/.." && pwd)
+[ $# -gt 0 ] || { sed -n '2,/^set -/p' "$0" | sed '$d; s/^# \{0,1\}//' >&2; exit 2; }
+for s in "$@"; do
+  if [ "$s" != controls ]; then
+    . "$repo/bin/lib/store.bash"
+    [ -f "$KERNEL_DEMO_WORK/b3/a/out/arch/x86/boot/bzImage" ] || { echo "ref-input: no build of B3 (bin/ref-b3 config build)" >&2; exit 1; }
+    "$repo/bin/initramfs-input" > /dev/null
+  fi
+  python3 -IB "$repo/bin/lib/input_boot.py" "$s" "${KERNEL_DEMO_WORK:-}"
+done

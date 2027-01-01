@@ -1,0 +1,9 @@
+;; bin/boot-batch's boot wide of the batch b4-368.
+{:build "results/k4/build-b4-368.edn" :transcript "results/k4/boots/b4-368/wide.txt" :bzImage-sha256 "4cbfe393fce4c5c1b76262c499cbfe286b53be5db232f1ef093aa1c1493d0fd4"
+ :vmm {:source "vmm/" :build "6f33861dcf736c4f175e84b82443f298fa95b70e8c930363d274d7eef4266d8b go1.27.1"}
+ :cmdline "console=ttyS0 rdinit=/init initramfs_async=0 vsyscall=xonly slab_debug=FZPU,dentry nokaslr" :mem-mib 128
+ :irq true :initrd {:source "init/wide/" :archive-sha256 "ef6eae9a53ade3b2b8a64faa3eaeef4a3871b951b8de5d08d054ae22fa61496d" :program-sha256 "5c09212f2943920b7da5258b8080d411f18ff926e03cb052225b1d92d7a05228"}
+ :disk {:image-sha256 "6e08242097168dab8057feca5fb10784da1565182f0a1301f0c434cd59270665" :after "clean, by e2fsck -fn"}
+ :stop "system halted" :elapsed-ns 18370146334
+ :lines 897 :bytes 53762 :sha256 "de7c63aa8685ff67eb799945f45d93268afd69be17397836ea657851c7ff057a"
+ :host {:cpu "AMD EPYC 7763 64-Core Processor" :kernel "7.3.11-0-virt"}}

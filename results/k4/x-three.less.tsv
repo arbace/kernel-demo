@@ -1,0 +1,2 @@
+;; bin/ladder batch x-three: a unit, functions of gcc's object of it, a run-time check of a size they make, at how many places there and in the Rust's object, and: less (the unit is in part: a run-time size check fewer than gcc's), narrower, same, not read; the size that is missing or the cause (plan/checks-less.tsv)
+drivers__block__virtio_blk	-	field e6f07d43 at drivers/block/virtio_blk.c:1107	1	0	less	the target: the disk's name past "vd", 30 bytes, which gcc knows once virtblk_name_format stands in its caller; the numbers of a disk need at most 7

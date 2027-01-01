@@ -1,0 +1,11 @@
+;; B4C's boot record, tree a, boot 2 (bin/ref-b4c record): the VMM's run of the build ref/build-b4c.edn.
+{:tree "a" :boot 2 :build "ref/build-b4c.edn" :transcript "ref/b4c/boot-a-2.txt"
+ :bzImage-sha256 "aa1932b6b8abd2db97326ac09523fac2b49ebb952a058a8f2873980a9eeefc72"
+ :vmm {:source "vmm/" :build "f03f9633ee3ba5cfbf756f813086b2c9fc61bf875dc55686460aae73d7ae307b go1.27.1"}
+ :cmdline "console=ttyS0 rdinit=/init initramfs_async=0" :mem-mib 128
+ :irq true :initrd {:source "init/" :source-sha256 "05384dac1fdffffd433ca6d1e81f24b4dc09a966c4b51247fa2c59460db3ea3d"
+          :archive-sha256 "7c081a6d0824f9674be77f1a7dd6e9500de09b17007a86ea681243bbf125bea0"
+          :program-sha256 "0759b8cd7fb3a1237e736749020b39a11bfd4368971f70413622e1c6557b109c"}
+ :stop "system halted" :elapsed-ns 3062462218 :exits {2 24372}
+ :lines 189 :bytes 13523 :sha256 "93b27363e77ac21ec5bb57978bd7c150b8c6c1902c28e49cb4511a2764887c3a"
+ :host {:cpu "AMD EPYC 7763 64-Core Processor" :kernel "7.3.11-0-virt"}}

@@ -1,0 +1,10 @@
+;; bin/boot-batch's boot wide of the batch alp-9b.
+{:build "results/k4/build-alp-9b.edn" :transcript "results/k4/boots/alp-9b/wide.txt" :bzImage-sha256 "4a278a101cbe1a252a11a17547e3db0bbb96193b98f54083f66c3be2a645d4b9"
+ :vmm {:source "vmm/" :build "6f33861dcf736c4f175e84b82443f298fa95b70e8c930363d274d7eef4266d8b go1.27.1"}
+ :cmdline "console=ttyS0 rdinit=/init initramfs_async=0 vsyscall=xonly slab_debug=FZPU,dentry nokaslr" :mem-mib 512
+ :started "1798465016.819132872"  ;; the host's clock, in seconds
+ :irq true :initrd {:source "init/wide/" :archive-sha256 "c13a2dd4e6a98967f2256be6ba7cfb85d164b5f1a9aa898bc126f1698fad7459" :program-sha256 "5c09212f2943920b7da5258b8080d411f18ff926e03cb052225b1d92d7a05228"}
+ :disk {:image-sha256 "6e08242097168dab8057feca5fb10784da1565182f0a1301f0c434cd59270665" :after "clean, by e2fsck -fn"}
+ :stop "system halted" :elapsed-ns 28464333464
+ :lines 992 :bytes 59698 :sha256 "9f95a9732102f387963c1605e29ccf6374b93791f2a18d93ae398f195c6a909d"
+ :host {:cpu "AMD EPYC 7763 64-Core Processor" :kernel "7.3.11-0-virt"}}

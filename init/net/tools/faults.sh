@@ -1,0 +1,5 @@
+# faults.sh K..: 00 is the control (vmlinux as it is); each fault written into one copy of vmlinux and taken out again; one start each, stoppable between them (S/pl/stop). S, RUNG and QEMU: env.sh; plant.py made the faults; the program is S/all.o/net.cpio (../make.sh S/all.o). RUN: what each start is run under, if anything
+. "$(dirname "${BASH_SOURCE[0]}")/env.sh"; cd "$S" || exit 1; V=pl/vmlinux; O=${RUNG:?a kernel of ours}/vmlinux; mkdir -p pl; [ -f $V ] || cp $O $V; cmp $O $V || exit 1
+export IMG=$S/$V MORE="ip=10.1.1.1::10.1.1.2:255.255.255.0:guest:eth0:off:1.1.1.1:2.2.2.2:3.3.3.3" LIMIT=400
+put() { python3 -I -c 'import sys;f=open(sys.argv[1],"r+b");o=int(sys.argv[2]);a=bytes.fromhex(sys.argv[3]);f.seek(o);assert f.read(len(a))==a;f.seek(o);f.write(bytes.fromhex(sys.argv[4]))' $V "$@"; }
+for k in "$@"; do [ -e pl/stop ] && { echo stopped before $k; break; }; if [ $k != 00 ]; then read -r o a b _ < pl/$k/what; put $o $a $b || exit 1; fi; echo "$k $($RUN timeout 590 bash "$here/run.sh" pl/$k "$S/all.o/net.cpio" x1)"; [ $k != 00 ] && { put $o $b $a || exit 1; }; done; cmp $O $V && echo "the copy is as it was"

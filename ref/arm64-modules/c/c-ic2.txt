@@ -1,0 +1,1789 @@
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x411fd070]
+[    0.000000] Linux version 7.3.11-0-virt (reference@localhost) (cc (Alpine 15.2.0) 15.2.0, GNU ld (GNU Binutils) 2.45.1) #1-Alpine SMP PREEMPT_DYNAMIC 2026-12-23 12:06:21
+[    0.000000] random: crng init done
+[    0.000000] Machine model: linux,dummy-virt
+[    0.000000] efi: UEFI not found.
+[    0.000000] earlycon: pl11 MMIO:0x0000000009000000 (options '')
+[    0.000000] printk: legacy bootconsole [pl11] enabled
+[    0.000000] OF: reserved mem: Reserved memory: No reserved-memory node in the DT
+[    0.000000] NUMA: Faking a node at [mem 0x0000000040000000-0x000000007fffffff]
+[    0.000000] NODE_DATA(0) allocated [mem 0x7fbf0680-0x7fbf2bbf]
+[    0.000000] psci: probing for conduit method from DT.
+[    0.000000] psci: PSCIv1.1 detected in firmware.
+[    0.000000] psci: Using standard PSCI v0.2 function IDs
+[    0.000000] psci: Trusted OS migration not required
+[    0.000000] psci: SMC Calling Convention v1.0
+[    0.000000] Zone ranges:
+[    0.000000]   DMA      [mem 0x0000000040000000-0x000000007fffffff]
+[    0.000000]   DMA32    empty
+[    0.000000]   Normal   empty
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000040000000-0x000000007fffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000040000000-0x000000007fffffff]
+[    0.000000] percpu: Embedded 36 pages/cpu s106904 r8192 d32360 u147456
+[    0.000000] Detected PIPT I-cache on CPU0
+[    0.000000] CPU features: detected: GICv3 CPU interface
+[    0.000000] CPU features: detected: Spectre-v2
+[    0.000000] CPU features: detected: Spectre-v4
+[    0.000000] CPU features: detected: Spectre-BHB
+[    0.000000] CPU features: detected: ARM erratum 1742098
+[    0.000000] CPU features: detected: ARM erratum 832075
+[    0.000000] CPU features: detected: ARM errata 1165522, 1319367, or 1530923
+[    0.000000] alternatives: applying boot alternatives
+[    0.000000] Kernel command line: console=ttyAMA0 earlycon rdinit=/init panic=-1 nokaslr printk.time=0 lsm=landlock,lockdown,yama,loadpin,safesetid,integrity,apparmor 
+Unknown kernel command line parameters "nokaslr", will be passed to user space.
+printk: log buffer data + meta data: 131072 + 557056 = 688128 bytes
+Dentry cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+Inode-cache hash table entries: 65536 (order: 7, 524288 bytes, linear)
+software IO TLB: SWIOTLB bounce buffer size adjusted to 1MB
+software IO TLB: area num 1.
+software IO TLB: mapped [mem 0x000000007e900000-0x000000007ea00000] (1MB)
+Fallback order for Node 0: 0 
+Built 1 zonelists, mobility grouping on.  Total pages: 262144
+Policy zone: DMA
+mem auto-init: stack:all(zero), heap alloc:on, heap free:off
+SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+Dynamic Preempt: lazy
+rcu: Preemptible hierarchical RCU implementation.
+rcu: 	RCU restricting CPUs from NR_CPUS=4096 to nr_cpu_ids=1.
+	Trampoline variant of Tasks RCU enabled.
+	Tracing variant of Tasks RCU enabled.
+rcu: RCU calculated value of scheduler-enlistment delay is 100 jiffies.
+rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=1
+RCU Tasks: Setting shift to 0 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=1.
+NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+GICv3: 256 SPIs implemented
+GICv3: 0 Extended SPIs implemented
+Root IRQ handler: gic_handle_irq
+GICv3: GICv3 features: 16 PPIs
+GICv3: GICD_CTLR.DS=1, SCR_EL3.FIQ=0
+GICv3: CPU0: found redistributor 0 region 0:0x00000000080a0000
+ITS [mem 0x08080000-0x0809ffff]
+ITS@0x0000000008080000: allocated 8192 Devices @42910000 (indirect, esz 8, psz 64K, shr 1)
+ITS@0x0000000008080000: allocated 8192 Interrupt Collections @42920000 (flat, esz 8, psz 64K, shr 1)
+GICv3: using LPI property table @0x0000000042930000
+GICv3: CPU0: using allocated LPI pending table @0x0000000042940000
+rcu: srcu_init: Setting srcu_struct sizes based on contention.
+clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1911260446275000 ns
+arch_timer: cp15 timer running at 62.50MHz (virt).
+clocksource: arch_sys_counter: mask: 0x1ffffffffffffff max_cycles: 0x1cd42e208c, max_idle_ns: 881590405314 ns
+sched_clock: 57 bits at 63MHz, resolution 16ns, wraps every 4398046511096ns
+kfence: initialized - using 2097152 bytes for 255 objects at 0x(____ptrval____)-0x(____ptrval____)
+Console: colour dummy device 80x25
+Calibrating delay loop (skipped), value calculated using timer frequency.. 125.00 BogoMIPS (lpj=62500)
+pid_max: default: 32768 minimum: 301
+landlock: Up and running.
+Yama: becoming mindful.
+AppArmor: AppArmor initialized
+VFS: Disk quotas dquot_6.6.0
+VFS: Dquot-cache hash table entries: 512 (4096 bytes)
+Mount-cache hash table entries: 2048 (order: 2, 16384 bytes, linear)
+Mountpoint-cache hash table entries: 2048 (order: 2, 16384 bytes, linear)
+VFS: Finished mounting rootfs on nullfs
+rcu: Hierarchical SRCU implementation.
+rcu: 	Max phase no-delay instances is 400.
+EFI services will not be available.
+smp: Bringing up secondary CPUs ...
+smp: Brought up 1 node, 1 CPU
+SMP: Total of 1 processors activated.
+CPU: All CPU(s) started at EL1
+CPU features: detected: 32-bit EL0 Support
+CPU features: detected: 32-bit EL1 Support
+CPU features: detected: CRC32 instructions
+alternatives: applying system-wide alternatives
+Memory: 976732K/1048576K available (14208K kernel code, 2098K rwdata, 9192K rodata, 2176K init, 9268K bss, 66820K reserved, 0K cma-reserved)
+devtmpfs: initialized
+posixtimers hash table entries: 512 (order: 1, 8192 bytes, linear)
+futex hash table entries: 256 (16384 bytes on 1 NUMA nodes, total 16 KiB, linear).
+23440 pages in range for non-PLT usage
+514960 pages in range for PLT usage
+DMI: not present or invalid.
+NET: Registered PF_NETLINK/PF_ROUTE protocol family
+DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+audit: initializing netlink subsys (disabled)
+audit: type=2000 audit(0.020:1): state=initialized audit_enabled=0 res=1
+thermal_sys: Registered thermal governor 'step_wise'
+cpuidle: using governor ladder
+cpuidle: using governor menu
+hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+ASID allocator initialised with 65536 entries
+Serial: AMBA PL011 UART driver
+9000000.pl011: ttyAMA0 MMIO:0x0000000009000000 (irq = 13, base_baud = 0) is a PL011 rev1
+printk: console [ttyAMA0] enabled
+printk: console [ttyAMA0] enabled
+printk: legacy bootconsole [pl11] disabled
+printk: legacy bootconsole [pl11] disabled
+HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+HugeTLB: 0 KiB vmemmap can be freed for a 1.00 GiB page
+HugeTLB: registered 32.0 MiB page size, pre-allocated 0 pages
+HugeTLB: 0 KiB vmemmap can be freed for a 32.0 MiB page
+HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+HugeTLB: 0 KiB vmemmap can be freed for a 2.00 MiB page
+HugeTLB: registered 64.0 KiB page size, pre-allocated 0 pages
+HugeTLB: 0 KiB vmemmap can be freed for a 64.0 KiB page
+ACPI: Interpreter disabled.
+iommu: Default domain type: Translated
+iommu: DMA domain TLB invalidation policy: lazy mode
+clocksource: Switched to clocksource arch_sys_counter
+AppArmor: AppArmor Filesystem Enabled
+pnp: PnP ACPI: disabled
+NET: Registered PF_INET protocol family
+IP idents hash table entries: 16384 (order: 5, 131072 bytes, linear)
+tcp_listen_portaddr_hash hash table entries: 512 (order: 1, 8192 bytes, linear)
+TCP established hash table entries: 8192 (order: 4, 65536 bytes, linear)
+TCP bind hash table entries: 8192 (order: 6, 262144 bytes, linear)
+TCP: Hash tables configured (established 8192 bind 8192)
+MPTCP token hash table entries: 1024 (order: 3, 24576 bytes, linear)
+UDP hash table entries: 512 (order: 3, 32768 bytes, linear)
+NET: Registered PF_UNIX/PF_LOCAL protocol family
+NET: Registered PF_XDP protocol family
+PCI: CLS 0 bytes, default 64
+kvm [1]: HYP mode not available
+Unpacking initramfs...
+Initialise system trusted keyrings
+workingset: timestamp_bits=44 (anon: 39) max_order=18 bucket_order=0 (anon: 0)
+Key type asymmetric registered
+Asymmetric key parser 'x509' registered
+Block layer SCSI generic (bsg) driver version 0.4 loaded (major 248)
+io scheduler mq-deadline registered
+io scheduler kyber registered
+io scheduler bfq registered
+pci-host-generic 4010000000.pcie: host bridge /pcie@10000000 ranges:
+pci-host-generic 4010000000.pcie:       IO 0x003eff0000..0x003effffff -> 0x0000000000
+pci-host-generic 4010000000.pcie:      MEM 0x0010000000..0x003efeffff -> 0x0010000000
+pci-host-generic 4010000000.pcie:      MEM 0x8000000000..0xffffffffff -> 0x8000000000
+pci-host-generic 4010000000.pcie: Memory resource size exceeds max for 32 bits
+pci-host-generic 4010000000.pcie: ECAM at [mem 0x4010000000-0x401fffffff] for [bus 00-ff]
+pci-host-generic 4010000000.pcie: PCI host bridge to bus 0000:00
+pci_bus 0000:00: root bus resource [bus 00-ff]
+pci_bus 0000:00: root bus resource [io  0x0000-0xffff]
+pci_bus 0000:00: root bus resource [mem 0x10000000-0x3efeffff]
+pci_bus 0000:00: root bus resource [mem 0x8000000000-0xffffffffff]
+pci 0000:00:00.0: [1b36:0008] type 00 class 0x060000 conventional PCI endpoint
+pci 0000:00:04.0: [1af4:1001] type 00 class 0x010000 conventional PCI endpoint
+pci 0000:00:04.0: BAR 0 [io  0x0000-0x007f]
+pci 0000:00:04.0: BAR 1 [mem 0x00000000-0x00000fff]
+pci 0000:00:04.0: BAR 4 [mem 0x00000000-0x00003fff 64bit pref]
+pci 0000:00:05.0: [1af4:1001] type 00 class 0x010000 conventional PCI endpoint
+pci 0000:00:05.0: BAR 0 [io  0x0000-0x007f]
+pci 0000:00:05.0: BAR 1 [mem 0x00000000-0x00000fff]
+pci 0000:00:05.0: BAR 4 [mem 0x00000000-0x00003fff 64bit pref]
+pci 0000:00:06.0: [1af4:1000] type 00 class 0x020000 conventional PCI endpoint
+pci 0000:00:06.0: BAR 0 [io  0x0000-0x001f]
+pci 0000:00:06.0: BAR 1 [mem 0x00000000-0x00000fff]
+pci 0000:00:06.0: BAR 4 [mem 0x00000000-0x00003fff 64bit pref]
+pci 0000:00:07.0: [1af4:1000] type 00 class 0x020000 conventional PCI endpoint
+pci 0000:00:07.0: BAR 0 [io  0x0000-0x001f]
+pci 0000:00:07.0: BAR 1 [mem 0x00000000-0x00000fff]
+pci 0000:00:07.0: BAR 4 [mem 0x00000000-0x00003fff 64bit pref]
+pci 0000:00:04.0: BAR 4 [mem 0x8000000000-0x8000003fff 64bit pref]: assigned
+pci 0000:00:05.0: BAR 4 [mem 0x8000004000-0x8000007fff 64bit pref]: assigned
+pci 0000:00:06.0: BAR 4 [mem 0x8000008000-0x800000bfff 64bit pref]: assigned
+pci 0000:00:07.0: BAR 4 [mem 0x800000c000-0x800000ffff 64bit pref]: assigned
+pci 0000:00:04.0: BAR 1 [mem 0x10000000-0x10000fff]: assigned
+pci 0000:00:05.0: BAR 1 [mem 0x10001000-0x10001fff]: assigned
+pci 0000:00:06.0: BAR 1 [mem 0x10002000-0x10002fff]: assigned
+pci 0000:00:07.0: BAR 1 [mem 0x10003000-0x10003fff]: assigned
+pci 0000:00:04.0: BAR 0 [io  0x1000-0x107f]: assigned
+pci 0000:00:05.0: BAR 0 [io  0x1080-0x10ff]: assigned
+pci 0000:00:06.0: BAR 0 [io  0x1100-0x111f]: assigned
+pci 0000:00:07.0: BAR 0 [io  0x1120-0x113f]: assigned
+pci_bus 0000:00: resource 4 [io  0x0000-0xffff]
+pci_bus 0000:00: resource 5 [mem 0x10000000-0x3efeffff]
+pci_bus 0000:00: resource 6 [mem 0x8000000000-0xffffffffff]
+virtio-pci 0000:00:04.0: enabling device (0000 -> 0003)
+virtio-pci 0000:00:05.0: enabling device (0000 -> 0003)
+virtio-pci 0000:00:06.0: enabling device (0000 -> 0003)
+virtio-pci 0000:00:07.0: enabling device (0000 -> 0003)
+Serial: 8250/16550 driver, 4 ports, IRQ sharing enabled
+rtc-pl031 9010000.pl031: registered as rtc0
+rtc-pl031 9010000.pl031: setting system clock to 2026-12-28T08:05:53 UTC (1798445153)
+NET: Registered PF_INET6 protocol family
+Segment Routing with IPv6
+In-situ OAM (IOAM) with IPv6
+Freeing initrd memory: 4844K
+registered taskstats version 1
+Loading compiled-in X.509 certificates
+Loaded X.509 cert 'alpinelinux.org: Build time autogenerated kernel key: 27d7549d291f60cd9ef83a9241854835f4af586f'
+Demotion targets for Node 0: null
+Key type .fscrypt registered
+Key type fscrypt-provisioning registered
+AppArmor: AppArmor sha256 policy hashing enabled
+clk: Disabling unused clocks
+PM: genpd: Disabling unused power domains
+Freeing unused kernel memory: 2176K
+Run /init as init process
+init: begins, process 1
+init: /proc, /sys, /tmp, /dev, tracing: 0 0 0 0 0
+init: taint 0
+init: part answers
+load a file that isn't there: -2
+unload what isn't loaded: -2
+load a module cut short: -8
+load one whose signature doesn't fit: a byte of its text changed: -129
+load one, signed, that asks another version of a function: -22
+load one, signed, of another kernel's version: -8
+the same, asked to overlook that: -8
+finit_module with an unknown flag: -22
+load dummy with numdummies=many: -22
+load dummy with numdummies=2 and a word it doesn't know: done
+   dummy 12288 0 - Live, taint , btf 338
+   dummy0 is there: yes
+   dummy1 is there: yes
+   dummy2 isn't: yes
+load it a second time: -17
+unload dummy: done
+   dummy is gone from /sys/module: yes
+   dummy0 is gone: yes
+init: part answers: through
+kernel: Invalid ELF section header overflow
+kernel: dummy: disagrees about version of symbol alloc_netdev_mqs
+kernel: dummy: Unknown symbol alloc_netdev_mqs (err -22)
+kernel: dummy: version magic '7.3.11-0-virt SMP preempt nod_unload modversions aarch64' should be '7.3.11-0-virt SMP preempt mod_unload modversions aarch64'
+kernel: dummy: `many' invalid for parameter `numdummies'
+kernel: dummy: unknown parameter 'colour' ignored
+init: taint 0
+init: part disks
+load virtio_blk with num_request_queues=x: -22
+load virtio_blk: done
+   virtio_blk 24576 0 - Live, taint , btf 2605
+   /dev/vda is there: yes
+   serial: first
+   sectors: 65536
+   number: 253:0
+   logical block: 512
+   cache: write back
+   write 1 MiB at 1 MiB: 1048576
+   read it back: 1048576
+   write 512 bytes at the last sector: 512
+   read them back: 512
+   write behind the end: -28
+   ask its size: done
+   its size in KiB: 32768
+   write 64 KiB of zeros by one request: done
+   zeros read: 65536
+   what follows them is untouched: yes
+   /dev/vdb is there: yes
+   serial: second
+   sectors: 65536
+   number: 253:16
+   logical block: 512
+   cache: write back
+   write 1 MiB at 1 MiB: 1048576
+   read it back: 1048576
+   write 512 bytes at the last sector: 512
+   read them back: 512
+   write behind the end: -28
+   ask its size: done
+   its size in KiB: 32768
+   write 64 KiB of zeros by one request: done
+   zeros read: 65536
+   what follows them is untouched: yes
+load it a second time: -17
+unload it while a disk is open: -11
+unload virtio_blk: done
+   virtio_blk is gone from /sys/module: yes
+   /dev/vda is gone: yes
+   /dev/vdb is gone: yes
+load virtio_blk: done
+   virtio_blk 24576 0 - Live, taint , btf 2605
+   /dev/vda is there: yes
+   serial: first
+   sectors: 65536
+   number: 253:0
+   logical block: 512
+   cache: write back
+   write 1 MiB at 1 MiB: 1048576
+   read it back: 1048576
+   write 512 bytes at the last sector: 512
+   read them back: 512
+   write behind the end: -28
+   ask its size: done
+   its size in KiB: 32768
+   write 64 KiB of zeros by one request: done
+   zeros read: 65536
+   what follows them is untouched: yes
+   /dev/vdb is there: yes
+   serial: second
+   sectors: 65536
+   number: 253:16
+   logical block: 512
+   cache: write back
+   write 1 MiB at 1 MiB: 1048576
+   read it back: 1048576
+   write 512 bytes at the last sector: 512
+   read them back: 512
+   write behind the end: -28
+   ask its size: done
+   its size in KiB: 32768
+   write 64 KiB of zeros by one request: done
+   zeros read: 65536
+   what follows them is untouched: yes
+load it a second time: -17
+unload it while a disk is open: -11
+unload virtio_blk: done
+   virtio_blk is gone from /sys/module: yes
+   /dev/vda is gone: yes
+   /dev/vdb is gone: yes
+init: part disks: through
+kernel: virtio_blk: `x' invalid for parameter `num_request_queues'
+kernel: virtio_blk virtio0: 1/0/0 default/read/poll queues
+kernel: virtio_blk virtio0: [vda] 65536 512-byte logical blocks (33.6 MB/32.0 MiB)
+kernel: virtio_blk virtio1: 1/0/0 default/read/poll queues
+kernel: virtio_blk virtio1: [vdb] 65536 512-byte logical blocks (33.6 MB/32.0 MiB)
+kernel: virtio_blk virtio0: 1/0/0 default/read/poll queues
+kernel: virtio_blk virtio0: [vda] 65536 512-byte logical blocks (33.6 MB/32.0 MiB)
+kernel: virtio_blk virtio1: 1/0/0 default/read/poll queues
+kernel: virtio_blk virtio1: [vdb] 65536 512-byte logical blocks (33.6 MB/32.0 MiB)
+init: taint 0
+init: part mirror
+load virtio_blk: done
+   virtio_blk 24576 0 - Live, taint , btf 2605
+   the disks are there: yes
+/proc/mdstat: Personalities : |unused devices: <none>|
+load raid1: done
+   raid1 53248 0 - Live, taint , btf 3697
+   Personalities : [raid1] 
+new_array = md_ten: done
+   the same again: -17
+   its directory is there: yes
+   array_state: clear
+   metadata_version: none
+   metadata_version = none: done
+   level = raid1: done
+   raid_disks = 2: done
+   run it without disks: -22
+   new_dev = the first disk: done
+   the same again: -16
+   new_dev = the second disk: done
+   dev-vda/size = 16384: done
+   dev-vdb/size = 16384: done
+   component_size = 16384: done
+   dev-vda/slot = 0: done
+   dev-vdb/slot = 1: done
+   array_state = active: done
+   it is quiet, the disks are in step: yes
+   resync_start: none
+   degraded: 0
+   raid_disks: 2
+   dev-vda/state: in_sync
+   dev-vdb/state: in_sync
+   mismatch_cnt: 0
+   sectors: 32768
+   /dev/md_ten is there: yes
+   both disks hold the same: yes
+   write 1 MiB at 0 MiB: 1048576
+   on the first disk: 1048576
+   on the second: 1048576
+   write 1 MiB at 5 MiB: 1048576
+   on the first disk: 1048576
+   on the second: 1048576
+   write 1 MiB at 10 MiB: 1048576
+   on the first disk: 1048576
+   on the second: 1048576
+   write 1 MiB at 15 MiB: 1048576
+   on the first disk: 1048576
+   on the second: 1048576
+   64 small writes through the cache, fsync: done
+   both disks hold the same: yes
+   dev-vda/state = faulty: done
+   degraded: 1
+   dev-vda/state: faulty
+   dev-vda/state = remove: done
+   spoil the first disk: 1048576
+   read from what is left: 1048576
+   write 1 MiB with one disk: 1048576
+   on the second disk: 1048576
+   not on the first: -1000
+   new_dev = the first disk again: done
+   it recovers: yes
+   it is quiet: yes
+   dev-vda/state: in_sync
+   dev-vdb/state: in_sync
+   both disks hold the same: yes
+   sync_action = check: done
+   checked: yes
+   last_sync_action: check
+   mismatch_cnt: 0
+   spoil 4 KiB of the second disk behind its back: 4096
+   sync_action = check: done
+   checked: yes
+   mismatch_cnt: 128
+   sync_action = repair: done
+   repaired: yes
+   both disks hold the same: yes
+   sync_action = check: done
+   checked: yes
+   mismatch_cnt: 0
+   array_state = readonly: done
+   open it for writing: 0
+   array_state = active: done
+   unload raid1 while it runs: -11
+   dev-vda/state = faulty: done
+   fail the last disk too: -16
+   and read on: 1048576
+   write: -5
+   array_state = clear: done
+   md_ten is still there: yes
+   array_state: clear
+   legacy_async_del_gendisk: Y
+   legacy_async_del_gendisk = N: done
+   array_state = clear: done
+   md_ten is gone: yes
+unload raid1: done
+   raid1 is gone from /sys/module: yes
+load raid1: done
+   raid1 53248 0 - Live, taint , btf 3697
+   Personalities : [raid1] 
+new_array = md_ten: done
+   the same again: -17
+   its directory is there: yes
+   array_state: clear
+   metadata_version: none
+   metadata_version = none: done
+   level = raid1: done
+   raid_disks = 2: done
+   run it without disks: -22
+   new_dev = the first disk: done
+   the same again: -16
+   new_dev = the second disk: done
+   dev-vda/size = 16384: done
+   dev-vdb/size = 16384: done
+   component_size = 16384: done
+   dev-vda/slot = 0: done
+   dev-vdb/slot = 1: done
+   array_state = active: done
+   it is quiet, the disks are in step: yes
+   resync_start: none
+   degraded: 0
+   raid_disks: 2
+   dev-vda/state: in_sync
+   dev-vdb/state: in_sync
+   mismatch_cnt: 0
+   sectors: 32768
+   /dev/md_ten is there: yes
+   both disks hold the same: yes
+   write 1 MiB at 0 MiB: 1048576
+   on the first disk: 1048576
+   on the second: 1048576
+   write 1 MiB at 5 MiB: 1048576
+   on the first disk: 1048576
+   on the second: 1048576
+   write 1 MiB at 10 MiB: 1048576
+   on the first disk: 1048576
+   on the second: 1048576
+   write 1 MiB at 15 MiB: 1048576
+   on the first disk: 1048576
+   on the second: 1048576
+   64 small writes through the cache, fsync: done
+   both disks hold the same: yes
+   dev-vda/state = faulty: done
+   degraded: 1
+   dev-vda/state: faulty
+   dev-vda/state = remove: done
+   spoil the first disk: 1048576
+   read from what is left: 1048576
+   write 1 MiB with one disk: 1048576
+   on the second disk: 1048576
+   not on the first: -1000
+   sync_action = frozen: done
+   new_dev = the first disk again: done
+   dev-vda/size: done
+   dev-vda/slot = 0: done
+   degraded: 1
+   sync_action = recover: done
+   it recovers: yes
+   it is quiet: yes
+   dev-vda/state: in_sync
+   dev-vdb/state: in_sync
+   both disks hold the same: yes
+   sync_action = check: done
+   checked: yes
+   last_sync_action: check
+   mismatch_cnt: 0
+   spoil 4 KiB of the second disk behind its back: 4096
+   sync_action = check: done
+   checked: yes
+   mismatch_cnt: 128
+   sync_action = repair: done
+   repaired: yes
+   both disks hold the same: yes
+   sync_action = check: done
+   checked: yes
+   mismatch_cnt: 0
+   array_state = readonly: done
+   open it for writing: 0
+   array_state = active: done
+   unload raid1 while it runs: -11
+   dev-vda/state = faulty: done
+   fail the last disk too: -16
+   and read on: 1048576
+   write: -5
+   array_state = clear: done
+   md_ten is gone: yes
+unload raid1: done
+   raid1 is gone from /sys/module: yes
+legacy_async_del_gendisk = Y: done
+unload virtio_blk: done
+   virtio_blk is gone from /sys/module: yes
+init: part mirror: through
+kernel: virtio_blk virtio0: 1/0/0 default/read/poll queues
+kernel: virtio_blk virtio0: [vda] 65536 512-byte logical blocks (33.6 MB/32.0 MiB)
+kernel: virtio_blk virtio1: 1/0/0 default/read/poll queues
+kernel: virtio_blk virtio1: [vdb] 65536 512-byte logical blocks (33.6 MB/32.0 MiB)
+kernel: md: async del_gendisk mode will be removed in future, please upgrade to mdadm-4.5+
+kernel: md: async del_gendisk mode will be removed in future, please upgrade to mdadm-4.5+
+kernel: md: could not open device unknown-block(253,0).
+kernel: md/raid1:md_ten: not clean -- starting background reconstruction
+kernel: md/raid1:md_ten: active with 2 out of 2 mirrors
+kernel: md_ten: detected capacity change from 0 to 32768
+kernel: md: resync of RAID array md_ten
+kernel: md: md_ten: resync done.
+kernel: md/raid1:md_ten: Disk failure on vda, disabling device.
+kernel: md/raid1:md_ten: Operation continuing on 1 devices.
+kernel: md: recover of RAID array md_ten
+kernel: md: md_ten: recover done.
+kernel: md: check of RAID array md_ten
+kernel: md: md_ten: check done.
+kernel: md: check of RAID array md_ten
+kernel: md: md_ten: check done.
+kernel: md: repair of RAID array md_ten
+kernel: md: md_ten: repair done.
+kernel: md: check of RAID array md_ten
+kernel: md: md_ten: check done.
+kernel: md_update_sb: can't update sb for read-only array md_ten
+kernel: md/raid1:md_ten: Disk failure on vda, disabling device.
+kernel: md/raid1:md_ten: Operation continuing on 1 devices.
+kernel: md_ten: detected capacity change from 32768 to 0
+kernel: md: md_ten stopped.
+kernel: md: md_ten stopped.
+kernel: md: could not open device unknown-block(253,0).
+kernel: md/raid1:md_ten: not clean -- starting background reconstruction
+kernel: md/raid1:md_ten: active with 2 out of 2 mirrors
+kernel: md_ten: detected capacity change from 0 to 32768
+kernel: md: resync of RAID array md_ten
+kernel: md: md_ten: resync done.
+kernel: md/raid1:md_ten: Disk failure on vda, disabling device.
+kernel: md/raid1:md_ten: Operation continuing on 1 devices.
+kernel: md: recover of RAID array md_ten
+kernel: md: md_ten: recover done.
+kernel: md: check of RAID array md_ten
+kernel: md: md_ten: check done.
+kernel: md: check of RAID array md_ten
+kernel: md: md_ten: check done.
+kernel: md: repair of RAID array md_ten
+kernel: md: md_ten: repair done.
+kernel: md: check of RAID array md_ten
+kernel: md: md_ten: check done.
+kernel: md_update_sb: can't update sb for read-only array md_ten
+kernel: md/raid1:md_ten: Disk failure on vda, disabling device.
+kernel: md/raid1:md_ten: Operation continuing on 1 devices.
+kernel: md_ten: detected capacity change from 32768 to 0
+kernel: md: md_ten stopped.
+init: taint 0
+init: part files
+load virtio_blk: done
+   virtio_blk 24576 0 - Live, taint , btf 2605
+   the disks are there: yes
+load raid1: done
+   raid1 53248 0 - Live, taint , btf 3697
+no old superblock: 1048576
+no old superblock: 1048576
+new_array = md7: done
+   /dev/md7 is there: yes
+   open it: done
+   RAID_VERSION: done
+   it is: 0 90 3
+   GET_ARRAY_INFO of nothing: -19
+   SET_ARRAY_INFO: a mirror of 24 MiB: done
+   ADD_NEW_DISK vda: done
+   ADD_NEW_DISK vdb: done
+   RUN_ARRAY: done
+   it is quiet, the disks are in step: yes
+   GET_ARRAY_INFO: done
+   version, level, KiB, disks, raid disks, minor, not persistent, clean: 0 90 1 24576 2 2 7 0 1
+   active, working, failed, spare: 2 2 0 0
+   disk 0: raid disk, state: 0 6
+   disk 1: raid disk, state: 1 6
+   sectors: 49152
+an empty FAT16 on it: done
+   mount it without vfat: -19
+load vfat without fat: -2
+load fat: done
+   fat 90112 0 - Live, taint , btf 11615
+load vfat: done
+   vfat 20480 0 - Live, taint , btf 3165
+   mount it without its tables of characters: -22
+load nls_cp437: done
+   nls_cp437 16384 0 - Live, taint , btf 134
+   with one of them: -22
+load nls_ascii: done
+   nls_ascii 12288 0 - Live, taint , btf 134
+   with both: done
+   a directory: done
+   names in it: 42
+   rename one: done
+   rename over one that may not be replaced: -17
+   remove one: done
+   found by its other case: yes
+   a link: -1
+   remove a directory that isn't empty: -39
+   cut it to 100 bytes: done
+   change it through memory, msync: done
+   its attributes: done
+   they are: 32
+   unload vfat while it is mounted: -11
+   umount: done
+   mount it again: done
+   files that hold what was written: 38
+   the large one too: yes
+   the short one too: yes
+   names in the directory: 40
+   statfs: done
+   type, block, blocks, free: 19780 2048 12255 11459
+SET_DISK_FAULTY vda: done
+   files that hold what was written: 38
+   the large one too: yes
+   the short one too: yes
+   names in the directory: 40
+   statfs: done
+   type, block, blocks, free: 19780 2048 12255 11459
+   umount: done
+   HOT_REMOVE_DISK vda: done
+   GET_ARRAY_INFO: done
+   version, level, KiB, disks, raid disks, minor, not persistent, clean: 0 90 1 24576 1 2 7 0 0
+   active, working, failed, spare: 1 1 0 0
+   STOP_ARRAY: done
+   md7 is gone: yes
+unload vfat: done
+   vfat is gone from /sys/module: yes
+unload fat: done
+   fat is gone from /sys/module: yes
+unload nls_cp437: done
+   nls_cp437 is gone from /sys/module: yes
+unload nls_ascii: done
+   nls_ascii is gone from /sys/module: yes
+unload raid1: done
+   raid1 is gone from /sys/module: yes
+load raid1: done
+   raid1 53248 0 - Live, taint , btf 3697
+load nls_ascii: done
+   nls_ascii 12288 0 - Live, taint , btf 134
+load nls_cp437: done
+   nls_cp437 16384 0 - Live, taint , btf 134
+load fat: done
+   fat 90112 0 - Live, taint , btf 11615
+load vfat: done
+   vfat 20480 0 - Live, taint , btf 3165
+new_array = md7: done
+   /dev/md7 is there: yes
+   SET_ARRAY_INFO: what the superblocks say: done
+   ADD_NEW_DISK vda: done
+   ADD_NEW_DISK vdb: done
+   RUN_ARRAY: done
+   it is quiet: yes
+   GET_ARRAY_INFO: done
+   version, level, KiB, disks, raid disks, minor, not persistent, clean: 0 90 1 24576 1 2 7 0 1
+   active, working, failed, spare: 1 1 0 0
+   disk 0: raid disk, state: -1 8
+   disk 1: raid disk, state: 1 6
+   mount the file system: done
+   files that hold what was written: 38
+   the large one too: yes
+   the short one too: yes
+   names in the directory: 40
+   statfs: done
+   type, block, blocks, free: 19780 2048 12255 11456
+   what was written with one disk: yes
+   HOT_ADD_DISK vda: done
+   it recovers: yes
+   it is quiet: yes
+   GET_ARRAY_INFO: done
+   version, level, KiB, disks, raid disks, minor, not persistent, clean: 0 90 1 24576 2 2 7 0 1
+   active, working, failed, spare: 2 2 0 0
+   disk 0: raid disk, state: 0 6
+   disk 1: raid disk, state: 1 6
+SET_DISK_FAULTY vdb, the one that had been left: done
+   files that hold what was written: 38
+   the large one too: yes
+   the short one too: yes
+   names in the directory: 40
+   statfs: done
+   type, block, blocks, free: 19780 2048 12255 11456
+   what was written with one disk: yes
+   umount: done
+   STOP_ARRAY: done
+   md7 is gone: yes
+unload vfat: done
+   vfat is gone from /sys/module: yes
+unload fat: done
+   fat is gone from /sys/module: yes
+unload nls_cp437: done
+   nls_cp437 is gone from /sys/module: yes
+unload nls_ascii: done
+   nls_ascii is gone from /sys/module: yes
+unload raid1: done
+   raid1 is gone from /sys/module: yes
+unload virtio_blk: done
+   virtio_blk is gone from /sys/module: yes
+init: part files: through
+kernel: virtio_blk virtio0: 1/0/0 default/read/poll queues
+kernel: virtio_blk virtio0: [vda] 65536 512-byte logical blocks (33.6 MB/32.0 MiB)
+kernel: virtio_blk virtio1: 1/0/0 default/read/poll queues
+kernel: virtio_blk virtio1: [vdb] 65536 512-byte logical blocks (33.6 MB/32.0 MiB)
+kernel: md: async del_gendisk mode will be removed in future, please upgrade to mdadm-4.5+
+kernel: md/raid1:md7: not clean -- starting background reconstruction
+kernel: md/raid1:md7: active with 2 out of 2 mirrors
+kernel: md7: detected capacity change from 0 to 49152
+kernel: md: resync of RAID array md7
+kernel: md: md7: resync done.
+kernel: vfat: Unknown symbol fat_parse_param (err -2)
+kernel: vfat: Unknown symbol fat_dir_empty (err -2)
+kernel: vfat: Unknown symbol fat_time_unix2fat (err -2)
+kernel: vfat: Unknown symbol fat_get_dotdot_entry (err -2)
+kernel: vfat: Unknown symbol fat_free_clusters (err -2)
+kernel: vfat: Unknown symbol fat_setattr (err -2)
+kernel: vfat: Unknown symbol __fat_fs_error (err -2)
+kernel: vfat: Unknown symbol fat_fileattr_get (err -2)
+kernel: vfat: Unknown symbol fat_scan (err -2)
+kernel: vfat: Unknown symbol fat_search_long (err -2)
+kernel: vfat: Unknown symbol fat_param_spec (err -2)
+kernel: vfat: Unknown symbol fat_getattr (err -2)
+kernel: vfat: Unknown symbol fat_attach (err -2)
+kernel: vfat: Unknown symbol fat_update_time (err -2)
+kernel: vfat: Unknown symbol fat_build_inode (err -2)
+kernel: vfat: Unknown symbol fat_fill_super (err -2)
+kernel: vfat: Unknown symbol fat_alloc_new_dir (err -2)
+kernel: vfat: Unknown symbol fat_free_fc (err -2)
+kernel: vfat: Unknown symbol fat_init_fs_context (err -2)
+kernel: vfat: Unknown symbol fat_remove_entries (err -2)
+kernel: vfat: Unknown symbol fat_add_entries (err -2)
+kernel: vfat: Unknown symbol fat_reconfigure (err -2)
+kernel: vfat: Unknown symbol fat_truncate_time (err -2)
+kernel: vfat: Unknown symbol fat_detach (err -2)
+kernel: FAT-fs (md7): codepage cp437 not found
+kernel: FAT-fs (md7): IO charset ascii not found
+kernel: md/raid1:md7: Disk failure on vda, disabling device.
+kernel: md/raid1:md7: Operation continuing on 1 devices.
+kernel: md7: detected capacity change from 49152 to 0
+kernel: md: md7 stopped.
+kernel: md: async del_gendisk mode will be removed in future, please upgrade to mdadm-4.5+
+kernel: md: kicking non-fresh vda from array!
+kernel: md/raid1:md7: active with 1 out of 2 mirrors
+kernel: md7: detected capacity change from 0 to 49152
+kernel:  md7:
+kernel: md: recover of RAID array md7
+kernel: md: md7: recover done.
+kernel: md/raid1:md7: Disk failure on vdb, disabling device.
+kernel: md/raid1:md7: Operation continuing on 1 devices.
+kernel: md7: detected capacity change from 49152 to 0
+kernel: md: md7 stopped.
+init: taint 0
+init: part layers
+load overlay: done
+   overlay 172032 0 - Live, taint , btf 20324
+   mount without an upper directory's work place: -22
+   mount: done
+   one: one from below (14)
+   two: two from below (14)
+   three: three from below (16)
+   names: 5
+   write to one: done
+   one: one from below, and above (25)
+   below: one from below (14)
+   above: one from below, and above (25)
+   remove two: done
+   above it is a device 0:0: 2
+   a new file: done
+   setxattr: done
+   getxattr above, below: 1 -61
+   rename a file: done
+   renamed: three from below (16)
+   and back: done
+   names: 5
+   one through memory: yes
+   unload it while it is mounted: -11
+   umount: done
+   below is as it was: one from below (14)
+unload overlay: done
+   overlay is gone from /sys/module: yes
+load overlay: done
+   overlay 172032 0 - Live, taint , btf 20324
+   mount without an upper directory's work place: -22
+   mount: done
+   what the first turn left
+   one: one from below, and above (25)
+   two: -2
+   three: three from below (16)
+   names: 5
+   write to one: done
+   one: one from below, and above, and above (36)
+   below: one from below (14)
+   above: one from below, and above, and above (36)
+   setxattr: done
+   getxattr above, below: 1 -61
+   rename a file: done
+   renamed: three from below (16)
+   and back: done
+   names: 5
+   one through memory: yes
+   unload it while it is mounted: -11
+   umount: done
+   below is as it was: one from below (14)
+unload overlay: done
+   overlay is gone from /sys/module: yes
+init: part layers: through
+kernel: overlayfs: missing 'workdir'
+kernel: overlayfs: missing 'workdir'
+init: taint 0
+init: part server
+load fuse: done
+   fuse 225280 0 - Live, taint , btf 39578
+   /dev/fuse is there: yes
+   its trace events are there: yes
+   switch them on: done
+   open /dev/fuse: done
+   mount without a file: -22
+   mount: done
+   names: 4
+   a name that isn't there: -2
+   read the story: 100000
+   it is what we sent: yes
+   open it for writing: -13
+   write to the paper: 15000
+   read it back: 15000
+   it is what we wrote: yes
+   cut it: done
+   read it back: 33
+   statfs: done
+   block, blocks, free: 4096 1000 7
+   make a directory: our server doesn't know that: -38
+   unload it while it is mounted: -11
+   umount: done
+   the server: ended itself, 7
+   switch the events off: done
+   as many requests ended as were sent: yes
+   kinds of requests in the trace: INIT LOOKUP GETATTR SETATTR OPEN READ WRITE STATFS RELEASE FLUSH OPENDIR READDIR RELEASEDIR GETXATTR
+unload fuse: done
+   fuse is gone from /sys/module: yes
+   its trace events are gone: yes
+load fuse: done
+   fuse 225280 0 - Live, taint , btf 39578
+   /dev/fuse is there: yes
+   its trace events are there: yes
+   switch them on: done
+   open /dev/fuse: done
+   mount without a file: -22
+   mount: done
+   names: 4
+   a name that isn't there: -2
+   read the story: 100000
+   it is what we sent: yes
+   open it for writing: -13
+   write to the paper: 15000
+   read it back: 15000
+   it is what we wrote: yes
+   cut it: done
+   read it back: 33
+   statfs: done
+   block, blocks, free: 4096 1000 7
+   make a directory: our server doesn't know that: -38
+   unload it while it is mounted: -11
+   umount: done
+   the server: ended itself, 7
+   switch the events off: done
+   as many requests ended as were sent: yes
+   kinds of requests in the trace: INIT LOOKUP GETATTR SETATTR OPEN READ WRITE STATFS RELEASE FLUSH OPENDIR READDIR RELEASEDIR GETXATTR
+unload fuse: done
+   fuse is gone from /sys/module: yes
+   its trace events are gone: yes
+init: part server: through
+kernel: fuse: init (API version 7.46)
+kernel: fuse: init (API version 7.46)
+init: taint 0
+init: part wire
+a packet socket without af_packet: -97
+load af_packet: done
+   af_packet 61440 0 - Live, taint , btf 7759
+load veth: done
+   veth 36864 0 - Live, taint , btf 3464
+   make a pair of devices: done
+   va up: done
+   vb up: done
+   both have a carrier: yes
+   a packet socket on the first: done
+   one on the second: done
+   frames that crossed, both ways: 128
+   bytes: 97088
+   a frame that is too long: -90
+   the second has received: 64
+   and sent: 64
+   bytes that the first sent, the second received: 48192 48192
+   PACKET_STATISTICS: done
+   packets, drops: 64 0
+   a ring for received frames: done
+   frames found in it: 16
+   unload af_packet while a socket is open: -11
+   remove va: done
+   vb went with it: yes
+unload veth: done
+   veth is gone from /sys/module: yes
+   no device is left: yes
+unload af_packet: done
+   af_packet is gone from /sys/module: yes
+load af_packet: done
+   af_packet 61440 0 - Live, taint , btf 7759
+load veth: done
+   veth 36864 0 - Live, taint , btf 3464
+   make a pair of devices: done
+   va up: done
+   vb up: done
+   both have a carrier: yes
+   a packet socket on the first: done
+   one on the second: done
+   frames that crossed, both ways: 128
+   bytes: 97088
+   a frame that is too long: -90
+   the second has received: 64
+   and sent: 64
+   bytes that the first sent, the second received: 48192 48192
+   PACKET_STATISTICS: done
+   packets, drops: 64 0
+   a ring for received frames: done
+   frames found in it: 16
+   unload af_packet while a socket is open: -11
+unload veth: done
+   veth is gone from /sys/module: yes
+   no device is left: yes
+unload af_packet: done
+   af_packet is gone from /sys/module: yes
+init: part wire: through
+kernel: NET: Registered PF_PACKET protocol family
+kernel: NET: Unregistered PF_PACKET protocol family
+kernel: NET: Registered PF_PACKET protocol family
+kernel: NET: Unregistered PF_PACKET protocol family
+init: taint 0
+init: part ciphers
+a socket for ciphers without af_alg: -97
+load af_alg: done
+   af_alg 32768 0 - Live, taint , btf 3354
+   hashes without algif_hash: -2
+load algif_hash: done
+   algif_hash 16384 0 - Live, taint , btf 1436
+load algif_skcipher: done
+   algif_skcipher 12288 0 - Live, taint , btf 1874
+   md5 without its module: -2
+load sha3 without libsha3: -2
+load md5: done
+   md5 12288 0 - Live, taint , btf 761
+load libsha3: done
+   libsha3 20480 0 - Live, taint , btf 1207
+load sha3: done
+   sha3 16384 0 - Live, taint , btf 888
+load cmac: done
+   cmac 12288 0 - Live, taint , btf 589
+load twofish_common: done
+   twofish_common 20480 0 - Live, taint , btf 448
+load twofish_generic: done
+   twofish_generic 16384 0 - Live, taint , btf 290
+   sha3-256, which isn't for every program: -2
+   af_alg_restrict = 0: done
+   md5 of 0 bytes: d41d8cd98f00b204e9800998ecf8427e, as it should be
+   md5 of 3 bytes: 900150983cd24fb0d6963f7d28e17f72, as it should be
+   hmac(md5) of 8 bytes: 9294727a3638bb1c13f48ef8158bfc9d, as it should be
+   sha3-256 of 0 bytes: a7ffc6f8bf1ed76651c14756a061d662f580ff4de43b49fa82d80a4b80f8434a, as it should be
+   sha3-256 of 3 bytes: 3a985da74fe225b2045c172d6bd390bd855f086e3e9d525b46bfe24511431532, as it should be
+   cmac(aes) of 0 bytes: bb1d6929e95937287fa37d129b756746, as it should be
+   cmac(aes) of 16 bytes: 070a16b46b4d4144f79bdd9dd04a287c, as it should be
+   sha256 of 3 bytes: ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad, as it should be
+   thousand pieces, as a sum of ours, md5 0x5404f44196b4bce1, sha3-512 0xe5edabb46b0f2f63, cmac 0xc3b856556d29e23
+   ecb(twofish): done
+   16 zeros: 16
+   9f589f5cf6122c32b6bfec2f2ae8c35a, as it should be
+   cbc(twofish): done
+   encrypt 32 KiB: 32768
+   as a sum of ours 0x6639b907ff132fa4
+   decrypt it: 32768
+   it is what it was: yes
+   half a block: -22
+   unload algif_skcipher while a socket is open: -11
+unload twofish_generic: done
+   twofish_generic is gone from /sys/module: yes
+unload twofish_common: done
+   twofish_common is gone from /sys/module: yes
+unload cmac: done
+   cmac is gone from /sys/module: yes
+unload sha3: done
+   sha3 is gone from /sys/module: yes
+unload libsha3: done
+   libsha3 is gone from /sys/module: yes
+unload md5: done
+   md5 is gone from /sys/module: yes
+   unload af_alg before those that need it: -11
+unload algif_skcipher: done
+   algif_skcipher is gone from /sys/module: yes
+unload algif_hash: done
+   algif_hash is gone from /sys/module: yes
+unload af_alg: done
+   af_alg is gone from /sys/module: yes
+load af_alg: done
+   af_alg 32768 0 - Live, taint , btf 3354
+   hashes without algif_hash: -2
+load algif_hash: done
+   algif_hash 16384 0 - Live, taint , btf 1436
+load algif_skcipher: done
+   algif_skcipher 12288 0 - Live, taint , btf 1874
+   md5 without its module: -2
+load sha3 without libsha3: -2
+load md5: done
+   md5 12288 0 - Live, taint , btf 761
+load libsha3: done
+   libsha3 20480 0 - Live, taint , btf 1207
+load sha3: done
+   sha3 16384 0 - Live, taint , btf 888
+load cmac: done
+   cmac 12288 0 - Live, taint , btf 589
+load twofish_common: done
+   twofish_common 20480 0 - Live, taint , btf 448
+load twofish_generic: done
+   twofish_generic 16384 0 - Live, taint , btf 290
+   sha3-256, which isn't for every program: -2
+   af_alg_restrict = 0: done
+   md5 of 0 bytes: d41d8cd98f00b204e9800998ecf8427e, as it should be
+   md5 of 3 bytes: 900150983cd24fb0d6963f7d28e17f72, as it should be
+   hmac(md5) of 8 bytes: 9294727a3638bb1c13f48ef8158bfc9d, as it should be
+   sha3-256 of 0 bytes: a7ffc6f8bf1ed76651c14756a061d662f580ff4de43b49fa82d80a4b80f8434a, as it should be
+   sha3-256 of 3 bytes: 3a985da74fe225b2045c172d6bd390bd855f086e3e9d525b46bfe24511431532, as it should be
+   cmac(aes) of 0 bytes: bb1d6929e95937287fa37d129b756746, as it should be
+   cmac(aes) of 16 bytes: 070a16b46b4d4144f79bdd9dd04a287c, as it should be
+   sha256 of 3 bytes: ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad, as it should be
+   thousand pieces, as a sum of ours, md5 0x5404f44196b4bce1, sha3-512 0xe5edabb46b0f2f63, cmac 0xc3b856556d29e23
+   ecb(twofish): done
+   16 zeros: 16
+   9f589f5cf6122c32b6bfec2f2ae8c35a, as it should be
+   cbc(twofish): done
+   encrypt 32 KiB: 32768
+   as a sum of ours 0x6639b907ff132fa4
+   decrypt it: 32768
+   it is what it was: yes
+   half a block: -22
+   unload algif_skcipher while a socket is open: -11
+unload twofish_generic: done
+   twofish_generic is gone from /sys/module: yes
+unload twofish_common: done
+   twofish_common is gone from /sys/module: yes
+unload cmac: done
+   cmac is gone from /sys/module: yes
+unload sha3: done
+   sha3 is gone from /sys/module: yes
+unload libsha3: done
+   libsha3 is gone from /sys/module: yes
+unload md5: done
+   md5 is gone from /sys/module: yes
+   unload af_alg before those that need it: -11
+unload algif_skcipher: done
+   algif_skcipher is gone from /sys/module: yes
+unload algif_hash: done
+   algif_hash is gone from /sys/module: yes
+unload af_alg: done
+   af_alg is gone from /sys/module: yes
+init: part ciphers: through
+kernel: NET: Registered PF_ALG protocol family
+kernel: sha3: Unknown symbol sha3_224 (err -2)
+kernel: sha3: Unknown symbol sha3_384 (err -2)
+kernel: sha3: Unknown symbol __sha3_update (err -2)
+kernel: sha3: Unknown symbol sha3_512 (err -2)
+kernel: sha3: Unknown symbol sha3_final (err -2)
+kernel: sha3: Unknown symbol sha3_256 (err -2)
+kernel: NET: Unregistered PF_ALG protocol family
+kernel: NET: Registered PF_ALG protocol family
+kernel: sha3: Unknown symbol sha3_224 (err -2)
+kernel: sha3: Unknown symbol sha3_384 (err -2)
+kernel: sha3: Unknown symbol __sha3_update (err -2)
+kernel: sha3: Unknown symbol sha3_512 (err -2)
+kernel: sha3: Unknown symbol sha3_final (err -2)
+kernel: sha3: Unknown symbol sha3_256 (err -2)
+kernel: NET: Unregistered PF_ALG protocol family
+init: taint 0
+init: part rules
+a network of its own: done
+   lo up: done
+   of 8 datagrams arrive: 8
+load nf_tables: done
+   nf_tables 282624 0 - Live, taint , btf 59061
+   a table, a chain, a rule: drop what comes to 4001: done
+   a rule with limit, without nft_limit: -2
+load nft_limit: done
+   nft_limit 12288 0 - Live, taint , btf 6499
+   the same rule now: five to 4002, then no more: done
+   to 4001 arrive, of 8: 0
+   to 4002, of 8: 5
+   to 4003, of 8: 8
+   the rules count: rule 1 bytes 1052 packets 8; rule 2 bytes 402 packets 3
+   unload nft_limit while a rule needs it: -11
+   remove the table: done
+   to 4001 arrive again, of 8: 8
+unload nft_limit: done
+   nft_limit is gone from /sys/module: yes
+unload nf_tables: done
+   nf_tables is gone from /sys/module: yes
+load nf_tables: done
+   nf_tables 282624 0 - Live, taint , btf 59061
+   a table, a chain, a rule: drop what comes to 4001: done
+   a rule with limit, without nft_limit: -2
+load nft_limit: done
+   nft_limit 12288 0 - Live, taint , btf 6499
+   the same rule now: five to 4002, then no more: done
+   to 4001 arrive, of 8: 0
+   to 4002, of 8: 5
+   to 4003, of 8: 8
+   the rules count: rule 1 bytes 1052 packets 8; rule 2 bytes 402 packets 3
+   unload nft_limit while a rule needs it: -11
+   remove the table: done
+   to 4001 arrive again, of 8: 8
+unload nft_limit: done
+   nft_limit is gone from /sys/module: yes
+unload nf_tables: done
+   nf_tables is gone from /sys/module: yes
+init: part rules: through
+init: taint 0
+init: part tracks
+a network of its own: done
+   lo up: done
+load nf_conntrack without what it needs: -2
+load nf_defrag_ipv4: done
+   nf_defrag_ipv4 12288 0 - Live, taint , btf 314
+load nf_defrag_ipv6: done
+   nf_defrag_ipv6 24576 0 - Live, taint , btf 1187
+load nf_conntrack: done
+   nf_conntrack 180224 0 - Live, taint , btf 26438
+load nf_tables: done
+   nf_tables 282624 0 - Live, taint , btf 59061
+load nft_ct: done
+   nft_ct 24576 0 - Live, taint , btf 10764
+load nf_nat: done
+   nf_nat 61440 0 - Live, taint , btf 7177
+load nft_chain_nat: done
+   nft_chain_nat 12288 0 - Live, taint , btf 972
+load nft_redir: done
+   nft_redir 12288 0 - Live, taint , btf 4641
+   a table that counts new and established: done
+   five questions answered: 5
+   the rules count: rule 1 bytes 128 packets 1; rule 2 bytes 1152 packets 9
+   connections known: 1
+   five more, by another socket: 5
+   the rules count: rule 1 bytes 256 packets 2; rule 2 bytes 2304 packets 18
+   connections known: 2
+   nobody answers at 4010: 0
+   a chain that turns 4010 into 4011: done
+   five questions to 4010 answered by 4011: 5
+   a megabyte by TCP: 1048576
+   its sender: ended itself, 0
+   unload nf_nat before those that need it: -11
+   unload nft_ct while a rule needs it: -11
+   remove the table: done
+unload nft_redir: done
+   nft_redir is gone from /sys/module: yes
+unload nft_chain_nat: done
+   nft_chain_nat is gone from /sys/module: yes
+unload nf_nat: done
+   nf_nat is gone from /sys/module: yes
+unload nft_ct: done
+   nft_ct is gone from /sys/module: yes
+unload nf_tables: done
+   nf_tables is gone from /sys/module: yes
+unload nf_conntrack: done
+   nf_conntrack is gone from /sys/module: yes
+unload nf_defrag_ipv6: done
+   nf_defrag_ipv6 is gone from /sys/module: yes
+unload nf_defrag_ipv4: done
+   nf_defrag_ipv4 is gone from /sys/module: yes
+load nf_defrag_ipv4: done
+   nf_defrag_ipv4 12288 0 - Live, taint , btf 314
+load nf_defrag_ipv6: done
+   nf_defrag_ipv6 24576 0 - Live, taint , btf 1187
+load nf_conntrack: done
+   nf_conntrack 180224 0 - Live, taint , btf 26438
+load nf_tables: done
+   nf_tables 282624 0 - Live, taint , btf 59061
+load nft_ct: done
+   nft_ct 24576 0 - Live, taint , btf 10764
+load nf_nat: done
+   nf_nat 61440 0 - Live, taint , btf 7177
+load nft_chain_nat: done
+   nft_chain_nat 12288 0 - Live, taint , btf 972
+load nft_redir: done
+   nft_redir 12288 0 - Live, taint , btf 4641
+   a table that counts new and established: done
+   five questions answered: 5
+   the rules count: rule 1 bytes 128 packets 1; rule 2 bytes 1152 packets 9
+   connections known: 1
+   five more, by another socket: 5
+   the rules count: rule 1 bytes 256 packets 2; rule 2 bytes 2304 packets 18
+   connections known: 2
+   nobody answers at 4010: 0
+   a chain that turns 4010 into 4011: done
+   five questions to 4010 answered by 4011: 5
+   a megabyte by TCP: 1048576
+   its sender: ended itself, 0
+   unload nf_nat before those that need it: -11
+   unload nft_ct while a rule needs it: -11
+   remove the table: done
+unload nft_redir: done
+   nft_redir is gone from /sys/module: yes
+unload nft_chain_nat: done
+   nft_chain_nat is gone from /sys/module: yes
+unload nf_nat: done
+   nf_nat is gone from /sys/module: yes
+unload nft_ct: done
+   nft_ct is gone from /sys/module: yes
+unload nf_tables: done
+   nf_tables is gone from /sys/module: yes
+unload nf_conntrack: done
+   nf_conntrack is gone from /sys/module: yes
+unload nf_defrag_ipv6: done
+   nf_defrag_ipv6 is gone from /sys/module: yes
+unload nf_defrag_ipv4: done
+   nf_defrag_ipv4 is gone from /sys/module: yes
+init: part tracks: through
+kernel: nf_conntrack: Unknown symbol nf_defrag_ipv4_disable (err -2)
+kernel: nf_conntrack: Unknown symbol nf_defrag_ipv4_enable (err -2)
+kernel: nf_conntrack: Unknown symbol nf_ct_frag6_gather (err -2)
+kernel: nf_conntrack: Unknown symbol nf_defrag_ipv6_disable (err -2)
+kernel: nf_conntrack: Unknown symbol nf_defrag_ipv6_enable (err -2)
+init: taint 0
+init: part loops
+load loop: done
+   loop 36864 0 - Live, taint , btf 4220
+   /dev/loop0 is there: yes
+   /dev/loop7 is there: yes
+   open /dev/loop-control: done
+   a free one: 0
+   add the ninth: done
+   again: -17
+   it is there: yes
+   remove it: done
+   a file of 8 MiB: done
+   its second to fourth MiB as a disk: done
+   again: -16
+   sectors: 6144
+   file: /tmp/disk
+   offset: 1048576
+   write its second MiB: 1048576
+   read it back: 1048576
+   it is the file's third: 1048576
+   and the same: yes
+   the file's second is empty: 0
+   LOOP_GET_STATUS64: done
+   offset, limit, flags: 1048576 3145728 0
+   discard 64 KiB: done
+   they read as zeros: 65536
+   unload it while it is in use: -11
+   LOOP_CLR_FD: done
+   it is empty: yes
+unload loop: done
+   loop is gone from /sys/module: yes
+   /dev/loop0 is gone: yes
+load loop: done
+   loop 36864 0 - Live, taint , btf 4220
+   /dev/loop0 is there: yes
+   /dev/loop7 is there: yes
+   open /dev/loop-control: done
+   a free one: 0
+   add the ninth: done
+   again: -17
+   it is there: yes
+   remove it: done
+   a file of 8 MiB: done
+   its second to fourth MiB as a disk: done
+   again: -16
+   sectors: 6144
+   file: /tmp/disk
+   offset: 1048576
+   write its second MiB: 1048576
+   read it back: 1048576
+   it is the file's third: 1048576
+   and the same: yes
+   the file's second is empty: 0
+   LOOP_GET_STATUS64: done
+   offset, limit, flags: 1048576 3145728 0
+   discard 64 KiB: done
+   they read as zeros: 65536
+   unload it while it is in use: -11
+   LOOP_CLR_FD: done
+   it is empty: yes
+unload loop: done
+   loop is gone from /sys/module: yes
+   /dev/loop0 is gone: yes
+init: part loops: through
+kernel: loop: module loaded
+kernel: loop0: detected capacity change from 0 to 6144
+kernel: loop: module loaded
+kernel: loop0: detected capacity change from 0 to 6144
+init: taint 0
+init: part trees
+load virtio_blk: done
+   virtio_blk 24576 0 - Live, taint , btf 2605
+   the disk is there: yes
+   lay the file system on it: done
+   mount it without ext4: -19
+load ext4 without what it needs: -2
+load crc16: done
+   crc16 12288 0 - Live, taint , btf 98
+load mbcache: done
+   mbcache 20480 0 - Live, taint , btf 1365
+load jbd2: done
+   jbd2 180224 0 - Live, taint , btf 28083
+load ext4: done
+   ext4 1011712 0 - Live, taint , btf 156068
+   its trace events are there: yes
+   mount: done
+   a directory: done
+   names in it: 402
+   a hole of 512 KiB: done
+   room for 4 MiB more: done
+   where the first hole is: 262144
+   zeros by request: done
+   a link: done
+   read through it: 1048576
+   a second name: done
+   the first goes: done
+   an attribute in the inode: done
+   one that needs a block: done
+   every second leaf removed: 202
+   rename a directory: done
+   and back: done
+   leaves that hold what was written: 200
+   names: 202
+   the large file under its second name: yes
+   its first: -2
+   its attributes: 20 600
+   the file with a hole: 1048576
+   is as it should be: yes
+   umount: done
+   mount again: done
+   leaves that hold what was written: 200
+   names: 202
+   the large file under its second name: yes
+   its first: -2
+   its attributes: 20 600
+   the file with a hole: 1048576
+   is as it should be: yes
+   a file, fsync: done
+EXT4-fs (vda): shut down requested (2)
+   stop the file system without a word to the journal: done
+   write after that: -5
+   umount: done
+   mount, the journal is played back: done
+   what had fsync is there: yes
+   what had none isn't: -2
+   leaves that hold what was written: 200
+   names: 202
+   the large file under its second name: yes
+   its first: -2
+   its attributes: 20 600
+   the file with a hole: 1048576
+   is as it should be: yes
+   mount it read-only: done
+   write: -30
+   unload ext4 while it is mounted: -11
+   umount: done
+unload ext4: done
+   ext4 is gone from /sys/module: yes
+unload jbd2: done
+   jbd2 is gone from /sys/module: yes
+unload mbcache: done
+   mbcache is gone from /sys/module: yes
+unload crc16: done
+   crc16 is gone from /sys/module: yes
+unload virtio_blk: done
+   virtio_blk is gone from /sys/module: yes
+load loop: done
+   loop 36864 0 - Live, taint , btf 4220
+   /dev/loop0 is there: yes
+   a file of 24 MiB: done
+   as a disk: done
+   lay the file system on it: done
+   mount it without ext4: -19
+load ext4 without what it needs: -2
+load crc16: done
+   crc16 12288 0 - Live, taint , btf 98
+load mbcache: done
+   mbcache 20480 0 - Live, taint , btf 1365
+load jbd2: done
+   jbd2 180224 0 - Live, taint , btf 28083
+load ext4: done
+   ext4 1011712 0 - Live, taint , btf 156068
+   its trace events are there: yes
+   mount: done
+   a directory: done
+   names in it: 402
+   a hole of 512 KiB: done
+   room for 4 MiB more: done
+   where the first hole is: 262144
+   zeros by request: done
+   a link: done
+   read through it: 1048576
+   a second name: done
+   the first goes: done
+   an attribute in the inode: done
+   one that needs a block: done
+   every second leaf removed: 202
+   rename a directory: done
+   and back: done
+   leaves that hold what was written: 200
+   names: 202
+   the large file under its second name: yes
+   its first: -2
+   its attributes: 20 600
+   the file with a hole: 1048576
+   is as it should be: yes
+   umount: done
+   mount again: done
+   leaves that hold what was written: 200
+   names: 202
+   the large file under its second name: yes
+   its first: -2
+   its attributes: 20 600
+   the file with a hole: 1048576
+   is as it should be: yes
+   a file, fsync: done
+   stop the file system without a word to the journal: done
+   write after that: -5
+EXT4-fs (loop0): shut down requested (2)
+   umount: done
+   mount, the journal is played back: done
+   what had fsync is there: yes
+   what had none isn't: -2
+   leaves that hold what was written: 200
+   names: 202
+   the large file under its second name: yes
+   its first: -2
+   its attributes: 20 600
+   the file with a hole: 1048576
+   is as it should be: yes
+   mount it read-only: done
+   write: -30
+   unload ext4 while it is mounted: -11
+   umount: done
+unload ext4: done
+   ext4 is gone from /sys/module: yes
+unload jbd2: done
+   jbd2 is gone from /sys/module: yes
+unload mbcache: done
+   mbcache is gone from /sys/module: yes
+unload crc16: done
+   crc16 is gone from /sys/module: yes
+   LOOP_CLR_FD: done
+unload loop: done
+   loop is gone from /sys/module: yes
+init: part trees: through
+kernel: virtio_blk virtio0: 1/0/0 default/read/poll queues
+kernel: virtio_blk virtio0: [vda] 65536 512-byte logical blocks (33.6 MB/32.0 MiB)
+kernel:  vda:
+kernel: virtio_blk virtio1: 1/0/0 default/read/poll queues
+kernel: virtio_blk virtio1: [vdb] 65536 512-byte logical blocks (33.6 MB/32.0 MiB)
+kernel:  vdb:
+kernel: ext4: Unknown symbol jbd2_complete_transaction (err -2)
+kernel: ext4: Unknown symbol mb_cache_create (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_invalidate_folio (err -2)
+kernel: ext4: Unknown symbol jbd2_submit_inode_data (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_forget (err -2)
+kernel: ext4: Unknown symbol jbd2__journal_restart (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_stop (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_inode_ranged_write (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_set_triggers (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_load (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_check_available_features (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_set_features (err -2)
+kernel: ext4: Unknown symbol jbd2__journal_start (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_unlock_updates (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_get_create_access (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_init_dev (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_clear_features (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_inode_ranged_wait (err -2)
+kernel: ext4: Unknown symbol mb_cache_entry_wait_unused (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_finish_inode_data_buffers (err -2)
+kernel: ext4: Unknown symbol jbd2_fc_release_bufs (err -2)
+kernel: ext4: Unknown symbol jbd2_fc_get_buf (err -2)
+kernel: ext4: Unknown symbol mb_cache_entry_touch (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_init_jbd_inode (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_get_write_access (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_force_commit_nested (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_update_sb_errno (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_start_reserved (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_clear_err (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_init_inode (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_abort (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_release_jbd_inode (err -2)
+kernel: ext4: Unknown symbol jbd2_fc_begin_commit (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_revoke (err -2)
+kernel: ext4: Unknown symbol crc16 (err -2)
+kernel: ext4: Unknown symbol mb_cache_destroy (err -2)
+kernel: ext4: Unknown symbol __mb_cache_entry_free (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_start_commit (err -2)
+kernel: ext4: Unknown symbol mb_cache_entry_delete_or_get (err -2)
+kernel: ext4: Unknown symbol jbd2_trans_will_send_data_barrier (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_extend (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_blocks_per_folio (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_dirty_metadata (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_try_to_free_buffers (err -2)
+kernel: ext4: Unknown symbol jbd2_transaction_committed (err -2)
+kernel: ext4: Unknown symbol mb_cache_entry_find_first (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_wipe (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_start (err -2)
+kernel: ext4: Unknown symbol jbd2_inode_cache (err -2)
+kernel: ext4: Unknown symbol jbd2_fc_end_commit (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_destroy (err -2)
+kernel: ext4: Unknown symbol mb_cache_entry_create (err -2)
+kernel: ext4: Unknown symbol jbd2_fc_wait_bufs (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_force_commit (err -2)
+kernel: ext4: Unknown symbol mb_cache_entry_get (err -2)
+kernel: ext4: Unknown symbol jbd2_log_wait_commit (err -2)
+kernel: ext4: Unknown symbol jbd2_handle_cache (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_lock_updates (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_free_reserved (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_errno (err -2)
+kernel: ext4: Unknown symbol jbd2_wait_inode_data (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_begin_ordered_truncate (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_flush (err -2)
+kernel: ext4: Unknown symbol jbd2_fc_end_commit_fallback (err -2)
+kernel: ext4: Unknown symbol mb_cache_entry_find_next (err -2)
+kernel: EXT4-fs (vda): mounted filesystem 7e27a001-0a64-4e41-8000-000000000010 r/w with ordered data mode. Quota mode: none.
+kernel: EXT4-fs (vda): unmounting filesystem 7e27a001-0a64-4e41-8000-000000000010.
+kernel: EXT4-fs (vda): mounted filesystem 7e27a001-0a64-4e41-8000-000000000010 r/w with ordered data mode. Quota mode: none.
+kernel: EXT4-fs (vda): shut down requested (2)
+kernel: Aborting journal on device vda-8.
+kernel: EXT4-fs (vda): unmounting filesystem 7e27a001-0a64-4e41-8000-000000000010.
+kernel: EXT4-fs (vda): recovery complete
+kernel: EXT4-fs (vda): mounted filesystem 7e27a001-0a64-4e41-8000-000000000010 r/w with ordered data mode. Quota mode: none.
+kernel: EXT4-fs (vda): re-mounted 7e27a001-0a64-4e41-8000-000000000010 ro.
+kernel: EXT4-fs (vda): unmounting filesystem 7e27a001-0a64-4e41-8000-000000000010.
+kernel: loop: module loaded
+kernel: loop0: detected capacity change from 0 to 49152
+kernel: ext4: Unknown symbol jbd2_complete_transaction (err -2)
+kernel: ext4: Unknown symbol mb_cache_create (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_invalidate_folio (err -2)
+kernel: ext4: Unknown symbol jbd2_submit_inode_data (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_forget (err -2)
+kernel: ext4: Unknown symbol jbd2__journal_restart (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_stop (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_inode_ranged_write (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_set_triggers (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_load (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_check_available_features (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_set_features (err -2)
+kernel: ext4: Unknown symbol jbd2__journal_start (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_unlock_updates (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_get_create_access (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_init_dev (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_clear_features (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_inode_ranged_wait (err -2)
+kernel: ext4: Unknown symbol mb_cache_entry_wait_unused (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_finish_inode_data_buffers (err -2)
+kernel: ext4: Unknown symbol jbd2_fc_release_bufs (err -2)
+kernel: ext4: Unknown symbol jbd2_fc_get_buf (err -2)
+kernel: ext4: Unknown symbol mb_cache_entry_touch (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_init_jbd_inode (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_get_write_access (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_force_commit_nested (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_update_sb_errno (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_start_reserved (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_clear_err (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_init_inode (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_abort (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_release_jbd_inode (err -2)
+kernel: ext4: Unknown symbol jbd2_fc_begin_commit (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_revoke (err -2)
+kernel: ext4: Unknown symbol crc16 (err -2)
+kernel: ext4: Unknown symbol mb_cache_destroy (err -2)
+kernel: ext4: Unknown symbol __mb_cache_entry_free (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_start_commit (err -2)
+kernel: ext4: Unknown symbol mb_cache_entry_delete_or_get (err -2)
+kernel: ext4: Unknown symbol jbd2_trans_will_send_data_barrier (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_extend (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_blocks_per_folio (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_dirty_metadata (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_try_to_free_buffers (err -2)
+kernel: ext4: Unknown symbol jbd2_transaction_committed (err -2)
+kernel: ext4: Unknown symbol mb_cache_entry_find_first (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_wipe (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_start (err -2)
+kernel: ext4: Unknown symbol jbd2_inode_cache (err -2)
+kernel: ext4: Unknown symbol jbd2_fc_end_commit (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_destroy (err -2)
+kernel: ext4: Unknown symbol mb_cache_entry_create (err -2)
+kernel: ext4: Unknown symbol jbd2_fc_wait_bufs (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_force_commit (err -2)
+kernel: ext4: Unknown symbol mb_cache_entry_get (err -2)
+kernel: ext4: Unknown symbol jbd2_log_wait_commit (err -2)
+kernel: ext4: Unknown symbol jbd2_handle_cache (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_lock_updates (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_free_reserved (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_errno (err -2)
+kernel: ext4: Unknown symbol jbd2_wait_inode_data (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_begin_ordered_truncate (err -2)
+kernel: ext4: Unknown symbol jbd2_journal_flush (err -2)
+kernel: ext4: Unknown symbol jbd2_fc_end_commit_fallback (err -2)
+kernel: ext4: Unknown symbol mb_cache_entry_find_next (err -2)
+kernel: EXT4-fs (loop0): mounted filesystem 7e27a001-0a64-4e41-8000-000000000010 r/w with ordered data mode. Quota mode: none.
+kernel: EXT4-fs (loop0): unmounting filesystem 7e27a001-0a64-4e41-8000-000000000010.
+kernel: EXT4-fs (loop0): mounted filesystem 7e27a001-0a64-4e41-8000-000000000010 r/w with ordered data mode. Quota mode: none.
+kernel: EXT4-fs (loop0): shut down requested (2)
+kernel: Aborting journal on device loop0-8.
+kernel: EXT4-fs (loop0): unmounting filesystem 7e27a001-0a64-4e41-8000-000000000010.
+kernel: EXT4-fs (loop0): recovery complete
+kernel: EXT4-fs (loop0): mounted filesystem 7e27a001-0a64-4e41-8000-000000000010 r/w with ordered data mode. Quota mode: none.
+kernel: EXT4-fs (loop0): re-mounted 7e27a001-0a64-4e41-8000-000000000010 ro.
+kernel: EXT4-fs (loop0): unmounting filesystem 7e27a001-0a64-4e41-8000-000000000010.
+init: taint 0
+init: part card
+load af_packet: done
+   af_packet 61440 0 - Live, taint , btf 7759
+load virtio_net without net_failover: -2
+load failover: done
+   failover 12288 0 - Live, taint , btf 1413
+load net_failover: done
+   net_failover 16384 0 - Live, taint , btf 1870
+load virtio_net: done
+   virtio_net 102400 0 - Live, taint , btf 12034
+   eth0 is there: yes
+   eth1 is there: yes
+   eth0's address: 02:00:00:00:00:10
+   eth1's address: 02:00:00:00:00:11
+   mtu: 1500
+   eth0 up: done
+   eth1 up: done
+   both have a carrier: yes
+   a packet socket on the first: done
+   one on the second: done
+   frames that crossed, both ways: 128
+   bytes: 97088
+   a frame that is too long: -90
+   the second has received: 64
+   and sent: 64
+   bytes that the first sent, the second received: 48192 48192
+   PACKET_STATISTICS: done
+   packets, drops: 64 0
+   a ring for received frames: done
+   frames found in it: 16
+   unload af_packet while a socket is open: -11
+unload virtio_net: done
+   virtio_net is gone from /sys/module: yes
+   no device is left: yes
+unload net_failover: done
+   net_failover is gone from /sys/module: yes
+unload failover: done
+   failover is gone from /sys/module: yes
+load failover: done
+   failover 12288 0 - Live, taint , btf 1413
+load net_failover: done
+   net_failover 16384 0 - Live, taint , btf 1870
+load virtio_net: done
+   virtio_net 102400 0 - Live, taint , btf 12034
+   eth0 is there: yes
+   eth1 is there: yes
+   eth0's address: 02:00:00:00:00:10
+   eth1's address: 02:00:00:00:00:11
+   mtu: 1500
+   eth0 up: done
+   eth1 up: done
+   both have a carrier: yes
+   a packet socket on the first: done
+   one on the second: done
+   frames that crossed, both ways: 128
+   bytes: 97088
+   a frame that is too long: -90
+   the second has received: 64
+   and sent: 64
+   bytes that the first sent, the second received: 48192 48192
+   PACKET_STATISTICS: done
+   packets, drops: 64 0
+   a ring for received frames: done
+   frames found in it: 16
+   unload af_packet while a socket is open: -11
+unload virtio_net: done
+   virtio_net is gone from /sys/module: yes
+   no device is left: yes
+unload net_failover: done
+   net_failover is gone from /sys/module: yes
+unload failover: done
+   failover is gone from /sys/module: yes
+unload af_packet: done
+   af_packet is gone from /sys/module: yes
+init: part card: through
+kernel: NET: Registered PF_PACKET protocol family
+kernel: virtio_net: Unknown symbol net_failover_destroy (err -2)
+kernel: virtio_net: Unknown symbol net_failover_create (err -2)
+kernel: NET: Unregistered PF_PACKET protocol family
+init: taint 0
+init: part squeezed
+load zram: done
+   zram 28672 0 - Live, taint , btf 4573
+   /dev/zram0 is there: yes
+   ways to squeeze: [lzo-rle] lzo lz4 zstd 
+   disksize = 8M: done
+   again: -16
+   write 1 MiB that can be squeezed: 1048576
+   read it back: 1048576
+   write 1 MiB that can't: 1048576
+   read it back: 1048576
+   write 1 MiB of one byte: 1048576
+   read it back: 1048576
+   bytes held, squeezed to, pages of one word: 3145728 1097442 256
+   reset: done
+unload zram: done
+   zram is gone from /sys/module: yes
+load zram: done
+   zram 28672 0 - Live, taint , btf 4573
+   /dev/zram0 is there: yes
+   ways to squeeze: [lzo-rle] lzo lz4 zstd 
+   comp_algorithm = lz4: done
+   ways to squeeze: lzo-rle lzo [lz4] zstd 
+   disksize = 8M: done
+   again: -16
+   write 1 MiB that can be squeezed: 1048576
+   read it back: 1048576
+   write 1 MiB that can't: 1048576
+   read it back: 1048576
+   write 1 MiB of one byte: 1048576
+   read it back: 1048576
+   bytes held, squeezed to, pages of one word: 3145728 1091072 256
+   reset: done
+unload zram: done
+   zram is gone from /sys/module: yes
+init: part squeezed: through
+kernel: zram: Added device: zram0
+kernel: zram0: detected capacity change from 0 to 16384
+kernel: zram: Cannot change disksize for initialized device
+kernel: zram0: detected capacity change from 16384 to 0
+kernel: zram: Removed device: zram0
+kernel: zram: Added device: zram0
+kernel: zram0: detected capacity change from 0 to 16384
+kernel: zram: Cannot change disksize for initialized device
+kernel: zram0: detected capacity change from 16384 to 0
+kernel: zram: Removed device: zram0
+init: taint 0
+init: part unsigned_
+load dummy without a signature: done
+   dummy 12288 0 - Live (E), taint E, btf 338
+   dummy0 is there: yes
+unload dummy: done
+   dummy is gone from /sys/module: yes
+load dummy, signed with a key that the kernel doesn't know: done
+   dummy 12288 0 - Live (E), taint E, btf 338
+unload dummy: done
+   dummy is gone from /sys/module: yes
+load dummy, signed with the build's key: done
+   dummy 12288 0 - Live, taint , btf 338
+unload dummy: done
+   dummy is gone from /sys/module: yes
+init: part unsigned_: through
+kernel: dummy: module verification failed: signature and/or required key missing - tainting kernel
+init: taint 8192 (E)
+init: modules left loaded, as bytes of /proc/modules: 0
+init: steps that went otherwise than they should: 0
+init: the kernel's complaints of itself in its log: 0
+init: ends
+reboot: Power down

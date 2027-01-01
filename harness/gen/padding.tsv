@@ -1,0 +1,4 @@
+;; Memory without a type of its own (a block of the heap) where bin/run-kh found bytes of a structure's padding that gcc's object and the Rust leave
+;; different: the function's state is then `padding` and not `DIFFERS`, only as long as nothing outside these bytes differs. Tab-separated: a unit, a function, the
+;; structure, the first such byte in the block, how many, what the Rust has there, and where the bytes go next as far as the unit's own file shows.
+net__netfilter__nf_queue	nf_queue	nf_queue_entry	74	6	the padding of the caller's nf_hook_state, copied with it; gcc has zeros	to the handler registered for queues (its outfn); this file neither copies them to a user's program nor compares or hashes them

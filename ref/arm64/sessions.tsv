@@ -1,0 +1,85 @@
+# Sessions beyond the ten boots of boots.tsv; their transcripts are not here. The kernel with units in Rust ran beside the C kernel, on the same machine with the same program. The results are those of the comparing scripts of that day.
+# boots: of this kernel. All came to the program's end and powered off, but the panics. lines: of each transcript. differ: lines other than the C kernel's, leaving out clocks, sizes, addresses, process numbers, counts of interrupts and the order of the lines; "read": the script counts no such figure, what differs was read by hand and is of these kinds.
+# machines: the number of processors; ic: time counted in instructions. The programs are in init/arm64, but the one that loads the 38 modules.
+# A row whose session is `bin/arm64-round PART` was written by that command (plan/ARM64.md, "The round"); machines: its machines by name; differ: lines that none of up to six boots of the C kernel has as often.
+# m2h-first: the first link of m2h, on the same day (Image 766a4bbcf71a), with another object of kernel/module/kmod alone; it had the whole round, the recorded link a short session.
+kernel	session	program	machines	boots	lines	differ	utc	note
+m1	files, signals, futexes, sleep to disk	six programs; three of them also with nohz_full	1 ic; 2; 1	27	240 to 1079	read	2026-12-29T13:52	three counts differ too (a timer started late, a tick stopped, the states of a leap second); each does so in boots of the C kernel as well. The race of the fifth program: see four processors
+m1	tables of ACPI	fifth	1 ic; 2	2	-	read	2026-12-29T13:52	0 alarms, all 13 parts through
+m1	ACPI with PCI devices	fifth	1 ic; 2	2	-	read	2026-12-29T13:52	0 alarms, all 13 parts through
+m1	devices named by tables of ACPI	seventh	1 ic; 2	2	1045; 1055	0; 0	2026-12-29T13:56	-
+m1	behind an SMMU	seventh	1 ic; 2	2	828; 841	0; 0	2026-12-29T13:56	-
+m1	devices of a device tree, nvdimm among them	seventh	1 ic; 2	2	767; 777	0; 66	2026-12-29T13:56	all 66 follow from one name that is not the same at every boot: btt0.1 for btt0.0. In 32 more boots, 16 of each kernel, it came once, in the C kernel
+m1	a maker's interrupt controller, mbigen	seventh	1 ic; 2	2	489; 502	0; 0	2026-12-29T13:56	-
+m1	ThunderX's PCI host	seventh	1 ic; 2	2	500; 513	0; 0	2026-12-29T13:56	-
+m1	X-Gene's PCI host	seventh	1 ic; 2	2	376; 389	0; 0	2026-12-29T13:56	2 alarms, in the C kernel as well
+m1	behind a virtio IOMMU	seventh	1 ic; 2	2	519; 532	0; 0	2026-12-29T13:56	-
+m1	network	eighth	1 ic; 2	2	6574; 6585	0; 0	2026-12-29T13:58	-
+m1	38 of the C build's modules, loaded, used, unloaded	tenth	1 ic; 2	2	1789; 1799	0; 0	2026-12-29T13:59	-
+m1	KVM: a guest of the program's own, by nVHE and by VHE, twice	ninth	see a64-init-9	4	654; 661; 659; 666	0; 0; 0; 0	2026-12-29T13:59	-
+m1	KVM: a plain and a protected guest, both also with the vgic's registers trapped	the protected guest's	1 ic; 2 ic	5	403; 681; 704; 404; 682	0; 0; 0; 0; 0	2026-12-29T13:53	-
+m1	behind an SMMU by command line: passed through, translated, strict	fifth	1 ic	3	-	0; 0; 0	2026-12-29T14:03	-
+m1	before the first line: kaslr, UEFI with kaslr, UEFI with a device tree, both	fifth	1 ic	4	-	read	2026-12-29T14:03	0 alarms
+m1	the EFI stub's messages: plain, a missing file, a screen	fifth	1 ic	3	831; 330; 843	0; 0; 0	2026-12-29T14:04	the stub's part alone is compared
+m1	four processors	a small one, second, fifth	4, GICv2; 4, GICv3	6	273 to 721	read	2026-12-29T13:52	one race in the fifth: a thread of io_uring that sleeps after 50 ms was asleep when it was looked for. Over all transcripts kept of this program by the host's clock on 1 and 2 processors, all kernels, it is so in 148 of 194 with the C kernel and 143 of 194 with Rust
+m1	a panic without a root device; SysRq p, m, c by a break on the line	none; fifth	1 ic	7	182 to 1714	read	2026-12-29T13:57	the panic's text is the same but the call trace, whose offsets and inlined functions are each kernel's own. A sleeping task's first frame bears the name of a helper of the translation, not __schedule
+m1	Arbace's own arm64 machine	a small one, second, third, fourth, fifth	1; 2	10	213 to 918	read	2026-12-29T14:03	0 alarms
+m1	getrandom through the vDSO, also under strict seccomp	a small one of its own	1; 4	8	24	read	2026-12-29T14:19	in one boot the kernel renewed its key while the program ran under seccomp; the vDSO then makes the call and signal 9 ends the child, 5 lines less. With the processor slowed C's kernel did it as often, each in 2 of 8 more boots
+m1	where a sleeping task stands: /proc/PID/wchan and stack, six ways to sleep	a small one of its own	1	1	-	read	2026-12-29T14:22	no helper of the translation in wchan; it names the caller where a function is inlined. The stacks are each kernel's own and hold the helpers' names
+m1	a plain fault inside the kernel, five kinds, by five modules made for it	a small one of its own	1; 4	12	410; 437	read	2026-12-29T14:30	the task that loads ends with signal 11, the machine goes on. The message is the same but the call trace, the condition flags in pstate, and one offset in lr
+m1	38 modules in Rust, in the places of the C build's	tenth	1 ic; 2	2	1789; 1800	read	2026-12-29T14:16	all 15 parts through. The modules are unsigned, so the taint has an E; their sizes differ; one line of md comes by chance. Not traced which of their functions ran
+m2	files, signals, futexes, sleep to disk	six programs; three of them also with nohz_full	1 ic; 2; 1	27	240 to 1079	read	2026-12-29T14:57	two values of the programs' differ, one boot each: a jump to the stack is refused for the page's missing mark of use, not for the missing right to execute; a timer's tracepoint is counted once more. The C kernel has both in other boots. Else where one printer breaks the other's line
+m2	tables of ACPI	fifth	1 ic; 2	2	-	read	2026-12-29T14:57	0 alarms, all 13 parts through
+m2	ACPI with PCI devices	fifth	1 ic; 2	2	-	read	2026-12-29T14:57	0 alarms, all 13 parts through
+m2	devices named by tables of ACPI	seventh	1 ic; 2	2	1045; 1055	0; 0	2026-12-29T14:57	-
+m2	behind an SMMU	seventh	1 ic; 2	2	828; 841	0; 0	2026-12-29T14:57	-
+m2	devices of a device tree, nvdimm among them	seventh	1 ic; 2	2	767; 777	0; 0	2026-12-29T14:57	-
+m2	a maker's interrupt controller, mbigen	seventh	1 ic; 2	2	489; 502	0; 0	2026-12-29T14:57	-
+m2	ThunderX's PCI host	seventh	1 ic; 2	2	500; 513	0; 0	2026-12-29T14:57	-
+m2	X-Gene's PCI host	seventh	1 ic; 2	2	376; 389	0; 0	2026-12-29T14:57	2 alarms, in the C kernel as well
+m2	behind a virtio IOMMU	seventh	1 ic; 2	2	519; 532	0; 0	2026-12-29T14:57	-
+m2	network	eighth	1 ic; 2	2	6574; 6585	0; 0	2026-12-29T14:57	-
+m2	38 of the C build's modules, loaded, used, unloaded	tenth	1 ic; 2	2	1789; 1799	0; 0	2026-12-29T14:57	-
+m2	KVM: a guest of the program's own, by nVHE and by VHE, twice	ninth	see a64-init-9	4	654; 661; 659; 666	0; 0; 0; 0	2026-12-29T14:57	-
+m2	KVM: a plain and a protected guest, both also with the vgic's registers trapped	the protected guest's	1 ic; 2 ic	5	403; 681; 704; 404; 682	0; 0; 0; 0; 0	2026-12-29T14:48	-
+m2	behind an SMMU by command line: passed through, translated, strict	fifth	1 ic	3	-	0; 0; 0	2026-12-29T14:58	-
+m2	before the first line: kaslr, UEFI with kaslr, UEFI with a device tree, both	fifth	1 ic	4	-	read	2026-12-29T14:58	0 alarms
+m2	the EFI stub's messages: plain, a missing file, a screen	fifth	1 ic	3	831; 330; 843	0; 0; 0	2026-12-29T14:58	the stub's part alone is compared
+m2	four processors	a small one, second, fifth	4, GICv2; 4, GICv3	6	273 to 721	read	2026-12-29T14:50	the race of m1's row in one boot: a thread of io_uring that sleeps after 50 ms was asleep when it was looked for.
+m2	a panic without a root device; SysRq p, m, c by a break on the line	none; fifth	1 ic	7	182 to 1734	read	2026-12-29T14:48	the panic's text is the same but the call trace, whose offsets and inlined functions are each kernel's own. A sleeping task's first frame is __schedule.c2r_ra, a helper of the translation named after its function
+m2	Arbace's own arm64 machine	a small one, second, third, fourth, fifth	1; 2	10	213 to 918	read	2026-12-29T15:06	0 alarms. A process that falls has the bit SSBS once with m2 and never with the C kernel; it tells whether the process was preempted before the message (plan/ARM64.md)
+m2	getrandom through the vDSO, also under strict seccomp	a small one of its own	1	1	24	read	2026-12-29T14:48	in the C kernel's boot beside it the kernel renewed its key while the program ran under seccomp; the vDSO then makes the call and signal 9 ends the child, 5 lines less; see m1
+m2	where a sleeping task stands: /proc/PID/wchan and stack, six ways to sleep	a small one of its own	1	1	-	read	2026-12-29T14:48	no helper of the translation in wchan; it names the caller where a function is inlined. The stacks are each kernel's own and hold the helpers' names
+m2	a plain fault inside the kernel, five kinds, by five modules made for it	a small one of its own	1; 4	2	411; 436	read	2026-12-29T14:48	the task that loads ends with signal 11, the machine goes on. The message is the same but the call trace, the condition flags in pstate, and the places inside two functions, whose code is each kernel's own
+m2	38 modules in Rust, in the places of the C build's	tenth	1 ic; 2	2	1789; 1800	read	2026-12-29T15:02	all 15 parts through. The modules are unsigned, so the taint has an E; their sizes differ; one line of md comes by chance. Not traced which of their functions ran
+m2n	bin/arm64-round faults	-	four one	2	411 to 438	0	2026-12-29T16:04	-
+m2n	bin/arm64-round modules	-	ic smp2	2	1789 to 1800	0	2026-12-29T15:34	-
+m2n	bin/arm64-round modules-rust	-	ic smp2	2	1789 to 1800	0	2026-12-29T15:36	-
+m2n	bin/arm64-round names	-	one	1	31	0	2026-12-29T16:02	-
+m2n	bin/arm64-round random	-	four one	2	22	0	2026-12-29T16:04	-
+m2n	bin/arm64-round short	-	devices-dt-ic devices-dt-smp2 faults fifth-four fifth-ic guest-plain guest-protected network-ic network-smp2 own-machine panic panic-warn random second-four second-ic sleepers third-four third-ic	18	22 to 6585	0	2026-12-29T16:04	-
+m2h-first	bin/arm64-round acpi	-	ic smp2	2	749 to 761	0	2026-12-29T17:02	-
+m2h-first	bin/arm64-round acpi-devices	-	ic smp2	2	819 to 831	0	2026-12-29T17:02	-
+m2h-first	bin/arm64-round devices	-	dt-ic dt-smp2 mbigen-ic mbigen-smp2 smmu-ic smmu-smp2 tables-ic tables-smp2 thunder-ic thunder-smp2 viommu-ic viommu-smp2 xgene-ic xgene-smp2	14	376 to 1055	0	2026-12-29T17:02	-
+m2h-first	bin/arm64-round early	-	kaslr uefi-kaslr uefi-tree uefi-tree-kaslr	4	701 to 758	0	2026-12-29T17:05	-
+m2h-first	bin/arm64-round faults	-	four one	2	427 to 456	0	2026-12-29T17:06	-
+m2h-first	bin/arm64-round four	-	fifth-gic2 fifth-gic3 second-gic2 second-gic3 small-gic2 small-gic3	6	273 to 721	4	2026-12-29T17:06	read: on fifth-gic2 io_uring's two results come the other way round: C's kernel shows both orders
+m2h-first	bin/arm64-round guest	-	nvhe-1 nvhe-2 vhe-1 vhe-2	4	654 to 666	0	2026-12-29T17:04	-
+m2h-first	bin/arm64-round modules	-	ic smp2	2	1789 to 1800	0	2026-12-29T17:05	-
+m2h-first	bin/arm64-round modules-rust	-	ic smp2	2	1789 to 1800	0	2026-12-29T17:05	-
+m2h-first	bin/arm64-round names	-	one	1	29	0	2026-12-29T16:58	-
+m2h-first	bin/arm64-round network	-	ic smp2	2	6574 to 6585	0	2026-12-29T17:04	-
+m2h-first	bin/arm64-round own-machine	-	fifth-1 fifth-2 fourth-1 fourth-2 second-1 second-2 small-1 small-2 third-1 third-2	10	217 to 918	0	2026-12-29T17:07	-
+m2h-first	bin/arm64-round panic	-	keys no-program-gic2 no-program-gic3 no-root-gic2 no-root-gic3 warn-gic2 warn-gic3	7	186 to 1852	4	2026-12-29T17:06	read: on warn-gic2 and warn-gic3, in the list of sleeping workers, one worker's last work was events_unbound's, not trace_init_wq's: C's kernel shows the same numbers of each when its instructions are counted at another rate
+m2h-first	bin/arm64-round programs	-	fifth-ic fifth-n1 fifth-smp2 fourth-ic fourth-n1 fourth-smp2 nohz-fifth-ic nohz-fifth-n1 nohz-fifth-smp2 nohz-fourth-ic nohz-fourth-n1 nohz-fourth-smp2 nohz-sixth-ic nohz-sixth-n1 nohz-sixth-smp2 second-ic second-n1 second-smp2 sixth-ic sixth-n1 sixth-smp2 small-ic small-n1 small-smp2 third-ic third-n1 third-smp2	27	240 to 1079	1	2026-12-29T17:01	read: on nohz-fourth-smp2 a tracepoint counted while no program was attached, "1 0 0": C's kernel had the same line in an earlier boot on this machine
+m2h-first	bin/arm64-round protected	-	plain-1 plain-trapped protected-1 protected-2 protected-trapped	5	403 to 704	0	2026-12-29T17:04	-
+m2h-first	bin/arm64-round random	-	four one	2	22	0	2026-12-29T17:06	-
+m2h-first	bin/arm64-round sleepers	-	one	1	80	0	2026-12-29T17:06	-
+m2h-first	bin/arm64-round smash	-	one two	2	318 to 324	0	2026-12-29T17:00	-
+m2h-first	bin/arm64-round smmu	-	passed-through strict translated	3	767 to 768	0	2026-12-29T17:05	-
+m2h-first	bin/arm64-round stub	-	no-file plain screen	3	334 to 843	0	2026-12-29T17:05	-
+m2h	bin/arm64-round modules	-	ic smp2	2	1789 to 1800	0	2026-12-29T18:12	-
+m2h	bin/arm64-round modules-rust	-	ic smp2	2	1789 to 1800	0	2026-12-29T18:12	-
+m2h	bin/arm64-round names	-	one	1	30	0	2026-12-29T18:12	-
+m2h	bin/arm64-round short	-	devices-dt-ic devices-dt-smp2 faults fifth-four fifth-ic guest-plain guest-protected network-ic network-smp2 own-machine panic panic-warn random second-four second-ic sleepers third-four third-ic	18	22 to 6585	2	2026-12-29T18:11	read: panic-warn, the worker's last work, as in the row of the first link
+m2h	bin/arm64-round smash	-	one two	2	318 to 324	0	2026-12-29T18:12	-

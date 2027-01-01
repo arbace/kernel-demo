@@ -1,48 +1,163 @@
 #!/bin/bash
-# bin/fetch [--check]: the pinned kernel into the store, every byte checked:
-#   Linux's tarball by pin/linux.edn into src/ (curl, only when missing), its size and SHA-256 the pin's (a fresh download
-#   that differs is deleted), then extracted as src/TOP, its regular files counted against the pin. The PGP signature is
-#   not checked: pin/linux.edn's :signature (KDS2) says why, and this prints it.
+# bin/fetch [--check | controls]: the pinned kernel into the store, every byte checked:
+#   Linux's archive by pin/linux.edn (its size and SHA-256), Alpine's recipe files, patches and resolved configuration by
+#   pin/alpine.edn (each file's SHA-256), then the source tree every build reads (KERNEL_DEMO_TREE): the archive extracted, its
+#   regular files counted against the pin, Alpine's patches applied in the recipe's order, and the whole tree's digest the pin's.
+#   The PGP signature is not checked: pin/linux.edn's :signature (KDS2) says why, and this prints it.
+# A place is only a hint, the digest the trust: a file is looked for by its name in the store's src/, src-VERSION/ and
+#   alpine-VERSION/recipe/ (and /boot for the configuration), and one whose digest is not the pin's is named and passed over. Then
+#   the archive of the recipe (when its own digest is the pin's) and, last, the network (curl); KERNEL_DEMO_OFFLINE=1 never fetches.
 # The build's host packages are the host's own, installed by apk and checked by bin/ref-k0 against pin/toolchain.edn.
-# --check: no network and nothing written; checks what the store holds.
+# --check    no network and nothing written; checks what the store holds, the tree's digest too
+# controls   a wrong digest for each kind of pinned file, and one byte of the tree changed: each must be refused by name; a wrong
+#            file beside the right one must be passed over. In a store of its own under TMPDIR, no network
 set -euo pipefail
+export LC_ALL=C
 repo=$(cd "$(dirname "$0")/.." && pwd)
 . "$repo/bin/lib/store.bash"
-check=0; [ "${1:-}" = --check ] && check=1
+check=0; offline=${KERNEL_DEMO_OFFLINE:-}
+case ${1:-} in --check) check=1; offline=1 ;; controls|'') ;; *) sed -n '2,/^set -/p' "$0" | sed '$d; s/^# \{0,1\}//' >&2; exit 2 ;; esac
 say() { echo "fetch: $*"; }
 die() { echo "fetch: $*" >&2; exit 1; }
+digest() { sha256sum < "$1" | cut -d' ' -f1; }
 
-# verify FILE SIZE SHA256: 0 when FILE has them
-verify() {
-  local s h
-  s=$(stat -c %s "$1"); [ "$s" = "$2" ] || { echo "fetch: $1: size $s, pinned $2" >&2; return 1; }
-  h=$(sha256sum "$1" | cut -d' ' -f1); [ "$h" = "$3" ] || { echo "fetch: $1: sha256 $h, pinned $3" >&2; return 1; }
+pin=$repo/pin/linux.edn apin=$repo/pin/alpine.edn
+file=$(edn_str "$pin" file); top=$(edn_str "$pin" top); aver=$(edn_str "$apin" version)
+src=$KERNEL_DEMO_STORE/src
+alp=$src/alpine-$aver                       # the recipe's files, patches and the configuration, by their pinned names
+places=("$src" "$alp" "$KERNEL_DEMO_STORE/src-$KERNEL_DEMO_VERSION" "$KERNEL_DEMO_STORE/alpine-$KERNEL_DEMO_VERSION/recipe" ${KERNEL_DEMO_PLACES:-/boot})
+
+# pairs FROM TO: the ["NAME" "SHA256"] or "NAME" "SHA256" pairs of pin/alpine.edn between two keys, a line each
+pairs() { sed -n "/:$1 /,/:$2 /p" "$apin" | sed '/^ *;;/d' | tr '\n' ' ' | sed "s/ :$2 .*//" | grep -oE '"[^"]+" +"[0-9a-f]{64}"' | tr -d '"' | tr -s ' '; }
+
+# find_pinned NAME SHA TO: TO holds the bytes of SHA, from the first place that does; status 1 when none does
+find_pinned() {
+  local p f
+  if [ -f "$3" ]; then
+    [ "$(digest "$3")" = "$2" ] && return 0
+    echo "fetch: $3 is not the pin's $1 (sha256 $(digest "$3"), pinned $2)" >&2
+  fi
+  [ $check = 0 ] || return 1
+  for p in "${places[@]}"; do
+    f=$p/$1
+    [ -f "$f" ] && [ ! "$f" -ef "$3" ] || continue
+    if [ "$(digest "$f")" = "$2" ]; then
+      mkdir -p "${3%/*}"
+      cp "$f" "$3.$$"; mv -f "$3.$$" "$3"
+      say "$1 from $p"; return 0
+    fi
+    echo "fetch: $f passed over: not the pin's $1" >&2
+  done
+  return 1
+}
+# download URL SHA TO: from the network, refused unless its bytes are SHA's
+download() {
+  [ -z "$offline" ] || return 1
+  local t; t=$(mktemp "$src/.fetch.XXXXXX")
+  say "fetching $1"
+  curl -fsSL -o "$t" "$1" || { rm -f "$t"; return 1; }
+  [ "$(digest "$t")" = "$2" ] || { echo "fetch: $1: sha256 $(digest "$t"), pinned $2: refused" >&2; rm -f "$t"; return 1; }
+  mkdir -p "${3%/*}"; mv "$t" "$3"
+}
+# tree_digest DIR: the SHA-256 of the sorted "SHA256  ./PATH" lines of its regular files
+tree_digest() { (cd "$1" && find . -type f -print0 | xargs -0 -n 2000 sha256sum | sort -k2 | sha256sum | cut -d' ' -f1); }
+
+step_files() {
+  local sha size n s miss=0 arc asha url t
+  mkdir -p "$src"
+  # ---- Linux's archive
+  sha=$(edn_str "$pin" sha256); size=$(edn_num "$pin" size)
+  find_pinned "$file" "$sha" "$src/$file" || download "$(edn_str "$pin" url)" "$sha" "$src/$file" || die "no $file with the pinned sha256 $sha: refused"
+  [ "$(stat -c %s "$src/$file")" = "$size" ] || die "$file: size $(stat -c %s "$src/$file"), pinned $size"
+  say "$file ok ($size bytes, sha256 $sha); signature NOT checked: $(edn_str "$pin" needs)"
+  # ---- Alpine's recipe and patches: each file by its own digest; the recipe's archive is one more place, opened only at its pin
+  asha=$(sed -n 's/.*:fetched "[^"]*" :sha256 "\([0-9a-f]*\)".*/\1/p' "$apin")
+  url=$(sed -n 's/.*:url "\([^"]*\)".*/\1/p' "$apin" | head -1)
+  arc=aports-linux-lts-$(edn_str "$apin" commit).tar.gz
+  local want; want=$(pairs patches recipe; pairs recipe config)
+  [ "$(grep -c . <<< "$want")" -gt 1 ] || die "$apin: no patches or recipe files read"
+  while read -r n s; do find_pinned "$n" "$s" "$alp/$n" || miss=1; done <<< "$want"
+  if [ $miss = 1 ] && [ $check = 0 ]; then
+    if find_pinned "$arc" "$asha" "$src/$arc" || download "$url" "$asha" "$src/$arc"; then
+      t=$(mktemp -d "$src/.recipe.XXXXXX")
+      tar -xzf "$src/$arc" -C "$t"
+      places+=("$(dirname "$(find "$t" -name APKBUILD | head -1)")")
+    fi
+  fi
+  miss=0
+  while read -r n s; do find_pinned "$n" "$s" "$alp/$n" || { echo "fetch: no $n with the pinned sha256 $s: refused" >&2; miss=1; }; done <<< "$want"
+  [ -z "${t:-}" ] || rm -rf "$t"
+  [ $miss = 0 ] || die "Alpine's recipe is not the pin's"
+  # ---- the resolved configuration, the aim's: no build reads it yet, so its absence is only said; a wrong one is refused
+  s=$(sed -n 's/.*:config {:file "[^"]*" :sha256 "\([0-9a-f]*\)".*/\1/p' "$apin"); n=$(basename "$(sed -n 's/.*:config {:file "\([^"]*\)".*/\1/p' "$apin")")
+  if find_pinned "$n" "$s" "$alp/$n"; then say "$n ok"
+  elif [ -f "$alp/$n" ]; then die "$alp/$n is not the pin's: refused"
+  else say "$n: not found at its pin (the aim's configuration; no build reads it yet)"; fi
+  say "alpine $aver ok: $(pairs patches recipe | grep -c .) patches, $(pairs recipe config | grep -c .) recipe files, each at its sha256"
 }
 
-# ---- the kernel
-pin=$repo/pin/linux.edn
-url=$(edn_str "$pin" url); file=$(edn_str "$pin" file); sha=$(edn_str "$pin" sha256)
-size=$(edn_num "$pin" size); top=$(edn_str "$pin" top)
-nfiles=$(sed -n 's/.*:tree {:files \([0-9]*\)}.*/\1/p' "$pin")
-src=$KERNEL_DEMO_STORE/src
-mkdir -p "$src"
-if [ ! -f "$src/$file" ]; then
-  [ $check = 1 ] && die "$src/$file missing"
-  tmp=$(mktemp "$src/.fetch.XXXXXX")
-  say "fetching $url"
-  curl -fsSL -o "$tmp" "$url"
-  verify "$tmp" "$size" "$sha" || { rm -f "$tmp"; die "refused"; }
-  mv "$tmp" "$src/$file"
-fi
-verify "$src/$file" "$size" "$sha" || die "the stored tarball is not the pin"
-say "$file ok ($size bytes, sha256 $sha); signature NOT checked: $(edn_str "$pin" needs)"
-if [ ! -d "$src/$top" ]; then
-  [ $check = 1 ] && die "$src/$top not extracted"
-  tmpd=$(mktemp -d "$src/.extract.XXXXXX")
-  say "extracting into $src/$top"
-  tar -xJf "$src/$file" -C "$tmpd"
-  mv "$tmpd/$top" "$src/$top"; rmdir "$tmpd"
-fi
-n=$(find "$src/$top" -type f | wc -l)
-[ "$n" = "$nfiles" ] || die "$src/$top has $n files, pinned $nfiles (remove it to extract again)"
-say "$src/$top ok ($n files)"
+step_tree() {
+  local nfiles n t p s want
+  nfiles=$(sed -n 's/.*:tree {:files \([0-9]*\)}.*/\1/p' "$pin")
+  want=$(sed -n 's/.*:tree {:files [0-9]* :sha256 "\([0-9a-f]*\)"}.*/\1/p' "$apin"); n=$(sed -n 's/.*:tree {:files \([0-9]*\) .*/\1/p' "$apin")
+  if [ ! -d "$KERNEL_DEMO_TREE" ]; then
+    [ $check = 0 ] || die "$KERNEL_DEMO_TREE not extracted"
+    t=$(mktemp -d "$src/.extract.XXXXXX")
+    say "extracting $file"
+    tar -xJf "$src/$file" -C "$t"
+    p=$(find "$t/$top" -type f | wc -l)
+    [ "$p" = "$nfiles" ] || die "$file holds $p files, pinned $nfiles"
+    while read -r p s; do
+      patch -d "$t/$top" -p1 -N --no-backup-if-mismatch -i "$alp/$p" > "$t/log" || { cat "$t/log" >&2; die "$p does not apply"; }
+      say "applied $p"
+    done <<< "$(pairs patches recipe)"
+    p=$(tree_digest "$t/$top")
+    [ "$p" = "$want" ] || die "the patched tree's digest is $p, pinned $want: refused ($t/$top)"
+    mv "$t/$top" "$KERNEL_DEMO_TREE"; rm -rf "$t"
+  elif [ $check = 1 ]; then
+    p=$(tree_digest "$KERNEL_DEMO_TREE")
+    [ "$p" = "$want" ] || die "$KERNEL_DEMO_TREE: the tree's digest is $p, pinned $want: refused"
+  fi
+  p=$(find "$KERNEL_DEMO_TREE" -type f | wc -l)
+  [ "$p" = "$n" ] || die "$KERNEL_DEMO_TREE has $p files, pinned $n (remove it to extract again)"
+  say "$KERNEL_DEMO_TREE ok ($p files$([ $check = 1 ] && echo ", the tree's digest"))"
+}
+
+controls() {
+  local d bad=0 sha n rows=0
+  d=$(mktemp -d "$TMPDIR/fetch-controls.XXXXXX")
+  mkdir -p "$d/repo" "$d/store/src"; cp -r "$repo/bin" "$repo/pin" "$d/repo/"
+  # run ARGS...: fetch of the copy in a store of its own, no network, no other place
+  run() { env -u KERNEL_DEMO_TREE KERNEL_DEMO_STORE="$d/store" KERNEL_DEMO_OFFLINE=1 KERNEL_DEMO_PLACES="$d/none" "$d/repo/bin/fetch" "$@" > "$d/log" 2>&1; }
+  row() { # row WHAT WANT(0 pass, 1 refuse) PATTERN: the last run's status and a line of its log
+    local st=$3 ok=ok; rows=$((rows + 1))
+    if { [ "$2" = 0 ] && [ "$st" != 0 ]; } || { [ "$2" = 1 ] && [ "$st" = 0 ]; } || ! grep -qF -- "$4" "$d/log"; then ok=WRONG; bad=$((bad + 1)); tail -3 "$d/log"; fi
+    echo "$ok: $1: $([ "$st" = 0 ] && echo passes || echo refused): $(grep -F -- "$4" "$d/log" | head -1)"
+  }
+  flip() { sed "s/$1/$(tr '0-9a-f' '1-9a-f0' <<< "$1")/" "$2" > "$d/pin.new"; mv "$d/pin.new" "$2"; }   # every digit of the digest another
+  fresh() { rm -rf "$d/store" "$d/repo/pin"; mkdir -p "$d/store/src"; cp -r "$repo/pin" "$d/repo/"; cp -al "$src/$file" "$d/store/src/"; cp -a "$alp" "$d/store/src/"; cp -al "$KERNEL_DEMO_TREE" "$d/store/src/"; }
+  local st P=$d/repo/pin
+  fresh; st=0; run --check || st=$?; row "the store as it is" 0 $st "the tree's digest"
+  sha=$(edn_str "$pin" sha256); flip "$sha" "$P/linux.edn"; st=0; run --check || st=$?; row "the archive's digest wrong" 1 $st "no $file with the pinned sha256"
+  fresh; read -r n sha <<< "$(pairs patches recipe | head -1)"; flip "$sha" "$P/alpine.edn"; st=0; run --check || st=$?; row "a patch's digest wrong" 1 $st "no $n with the pinned sha256"
+  fresh; read -r n sha <<< "$(pairs recipe config | head -1)"; flip "$sha" "$P/alpine.edn"; st=0; run --check || st=$?; row "the recipe's digest wrong" 1 $st "no $n with the pinned sha256"
+  fresh; n=$(basename "$(sed -n 's/.*:config {:file "\([^"]*\)".*/\1/p' "$apin")"); sha=$(sed -n 's/.*:config {:file "[^"]*" :sha256 "\([0-9a-f]*\)".*/\1/p' "$apin")
+  flip "$sha" "$P/alpine.edn"; st=0; run --check || st=$?; row "the configuration's digest wrong" 1 $st "$n is not the pin's"
+  fresh; sha=$(sed -n 's/.*:tree {:files [0-9]* :sha256 "\([0-9a-f]*\)"}.*/\1/p' "$apin"); flip "$sha" "$P/alpine.edn"; st=0; run --check || st=$?; row "the tree's digest wrong" 1 $st "the tree's digest is"
+  fresh; n=$d/store/src/$(basename "$KERNEL_DEMO_TREE")/README; cp "$n" "$d/x"; rm "$n"; tr 'L' 'l' < "$d/x" > "$n"; st=0; run --check || st=$?; row "one file of the tree changed" 1 $st "the tree's digest is"
+  # the recipe's archive as the only place of the files: at its pin it serves, at a wrong one it isn't opened
+  local arc asha; arc=aports-linux-lts-$(edn_str "$apin" commit).tar.gz
+  if find_pinned "$arc" "$(sed -n 's/.*:fetched "[^"]*" :sha256 "\([0-9a-f]*\)".*/\1/p' "$apin")" "$src/$arc"; then
+    asha=$(digest "$src/$arc"); n=$(pairs patches recipe | head -1 | cut -d' ' -f1)
+    fresh; rm -rf "$d/store/src/$(basename "$alp")"; cp "$src/$arc" "$d/store/src/"; st=0; run || st=$?; row "the files from the recipe's archive alone" 0 $st "$n from"
+    fresh; rm -rf "$d/store/src/$(basename "$alp")"; cp "$src/$arc" "$d/store/src/"; flip "$asha" "$P/alpine.edn"; st=0; run || st=$?; row "the recipe's archive's digest wrong" 1 $st "$arc is not the pin's"
+  else rows=$((rows + 1)); bad=$((bad + 1)); echo "WRONG: no recipe archive at its pin: two rows not run"; fi
+  # a wrong file in the first place, the right one in another
+  fresh; read -r n sha <<< "$(pairs patches recipe | head -1)"; mkdir -p "$d/store/src-$KERNEL_DEMO_VERSION"
+  mv "$d/store/src/$(basename "$alp")/$n" "$d/store/src-$KERNEL_DEMO_VERSION/"; echo wrong > "$d/store/src/$n"; st=0; run || st=$?; row "a wrong file in one place, the pinned one in another" 0 $st "passed over"
+  rm -rf "$d"
+  say "controls: $((rows - bad)) of $rows as they must be"
+  [ $bad = 0 ]
+}
+
+if [ "${1:-}" = controls ]; then controls; else step_files; step_tree; fi

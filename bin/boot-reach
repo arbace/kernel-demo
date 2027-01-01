@@ -1,0 +1,87 @@
+#!/bin/bash
+# bin/boot-reach [--only NAME] [DIR] | --record | --controls: four boots of B4's kernel (the store's, bin/ref-b4's build) that enter units no other boot enters
+# (plan/unreached-117.tsv, plan/COMPARE.md), each judged against its record in ref/reach/ (bin/judge-boot):
+#   calls   init/reach.c's program: a line of results for each group of calls (perf events, file systems by steps, /proc, a screen, ...)
+#   line    init/init4.c's, B4's own program, with three words more on the kernel's command line: hostname=kd sev=debug nolapic
+#   oom     init/reach-oom.c's: a process takes all memory, and the program asks the kernel's log what it said of it
+#   remount init/reach-remount.c's: a tmpfs and the disk's ext2 mounted again read-only and back, and refused while a file is open to be written or has lost its name
+# The transcripts and their boot records go to DIR (the store's work/VERSION/reach). After each boot the host's e2fsck must find the disk clean.
+#   --record    two boots of each, the first pair and the second pair as ref/reach/NAME.txt, NAME.edn, NAME-2.txt and NAME-2.edn
+#   --controls  the records alone: each second boot passes; with one of the program's values changed, or a line lost, it fails by that line
+# Needs /dev/kvm and the host's mke2fs; a boot takes some seconds.
+set -euo pipefail
+export LC_ALL=C
+repo=$(cd "$(dirname "$0")/.." && pwd)
+. "$repo/bin/lib/store.bash"
+case ${1:-} in -h | --help) sed -n '2,12s/^# \{0,1\}//p' "$0"; exit ;; esac
+names='calls line oom remount' base='console=ttyS0 rdinit=/init initramfs_async=0'
+if [ "${1:-}" = --only ]; then
+  [[ " $names " = *" ${2:-} "* ]] || { echo "boot-reach: --only: one of $names" >&2; exit 2; }
+  names=$2; shift 2
+fi
+if [ "${1:-}" = --controls ]; then
+  t=$(mktemp -d "${TMPDIR:-$repo/.tmp}/reach.XXXXXX"); trap 'rm -rf "$t"' EXIT; bad=0
+  try() { # try PASS|FAIL WHAT NAME FILE [LINE]: the verdict, and on a FAIL the line it must name
+    local got=PASS o; o=$("$repo/bin/judge-boot" "$repo/ref/reach/$3.txt" "$4" 2>&1) || got=FAIL
+    if [ $got = "$1" ] && { [ $1 = PASS ] || grep -q "$5" <<< "$o"; }; then echo "ok: $3: $2: $got"; else echo "WRONG: $3: $2: $got"; tail -3 <<< "$o"; bad=1; fi
+  }
+  for n in $names; do
+    try PASS 'its second boot' $n "$repo/ref/reach/$n-2.txt"
+    case $n in
+      calls) from='mincore 0' to='mincore 1' say='pages:' ;;
+      line) from='bytes 4194304' to='bytes 4194305' say='the disk itself' ;;
+      oom) from='signal 9' to='exit 1' say='a process that takes' ;;
+      remount) from='closed 0' to='closed -16' say='tmpfs: a file' ;;
+    esac
+    k=$(grep -n "$from" "$repo/ref/reach/$n-2.txt" | head -1 | cut -d: -f1)
+    [ -n "$k" ] || { echo "WRONG: $n: no line with $from"; bad=1; continue; }
+    sed "${k}s/$from/$to/" "$repo/ref/reach/$n-2.txt" > "$t/$n.txt"; cp "$repo/ref/reach/$n-2.edn" "$t/$n.edn"; mkdir -p "$t/pin" "$t/ref"
+    cp "$repo/pin/linux.edn" "$t/pin/"; cp "$repo/ref/build-b4.edn" "$t/ref/"
+    try FAIL "$to for $from" $n "$t/$n.txt" "line $k"
+    sed "${k}d" "$repo/ref/reach/$n-2.txt" > "$t/$n.txt"
+    try FAIL "without the line of '$say'" $n "$t/$n.txt" 'lines'
+  done
+  exit $bad
+fi
+rec=0; [ "${1:-}" != --record ] || { rec=1; shift; }
+dir=${1:-$KERNEL_DEMO_WORK/reach} img=$KERNEL_DEMO_WORK/b4/a/out/arch/x86/boot/bzImage
+[ -f "$img" ] || { echo "boot-reach: no $img (bin/ref-b4 config build)" >&2; exit 1; }
+[ "$(sha256sum < "$img" | cut -d' ' -f1)" = "$(edn_str "$repo/ref/boot-b4.edn" bzImage-sha256)" ] || { echo "boot-reach: $img is not the image of ref/boot-b4.edn" >&2; exit 1; }
+source_of() { case $1 in calls) echo reach.c ;; line) echo init4.c ;; oom) echo reach-oom.c ;; remount) echo reach-remount.c ;; esac; }
+kd_cc
+"$repo/bin/diskimage" "$dir/line" > /dev/null
+for n in $names; do
+  [ $n != line ] || continue
+  mkdir -p "$dir/$n"; cp "$dir/line/disk.img" "$dir/$n/"
+  (cd "$repo/init" && "$KERNEL_DEMO_CC" -Wall -Wextra -Werror -O1 -ffreestanding -fno-pic -fno-pie -fno-stack-protector -fcf-protection=none \
+    -fno-asynchronous-unwind-tables -fno-ident -mgeneral-regs-only -c -o "$dir/$n/init.o" "$(source_of $n)")
+  ld -static -nostdlib --build-id=none -z noexecstack -s -o "$dir/$n/init" "$dir/$n/init.o"; rm -f "$dir/$n/init.o"
+  python3 -I "$repo/init/mkcpio.py" "$dir/$n/init" "$dir/$n/initramfs.cpio" > /dev/null
+done
+build=$repo/ref/build-b4.edn; [ $rec = 0 ] || build=ref/build-b4.edn   # (DIR is outside the repository)
+sha() { sha256sum < "$1" | cut -d' ' -f1; }
+boot() { # boot NAME OUT: OUT.txt and its record OUT.edn
+  local d=$dir/$1 o=$2 cmdline=$base; [ $1 != line ] || cmdline="$base hostname=kd sev=debug nolapic"
+  "$repo/bin/kdvmm" -timeout 60s -mem 128 -cmdline "$cmdline" -irq -initrd "$d/initramfs.cpio" -disk "$d/disk.img" -disk-out "$d/after.img" "$img" > "$o.txt" 2> "$o.err" \
+    || { cat "$o.err" >&2; exit 1; }
+  grep -q '^kdvmm: system halted;' "$o.err" || { cat "$o.err" >&2; exit 1; }
+  e2fsck -fn "$d/after.img" > "$d/after.fsck" 2>&1 || { cat "$d/after.fsck" >&2; echo "boot-reach: $1: the disk is not clean" >&2; exit 1; }
+  { echo ";; bin/boot-reach's boot $1, of B4's kernel."
+    echo "{:build \"$build\" :transcript \"${o##*/}.txt\" :bzImage-sha256 \"$(sha "$img")\""
+    echo " :vmm {:source \"vmm/\" :build \"$("$repo/bin/kdvmm" --build | cut -d' ' -f2-)\"}"
+    echo " :cmdline \"$cmdline\" :mem-mib 128"
+    echo " :irq true :initrd {:source \"init/$(source_of $1)\" :archive-sha256 \"$(sha "$d/initramfs.cpio")\" :program-sha256 \"$(sha "$d/init")\"}"
+    echo " :disk {:image-sha256 \"$(sha "$d/disk.img")\" :after \"clean, by e2fsck -fn\"}"
+    echo " :stop \"system halted\" :elapsed-ns $(sed -n 's/.*; elapsed_ns \([0-9]*\);.*/\1/p' "$o.err")"
+    echo " :lines $(grep -c '' "$o.txt") :bytes $(stat -c %s "$o.txt") :sha256 \"$(sha "$o.txt")\""
+    echo " :host {:cpu \"$(grep -m1 '^model name' /proc/cpuinfo | sed 's/.*: //')\" :kernel \"$(uname -r)\"}}"; } > "$o.edn"
+}
+for n in $names; do
+  if [ $rec = 1 ]; then
+    mkdir -p "$repo/ref/reach"
+    for k in '' -2; do boot $n "$dir/$n$k"; cp "$dir/$n$k.txt" "$dir/$n$k.edn" "$repo/ref/reach/"; done
+    "$repo/bin/judge-boot" "$repo/ref/reach/$n.txt" "$repo/ref/reach/$n-2.txt"
+  else
+    boot $n "$dir/$n"; "$repo/bin/judge-boot" "$repo/ref/reach/$n.txt" "$dir/$n.txt"
+  fi
+done

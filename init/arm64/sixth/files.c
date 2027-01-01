@@ -1,0 +1,11 @@
+/* Files of /sys and /proc that tell or set how queues of works, RCU, the tick and the printer go on. Everything set is set back. */
+#include "six.h"
+#define WQ "/sys/devices/virtual/workqueue/"
+static void word(const char *w, const char *p) { long n = load(p); tell(w, 1, n < 0 ? n : L(n > 1)); }
+/* set to V, read again, set back */
+static void turn(const char *w, const char *p, const char *v, const char *wrong) { static char old[200]; long n = load(p); for (int i = 0; i < 199; i++) if (!(old[i] = i < n ? text[i] : 0)) break; long a = set(p, v), b = 0; load(p); const char *q = find(text, v); b = !!q; long c = set(p, wrong), d = set(p, old); s(w); tell(": set, so it is, a wrong one, set back", 4, a, b, c, d); }
+void files_(void) {
+  line_of("a queue's words: for each processor its own", WQ "writeback/per_cpu"); line_of("  strictly bound", WQ "writeback/affinity_strict"); word("  its bounds have a name", WQ "writeback/affinity_scope"); word("  its processors", WQ "writeback/cpumask"); word("all queues' processors", WQ "cpumask"); word("  asked for", WQ "cpumask_requested"); tell("  kept out: can be read", 1, L(load(WQ "cpumask_isolated") >= 0)); set(WQ "cpumask", "1"); set(WQ "writeback/nice", "3"); set(WQ "writeback/nice", "0"); tell("  the first alone, then none, then all", 2, set(WQ "cpumask", "0"), ({ char m[24]; name(m, "", (2L << last_cpu()) - 1, ""); set(WQ "cpumask", m); }));
+  turn("a new queue's bounds", "/sys/module/workqueue/parameters/default_affinity_scope", "numa", "moon"); turn("RCU's first look, in ticks", "/sys/module/rcutree/parameters/jiffies_till_first_fqs", "5", "-"); turn("  its next", "/sys/module/rcutree/parameters/jiffies_till_next_fqs", "7", "-"); C3(membarrier, 1, 0, 0); tell("  its barrier's file read", 1, L(load("/sys/module/rcutree/parameters/do_rcu_barrier") >= 0)); line_of("  stalls so far", "/sys/kernel/rcu_stall_count");
+  tell("the tick's source: another's name taken away", 1, set("/sys/devices/system/clockevents/clockevent0/unbind_device", "moon\n")); word("  who gives it", "/sys/devices/system/clockevents/clockevent0/current_device"); long o = open_("/sys/module/printk/parameters/console_suspend", 2); tell("the console sleeps with the machine: can be set", 1, L(o >= 0)); if (o >= 0) { char v = 'Y'; C3(read, o, &v, 1); C3(pwrite64, o, "N", 1); C4(pwrite64, o, &v, 1, 0); C1(close, o); }
+}

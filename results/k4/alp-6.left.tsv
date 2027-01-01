@@ -1,0 +1,9 @@
+;; bin/ladder batch alp-6: a unit, a function of it that is not in Rust, why (the class of c2r's refusal)
+arch__x86__coco__sev__svsm	rip_rel_ptr	shim:imm-param
+drivers__iommu__hyperv__hv-irq-remap-x86	fortify_memset_chk	c2r-symbol
+drivers__iommu__hyperv__hv-irq-remap-x86	hyperv_root_ir_compose_msi_msg	V, not yet
+drivers__net__netkit	netkit_setup	V, not yet
+drivers__pnp__pnpacpi__rsparser	memcmp	c2r-symbol
+drivers__pnp__pnpacpi__rsparser	vendor_resource_matches	V, not yet
+drivers__pnp__pnpacpi__rsparser	pnpacpi_parse_allocated_vendor	V, not yet
+mm__slub	get_random_u32_below	c2r-symbol

@@ -1,0 +1,41 @@
+;; bin/ladder batch alp-5: a unit, functions of gcc's object of it, a run-time check of a size they make, at how many places there and in the Rust's object, and: less (the unit is in part: a run-time size check fewer than gcc's), narrower, same, not read; the size that is missing or the cause (plan/checks-less.tsv)
+drivers__base__devres	devm_krealloc	memcpy write	1	0	less	the target: the data of the new resource, allocated by a function of the unit (c2r tells of no lost size here)
+security__landlock__domain	get_current_details	memset write	1	0	same	the end of a name in a field of a constant size: LLVM proves it by the condition before
+net__ipv4__arp	arp_solicit	memcpy write	1	0	same	made in a function apart that is given the check's number
+mm__numa_memblks	-	field 96f1adb0 at mm/numa_memblks.c:164	1	0	less	the target: the rest of the array of blocks from an index
+lib__crypto__sha1	-	field 55b57f1d at lib/crypto/sha1.c:170	1	0	less	the target: the rest of the block's buffer from an index
+net__xdp__xsk_buff_pool	-	field 4641c206 at net/xdp/xsk_buff_pool.c:140	1	0	less	the target field's rest from an offset
+net__xdp__xsk_buff_pool	xp_init_dma_info	memcpy write	1	0	less	the target: the array of pages allocated in the function and stored in the pool
+fs__select	core_sys_select	memset write	1	0	less	the target of three memsets: a part of an array on the stack or of an allocation
+kernel__trace__ring_buffer	alloc_buffer	memset write	1	0	less	the target: the mask of processors in the buffer allocated in the function
+drivers__acpi__acpica__utcopy	acpi_ut_copy_eobject_to_iobject acpi_ut_copy_simple_object	memcpy write	3	0	less	the target: the string or the buffer allocated in the function and stored in the object (two copies in each function)
+drivers__net__netkit	netkit_new_link	memset write	2	0	less	the target: the programs' table in the private part of each of the two devices
+drivers__base__regmap__regmap	_regmap_raw_write_impl regmap_register_patch	memcpy write	3	2	less	the target: the patch's array allocated anew in the function, from an index
+drivers__acpi__spcr	acpi_parse_spcr	strlen read	1	0	same	strlen's and strnlen's checks share one call
+drivers__acpi__acpica__exconcat	acpi_ex_convert_to_object_type_string acpi_ex_do_concatenate	strcat write	3	2	same	the checks of two strings put after each other share one call
+drivers__acpi__acpica__psargs	acpi_ps_get_next_simple_arg	memcpy write	1	0	same	it stands in the Rust; LLVM proves it by the condition before each copy
+drivers__acpi__acpica__exoparg3	acpi_ex_opcode_3A_1T_1R	memcpy write	1	0	less	the target: the buffer or string allocated in the function
+drivers__acpi__acpica__dsobject	acpi_ds_build_internal_buffer_obj	memcpy write	1	0	less	the target: the buffer allocated in the function
+drivers__acpi__acpi_pnp	acpi_pnp_match	strlen read	1	0	same	strlen's and strnlen's checks share one call
+drivers__tty__tty_audit	tty_audit_log	memset write	1	0	same	the end of a name in an array of a constant size: LLVM proves it by the condition before
+drivers__input__serio__hyperv-keyboard	hv_kbd_probe	strscpy write	2	1	same	the checks of two targets of one size share one call
+drivers__ptp__ptp_vclock	ptp_get_vclocks_index	memcpy write	1	0	less	the target: the array allocated in the function and stored where its caller told
+drivers__xen__xenfs__super	capabilities_read	strlen read	1	0	same	strlen's and strnlen's checks share one call
+drivers__connector__cn_proc	proc_comm_connector	memset write	1	0	same	the end of a name in a field of a constant size: LLVM proves it by the condition before
+drivers__char__virtio_console	control_work_handler	strnlen read	1	0	less	a part of the same check, of the target's size
+drivers__char__virtio_console	control_work_handler	strscpy write	1	0	less	the target: the port's name, allocated and stored in the function
+drivers__input__serio__i8042	i8042_create_aux_port i8042_pnp_aux_probe i8042_pnp_kbd_probe i8042_probe	strnlen read	5	4	same	the checks of i8042_create_aux_port's two strings share one call
+drivers__net__hyperv__netvsc_drv	netvsc_get_regs	memcpy read	1	0	less	the source: a table in the device's private part
+drivers__dma-buf__sync_file	sync_file_ioctl sync_file_merge	strscpy write	3	1	narrower	two targets in an array allocated by the caller: gcc's bound is the smaller of the field and the allocation's rest, ours the field; the three share one call
+drivers__base__regmap__regcache-rbtree	regcache_rbtree_write	memmove write	1	0	less	the target: the block allocated anew in the function, past an offset
+drivers__base__regmap__regcache-rbtree	regcache_rbtree_write	memset write	1	0	less	the target: the bitmap allocated anew in the function
+drivers__xen__xenbus__xenbus_xs	xenbus_directory	memcpy write	1	0	less	the target: the array allocated in the function, past its pointers
+drivers__xen__events__events_base	bind_evtchn_to_cpu set_affinity_irq	memcpy read	2	0	less	the source: a processor's mask, a row of a constant table
+drivers__xen__xenbus__xenbus_comms	-	field 0618013f at drivers/xen/xenbus/xenbus_comms.c:135	1	0	less	the target: the rest of the ring's array from an index
+drivers__scsi__scsi_scan	scsi_add_lun scsi_alloc_sdev	strnlen read	4	2	less	the source of two strings in scsi_add_lun: the device's answer, copied into an allocation and stored in the function (scsi_alloc_sdev's two are of a constant string, whose length LLVM knows)
+drivers__scsi__scsi_scan	scsi_add_lun scsi_alloc_sdev	strscpy write	4	3	same	the checks of scsi_alloc_sdev's three targets share one call
+drivers__nvdimm__dimm_devs	nvdimm_set_config_data	memcpy write	1	0	same	it stands in the Rust; LLVM proves it, for the copy is the smaller of its rest and what was allocated
+drivers__misc__mei__client	-	field a7e7e2f5 at drivers/misc/mei/client.c:1732	1	0	less	the target field's rest, in the message allocated in the function
+drivers__misc__mei__client	mei_msg_hdr_init	memcpy write	1	0	less	the target: a header's rest, in the message allocated in the function
+drivers__scsi__scsi_lib	scsi_mode_select	memcpy write	2	1	same	the checks of two branches share one call
+drivers__iommu__intel__iommu	dmar_parse_one_atsr dmar_parse_one_satc	memcpy write	2	0	less	the target: what each function allocated, past its header

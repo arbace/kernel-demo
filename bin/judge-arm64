@@ -1,0 +1,12 @@
+#!/bin/bash
+# bin/judge-arm64 KERNEL PROGRAM MACHINE | --records | --controls: the judge of arm64's boots (plan/ARM64.md; bin/lib/judge_arm64.py, test/classes-arm64.edn).
+#   KERNEL PROGRAM MACHINE
+#                   ref/arm64/KERNEL/PROGRAM-MACHINE.txt against the C kernel's transcript of the same program and machine: every line that differs outside the classes.
+#                   Exit 0 pass, 1 refused
+#   --records       the digests and the tables of ref/arm64/ agree with what is there
+#   --controls      every boot of ref/arm64/boots.tsv judged as it must be: the good ones pass; the planted fault is refused with exactly the lines foretold; the kernel with
+#                   nine BUGs is refused; another machine's transcript, a kernel without the unit and every tampered transcript are refused. Exit 0 when all is so
+# Light: reads ref/, init/arm64/ and test/ only.
+set -euo pipefail
+repo=$(cd "$(dirname "$0")/.." && pwd)
+exec python3 -I "$repo/bin/lib/judge_arm64.py" "$@"

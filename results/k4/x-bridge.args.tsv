@@ -1,0 +1,34 @@
+;; bin/ladder batch x-bridge: a unit; changed (a static function whose arguments or result LLVM or Rust's convention has otherwise than C's prototype: NAME.isra.0 in the image) or unread (a function whose unread arguments a call of its unit gives nothing for); the function; what (bin/lib/llvm_args.py)
+net__bridge__br	unread	__WARN_validate_printf	fmt
+net__bridge__br_arp_nd_proxy	changed	neigh_ha_snapshot	c2r_os0_0 gone; c2r_os0_1 gone
+net__bridge__br_fdb	changed	fdb_delete	swdev_notify gone
+net__bridge__br_fdb	changed	fdb_notify	swdev_notify gone
+net__bridge__br_fdb	unread	__WARN_validate_printf	fmt
+net__bridge__br_forward	unread	br_dev_queue_push_xmit	net sk
+net__bridge__br_if	unread	__WARN_validate_printf	fmt
+net__bridge__br_input	unread	br_handle_frame_finish	net sk
+net__bridge__br_mdb	changed	__br_mdb_notify	notify_switchdev gone
+net__bridge__br_mdb	changed	br_mdb_config_init	c2r_os0_0 gone; c2r_os0_1 gone
+net__bridge__br_mst	unread	__WARN_validate_printf	fmt
+net__bridge__br_mst	unread	br_mst_set_state	extack
+net__bridge__br_multicast	changed	br_multicast_block	grec_type gone
+net__bridge__br_multicast	changed	br_multicast_isexc	grec_type gone
+net__bridge__br_multicast	changed	br_multicast_select_querier	c2r_os2_0 gone; c2r_os2_1 gone
+net__bridge__br_multicast	changed	br_multicast_toex	grec_type gone
+net__bridge__br_multicast	changed	br_multicast_toin	grec_type gone
+net__bridge__br_multicast	unread	__WARN_validate_printf	fmt
+net__bridge__br_multicast_eht	changed	__eht_del_set_entries	c2r_os1_0 gone
+net__bridge__br_multicast_eht	changed	__eht_inc_exc	c2r_os2_0 gone; c2r_os2_1 gone
+net__bridge__br_multicast_eht	changed	br_multicast_create_eht_set_entry	c2r_os2_0 gone; c2r_os2_1 gone; c2r_os3_0 gone; c2r_os3_1 gone
+net__bridge__br_multicast_eht	changed	br_multicast_eht_allow	result gone; c2r_os2_0 gone; c2r_os2_1 gone
+net__bridge__br_multicast_eht	changed	br_multicast_eht_block	c2r_os2_0 gone; c2r_os2_1 gone
+net__bridge__br_multicast_eht	changed	br_multicast_eht_exc	c2r_os2_0 gone; c2r_os2_1 gone
+net__bridge__br_netlink	changed	br_fill_ifinfo	getlink gone
+net__bridge__br_netlink	unread	br_changelink	tb
+net__bridge__br_stp	unread	__WARN_validate_printf	fmt
+net__bridge__br_stp_bpdu	changed	br_send_bpdu	c2r_os1_1 gone
+net__bridge__br_stp_if	unread	__WARN_validate_printf	fmt
+net__bridge__br_vlan	unread	__WARN_validate_printf	fmt
+net__bridge__br_vlan	unread	__br_vlan_set_proto	extack
+net__bridge__br_vlan_options	unread	__WARN_validate_printf	fmt
+net__bridge__br_vlan_tunnel	unread	__WARN_validate_printf	fmt

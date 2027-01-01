@@ -1,0 +1,11 @@
+;; K4's boot record (bin/ladder batch): the VMM's run of the build results/k4/build-b4-21.edn.
+{:tree "k4/b4-21" :boot 1 :build "results/k4/build-b4-21.edn" :transcript "results/k4/b4-21.txt"
+ :bzImage-sha256 "368c65904572f2a872dab5e4d7cda40cdf123433d7efee32fdc0d54bf0a8ec0d"
+ :vmm {:source "vmm/" :build "6f33861dcf736c4f175e84b82443f298fa95b70e8c930363d274d7eef4266d8b go1.27.1"}
+ :cmdline "console=ttyS0 rdinit=/init initramfs_async=0" :irq true :initrd {:source "init/" :source-sha256 "51609f59002ff483aae53411aaa892b7f742085596c71590d7cf247cc0887eee"
+          :archive-sha256 "faa370dac4325891a16471bdbdfb255a9a6f4a6e1b140a247da8f1aee8b8fb21"
+          :program-sha256 "3d479869b7118fa78aa24fa3faf6c3b29404aac207427b6955816d3a0051445b"}
+ :disk {:image-sha256 "6e08242097168dab8057feca5fb10784da1565182f0a1301f0c434cd59270665" :after "clean, by e2fsck -fn"} :mem-mib 128
+ :stop "system halted" :elapsed-ns 741229932 :exits {2 17681 6 171}
+ :lines 130 :bytes 8971 :sha256 "ef37e4b85cf20856a70caa8a0d3d50818e1f80d6359a41952f6e903cb810a87a"
+ :host {:cpu "AMD EPYC 7763 64-Core Processor" :kernel "7.3.11-0-virt"}}

@@ -1,0 +1,16 @@
+;; bin/ladder batch base-65: a unit, a function of it that is not in Rust, why (the class of c2r's refusal)
+arch__x86__boot__startup__gdt_idt	rip_rel_ptr	shim:imm-param
+arch__x86__boot__startup__map_kernel	rip_rel_ptr	shim:imm-param
+drivers__tty__tty_io	check_copy_size	c2r-symbol
+drivers__tty__tty_io	copy_from_user	V, not yet
+drivers__tty__tty_io	copy_to_user	V, not yet
+drivers__tty__tty_io	copy_to_iter	V, not yet
+drivers__tty__tty_io	iterate_tty_read	V, not yet
+drivers__tty__tty_io	tiocswinsz	V, not yet
+drivers__tty__tty_io	tty_tiocgicount	V, not yet
+drivers__tty__tty_io	tty_tiocsserial	V, not yet
+drivers__tty__tty_io	tty_tiocgserial	V, not yet
+fs__namespace	check_copy_size	c2r-symbol
+fs__namespace	copy_from_user	V, not yet
+fs__namespace	copy_struct_from_user	V, not yet
+fs__namespace	wants_mount_setattr	V, not yet

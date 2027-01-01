@@ -1,0 +1,30 @@
+;; K4's build record (bin/ladder batch): the reference build with the units of :rust replaced by their Rust (c2r, rustc), relinked
+;; by Kbuild: the facts of the build, none of its products.
+{:tree "k4/alp-1" :rust ["lib__find_bit" "lib__rbtree" "lib__lockref" "lib__flex_proportions" "lib__extable" "lib__plist" "lib__siphash" "lib__refcount" "lib__once" "lib__timerqueue"]
+ :c2r {"2e04ffe0bb00e70f418afa5a86d2a652a252c377" ["lib__find_bit" "lib__rbtree" "lib__lockref" "lib__flex_proportions" "lib__extable" "lib__plist" "lib__siphash" "lib__refcount" "lib__once" "lib__timerqueue"]}  ;; Arbace's commit that printed each
+ :origin {:rustc 80 :rustc-bytes 15328 :gcc 0 :gcc-bytes 0 :replaced 0}  ;; the units' functions in vmlinux, by the object their bytes came from
+ :units {  ;; :gcc the shim's; :c-whole a function of the unit that is C whole; :replaced a weak one, by a strong one elsewhere
+  "lib__find_bit" {:rs "505d078bbf82dc25a76c8618db9189e6c0cc0ec83811addc74067c36892dc482" :shim "-" :rustc 16 :gcc 0}
+  "lib__rbtree" {:rs "8ef4118f9fae0fe8519c8459a81cabc9a00c8f2491b31186670c2c1289eade2e" :shim "-" :rustc 12 :gcc 0}
+  "lib__lockref" {:rs "f0da300ee6778a1cd78c829697eb7c13ae4199bb9dea1c9f54e16d0185150a4c" :shim "-" :rustc 6 :gcc 0}
+  "lib__flex_proportions" {:rs "79e9bf024dc0c32e9a1cc465b38487e57ed5c38878a57ab960e7cf9615ff98a0" :shim "-" :rustc 9 :gcc 0}
+  "lib__extable" {:rs "d3767d6b0ef9467d1e9dd00cf2244d039a33e3f5dd84aece08b3792822ed6887" :shim "-" :rustc 6 :gcc 0}
+  "lib__plist" {:rs "eddde79f8e3a27bc01435e2187f3060e461e81a954488db082485d61318cb760" :shim "-" :rustc 3 :gcc 0}
+  "lib__siphash" {:rs "f045af6e8ae9461d73490733ff67dc5269e2790f96207cea305bd6dc21fab05a" :shim "-" :rustc 12 :gcc 0}
+  "lib__refcount" {:rs "8ccc0f71086073eab1a5779be15124b47c24b103dd5f7e287cf471e92e962e9f" :shim "-" :rustc 7 :gcc 0}
+  "lib__once" {:rs "4c19cb1de27d39066cfd9b72f16ea048fb4047ea73f505815e2f3dc74dce6652" :shim "-" :rustc 5 :gcc 0}
+  "lib__timerqueue" {:rs "f43098339bd40336844c0ef209361af5f32d8b315091d710f15b81295b8ac7a2" :shim "-" :rustc 4 :gcc 0}}
+ :kernel {:pin "pin/linux.edn" :version "7.3.11" :sha256 "8113b22d40f3b971283e134e5c666b3ad7f3874d9c1e9bbc0356ca3ff6cfc65e"}
+ :work "alp-1"  ;; a scratch outside the store
+ :reference "work/7.3.11/alp/a/out"
+ :config {:fragment "plan/alp.config" :fragment-sha256 "99fe8a8776a1918ef5a05030b47f4fa10dca46120789291c1d24f2117b4df824"
+          :options-y 1723 :dotconfig-sha256 "dda7ed336b617d360b567a1ea9e57b9419801f2597a589559d8f5fad8fd8a79b"}
+ :toolchain {:gcc "gcc (Alpine 15.2.0) 15.2.0" :ld "GNU ld (GNU Binutils) 2.45.1" :make "GNU Make 4.4.1"
+             :pin "pin/toolchain.edn" :pin-sha256 "d8fb7e47e7dd8fcc9d546ef4647fa41901c718b6212d2f48a7b6560f8374cbed"}
+ :knobs {:KBUILD_BUILD_TIMESTAMP "2026-12-23 12:06:21" :KBUILD_BUILD_USER "kd" :KBUILD_BUILD_HOST "kd" :KBUILD_BUILD_VERSION "1-Alpine"}
+ :banner "Linux version 7.3.11-0-virt (kd@kd) (gcc (Alpine 15.2.0) 15.2.0, GNU ld (GNU Binutils) 2.45.1) #1-Alpine SMP PREEMPT_DYNAMIC 2026-12-23 12:06:21"
+ :vmlinux {:bytes 347544800 :sha256 "0f2b804512a2e90a1e5147a0fdc1f6b7f6969b1ae66ef870fa707e7246c0b11b" :text 28897067 :data 11299254 :bss 3617972
+           :objects 2284}
+ :bzImage {:bytes 13169152 :sha256 "730bcedb2a4292512f47b3d9d2b183298f3394839ec0ead3a6aa0f59befa6e7d"}
+ :system-map-sha256 "22a9f60c87f96b5919173b12323cb2a0b388260b37f6d1b514a85abe1d97b70d"
+ :symbols {"_text" "ffffffff81000000" "_stext" "ffffffff81000000" "_etext" "ffffffff81f12ba8" "_sinittext" "ffffffff83246000" "_einittext" "ffffffff832cad7f" "__start_rodata" "ffffffff82000000" "__end_rodata" "ffffffff82a8b000" "__end_rodata_hpage_align" "ffffffff82c00000" "_sdata" "ffffffff82c00000" "_edata" "ffffffff82e1d7c0" "__init_begin" "ffffffff83246000" "__init_end" "ffffffff834f9000" "__bss_start" "ffffffff834f9000" "__bss_stop" "ffffffff83800000" "_brk_end" "ffffffff82c42ba0" "kvm_guest_apic_eoi_write" "ffffffff812e5cb0"}}

@@ -1,0 +1,68 @@
+;; bin/ladder batch m-alp-11h-h: what gcc gives the C of a unit against attacks and rustc has no option for: a unit, a function of it that is Rust, what it lacks
+fs__ext2__inode	ext2_get_inode	unguarded, for it went into ext2_iget (guarded), ext2_write_inode (guarded)
+fs__ext2__super	init_module	unguarded, for its frame has no array and no address of it is made
+fs__jbd2__transaction	add_transaction_credits	unguarded, for it went into start_this_handle (guarded)
+fs__ext4__dir	page_cache_sync_readahead	unguarded, for it went into ext4_readdir (guarded)
+fs__ext4__ext4_jbd2	ext4_journal_abort_handle	unguarded, for it went into __ext4_forget (guarded), __ext4_handle_dirty_metadata (guarded), __ext4_journal_get_create_access (guarded), __ext4_journal_get_write_access (guarded)
+fs__ext4__extents	ext4_fallocate	unguarded, for its frame has no array and no address of it is made
+fs__ext4__extents_status	es_reclaim_extents	unguarded, for it went into ext4_es_scan (guarded)
+fs__ext4__file	ext4_dio_read_iter	unguarded, for it went into ext4_file_read_iter (guarded)
+fs__ext4__inode	mpage_map_and_submit_buffers	unguarded, for it went into ext4_do_writepages (guarded)
+fs__ext4__ioctl	__ext4_ioctl	unguarded, for it went into ext4_ioctl (guarded)
+fs__ext4__ioctl	ext4_ioc_getfsmap	unguarded, for it went into ext4_ioctl (guarded)
+fs__ext4__ioctl	ext4_ioctl_get_tune_sb	unguarded, for it went into ext4_ioctl (guarded)
+fs__ext4__ioctl	ext4_ioctl_set_tune_sb	unguarded, for it went into ext4_ioctl (guarded)
+fs__ext4__mballoc	ext4_mb_simple_scan_group	unguarded, for its frame has no array and no address of it is made
+fs__ext4__mballoc	mb_find_extent	unguarded, for its frame has no array and no address of it is made
+fs__ext4__mballoc	mb_free_blocks	unguarded, for its frame has no array and no address of it is made
+fs__ext4__mballoc	mb_mark_used	unguarded, for its frame has no array and no address of it is made
+fs__ext4__move_extent	mext_move_extent	unguarded, for it went into ext4_move_extents (guarded)
+fs__ext4__namei	__ext4_read_dirblock	unguarded, for its frame has no array and no address of it is made
+fs__ext4__namei	ext4_rename_dir_finish	unguarded, for its frame has no array and no address of it is made
+fs__ext4__namei	ext4_cross_rename	unguarded, for it went into ext4_rename2 (guarded)
+fs__ext4__namei	ext4_dx_add_entry	unguarded, for it went into __ext4_add_entry (guarded)
+fs__ext4__namei	ext4_dx_find_entry	unguarded, for it went into __ext4_find_entry (guarded)
+fs__ext4__namei	ext4_rename	unguarded, for it went into ext4_rename2 (guarded)
+fs__ext4__resize	update_backups	unguarded, for its frame has no array and no address of it is made
+fs__ext4__resize	verify_reserved_gdb	unguarded, for its frame has no array and no address of it is made
+fs__ext4__super	init_module	unguarded, for its frame has no array and no address of it is made
+fs__ext4__super	ext4_journalled_submit_inode_data_buffers	unguarded, for it went into ext4_journal_submit_inode_data_buffers (guarded)
+fs__ext4__super	parse_options	unguarded, for it went into ext4_fill_super (guarded)
+fs__ext4__xattr	ext4_xattr_get	unguarded, for its frame has no array and no address of it is made
+fs__ext4__xattr	ext4_xattr_block_csum	unguarded, for it went into check_xattrs (guarded), ext4_xattr_block_csum_set (guarded)
+fs__ext4__fast_commit	ext4_fc_perform_commit	unguarded, for it went into ext4_fc_commit (guarded)
+fs__ext4__fast_commit	ext4_fc_replay_link_internal	unguarded, for it went into ext4_fc_replay (guarded)
+drivers__md__dm	__send_empty_flush	unguarded, for it went into dm_submit_bio (guarded)
+drivers__md__dm-table	dm_exec_wrappedkey_op	unguarded, for it went into dm_derive_sw_secret (guarded), dm_generate_key (guarded), dm_import_key (guarded), dm_prepare_key (guarded)
+drivers__md__dm-table	validate_hardware_logical_block_alignment	unguarded, for it went into dm_calculate_queue_limits (guarded)
+drivers__md__dm-stripe	stripe_map	unguarded, for its frame has no array and no address of it is made
+drivers__md__dm-stripe	stripe_map_range_sector	unguarded, for it went into stripe_map (its frame has no array and no address of it is made)
+drivers__md__dm-ioctl	ctl_ioctl	unguarded, for it went into dm_ctl_ioctl (guarded)
+drivers__md__dm-io	dispatch_io	unguarded, for it went into async_io (guarded)
+drivers__md__dm-io	sync_io	unguarded, for it went into dm_io (guarded)
+crypto__md5	__crypto_md5_export	unguarded, for it went into crypto_hmac_md5_export (guarded), crypto_md5_export (guarded)
+net__xfrm__xfrm_user	xfrm_state_netlink	unguarded, for it went into xfrm_alloc_userspi (guarded), xfrm_get_sa (guarded)
+net__ipv4__esp4	esp_init_aead	unguarded, for it went into esp_init_state (guarded)
+net__ipv4__esp4	esp_init_authenc	unguarded, for it went into esp_init_state (guarded)
+net__ipv6__esp6	esp_init_aead	unguarded, for it went into esp6_init_state (guarded)
+net__ipv6__esp6	esp_init_authenc	unguarded, for it went into esp6_init_state (guarded)
+drivers__net__tun	tun_build_skb	unguarded, for it went into tun_get_user (guarded)
+drivers__net__tun	virtio_net_hdr_tnl_to_skb	unguarded, for it went into tun_vnet_hdr_tnl_to_skb (its frame has no array and no address of it is made)
+net__bridge__br_fdb	__ndm_flags_to_fdb_flags	unguarded, for it went into br_fdb_delete_bulk (guarded)
+net__bridge__br_ioctl	old_deviceless	unguarded, for it went into br_ioctl_stub (guarded)
+net__bridge__br_netlink	br_fill_ifvlaninfo_range	unguarded, for it went into br_fill_ifvlaninfo_compressed (guarded)
+net__bridge__br_multicast	br_multicast_toggle	unguarded, for its frame has no array and no address of it is made
+net__bridge__br_multicast	__br_multicast_query_handle_vlan	unguarded, for it went into __br_multicast_send_query (guarded)
+net__bridge__br_multicast	br_ip4_multicast_add_group	unguarded, for it went into br_multicast_rcv (guarded)
+net__bridge__br_multicast	br_ip6_multicast_add_group	unguarded, for it went into br_multicast_rcv (guarded)
+net__bridge__br_multicast	br_ip6_multicast_leave_group	unguarded, for it went into br_multicast_rcv (guarded)
+net__bridge__br_multicast	br_mcast_stats_add	unguarded, for it went into br_multicast_count (guarded)
+net__bridge__br_multicast	br_multicast_fwd_src_remove	unguarded, for it went into br_multicast_del_group_src (guarded)
+net__bridge__br_mdb	__mdb_entry_to_br_ip	unguarded, for it went into br_mdb_config_init (guarded), br_mdb_get (guarded)
+net__bridge__br_mdb	br_mdb_add_group	unguarded, for it went into __br_mdb_add (guarded)
+net__bridge__br_mdb	br_mdb_add_group_src_fwd	unguarded, for it went into br_mdb_add_group_srcs (guarded)
+net__bridge__br_mdb	br_mdb_get_parse	unguarded, for it went into br_mdb_get (guarded)
+net__bridge__br_multicast_eht	__eht_create_set_entries	unguarded, for it went into __eht_inc_exc (guarded), br_multicast_eht_allow (guarded), br_multicast_eht_block (guarded)
+net__bridge__br_multicast_eht	br_multicast_eht_inc	unguarded, for it went into br_multicast_eht_handle (guarded)
+net__bridge__br_vlan	br_vlan_rtm_process_one	unguarded, for it went into br_vlan_rtm_process (guarded)
+net__bridge__br_vlan	nbp_vlan_set_vlan_dev_state	unguarded, for it went into __vlan_add (guarded), __vlan_del (guarded)

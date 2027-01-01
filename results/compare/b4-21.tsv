@@ -1,0 +1,23 @@
+# run: {"arbace": "0418329f68f3a192c2af3897a71b4a786aec958c", "build": "results/k4/build-b4-21.edn", "build_is_of_this_image": true, "bytes": 15536845, "c_vmlinux": "6036f5d2af84bbeeced8b785a938456f6e360e1a13a67c5ac3628457fdb07d91", "calls": 41270, "cmdline": "console=ttyS0 rdinit=/init initramfs_async=0", "date": "2026-12-27T21:02Z", "differences": 0, "filled": ".data 256, .altinstr_aux 1504", "functions": 206, "held": "irq_randomness:32", "order_differences": 0, "order_same": 865659, "reference": "b4", "rust_held_to_build": true, "unread": "12 arguments of 3 functions", "version": "7.3.11", "vmlinux": "7324dbad59dcdad9348c37d30e9adbdeb8a9ecdd2089440fb93cf8d3ec83a3aa"}
+unit	rust_sha256	functions	shared	rust	entered	calls	bytes	differences	left_out	verdict
+fs__pipe	f5d0bd1b5582ecfa9a5ad47edfed3a381cf6be255f4bed749f6df098602d15f0	40	0	37	2	2	3951	0	0	same
+drivers__tty__n_tty	313b8b6201df3d451c5858d39548b0076935d585bf8601c6a6c1531c2ee88ac5	14	90	31	4	12	16824	0	2	same
+mm__vmalloc	0ae976ca0d10904aa4055a60985ed9ee28afb2adcbf78d05ee910f39a6f9df9a	72	41	72	17	1135	2048318	0	645	same
+kernel__futex__waitwake	18a34562a09d57d77d0eb0f730a06a050bda37747239669bd542a2de3e787729	12	70	11	0	0	0	0	0	not entered
+init__initramfs	018058519e9e73e67f4c2321a2194329a5c4ecb2d1b7c57db38db6e9d0c126aa	18	188	31	11	139	229657	0	1	same
+drivers__tty__tty_io	7b83d81caa38364ca26129d60a4a6a8508009771148b737d5bed476582e35450	71	159	67	17	470	639683	0	10	same
+fs__namespace	d857b9e093603e988b179beb46478b1e841753bb4f023cc62b1b1aa20f593ac8	90	95	138	26	1700	502828	0	2	same
+mm__percpu	34e67bb168e73e019eb1ff7aa2225bb851a6c55ded01eab8bc157d6ad0b7fa77	12	77	27	7	217	65017	0	0	same
+init__main	aead005bfbed87bebee7f63342f0fed8733f21f7b28f3b478e3b013195643bc7	28	220	33	9	266	588752	0	157	same
+fs__open	a22d66a6f73d17ef7f84857842a2ea21f44ab6c2192b7ec2bd895ff13f1fdc6f	53	239	48	14	134	135995	0	4	same
+kernel__fork	cdd2ecee011b23a731bb73bc3e53c46b095eef2bc9174d927183357969c226be	53	181	60	22	1185	10056711	0	634	same
+drivers__tty__serial__8250__8250_port	d7ba8199786aa90dfd98bf9a88db3bb6a34ba21001e25119c32df0f403fcab1d	78	109	69	24	33883	51017	0	0	same
+kernel__futex__core	403553ad98d16c757f522cd5ccfe7455441cfece43ddbc09ebc48f6786ff4354	29	216	28	6	232	7904	0	0	same
+fs__binfmt_elf	9b1b5e910b467388c586730617d88c8313eed58f7e89e88c0a2cd8c27d04e792	3	156	5	2	2	42536	0	0	same
+arch__x86__entry__syscall_64	984b34508810d265346309cd0e923bcf5d42421084e1e883d89201eba92be391	1	291	2	1	133	324598	0	12	same
+fs__eventpoll	d0e2ed85d8cb81e9cfc5dc6d0f55050960c3a0fbb6e8990e4f2a5912d6389c78	23	344	38	1	1	587	0	0	same
+fs__read_write	95418dc9bf1e89bdc11b46a9bad3a7983e6c3579acfd4f4ec5cde0af262fbb81	46	230	49	13	197	407507	0	27	same
+kernel__signal	4e162c377d240584cde55561e65e236a66ee5e373db1a53a5516397a2bcf82e6	86	293	111	12	679	216895	0	0	same
+arch__x86__kernel__process_64	a9ba74ce5f22fe1d50ab42ef081c55958ebc9c7ef7c6233e594a7a71eabbb50e	15	297	11	5	760	34780	0	0	same
+kernel__futex__syscalls	debe98c6c484b74fa9302efa9953ab58761a611f8becd37e8507e406fc6269d0	9	221	11	0	0	0	0	0	not entered
+fs__exec	12a4ff3e0d6d91e7c42ff5cbfd69e8ca92325cb1ee1988179c20e2d0a026a727	21	206	33	13	123	163285	0	0	same

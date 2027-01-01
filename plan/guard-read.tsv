@@ -1,0 +1,24 @@
+;; bin/lib/harden.py: functions that gcc guards for an address of their frame (-fstack-protector-strong: any that is made) and LLVM doesn't: it asks for a guard where the address of a variable goes out, not
+;; where the function's own loads and stores alone use it, within the variable. Read in the object, by following each address over every way through the function: no call has it as an argument, nothing
+;; outside the frame holds it. The unit where, the function, its code (hardened.digest: with another one the function is `no guard' again until somebody has read it), the reason
+block__blk-merge	bio_split_io_at	7337096f2b746a50	the address of its frame it makes goes nowhere else
+drivers__acpi__osl	acpi_os_read_port	d70009fe4e353501	the address of its frame it makes goes nowhere else
+kernel__trace__pid_list	pid_list_refill_irq	4b4cd608e137cb5a	the address of its frame it makes goes nowhere else
+lib__assoc_array	assoc_array_gc	26c3c46fbcf7c506	the address of its frame it makes goes nowhere else
+lib__list_sort	list_sort	b09658e23555cac5	the address of its frame it makes goes nowhere else (it only stands in a register at the call that panics)
+lib__lwq	lwq_dequeue_all	053d9bc4b65f8857	the address of its frame it makes goes nowhere else
+lib__zstd__compress__zstd_compress	ZSTD_adjustCParams	beb344476ba9da74	the one address is of its own argument in the caller's frame, not of a variable
+lib__zstd__compress__zstd_lazy	ZSTD_DUBT_findBestMatch	81ee8e10c91aed09	the address of its frame it makes goes nowhere else
+lib__zstd__compress__zstd_opt	ZSTD_btGetAllMatches_dictMatchState_3	5730e64955b66d56	the address of its frame it makes goes nowhere else
+lib__zstd__compress__zstd_opt	ZSTD_btGetAllMatches_dictMatchState_4	0af75dc396b1fc22	the address of its frame it makes goes nowhere else
+lib__zstd__compress__zstd_opt	ZSTD_btGetAllMatches_dictMatchState_5	e8adbeff18009a6f	the address of its frame it makes goes nowhere else
+lib__zstd__compress__zstd_opt	ZSTD_btGetAllMatches_dictMatchState_6	50822c3fa157fe88	the address of its frame it makes goes nowhere else
+lib__zstd__compress__zstd_opt	ZSTD_btGetAllMatches_extDict_3	1462a21bb9bcb2ed	the address of its frame it makes goes nowhere else
+lib__zstd__compress__zstd_opt	ZSTD_btGetAllMatches_extDict_4	8a82f7f9c02f4d87	the address of its frame it makes goes nowhere else
+lib__zstd__compress__zstd_opt	ZSTD_btGetAllMatches_extDict_5	9783f05c4537a9b1	the address of its frame it makes goes nowhere else
+lib__zstd__compress__zstd_opt	ZSTD_btGetAllMatches_extDict_6	0fac821cea09cc2d	the address of its frame it makes goes nowhere else
+lib__zstd__compress__zstd_opt	ZSTD_btGetAllMatches_noDict_3	e7874b0b9bfbb00a	the address of its frame it makes goes nowhere else
+lib__zstd__compress__zstd_opt	ZSTD_btGetAllMatches_noDict_4	cfbf29851fd64701	the address of its frame it makes goes nowhere else
+lib__zstd__compress__zstd_opt	ZSTD_btGetAllMatches_noDict_5	ec287e5b6ae3e7c3	the address of its frame it makes goes nowhere else
+lib__zstd__compress__zstd_opt	ZSTD_btGetAllMatches_noDict_6	037cb108ed510740	the address of its frame it makes goes nowhere else
+lib__zstd__compress__zstd_opt	ZSTD_insertBt1	65e58ebecba4e9d7	the address of its frame it makes goes nowhere else

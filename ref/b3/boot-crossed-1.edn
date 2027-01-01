@@ -1,0 +1,11 @@
+;; B3's boot record, tree crossed, boot 1 (bin/ref-b3 record): the VMM's run of the build ref/b3/build-crossed.edn.
+{:tree "crossed" :boot 1 :build "ref/b3/build-crossed.edn" :transcript "ref/b3/boot-crossed-1.txt"
+ :bzImage-sha256 "0d92c76c0236540b50b3f02a5acb27515e6aec1beb5d90e8e865f3e66c788082"
+ :vmm {:source "vmm/" :build "494730ae4feca61221cd4c5a37aca596f4565f833a3cb299f8c66c1914ba8436 go1.27.1"}
+ :cmdline "console=ttyS0 rdinit=/init initramfs_async=0" :mem-mib 128
+ :irq true :initrd {:source "init/" :source-sha256 "a22df3a210b76563404e556ca6aaa10a6d5633186feea2b910f9957c59b5ad01"
+          :archive-sha256 "37ea55691c90125c453511260d886cd88aa30105a55ba5862db7638e5531a3e5"
+          :program-sha256 "3c10ee10ec68d4ad9b17fb569364c77054edf6e944b37b6c783b06e19fa0acfb"}
+ :stop "system halted" :elapsed-ns 2820295862 :exits {2 29030}
+ :lines 244 :bytes 17744 :sha256 "4668a036cbd2190441292a44d4fb83471f6f0ec511040884941821e51c15919d"
+ :host {:cpu "AMD EPYC 7763 64-Core Processor" :kernel "7.3.11-0-virt"}}

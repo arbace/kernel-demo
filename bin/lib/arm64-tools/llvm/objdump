@@ -1,0 +1,2 @@
+#!/bin/sh
+exec "${LLVM_BIN:?}/llvm-objdump" "$@"

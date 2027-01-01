@@ -1,0 +1,4 @@
+;; bin/ladder batch alp-4: a unit, functions of gcc's object of it, a run-time check of a size they make, at how many places there and in the Rust's object, and: less (the unit is in part: a run-time size check fewer than gcc's), narrower, same, not read; the size that is missing or the cause (plan/checks-less.tsv); taken on 2026-12-27 of the objects that the kernel was linked of
+drivers__base__devres	devm_krealloc	memcpy write	1	0	less	the target: the data of the new resource, allocated by a function of the unit (c2r tells of no lost size here)
+security__landlock__domain	get_current_details	memset write	1	0	same	the end of a name in a field of a constant size: LLVM proves it by the condition before
+net__ipv4__arp	arp_solicit	memcpy write	1	0	same	made in a function apart that is given the check's number

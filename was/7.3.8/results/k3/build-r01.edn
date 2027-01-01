@@ -1,0 +1,17 @@
+;; K3's build record (bin/run-k3 boot): the reference build with the units of :rust replaced by their Rust (c2r, rustc), relinked
+;; by Kbuild: the facts of the build, none of its products.
+{:tree "k3/r01" :rust ["lib__ctype"]
+ :kernel {:pin "pin/linux.edn" :version "7.3.8" :sha256 "92e118f37ec9971bb20f91144cc5907fac4af7899f60109681ce2462e0e22eec"}
+ :work "r01"  ;; a scratch outside the store
+ :reference "ref/out"
+ :config {:fragment "plan/k0.config" :fragment-sha256 "345090f8fe6ee89813fb7a785c6785363b776415305c7958a430ff305782706f"
+          :options-y 493 :dotconfig-sha256 "3776bc6b6b916cf812997c8c6c773baf82de976bdfe65cd6e593ffff9e39fe57"}
+ :toolchain {:gcc "gcc (Alpine 15.2.0) 15.2.0" :ld "GNU ld (GNU Binutils) 2.45.1" :make "GNU Make 4.4.1"
+             :pin "pin/toolchain.edn" :pin-sha256 "95a564a0b0f3d49aa51dc9e67c1f426376fe7ca2a0cc04af53ab24dc08aa856c"}
+ :knobs {:KBUILD_BUILD_TIMESTAMP "2026-12-06" :KBUILD_BUILD_USER "kd" :KBUILD_BUILD_HOST "kd" :KBUILD_BUILD_VERSION "1"}
+ :banner "Linux version 7.3.8 (kd@kd) (gcc (Alpine 15.2.0) 15.2.0, GNU ld (GNU Binutils) 2.45.1) #1 PREEMPT 2026-12-06"
+ :vmlinux {:bytes 8369592 :sha256 "ea03d8e9dc0b7a4c49de7ab472fdc6173e8271d1ca56ffeef6645be84d0d4fd7" :text 1667460 :data 1513000 :bss 335872
+           :objects 568}
+ :bzImage {:bytes 918528 :sha256 "af8516bf176d5a0c52412302882b3bb3d9a0d0675b82eea054217037d3ec71d0"}
+ :system-map-sha256 "181cc23b05926d34a1b94b740a8bf932259330d7ca0b78a277726cface9b1820"
+ :symbols {"_text" "ffffffff81000000" "_stext" "ffffffff81000000" "_etext" "ffffffff8116b860" "_sinittext" "ffffffff814bd000" "_einittext" "ffffffff814e0557" "__start_rodata" "ffffffff81200000" "__end_rodata" "ffffffff81251000" "__end_rodata_hpage_align" "ffffffff81400000" "_sdata" "ffffffff81400000" "_edata" "ffffffff814bc4c0" "__init_begin" "ffffffff814bd000" "__init_end" "ffffffff8154f000" "__bss_start" "ffffffff8154f000" "__bss_stop" "ffffffff81589000" "_brk_end" "ffffffff814305c0" "kvm_guest_apic_eoi_write" "ffffffff8102ad70"}}

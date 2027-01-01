@@ -1,0 +1,8 @@
+;; K4's boot record (bin/ladder batch): the VMM's run of the build results/k4/build-c-one.edn.
+{:tree "k4/c-one" :boot 1 :build "results/k4/build-c-one.edn" :transcript "results/k4/c-one-options.txt"
+ :bzImage-sha256 "d22e9a75f377938331cbc3d9c194711a5e742d6b9c6733ab2e147a5059cfa3b4"
+ :vmm {:source "vmm/" :build "fcc8a729b7224298b0d13c1af5ab934b27ef7e27911e8445fe9909e3d307bf85 go1.27.1"}
+ :cmdline "earlycon=uart8250,io,0x3f8,115200n8 console=ttyS0,115200n8 debug quiet loglevel=7 ignore_loglevel bootconfig rodata=x oops=panic panic_on_taint=0x1000,nousertaint panic_print=0 panic_sys_info= log_buf_len=512K printk.devkmsg=ratelimit no_console_suspend console_msg_format=default reset_devices initcall_blacklist=none,neither init=/sbin/none rdinit=/none ro rw rootwait rootwait=1 rootdelay=1 rootflags=size=1M rootfstype=nofs,ramfs root=nodev unknown_option unknown.value=3 VAR=1 -- one two=2" :typed "hi there\\x7f\\r\\x13\\x11\\u2407\\x03" :after "before mounting root" :mem-mib 128
+ :stop "panic end marker" :elapsed-ns 1905607491 :exits {2 15826}
+ :lines 138 :bytes 8093 :sha256 "1017d900f36830d27f605332c98b9f2bdc46a0151f51c36a2f5c22ffcf3193ed"
+ :host {:cpu "AMD EPYC 7763 64-Core Processor" :kernel "7.3.11-0-virt"}}

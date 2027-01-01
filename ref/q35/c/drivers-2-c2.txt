@@ -1,0 +1,1686 @@
+c[?7l[2J[0mSeaBIOS (version rel-1.17.0-0-gb52ca86e094d-prebuilt.qemu.org)
+
+
+iPXE (http://ipxe.org) 00:08.0 C000 PCI2.10 PnP PMM+3EFCE0C0+3EF2E0C0 C000
+Press Ctrl-B to configure iPXE (PCI 00:08.0)...                                                                               
+
+
+Booting from ROM..c[?7l[2JLinux version 7.3.11-0-virt (kd@kd) (gcc (Alpine 15.2.0) 15.2.0, GNU ld (GNU Binutils) 2.45.1) #1-Alpine SMP PREEMPT_DYNAMIC 2026-12-23 12:06:21
+Command line: console=ttyS0 earlyprintk=serial nokaslr rdinit=/init panic=-1 printk.time=0 initramfs_async=0 lsm=landlock,lockdown,yama,loadpin,safesetid,integrity,apparmor  
+BIOS-provided physical RAM map:
+BIOS-e820: [mem 0x0000000000000000-0x000000000009fbff]  System RAM
+BIOS-e820: [mem 0x000000000009fc00-0x000000000009ffff]  device reserved
+BIOS-e820: [gap 0x00000000000a0000-0x00000000000effff]
+BIOS-e820: [mem 0x00000000000f0000-0x00000000000fffff]  device reserved
+BIOS-e820: [mem 0x0000000000100000-0x000000003ffcdfff]  System RAM
+BIOS-e820: [mem 0x000000003ffce000-0x000000003fffffff]  device reserved
+BIOS-e820: [gap 0x0000000040000000-0x00000000afffffff]
+BIOS-e820: [mem 0x00000000b0000000-0x00000000bfffffff]  device reserved
+BIOS-e820: [gap 0x00000000c0000000-0x00000000fed1bfff]
+BIOS-e820: [mem 0x00000000fed1c000-0x00000000fed1ffff]  device reserved
+BIOS-e820: [gap 0x00000000fed20000-0x00000000fffbffff]
+BIOS-e820: [mem 0x00000000fffc0000-0x00000000ffffffff]  device reserved
+BIOS-e820: [gap 0x0000000100000000-0x000000fcffffffff]
+BIOS-e820: [mem 0x000000fd00000000-0x000000ffffffffff]  device reserved
+NX (Execute Disable) protection: active
+APIC: Static calls initialized
+DMI: SMBIOS 2.8 present.
+DMI: QEMU Standard PC (Q35 + ICH9, 2009), BIOS rel-1.17.0-0-gb52ca86e094d-prebuilt.qemu.org 04/01/2014
+DMI: Memory slots populated: 1/1
+last_pfn = 0x3ffce max_arch_pfn = 0x10000000000
+MTRR map: 4 entries (3 fixed + 1 variable; max 19), built from 8 variable MTRRs
+x86/PAT: Configuration [0-7]: WB  WC  UC- UC  WB  WP  UC- WT  
+found SMP MP-table at [mem 0x000f5460-0x000f546f]
+Using GB pages for direct mapping
+RAMDISK: [mem 0x3f81d000-0x3ffbffff]
+ACPI: Early table checksum verification disabled
+ACPI: RSDP 0x00000000000F5280 000014 (v00 BOCHS )
+ACPI: RSDT 0x000000003FFE240C 000038 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+ACPI: FACP 0x000000003FFE21FC 0000F4 (v03 BOCHS  BXPC     00000001 BXPC 00000001)
+ACPI: DSDT 0x000000003FFE0040 0021BC (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+ACPI: FACS 0x000000003FFE0000 000040
+ACPI: APIC 0x000000003FFE22F0 000080 (v03 BOCHS  BXPC     00000001 BXPC 00000001)
+ACPI: HPET 0x000000003FFE2370 000038 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+ACPI: MCFG 0x000000003FFE23A8 00003C (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+ACPI: WAET 0x000000003FFE23E4 000028 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+ACPI: Reserving FACP table memory at [mem 0x3ffe21fc-0x3ffe22ef]
+ACPI: Reserving DSDT table memory at [mem 0x3ffe0040-0x3ffe21fb]
+ACPI: Reserving FACS table memory at [mem 0x3ffe0000-0x3ffe003f]
+ACPI: Reserving APIC table memory at [mem 0x3ffe22f0-0x3ffe236f]
+ACPI: Reserving HPET table memory at [mem 0x3ffe2370-0x3ffe23a7]
+ACPI: Reserving MCFG table memory at [mem 0x3ffe23a8-0x3ffe23e3]
+ACPI: Reserving WAET table memory at [mem 0x3ffe23e4-0x3ffe240b]
+No NUMA configuration found
+Faking a node at [mem 0x0000000000000000-0x000000003ffcdfff]
+NODE_DATA(0) allocated [mem 0x3ffc99c0-0x3ffcdfff]
+ACPI: PM-Timer IO Port: 0x608
+ACPI: LAPIC_NMI (acpi_id[0xff] dfl dfl lint[0x1])
+IOAPIC[0]: apic_id 0, version 32, address 0xfec00000, GSI 0-23
+ACPI: INT_SRC_OVR (bus 0 bus_irq 0 global_irq 2 dfl dfl)
+ACPI: INT_SRC_OVR (bus 0 bus_irq 5 global_irq 5 high level)
+ACPI: INT_SRC_OVR (bus 0 bus_irq 9 global_irq 9 high level)
+ACPI: INT_SRC_OVR (bus 0 bus_irq 10 global_irq 10 high level)
+ACPI: INT_SRC_OVR (bus 0 bus_irq 11 global_irq 11 high level)
+ACPI: Using ACPI (MADT) for SMP configuration information
+ACPI: HPET id: 0x8086a201 base: 0xfed00000
+CPU topo: Max. logical packages:   1
+CPU topo: Max. logical nodes:      1
+CPU topo: Num. nodes per package:  1
+CPU topo: Max. logical dies:       1
+CPU topo: Max. dies per package:   1
+CPU topo: Max. threads per core:   1
+CPU topo: Num. cores per package:     2
+CPU topo: Num. threads per package:   2
+CPU topo: Allowing 2 present CPUs plus 0 hotplug CPUs
+[gap 0x40000000-0xafffffff] available for PCI devices
+Booting paravirtualized kernel on bare hardware
+clocksource: refined-jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1910969940391419 ns
+Zone ranges:
+  DMA      [mem 0x0000000000001000-0x0000000000ffffff]
+  DMA32    [mem 0x0000000001000000-0x000000003ffcdfff]
+  Normal   empty
+Movable zone start for each node
+Early memory node ranges
+  node   0: [mem 0x0000000000001000-0x000000000009efff]
+  node   0: [mem 0x0000000000100000-0x000000003ffcdfff]
+Initmem setup node 0 [mem 0x0000000000001000-0x000000003ffcdfff]
+On node 0, zone DMA: 1 pages in unavailable ranges
+On node 0, zone DMA: 97 pages in unavailable ranges
+On node 0, zone DMA32: 50 pages in unavailable ranges
+setup_percpu: NR_CPUS:256 nr_cpumask_bits:2 nr_cpu_ids:2 nr_node_ids:1
+percpu: Embedded 62 pages/cpu s217088 r8192 d28672 u1048576
+Kernel command line: console=ttyS0 earlyprintk=serial nokaslr rdinit=/init panic=-1 printk.time=0 initramfs_async=0 lsm=landlock,lockdown,yama,loadpin,safesetid,integrity,apparmor  
+Unknown kernel command line parameters "earlyprintk=serial", will be passed to user space.
+random: crng init done
+printk: log buffer data + meta data: 131072 + 557056 = 688128 bytes
+Dentry cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+Inode-cache hash table entries: 65536 (order: 7, 524288 bytes, linear)
+Fallback order for Node 0: 0 
+Built 1 zonelists, mobility grouping on.  Total pages: 261996
+Policy zone: DMA32
+mem auto-init: stack:all(zero), heap alloc:on, heap free:off
+SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=2, Nodes=1
+Dynamic Preempt: lazy
+rcu: Preemptible hierarchical RCU implementation.
+rcu: 	RCU restricting CPUs from NR_CPUS=256 to nr_cpu_ids=2.
+	Trampoline variant of Tasks RCU enabled.
+	Tracing variant of Tasks RCU enabled.
+rcu: RCU calculated value of scheduler-enlistment delay is 100 jiffies.
+rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=2
+RCU Tasks: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+NR_IRQS: 16640, nr_irqs: 440, preallocated irqs: 16
+rcu: srcu_init: Setting srcu_struct sizes based on contention.
+clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1911260446275000 ns
+kfence: initialized - using 2097152 bytes for 255 objects at 0x(____ptrval____)-0x(____ptrval____)
+Console: colour *CGA 80x25
+printk: console [ttyS0] enabled
+ACPI: Core revision 20260408
+clocksource: hpet: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604467 ns
+APIC: Switch to symmetric I/O mode setup
+x2apic: IRQ remapping doesn't support X2APIC mode
+..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
+tsc: Unable to calibrate against PIT
+tsc: using HPET reference calibration
+tsc: Detected 2440.941 MHz processor
+clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x232f4b0bdaf, max_idle_ns: 440795237181 ns
+Calibrating delay loop (skipped), value calculated using timer frequency.. 4881.88 BogoMIPS (lpj=2440941)
+x86/cpu: User Mode Instruction Prevention (UMIP) activated
+Last level iTLB entries: 4KB 0, 2MB 0, 4MB 0
+Last level dTLB entries: 4KB 0, 2MB 0, 4MB 0, 1GB 0
+mitigations: Enabled attack vectors: user_kernel, user_user, guest_host, guest_guest, SMT mitigations: auto
+Speculative Store Bypass: Vulnerable
+Spectre V2 : Mitigation: Retpolines
+Spectre V1 : Mitigation: usercopy/swapgs barriers and __user pointer sanitization
+Spectre V2 : Spectre v2 / SpectreRSB: Filling RSB on context switch and VMEXIT
+x86/fpu: Supporting XSAVE feature 0x001: 'x87 floating point registers'
+x86/fpu: Supporting XSAVE feature 0x002: 'SSE registers'
+x86/fpu: Supporting XSAVE feature 0x004: 'AVX registers'
+x86/fpu: Supporting XSAVE feature 0x008: 'MPX bounds registers'
+x86/fpu: Supporting XSAVE feature 0x010: 'MPX CSR'
+x86/fpu: xstate_offset[2]:  576, xstate_sizes[2]:  256
+x86/fpu: xstate_offset[3]:  960, xstate_sizes[3]:   64
+x86/fpu: xstate_offset[4]: 1024, xstate_sizes[4]:   64
+x86/fpu: Enabled xstate features 0x1f, context size is 1088 bytes, using 'standard' format.
+pid_max: default: 32768 minimum: 301
+landlock: Up and running.
+Yama: becoming mindful.
+AppArmor: AppArmor initialized
+VFS: Disk quotas dquot_6.6.0
+VFS: Dquot-cache hash table entries: 512 (4096 bytes)
+Mount-cache hash table entries: 2048 (order: 2, 16384 bytes, linear)
+Mountpoint-cache hash table entries: 2048 (order: 2, 16384 bytes, linear)
+VFS: Finished mounting rootfs on nullfs
+smpboot: CPU0: AMD QEMU TCG CPU version 2.5+ (family: 0x6, model: 0x6, stepping: 0x3)
+Performance Events: PMU not available due to virtualization, using software events only.
+signal: max sigframe size: 2032
+rcu: Hierarchical SRCU implementation.
+rcu: 	Max phase no-delay instances is 400.
+Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+NMI watchdog: Perf NMI watchdog permanently disabled
+smp: Bringing up secondary CPUs ...
+smpboot: x86: Booting SMP configuration:
+.... node  #0, CPUs:      #1
+smp: Brought up 1 node, 2 CPUs
+smpboot: Total of 2 processors activated (9768.36 BogoMIPS)
+Memory: 971668K/1047984K available (15434K kernel code, 2165K rwdata, 10796K rodata, 2764K init, 3100K bss, 71312K reserved, 0K cma-reserved)
+devtmpfs: initialized
+x86/mm: Memory block size: 128MB
+posixtimers hash table entries: 1024 (order: 2, 16384 bytes, linear)
+futex hash table entries: 512 (32768 bytes on 1 NUMA nodes, total 32 KiB, linear).
+NET: Registered PF_NETLINK/PF_ROUTE protocol family
+DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+audit: initializing netlink subsys (disabled)
+audit: type=2000 audit(1798372801.721:1): state=initialized audit_enabled=0 res=1
+thermal_sys: Registered thermal governor 'step_wise'
+cpuidle: using governor ladder
+cpuidle: using governor menu
+acpiphp: ACPI Hot Plug PCI Controller Driver version: 0.5
+PCI: ECAM [mem 0xb0000000-0xbfffffff] (base 0xb0000000) for domain 0000 [bus 00-ff]
+PCI: ECAM [mem 0xb0000000-0xbfffffff] reserved as E820 entry
+PCI: Using configuration type 1 for base access
+mtrr: your CPUs had inconsistent fixed MTRR settings
+mtrr: your CPUs had inconsistent variable MTRR settings
+mtrr: your CPUs had inconsistent MTRRdefType settings
+mtrr: probably your BIOS does not setup all CPUs.
+mtrr: corrected configuration.
+kprobes: kprobe jump-optimization is enabled. All kprobes are optimized if possible.
+HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+HugeTLB: 16380 KiB vmemmap can be freed for a 1.00 GiB page
+HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+HugeTLB: 28 KiB vmemmap can be freed for a 2.00 MiB page
+ACPI: Added _OSI(Module Device)
+ACPI: Added _OSI(Processor Device)
+ACPI: Added _OSI(Processor Aggregator Device)
+ACPI: 1 ACPI AML tables successfully acquired and loaded
+ACPI: \_SB_: platform _OSC: OS support mask [000a7eef]
+ACPI: Interpreter enabled
+ACPI: PM: (supports S0 S3 S5)
+ACPI: Using IOAPIC for interrupt routing
+PCI: Using host bridge windows from ACPI; if necessary, use "pci=nocrs" and report a bug
+PCI: Using E820 reservations for host bridge windows
+ACPI: Enabled 2 GPEs in block 00 to 3F
+ACPI: PCI Root Bridge [PCI0] (domain 0000 [bus 00-ff])
+acpi PNP0A08:00: _OSC: OS supports [ExtendedConfig ASPM ClockPM Segments MSI HPX-Type3]
+acpi PNP0A08:00: _OSC: platform does not support [PCIeHotplug LTR]
+acpi PNP0A08:00: _OSC: OS now controls [PME PCIeCapability]
+PCI host bridge to bus 0000:00
+pci_bus 0000:00: root bus resource [io  0x0000-0x0cf7 window]
+pci_bus 0000:00: root bus resource [io  0x0d00-0xffff window]
+pci_bus 0000:00: root bus resource [mem 0x000a0000-0x000bffff window]
+pci_bus 0000:00: root bus resource [mem 0x40000000-0xafffffff window]
+pci_bus 0000:00: root bus resource [mem 0xc0000000-0xfebfffff window]
+pci_bus 0000:00: root bus resource [mem 0x100000000-0x8ffffffff window]
+pci_bus 0000:00: root bus resource [bus 00-ff]
+acpi PNP0A08:00: OS native features: SHPCHotplug- PCIeHotplug- PME+ AER- DPC- LTR-
+pci 0000:00:00.0: [8086:29c0] type 00 class 0x060000 conventional PCI endpoint
+pci 0000:00:01.0: [1b36:0010] type 00 class 0x010802 PCIe Root Complex Integrated Endpoint
+pci 0000:00:01.0: BAR 0 [mem 0xfebc0000-0xfebc3fff 64bit]
+pci 0000:00:01.0: enabling Extended Tags
+pci 0000:00:02.0: [1af4:1001] type 00 class 0x010000 conventional PCI endpoint
+pci 0000:00:02.0: BAR 0 [io  0xc000-0xc07f]
+pci 0000:00:02.0: BAR 1 [mem 0xfebd0000-0xfebd0fff]
+pci 0000:00:02.0: BAR 4 [mem 0xfebe8000-0xfebebfff 64bit pref]
+pci 0000:00:03.0: [1af4:1004] type 00 class 0x010000 conventional PCI endpoint
+pci 0000:00:03.0: BAR 0 [io  0xc080-0xc0bf]
+pci 0000:00:03.0: BAR 1 [mem 0xfebd1000-0xfebd1fff]
+pci 0000:00:03.0: BAR 4 [mem 0xfebec000-0xfebeffff 64bit pref]
+pci 0000:00:04.0: [1b36:000d] type 00 class 0x0c0330 PCIe Root Complex Integrated Endpoint
+pci 0000:00:04.0: BAR 0 [mem 0xfebc4000-0xfebc7fff 64bit]
+pci 0000:00:04.0: enabling Extended Tags
+pci 0000:00:05.0: [8086:24cd] type 00 class 0x0c0320 conventional PCI endpoint
+pci 0000:00:05.0: BAR 0 [mem 0xfebd2000-0xfebd2fff]
+pci 0000:00:06.0: [8086:7020] type 00 class 0x0c0300 conventional PCI endpoint
+pci 0000:00:06.0: BAR 4 [io  0xc1c0-0xc1df]
+pci 0000:00:07.0: [8086:10d3] type 00 class 0x020000 PCIe Root Complex Integrated Endpoint
+pci 0000:00:07.0: BAR 0 [mem 0xfeb80000-0xfeb9ffff]
+pci 0000:00:07.0: BAR 1 [mem 0xfeba0000-0xfebbffff]
+pci 0000:00:07.0: BAR 2 [io  0xc1e0-0xc1ff]
+pci 0000:00:07.0: BAR 3 [mem 0xfebc8000-0xfebcbfff]
+pci 0000:00:07.0: enabling Extended Tags
+pci 0000:00:08.0: [1af4:1000] type 00 class 0x020000 conventional PCI endpoint
+pci 0000:00:08.0: BAR 0 [io  0xc200-0xc21f]
+pci 0000:00:08.0: BAR 1 [mem 0xfebd3000-0xfebd3fff]
+pci 0000:00:08.0: BAR 4 [mem 0xfebf0000-0xfebf3fff 64bit pref]
+pci 0000:00:08.0: ROM [mem 0xfeb40000-0xfeb7ffff pref]
+pci 0000:00:09.0: [8086:293e] type 00 class 0x040300 conventional PCI endpoint
+pci 0000:00:09.0: BAR 0 [mem 0xfebcc000-0xfebcffff]
+pci 0000:00:0a.0: [1af4:1002] type 00 class 0x00ff00 conventional PCI endpoint
+pci 0000:00:0a.0: BAR 0 [io  0xc0c0-0xc0ff]
+pci 0000:00:0a.0: BAR 1 [mem 0xfebd4000-0xfebd4fff]
+pci 0000:00:0a.0: BAR 4 [mem 0xfebf4000-0xfebf7fff 64bit pref]
+pci 0000:00:0b.0: [1af4:1005] type 00 class 0x00ff00 conventional PCI endpoint
+pci 0000:00:0b.0: BAR 0 [io  0xc220-0xc23f]
+pci 0000:00:0b.0: BAR 1 [mem 0xfebd5000-0xfebd5fff]
+pci 0000:00:0b.0: BAR 4 [mem 0xfebf8000-0xfebfbfff 64bit pref]
+pci 0000:00:0c.0: [1af4:1003] type 00 class 0x078000 conventional PCI endpoint
+pci 0000:00:0c.0: BAR 0 [io  0xc100-0xc13f]
+pci 0000:00:0c.0: BAR 1 [mem 0xfebd6000-0xfebd6fff]
+pci 0000:00:0c.0: BAR 4 [mem 0xfebfc000-0xfebfffff 64bit pref]
+pci 0000:00:0d.0: [1af4:1003] type 00 class 0x078000 conventional PCI endpoint
+pci 0000:00:0d.0: BAR 0 [io  0xc140-0xc17f]
+pci 0000:00:0d.0: BAR 1 [mem 0xfebd7000-0xfebd7fff]
+pci 0000:00:1f.0: [8086:2918] type 00 class 0x060100 conventional PCI endpoint
+pci 0000:00:1f.0: quirk: [io  0x0600-0x067f] claimed by ICH6 ACPI/GPIO/TCO
+pci 0000:00:1f.2: [8086:2922] type 00 class 0x010601 conventional PCI endpoint
+pci 0000:00:1f.2: BAR 4 [io  0xc240-0xc25f]
+pci 0000:00:1f.2: BAR 5 [mem 0xfebd8000-0xfebd8fff]
+pci 0000:00:1f.3: [8086:2930] type 00 class 0x0c0500 conventional PCI endpoint
+pci 0000:00:1f.3: BAR 4 [io  0x0700-0x073f]
+ACPI: PCI: Interrupt link LNKA configured for IRQ 10
+ACPI: PCI: Interrupt link LNKB configured for IRQ 10
+ACPI: PCI: Interrupt link LNKC configured for IRQ 11
+ACPI: PCI: Interrupt link LNKD configured for IRQ 11
+ACPI: PCI: Interrupt link LNKE configured for IRQ 10
+ACPI: PCI: Interrupt link LNKF configured for IRQ 10
+ACPI: PCI: Interrupt link LNKG configured for IRQ 11
+ACPI: PCI: Interrupt link LNKH configured for IRQ 11
+ACPI: PCI: Interrupt link GSIA configured for IRQ 16
+ACPI: PCI: Interrupt link GSIB configured for IRQ 17
+ACPI: PCI: Interrupt link GSIC configured for IRQ 18
+ACPI: PCI: Interrupt link GSID configured for IRQ 19
+ACPI: PCI: Interrupt link GSIE configured for IRQ 20
+ACPI: PCI: Interrupt link GSIF configured for IRQ 21
+ACPI: PCI: Interrupt link GSIG configured for IRQ 22
+ACPI: PCI: Interrupt link GSIH configured for IRQ 23
+iommu: Default domain type: Translated
+iommu: DMA domain TLB invalidation policy: lazy mode
+SCSI subsystem initialized
+pps_core: LinuxPPS API ver. 1 registered
+pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+PTP clock support registered
+PCI: Using ACPI for IRQ routing
+e820: register RAM buffer resource [mem 0x0009fc00-0x0009ffff]
+e820: register RAM buffer resource [mem 0x3ffce000-0x3fffffff]
+clocksource: Switched to clocksource tsc-early
+AppArmor: AppArmor Filesystem Enabled
+acpi PNP0C01:00: Reserved [mem 0xb0000000-0xbfffffff]
+pnp: PnP ACPI init
+ACPI: IRQ 4 override to edge(!), high(!)
+pnp: PnP ACPI: found 3 devices
+clocksource: acpi_pm: mask: 0xffffff max_cycles: 0xffffff, max_idle_ns: 2085701024 ns
+NET: Registered PF_INET protocol family
+IP idents hash table entries: 16384 (order: 5, 131072 bytes, linear)
+tcp_listen_portaddr_hash hash table entries: 512 (order: 1, 8192 bytes, linear)
+TCP established hash table entries: 8192 (order: 4, 65536 bytes, linear)
+TCP bind hash table entries: 8192 (order: 6, 262144 bytes, linear)
+TCP: Hash tables configured (established 8192 bind 8192)
+MPTCP token hash table entries: 1024 (order: 3, 24576 bytes, linear)
+UDP hash table entries: 512 (order: 3, 32768 bytes, linear)
+NET: Registered PF_UNIX/PF_LOCAL protocol family
+NET: Registered PF_XDP protocol family
+pci_bus 0000:00: resource 4 [io  0x0000-0x0cf7 window]
+pci_bus 0000:00: resource 5 [io  0x0d00-0xffff window]
+pci_bus 0000:00: resource 6 [mem 0x000a0000-0x000bffff window]
+pci_bus 0000:00: resource 7 [mem 0x40000000-0xafffffff window]
+pci_bus 0000:00: resource 8 [mem 0xc0000000-0xfebfffff window]
+pci_bus 0000:00: resource 9 [mem 0x100000000-0x8ffffffff window]
+ACPI: \_SB_.GSIE: Enabled at IRQ 20
+pci 0000:00:04.0: quirk_usb_early_handoff+0x0/0x790 took 20028 usecs
+ACPI: \_SB_.GSIF: Enabled at IRQ 21
+PCI: CLS 0 bytes, default 64
+Unpacking initramfs...
+Freeing initrd memory: 7820K
+Initialise system trusted keyrings
+workingset: timestamp_bits=40 (anon: 35) max_order=18 bucket_order=0 (anon: 0)
+Key type asymmetric registered
+Asymmetric key parser 'x509' registered
+Block layer SCSI generic (bsg) driver version 0.4 loaded (major 247)
+io scheduler mq-deadline registered
+io scheduler kyber registered
+io scheduler bfq registered
+ERST DBG: ERST support is disabled.
+ACPI: \_SB_.GSIG: Enabled at IRQ 22
+ACPI: \_SB_.GSIH: Enabled at IRQ 23
+virtio-pci 0000:00:0d.0: virtio_pci: leaving for legacy driver
+Serial: 8250/16550 driver, 4 ports, IRQ sharing enabled
+00:02: ttyS0 I/O:0x3f8 (irq = 4, base_baud = 115200) is a 16550A
+VMware PVSCSI driver - version 1.0.7.0-k
+ACPI: \_SB_.GSIA: Enabled at IRQ 16
+ahci 0000:00:1f.2: AHCI vers 0001.0000, 32 command slots, 1.5 Gbps, SATA mode
+ahci 0000:00:1f.2: 6/6 ports implemented (port mask 0x3f)
+ahci 0000:00:1f.2: flags: 64bit ncq only 
+scsi host0: ahci
+scsi host1: ahci
+scsi host2: ahci
+scsi host3: ahci
+scsi host4: ahci
+scsi host5: ahci
+ata1: SATA max UDMA/133 abar m4096@0xfebd8000 port 0xfebd8100 irq 28 lpm-pol 1
+ata2: SATA max UDMA/133 abar m4096@0xfebd8000 port 0xfebd8180 irq 28 lpm-pol 1
+ata3: SATA max UDMA/133 abar m4096@0xfebd8000 port 0xfebd8200 irq 28 lpm-pol 1
+ata4: SATA max UDMA/133 abar m4096@0xfebd8000 port 0xfebd8280 irq 28 lpm-pol 1
+ata5: SATA max UDMA/133 abar m4096@0xfebd8000 port 0xfebd8300 irq 28 lpm-pol 1
+ata6: SATA max UDMA/133 abar m4096@0xfebd8000 port 0xfebd8380 irq 28 lpm-pol 1
+i8042: PNP: PS/2 Controller [PNP0303:KBD,PNP0f13:MOU] at 0x60,0x64 irq 1,12
+serio: i8042 KBD port at 0x60,0x64 irq 1
+serio: i8042 AUX port at 0x60,0x64 irq 12
+rtc_cmos PNP0B00:00: RTC can wake from S4
+input: AT Translated Set 2 keyboard as /devices/platform/i8042/serio0/input/input0
+rtc_cmos PNP0B00:00: registered as rtc0
+rtc_cmos PNP0B00:00: setting system clock to 2026-12-27T12:00:03 UTC (1798372803)
+rtc_cmos PNP0B00:00: alarms up to one day, y3k, 242 bytes nvram, hpet irqs
+gre: GRE over IPv4 demultiplexer driver
+NET: Registered PF_INET6 protocol family
+Segment Routing with IPv6
+In-situ OAM (IOAM) with IPv6
+Key type dns_resolver registered
+IPI shorthand broadcast: enabled
+sched_clock: Marking stable (1837534413, -20473506)->(1880514408, -63453501)
+registered taskstats version 1
+Loading compiled-in X.509 certificates
+Loaded X.509 cert 'alpinelinux.org: Build time autogenerated kernel key: 502e0abe12eec9946d7a17dfb12db9c37feab14a'
+Demotion targets for Node 0: null
+Key type .fscrypt registered
+Key type fscrypt-provisioning registered
+AppArmor: AppArmor sha256 policy hashing enabled
+ata5: SATA link down (SStatus 0 SControl 300)
+ata2: SATA link down (SStatus 0 SControl 300)
+ata4: SATA link down (SStatus 0 SControl 300)
+ata1: SATA link down (SStatus 0 SControl 300)
+ata3: SATA link down (SStatus 0 SControl 300)
+ata6: SATA link down (SStatus 0 SControl 300)
+Freeing unused decrypted memory: 2028K
+Freeing unused kernel image (initmem) memory: 2764K
+Write protecting the kernel read-only data: 28672k
+Freeing unused kernel image (text/rodata gap) memory: 948K
+Freeing unused kernel image (rodata/data gap) memory: 1492K
+rodata_test: all tests were successful
+Run /init as init process
+init: begins, process 1
+init: /proc, /sys: 0 0
+init: part begin
+devtmpfs, tracefs, debugfs, pstore: 0 0 0 0
+/sys/kernel/tracing/events/dev: devres_log enable filter
+/sys/kernel/tracing/events/iommu: add_device_to_group attach_device_to_domain enable filter io_page_fault map remove_device_from_group unmap
+write 1 to /sys/kernel/tracing/events/dev/enable: through
+write 1 to /sys/kernel/tracing/events/iommu/enable: through
+/sys/module/devres/parameters/log: -2
+/sys/fs/pstore:
+/sys/fs/pstore/dmesg-erst-7: -2
+latency: files, none asked, 400, 90 too, 90 gone: 0 0 2000000000 400 90 400
+init: part begin: through
+init: part modules
+cdrom: module verification failed: signature and/or required key missing - tainting kernel
+module cdrom.ko: in
+module sd_mod.ko: in
+module sr_mod.ko: in
+module sg.ko: in
+virtio_scsi virtio1: 2/0/0 default/read/poll queues
+scsi host6: Virtio SCSI HBA
+scsi 6:0:0:0: Direct-Access     QEMU     QEMU HARDDISK    2.5+ PQ: 0 ANSI: 5
+tsc: Refined TSC clocksource calibration: 2445.336 MHz
+clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x233f82cad1c, max_idle_ns: 440795259356 ns
+clocksource: Switched to clocksource tsc
+sd 6:0:0:0: Attached scsi generic sg0 type 0
+sd 6:0:0:0: Power-on or device reset occurred
+sd 6:0:0:0: [sda] 32768 512-byte logical blocks: (16.8 MB/16.0 MiB)
+sd 6:0:0:0: [sda] Write Protect is off
+sd 6:0:0:0: [sda] Write cache: enabled, read cache: enabled, supports DPO and FUA
+ sda: sda1 sda2
+sd 6:0:0:0: [sda] Attached SCSI disk
+module virtio_scsi.ko: in
+module nvme-core.ko: in
+nvme nvme0: pci function 0000:00:01.0
+nvme nvme0: 2/0/0 default/read/poll queues
+nvme nvme0: Ignoring bogus Namespace Identifiers
+ nvme0n1: p1 p2
+module nvme.ko: in
+module usb-common.ko: in
+ACPI: bus type USB registered
+usbcore: registered new interface driver usbfs
+usbcore: registered new interface driver hub
+usbcore: registered new device driver usb
+module usbcore.ko: in
+module xhci-hcd.ko: in
+xhci_hcd 0000:00:04.0: xHCI Host Controller
+xhci_hcd 0000:00:04.0: new USB bus registered, assigned bus number 1
+xhci_hcd 0000:00:04.0: hcc params 0x00087001 hci version 0x100 quirks 0x0000000000000010
+xhci_hcd 0000:00:04.0: xHCI Host Controller
+xhci_hcd 0000:00:04.0: new USB bus registered, assigned bus number 2
+xhci_hcd 0000:00:04.0: Host supports USB 3.0 SuperSpeed
+usb usb1: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 7.03
+usb usb1: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+usb usb1: Product: xHCI Host Controller
+usb usb1: Manufacturer: Linux 7.3.11-0-virt xhci-hcd
+usb usb1: SerialNumber: 0000:00:04.0
+hub 1-0:1.0: USB hub found
+hub 1-0:1.0: 8 ports detected
+usb usb2: We don't know the algorithms for LPM for this host, disabling LPM.
+usb usb2: New USB device found, idVendor=1d6b, idProduct=0003, bcdDevice= 7.03
+usb usb2: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+usb usb2: Product: xHCI Host Controller
+usb usb2: Manufacturer: Linux 7.3.11-0-virt xhci-hcd
+usb usb2: SerialNumber: 0000:00:04.0
+hub 2-0:1.0: USB hub found
+hub 2-0:1.0: 8 ports detected
+module xhci-pci.ko: in
+module ehci-hcd.ko: in
+ehci-pci 0000:00:05.0: EHCI Host Controller
+ehci-pci 0000:00:05.0: new USB bus registered, assigned bus number 3
+ehci-pci 0000:00:05.0: irq 20, io mem 0xfebd2000
+ehci-pci 0000:00:05.0: USB 2.0 started, EHCI 1.00
+usb usb3: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 7.03
+usb usb3: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+usb usb3: Product: EHCI Host Controller
+usb usb3: Manufacturer: Linux 7.3.11-0-virt ehci_hcd
+usb usb3: SerialNumber: 0000:00:05.0
+hub 3-0:1.0: USB hub found
+hub 3-0:1.0: 6 ports detected
+module ehci-pci.ko: in
+uhci_hcd 0000:00:06.0: UHCI Host Controller
+uhci_hcd 0000:00:06.0: new USB bus registered, assigned bus number 4
+uhci_hcd 0000:00:06.0: detected 2 ports
+uhci_hcd 0000:00:06.0: irq 21, io port 0x0000c1c0
+usb usb4: New USB device found, idVendor=1d6b, idProduct=0001, bcdDevice= 7.03
+usb usb4: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+usb usb4: Product: UHCI Host Controller
+usb usb4: Manufacturer: Linux 7.3.11-0-virt uhci_hcd
+usb usb4: SerialNumber: 0000:00:06.0
+hub 4-0:1.0: USB hub found
+hub 4-0:1.0: 2 ports detected
+module uhci-hcd.ko: in
+module usb-storage.ko: in
+usbcore: registered new interface driver usb-storage
+module uas.ko: in
+usbcore: registered new interface driver uas
+hid: raw HID events driver (C) Jiri Kosina
+module hid.ko: in
+module hid-generic.ko: in
+module usbhid.ko: in
+usbcore: registered new interface driver usbhid
+usbhid: USB HID core driver
+e1000e: Intel(R) PRO/1000 Network Driver
+e1000e: Copyright(c) 1999 - 2015 Intel Corporation.
+e1000e 0000:00:07.0: Interrupt Throttling Rate (ints/sec) set to dynamic conservative mode
+e1000e 0000:00:07.0 0000:00:07.0 (uninitialized): registered PHC clock
+usb 1-1: new high-speed USB device number 2 using xhci_hcd
+e1000e 0000:00:07.0 eth0: (PCI Express:2.5GT/s:Width x1) 02:00:00:00:00:10
+e1000e 0000:00:07.0 eth0: Intel(R) PRO/1000 Network Connection
+e1000e 0000:00:07.0 eth0: MAC: 3, PHY: 8, PBA No: 000000-000
+module e1000e.ko: in
+usb 4-1: new full-speed USB device number 2 using uhci_hcd
+virtio_blk virtio0: 2/0/0 default/read/poll queues
+virtio_blk virtio0: [vda] 32768 512-byte logical blocks (16.8 MB/16.0 MiB)
+ vda: vda1 vda2
+module virtio_blk.ko: in
+module failover.ko: in
+module net_failover.ko: in
+module virtio_net.ko: in
+module virtio-iommu.ko: in
+module virtio_balloon.ko: in
+module rng-core.ko: in
+usb 1-1: New USB device found, idVendor=0627, idProduct=0001, bcdDevice= 0.00
+usb 1-1: New USB device strings: Mfr=1, Product=4, SerialNumber=11
+usb 1-1: Product: QEMU USB Keyboard
+usb 1-1: Manufacturer: QEMU
+usb 1-1: SerialNumber: 68284-0000:00:04.0-1
+module virtio-rng.ko: in
+module nfit.ko: in
+module nd_btt.ko: in
+module nd_pmem.ko: in
+usb 4-1: not running at top speed; connect to a high speed hub
+usb 4-1: New USB device found, idVendor=0627, idProduct=0001, bcdDevice= 0.00
+module efivarfs.ko: in
+input: QEMU QEMU USB Keyboard as /devices/pci0000:00/0000:00:04.0/usb1/1-1/1-1:1.0/0003:0627:0001.0001/input/input3
+module snd.ko: in
+usb 4-1: New USB device strings: Mfr=1, Product=2, SerialNumber=9
+usb 4-1: Product: QEMU USB Mouse
+module snd-timer.ko: in
+usb 4-1: Manufacturer: QEMU
+usb 4-1: SerialNumber: 89126-0000:00:06.0-1
+module snd-pcm.ko: in
+input: QEMU QEMU USB Mouse as /devices/pci0000:00/0000:00:06.0/usb4/4-1/4-1:1.0/0003:0627:0001.0002/input/input4
+module snd-hwdep.ko: in
+usb 2-3: new SuperSpeed USB device number 2 using xhci_hcd
+hid-generic 0003:0627:0001.0001: input,hidraw0: USB HID v1.11 Keyboard [QEMU QEMU USB Keyboard] on usb-0000:00:04.0-1/input0
+hid-generic 0003:0627:0001.0002: input,hidraw1: USB HID v0.01 Mouse [QEMU QEMU USB Mouse] on usb-0000:00:06.0-1/input0
+usb 2-3: New USB device found, idVendor=46f4, idProduct=0001, bcdDevice= 0.00
+usb 2-3: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+usb 2-3: Product: QEMU USB HARDDRIVE
+usb 2-3: Manufacturer: QEMU
+usb 2-3: SerialNumber: 1-0000:00:04.0-3
+module snd-hda-core.ko: in
+module snd-intel-dspcfg.ko: in
+usb-storage 2-3:1.0: USB Mass Storage device detected
+scsi host7: usb-storage 2-3:1.0
+module snd-hda-codec.ko: in
+module snd-hda-codec-generic.ko: in
+module snd-hda-intel.ko: in
+snd_hda_codec_generic hdaudioC0D0: autoconfig for Generic: line_outs=1 (0x3/0x0/0x0/0x0/0x0) type:line
+snd_hda_codec_generic hdaudioC0D0:    speaker_outs=0 (0x0/0x0/0x0/0x0/0x0)
+snd_hda_codec_generic hdaudioC0D0:    hp_outs=0 (0x0/0x0/0x0/0x0/0x0)
+snd_hda_codec_generic hdaudioC0D0:    mono: mono_out=0x0
+snd_hda_codec_generic hdaudioC0D0:    inputs:
+snd_hda_codec_generic hdaudioC0D0:      Line=0x5
+usb 1-2: new high-speed USB device number 3 using xhci_hcd
+usb 1-2: New USB device found, idVendor=0627, idProduct=0001, bcdDevice= 0.00
+usb 1-2: New USB device strings: Mfr=1, Product=3, SerialNumber=10
+usb 1-2: Product: QEMU USB Tablet
+usb 1-2: Manufacturer: QEMU
+usb 1-2: SerialNumber: 28754-0000:00:04.0-2
+input: QEMU QEMU USB Tablet as /devices/pci0000:00/0000:00:04.0/usb1/1-2/1-2:1.0/0003:0627:0001.0003/input/input5
+hid-generic 0003:0627:0001.0003: input,hidraw2: USB HID v0.01 Mouse [QEMU QEMU USB Tablet] on usb-0000:00:04.0-2/input0
+usb 2-4: new SuperSpeed USB device number 3 using xhci_hcd
+usb 2-4: New USB device found, idVendor=46f4, idProduct=0003, bcdDevice= 0.00
+usb 2-4: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+usb 2-4: Product: USB Attached SCSI HBA
+usb 2-4: Manufacturer: QEMU
+usb 2-4: SerialNumber: 27842-0000:00:04.0-4
+scsi host8: uas
+scsi 8:0:0:0: Direct-Access     QEMU     QEMU HARDDISK    2.5+ PQ: 0 ANSI: 5
+sd 8:0:0:0: Power-on or device reset occurred
+sd 8:0:0:0: Attached scsi generic sg1 type 0
+sd 8:0:0:0: [sdb] 32768 512-byte logical blocks: (16.8 MB/16.0 MiB)
+sd 8:0:0:0: [sdb] Write Protect is off
+sd 8:0:0:0: [sdb] Write cache: enabled, read cache: enabled, supports DPO and FUA
+ sdb: sdb1 sdb2
+sd 8:0:0:0: [sdb] Attached SCSI disk
+scsi 7:0:0:0: Direct-Access     QEMU     QEMU HARDDISK    2.5+ PQ: 0 ANSI: 5
+sd 7:0:0:0: Attached scsi generic sg2 type 0
+sd 7:0:0:0: [sdc] 32768 512-byte logical blocks: (16.8 MB/16.0 MiB)
+sd 7:0:0:0: [sdc] Write Protect is off
+sd 7:0:0:0: [sdc] Write cache: enabled, read cache: enabled, supports DPO and FUA
+ sdc: sdc1 sdc2
+sd 7:0:0:0: [sdc] Attached SCSI disk
+modules there: 41
+init: part modules: through
+init: part brought
+/sys/firmware/acpi/tables: APIC DSDT FACP FACS HPET MCFG WAET data dynamic
+/sys/bus/acpi/devices: ACPI0010:00 LNXCPU:00 LNXCPU:01 LNXPWRBN:00 LNXSYBUS:00 LNXSYBUS:01 LNXSYSTM:00 PNP0103:00 PNP0303:00 PNP0501:00 PNP0A06:00 PNP0A06:01 PNP0A06:02 PNP0A08:00 PNP0B00:00 PNP0C01:00 PNP0C0F:00 PNP0C0F:01 PNP0C0F:02 PNP0C0F:03 PNP0C0F:04 PNP0C0F:05 PNP0C0F:06 PNP0C0F:07 PNP0C0F:08 PNP0C0F:09 PNP0C0F:0a PNP0C0F:0b PNP0C0F:0c PNP0C0F:0d PNP0C0F:0e PNP0C0F:0f PNP0F13:00 QEMU0002:00 device:00 device:01 device:02 device:03 device:04 device:05 device:06 device:07 device:08 device:09 device:0a device:0b device:0c device:0d device:0e device:0f device:10
+devices on platform: 7
+  PNP0B00:00 rtc_cmos
+  alarmtimer.0.auto alarmtimer
+  i8042 i8042
+  serial8250 serial8250
+devices on pnp: 3
+  00:00 i8042 kbd
+  00:01 i8042 aux
+  00:02 serial
+devices on pci: 17
+  0000:00:01.0 nvme
+  0000:00:02.0 virtio-pci
+  0000:00:03.0 virtio-pci
+  0000:00:04.0 xhci_hcd
+  0000:00:05.0 ehci-pci
+  0000:00:06.0 uhci_hcd
+  0000:00:07.0 e1000e
+  0000:00:08.0 virtio-pci
+  0000:00:09.0 snd_hda_intel
+  0000:00:0a.0 virtio-pci
+  0000:00:0b.0 virtio-pci
+  0000:00:0c.0 virtio-pci
+  0000:00:0d.0 virtio-pci
+  0000:00:1f.2 ahci
+devices on pci_express: 0
+devices on virtio: 7
+  virtio0 virtio_blk
+  virtio1 virtio_scsi
+  virtio2 virtio_net
+  virtio3 virtio_balloon
+  virtio4 virtio_rng
+  virtio5 virtio_console
+  virtio6 virtio_console
+devices on serial: -2
+devices on serial-base: 6
+  00:02:0 ctrl
+  00:02:0.0 port
+  serial8250:0 ctrl
+  serial8250:0.1 port
+  serial8250:0.2 port
+  serial8250:0.3 port
+devices on nd: 0
+devices on acpi: 51
+devices on usb: 18
+  1-0:1.0 hub
+  1-1 usb
+  1-1:1.0 usbhid
+  1-2 usb
+  1-2:1.0 usbhid
+  2-0:1.0 hub
+  2-3 usb
+  2-3:1.0 usb-storage
+  2-4 usb
+  2-4:1.0 uas
+  3-0:1.0 hub
+  4-0:1.0 hub
+  4-1 usb
+  4-1:1.0 usbhid
+  usb1 usb
+  usb2 usb
+  usb3 usb
+  usb4 usb
+devices on hid: 3
+  0003:0627:0001.0001 hid-generic
+  0003:0627:0001.0002 hid-generic
+  0003:0627:0001.0003 hid-generic
+devices on nvmem: 1
+devices on edac: -2
+devices on mei: 0
+devices on dax: 0
+devices on node: 1
+/sys/bus/pci/slots:
+/sys/class/tty: console hvc0 hvc1 hvc2 hvc3 hvc4 hvc5 hvc6 hvc7 ptmx tty tty0 tty1 tty10 tty11 tty12 tty13 tty14 tty15 tty16 tty17 tty18 tty19 tty2 tty20 tty21 tty22 tty23 tty24 tty25 tty26 tty27 tty28 tty29 tty3 tty30 tty31 tty32 tty33 tty34 tty35 tty36 tty37 tty38 tty39 tty4 tty40 tty41 tty42 tty43 tty44 tty45 tty46 tty47 tty48 tty49 tty5 tty50 tty51 tty52 tty53 tty54 tty55 tty56 tty57 tty58 tty59 tty6 tty60 tty61 tty62 tty63 tty7 tty8 tty9 ttyS0 ttyS1 ttyS2 ttyS3
+/sys/class/iommu:
+/sys/class/misc: cpu_dma_latency hw_random iommu
+/sys/class/edac: -2
+/sys/class/gpio: -2
+/sys/class/regulator: -2
+/sys/class/thermal: cooling_device0 cooling_device1
+/sys/class/block: nvme0n1 nvme0n1p1 nvme0n1p2 sda sda1 sda2 sdb sdb1 sdb2 sdc sdc1 sdc2 vda vda1 vda2
+/sys/class/graphics: -2
+/sys/class/drm: -2
+/sys/class/rtc: rtc0
+/sys/class/watchdog:
+/sys/class/bdi: 253:0 259:0 8:0 8:16 8:32
+/sys/kernel/debug: acpi bdi block btt clear_warn_once device_component devices_deferred dma_buf dma_pools dmaengine dynamic_debug extfrag fault_around_bytes hid kfence kprobes lru_gen lru_gen_full mailbox mce modules multigrain_timestamps ptp0 regmap rseq sched slab sleep_time split_huge_pages stackdepot suspend_stats swiotlb tracing usb virtio-ports wakeup_sources x86
+/sys/kernel/debug/apei: -2
+/sys/kernel/debug/clk: -2
+/sys/kernel/debug/clk/clk_summary: -2
+/sys/kernel/debug/pinctrl: -2
+/sys/kernel/debug/irq/domains: -2
+/sys/kernel/debug/regulator: -2
+/proc/mdstat: Personalities :  | unused devices: <none>
+/proc/fb: -2
+init: part brought: through
+init: part disks
+/sys/class/block: nvme0n1 nvme0n1p1 nvme0n1p2 sda sda1 sda2 sdb sdb1 sdb2 sdc sdc1 sdc2 vda vda1 vda2
+/sys/bus/scsi/devices: 6:0:0:0 7:0:0:0 8:0:0:0 host0 host1 host2 host3 host4 host5 host6 host7 host8 target6:0:0 target7:0:0 target8:0:0
+devices on scsi: 15
+  6:0:0:0 sd
+  7:0:0:0 sd
+  8:0:0:0 sd
+/sys/class/scsi_host: host0 host1 host2 host3 host4 host5 host6 host7 host8
+/sys/class/scsi_device: 6:0:0:0 7:0:0:0 8:0:0:0
+/sys/class/ata_port: ata1 ata2 ata3 ata4 ata5 ata6
+/sys/class/ata_link: link1 link2 link3 link4 link5 link6
+/sys/class/nvme: nvme0
+/proc/scsi/scsi: Attached devices: | Host: scsi6 Channel: 00 Id: 00 Lun: 00 |   Vendor: QEMU     Model: QEMU HARDDISK    Rev: 2.5+ |   Type:   Direct-Access                    ANSI  SCSI revision: 05 | Host: scsi8 Channel: 00 Id: 00 Lun: 00 |   Vendor: QEMU     Model: QEMU HARDDISK    Rev: 2.5+ |   Type:   Direct-Access                    ANSI  SCSI revision: 05 | Host: scsi7 Channel: 00 Id: 00 Lun: 00 |   Vendor: QEMU     Model: QEMU HARDDISK    Rev: 2.5+ |   Type:   Direct-Access                    ANSI  SCSI revision: 05
+/sys/bus/scsi/devices/6:0:0:0/vendor: QEMU    
+/sys/bus/scsi/devices/6:0:0:0/model: QEMU HARDDISK   
+/sys/bus/scsi/devices/6:0:0:0/rev: 2.5+
+/sys/bus/scsi/devices/6:0:0:0/type: 0
+/sys/bus/scsi/devices/6:0:0:0/state: running
+/sys/bus/scsi/devices/6:0:0:0/scsi_level: 6
+/sys/bus/scsi/devices/6:0:0:0/queue_depth: 128
+/sys/bus/scsi/devices/6:0:0:0/queue_type: simple
+/sys/bus/scsi/devices/6:0:0:0/timeout: 30
+write 1 to /sys/bus/scsi/devices/6:0:0:0/rescan: through
+/sys/bus/scsi/devices/7:0:0:0/vendor: QEMU    
+/sys/bus/scsi/devices/7:0:0:0/model: QEMU HARDDISK   
+/sys/bus/scsi/devices/7:0:0:0/rev: 2.5+
+/sys/bus/scsi/devices/7:0:0:0/type: 0
+/sys/bus/scsi/devices/7:0:0:0/state: running
+/sys/bus/scsi/devices/7:0:0:0/scsi_level: 6
+/sys/bus/scsi/devices/7:0:0:0/queue_depth: 1
+/sys/bus/scsi/devices/7:0:0:0/queue_type: none
+/sys/bus/scsi/devices/7:0:0:0/timeout: 30
+write 1 to /sys/bus/scsi/devices/7:0:0:0/rescan: through
+/sys/bus/scsi/devices/8:0:0:0/vendor: QEMU    
+/sys/bus/scsi/devices/8:0:0:0/model: QEMU HARDDISK   
+/sys/bus/scsi/devices/8:0:0:0/rev: 2.5+
+/sys/bus/scsi/devices/8:0:0:0/type: 0
+/sys/bus/scsi/devices/8:0:0:0/state: running
+/sys/bus/scsi/devices/8:0:0:0/scsi_level: 6
+/sys/bus/scsi/devices/8:0:0:0/queue_depth: 14
+/sys/bus/scsi/devices/8:0:0:0/queue_type: simple
+/sys/bus/scsi/devices/8:0:0:0/timeout: 30
+write 1 to /sys/bus/scsi/devices/8:0:0:0/rescan: through
+/sys/class/ata_link/link1/sata_spd: <unknown>
+/sys/class/ata_link/link1/hw_sata_spd_limit: <unknown>
+/sys/class/ata_link/link2/sata_spd: <unknown>
+/sys/class/ata_link/link2/hw_sata_spd_limit: <unknown>
+/sys/class/ata_link/link3/sata_spd: <unknown>
+/sys/class/ata_link/link3/hw_sata_spd_limit: <unknown>
+/sys/class/ata_link/link4/sata_spd: <unknown>
+/sys/class/ata_link/link4/hw_sata_spd_limit: <unknown>
+/sys/class/ata_link/link5/sata_spd: <unknown>
+/sys/class/ata_link/link5/hw_sata_spd_limit: <unknown>
+/sys/class/ata_link/link6/sata_spd: <unknown>
+/sys/class/ata_link/link6/hw_sata_spd_limit: <unknown>
+/sys/class/ata_device/dev1.0/class: unknown
+/sys/class/ata_device/dev1.0/dma_mode: 
+/sys/class/ata_device/dev1.0/pio_mode: XFER_PIO_0
+/sys/class/ata_device/dev1.0/xfer_mode: XFER_PIO_SLOW
+/sys/class/ata_device/dev1.0/spdn_cnt: 0
+/sys/class/ata_device/dev1.0/trim: unsupported
+/sys/class/ata_device/dev2.0/class: unknown
+/sys/class/ata_device/dev2.0/dma_mode: 
+/sys/class/ata_device/dev2.0/pio_mode: XFER_PIO_0
+/sys/class/ata_device/dev2.0/xfer_mode: XFER_PIO_SLOW
+/sys/class/ata_device/dev2.0/spdn_cnt: 0
+/sys/class/ata_device/dev2.0/trim: unsupported
+/sys/class/ata_device/dev3.0/class: unknown
+/sys/class/ata_device/dev3.0/dma_mode: 
+/sys/class/ata_device/dev3.0/pio_mode: XFER_PIO_0
+/sys/class/ata_device/dev3.0/xfer_mode: XFER_PIO_SLOW
+/sys/class/ata_device/dev3.0/spdn_cnt: 0
+/sys/class/ata_device/dev3.0/trim: unsupported
+/sys/class/ata_device/dev4.0/class: unknown
+/sys/class/ata_device/dev4.0/dma_mode: 
+/sys/class/ata_device/dev4.0/pio_mode: XFER_PIO_0
+/sys/class/ata_device/dev4.0/xfer_mode: XFER_PIO_SLOW
+/sys/class/ata_device/dev4.0/spdn_cnt: 0
+/sys/class/ata_device/dev4.0/trim: unsupported
+/sys/class/ata_device/dev5.0/class: unknown
+/sys/class/ata_device/dev5.0/dma_mode: 
+/sys/class/ata_device/dev5.0/pio_mode: XFER_PIO_0
+/sys/class/ata_device/dev5.0/xfer_mode: XFER_PIO_SLOW
+/sys/class/ata_device/dev5.0/spdn_cnt: 0
+/sys/class/ata_device/dev5.0/trim: unsupported
+/sys/class/ata_device/dev6.0/class: unknown
+/sys/class/ata_device/dev6.0/dma_mode: 
+/sys/class/ata_device/dev6.0/pio_mode: XFER_PIO_0
+/sys/class/ata_device/dev6.0/xfer_mode: XFER_PIO_SLOW
+/sys/class/ata_device/dev6.0/spdn_cnt: 0
+/sys/class/ata_device/dev6.0/trim: unsupported
+disk 6:0:0:0: 0
+/disk/size: 32768
+/disk/ro: 0
+/disk/removable: 0
+/disk/queue/rotational: 1
+/disk/queue/logical_block_size: 512
+/disk/queue/write_cache: write back
+/disk/queue/scheduler: [none] mq-deadline kyber bfq 
+  its size, a sector: 0 16777216 512
+  a mebibyte read, a sum: 1048576 2591811072
+  its end: 4096 0
+  asked for its name: 0 0 QEMU    QEMU HARDDISK   2.5+
+  a command nobody knows: 0 2 5 32
+  written, flushed, read again, the same: 8192 0 8192 1
+  given back: 0
+ sda: sda1 sda2
+  its parts read again: 0
+disk 6:0:0:0, part 1: 0
+/disk/size: 8192
+/disk/ro: 0
+/disk/removable: -2
+/disk/queue/rotational: -2
+/disk/queue/logical_block_size: -2
+/disk/queue/write_cache: -2
+/disk/queue/scheduler: -2
+  its size, a sector: 0 4194304 512
+  a mebibyte read, a sum: 1048576 2913518083
+  its end: 4096 0
+  asked for its name: 0 0 QEMU    QEMU HARDDISK   2.5+
+  a command nobody knows: 0 2 5 32
+  written, flushed, read again, the same: 8192 0 0 0
+  given back: -22
+  its parts read again: -22
+disk 6:0:0:0, part 2: 0
+/disk/size: 8192
+/disk/ro: 0
+/disk/removable: -2
+/disk/queue/rotational: -2
+/disk/queue/logical_block_size: -2
+/disk/queue/write_cache: -2
+/disk/queue/scheduler: -2
+  its size, a sector: 0 4194304 512
+  a mebibyte read, a sum: 1048576 0
+  its end: 4096 0
+  asked for its name: 0 0 QEMU    QEMU HARDDISK   2.5+
+  a command nobody knows: 0 2 5 32
+  written, flushed, read again, the same: 8192 0 0 0
+  given back: -22
+  its parts read again: -22
+disk 7:0:0:0: 0
+/disk/size: 32768
+/disk/ro: 0
+/disk/removable: 0
+/disk/queue/rotational: 1
+/disk/queue/logical_block_size: 512
+/disk/queue/write_cache: write back
+/disk/queue/scheduler: none [mq-deadline] kyber bfq 
+  its size, a sector: 0 16777216 512
+  a mebibyte read, a sum: 1048576 2591811072
+  its end: 4096 0
+  asked for its name: 0 0 QEMU    QEMU HARDDISK   2.5+
+  a command nobody knows: 0 2 5 32
+  written, flushed, read again, the same: 8192 0 8192 1
+  given back: -95
+ sdc: sdc1 sdc2
+  its parts read again: 0
+disk 7:0:0:0, part 1: 0
+/disk/size: 8192
+/disk/ro: 0
+/disk/removable: -2
+/disk/queue/rotational: -2
+/disk/queue/logical_block_size: -2
+/disk/queue/write_cache: -2
+/disk/queue/scheduler: -2
+  its size, a sector: 0 4194304 512
+  a mebibyte read, a sum: 1048576 2913518083
+  its end: 4096 0
+  asked for its name: 0 0 QEMU    QEMU HARDDISK   2.5+
+  a command nobody knows: 0 2 5 32
+  written, flushed, read again, the same: 8192 0 0 0
+  given back: -95
+  its parts read again: -22
+disk 7:0:0:0, part 2: 0
+/disk/size: 8192
+/disk/ro: 0
+/disk/removable: -2
+/disk/queue/rotational: -2
+/disk/queue/logical_block_size: -2
+/disk/queue/write_cache: -2
+/disk/queue/scheduler: -2
+  its size, a sector: 0 4194304 512
+  a mebibyte read, a sum: 1048576 0
+  its end: 4096 0
+  asked for its name: 0 0 QEMU    QEMU HARDDISK   2.5+
+  a command nobody knows: 0 2 5 32
+  written, flushed, read again, the same: 8192 0 0 0
+  given back: -95
+  its parts read again: -22
+disk 8:0:0:0: 0
+/disk/size: 32768
+/disk/ro: 0
+/disk/removable: 0
+/disk/queue/rotational: 1
+/disk/queue/logical_block_size: 512
+/disk/queue/write_cache: write back
+/disk/queue/scheduler: none [mq-deadline] kyber bfq 
+  its size, a sector: 0 16777216 512
+  a mebibyte read, a sum: 1048576 3624588957
+  its end: 4096 0
+  asked for its name: 0 0 QEMU    QEMU HARDDISK   2.5+
+  a command nobody knows: 0 2 5 32
+  written, flushed, read again, the same: 8192 0 8192 1
+  given back: 0
+ sdb: sdb1 sdb2
+  its parts read again: 0
+disk 8:0:0:0, part 1: 0
+/disk/size: 8192
+/disk/ro: 0
+/disk/removable: -2
+/disk/queue/rotational: -2
+/disk/queue/logical_block_size: -2
+/disk/queue/write_cache: -2
+/disk/queue/scheduler: -2
+  its size, a sector: 0 4194304 512
+  a mebibyte read, a sum: 1048576 0
+  its end: 4096 0
+  asked for its name: 0 0 QEMU    QEMU HARDDISK   2.5+
+  a command nobody knows: 0 2 5 32
+  written, flushed, read again, the same: 8192 0 0 0
+  given back: -22
+  its parts read again: -22
+disk 8:0:0:0, part 2: 0
+/disk/size: 10240
+/disk/ro: 0
+/disk/removable: -2
+/disk/queue/rotational: -2
+/disk/queue/logical_block_size: -2
+/disk/queue/write_cache: -2
+/disk/queue/scheduler: -2
+  its size, a sector: 0 5242880 512
+  a mebibyte read, a sum: 1048576 1865678848
+  its end: 4096 0
+  asked for its name: 0 0 QEMU    QEMU HARDDISK   2.5+
+  a command nobody knows: 0 2 5 32
+  written, flushed, read again, the same: -28 0 0 0
+  given back: -22
+  its parts read again: -22
+disk nvme0n1: 0
+/disk/size: 32768
+/disk/ro: 0
+/disk/removable: 0
+/disk/queue/rotational: 0
+/disk/queue/logical_block_size: 512
+/disk/queue/write_cache: write back
+/disk/queue/scheduler: [none] mq-deadline kyber bfq 
+  its size, a sector: 0 16777216 512
+  a mebibyte read, a sum: 1048576 3624588957
+  its end: 4096 0
+  asked for its name: -25
+  a command nobody knows: -25 0 0 0
+  written, flushed, read again, the same: 8192 0 8192 1
+  given back: 0
+ nvme0n1: p1 p2
+  its parts read again: 0
+disk nvme0n1p1: 0
+/disk/size: 8192
+/disk/ro: 0
+/disk/removable: -2
+/disk/queue/rotational: -2
+/disk/queue/logical_block_size: -2
+/disk/queue/write_cache: -2
+/disk/queue/scheduler: -2
+  its size, a sector: 0 4194304 512
+  a mebibyte read, a sum: 1048576 0
+  its end: 4096 0
+  asked for its name: -25
+  a command nobody knows: -25 0 0 0
+  written, flushed, read again, the same: 8192 0 0 0
+  given back: -22
+  its parts read again: -22
+disk nvme0n1p2: 0
+/disk/size: 10240
+/disk/ro: 0
+/disk/removable: -2
+/disk/queue/rotational: -2
+/disk/queue/logical_block_size: -2
+/disk/queue/write_cache: -2
+/disk/queue/scheduler: -2
+  its size, a sector: 0 5242880 512
+  a mebibyte read, a sum: 1048576 1865678848
+  its end: 4096 0
+  asked for its name: -25
+  a command nobody knows: -25 0 0 0
+  written, flushed, read again, the same: -28 0 0 0
+  given back: -22
+  its parts read again: -22
+disk vda: 0
+/disk/size: 32768
+/disk/ro: 0
+/disk/removable: 0
+/disk/queue/rotational: 1
+/disk/queue/logical_block_size: 512
+/disk/queue/write_cache: write back
+/disk/queue/scheduler: [none] mq-deadline kyber bfq 
+  its size, a sector: 0 16777216 512
+  a mebibyte read, a sum: 1048576 2591811072
+  its end: 4096 0
+  asked for its name: -25
+  a command nobody knows: -25 0 0 0
+  written, flushed, read again, the same: 8192 0 8192 1
+  given back: 0
+ vda: vda1 vda2
+  its parts read again: 0
+disk vda1: 0
+/disk/size: 8192
+/disk/ro: 0
+/disk/removable: -2
+/disk/queue/rotational: -2
+/disk/queue/logical_block_size: -2
+/disk/queue/write_cache: -2
+/disk/queue/scheduler: -2
+  its size, a sector: 0 4194304 512
+  a mebibyte read, a sum: 1048576 2913518083
+  its end: 4096 0
+  asked for its name: -25
+  a command nobody knows: -25 0 0 0
+  written, flushed, read again, the same: 8192 0 0 0
+  given back: -22
+  its parts read again: -22
+disk vda2: 0
+/disk/size: 8192
+/disk/ro: 0
+/disk/removable: -2
+/disk/queue/rotational: -2
+/disk/queue/logical_block_size: -2
+/disk/queue/write_cache: -2
+/disk/queue/scheduler: -2
+  its size, a sector: 0 4194304 512
+  a mebibyte read, a sum: 1048576 0
+  its end: 4096 0
+  asked for its name: -25
+  a command nobody knows: -25 0 0 0
+  written, flushed, read again, the same: 8192 0 0 0
+  given back: -22
+  its parts read again: -22
+init: part disks: through
+init: part power
+power supplies: 0
+init: part power: through
+init: part speeds
+/sys/devices/system/cpu/cpu0/acpi_cppc: -2
+/sys/devices/system/cpu/cpu0/acpi_cppc/highest_perf: -2
+/sys/devices/system/cpu/cpu0/acpi_cppc/nominal_perf: -2
+/sys/devices/system/cpu/cpu0/acpi_cppc/lowest_perf: -2
+/sys/devices/system/cpu/cpu0/acpi_cppc/lowest_nonlinear_perf: -2
+/sys/devices/system/cpu/cpu0/acpi_cppc/lowest_freq: -2
+/sys/devices/system/cpu/cpu0/acpi_cppc/nominal_freq: -2
+/sys/devices/system/cpu/cpu0/acpi_cppc/reference_perf: -2
+/sys/devices/system/cpu/cpu0/acpi_cppc/wraparound_time: -2
+/sys/devices/system/cpu/cpu0/acpi_cppc/feedback_ctrs: -2
+/sys/devices/system/cpu/cpu0/cpufreq: -2
+/sys/devices/system/cpu/cpu0/cpufreq/scaling_driver: -2
+/sys/devices/system/cpu/cpu0/cpufreq/scaling_governor: -2
+/sys/devices/system/cpu/cpu0/cpufreq/scaling_available_governors: -2
+/sys/devices/system/cpu/cpu0/cpufreq/scaling_min_freq: -2
+/sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq: -2
+/sys/devices/system/cpu/cpu0/cpufreq/cpuinfo_min_freq: -2
+/sys/devices/system/cpu/cpu0/cpufreq/cpuinfo_max_freq: -2
+/sys/devices/system/cpu/cpu0/cpufreq/cpuinfo_transition_latency: -2
+/sys/devices/system/cpu/cpu0/cpufreq/freqdomain_cpus: -2
+/sys/devices/system/cpu/cpu0/cpufreq/related_cpus: -2
+/sys/devices/system/cpu/cpu0/cpufreq/auto_select: -2
+/sys/devices/system/cpu/cpufreq/boost: -2
+/sys/devices/system/cpu/cpu0/cpuidle: -2
+/sys/devices/system/cpu/cpuidle/current_driver: none
+/sys/devices/virtual/dmi/id/modalias: dmi:bvnSeaBIOS:bvrrel-1.17.0-0-gb52ca86e094d-prebuilt.qemu.org:bd04/01/2014:br0.0:svnQEMU:pnStandardPC(Q35+ICH9,2009):pvrpc-q35-11.1:cvnQEMU:ct1:cvrpc-q35-11.1:sku:pfa:
+/sys/class/dmi/id/product_name: Standard PC (Q35 + ICH9, 2009)
+/sys/class/dmi/id/chassis_type: 1
+init: part speeds: through
+init: part iommu
+open /dev/iommu: 0
+how pages are counted, asked: 0 0
+counted by process: 0
+counted by 7: -22
+a space: 0 1
+a space with flags: -95
+a second space: 0 2
+a space, struct too short: -22
+a space, more than it knows: -7
+a space, no memory: -14
+the way of counting, too late: -16
+an option nobody knows: -95
+ranges, no room: -90 1
+ranges: 0 1 1
+the first: 0x0 0xffffffffffffffff
+ranges of no space: -2
+a page mapped: 0, at 0x1000
+four pages: 0, at 0x2000
+eight at a place of ours: 0
+the same again: -17
+not at a page: -17
+part of a page: 0
+neither read nor written: -22
+a flag nobody knows: -95
+nothing: -22
+too much: -75
+beyond memory's end: -75
+in no space: -2
+the empty field not empty: -95
+two pages copied to the second: 0
+one more, anywhere: 0, at 0x1000
+copied from nothing: -2
+copied from no space: -2
+copied to no space: -2
+four pages of a file: 0
+of a file, beyond its end: 0
+of a file that is none: -17
+only these places in the second: 0
+in the first, which has others: 0
+places one over the other: -22
+in the second, where it may: 0, at 0x100000
+in the second, where it may not: 0
+large pages, asked: 0 1
+large pages off, with pages there: -98
+large pages on: 0
+large pages 3: -22
+a part taken out: -2
+the whole: 0 32768
+again: -2
+all of the first: 0 58248
+of no space: -2
+the pages to this process: -22
+a queue for faults: 0 3
+  read, too little room: -29
+  read: 0
+  asked if there's something: 1 4
+  an answer nobody waits for: -22
+  half an answer: -29
+  destroyed while open: -16
+  destroyed: 0
+a queue with flags: -95
+a device's hardware, of none: -2
+  with flags: -95
+  of a space: -2
+a page table for no device: -2
+  with flags: -2
+  with a type and no data: -22
+dirty pages followed in what is no page table: -2
+  with flags: -95
+  read: -2
+  read with flags: -95
+made invalid, of none: -2
+  of a space: -22
+a guest's own, no device: -2
+  with flags: -95
+  of no type: -95
+a guest's device, of none: -2
+  a number too large: -2
+a guest's events, of none: -2
+  of no type: -95
+a guest's queue, of none: -2
+  with nothing in it: -22
+where a page really lies: -95
+the file mapped: -6
+a call after the last: -25
+the wrong direction: -25
+read, write on it: -22 -22
+vfio: version: 0
+vfio: extension: 0 0
+vfio: extension: 1 1
+vfio: extension: 2 0
+vfio: extension: 3 1
+vfio: extension: 4 -19
+vfio: extension: 5 0
+vfio: extension: 6 0
+vfio: extension: 7 0
+vfio: extension: 8 0
+vfio: extension: 9 1
+vfio: extension: 10 0
+vfio: extension: 11 0
+vfio: a kind before there's a space: -19
+vfio: its space asked, none yet: -19
+vfio: the second is its space: 0
+vfio: no space: -2
+vfio: asked: 0 1
+vfio: a wish nobody knows: -95
+vfio: coherent: 1
+vfio: mapped: 0
+vfio: mapped again: -17
+vfio: mapped, a flag nobody knows: -22
+vfio: mapped, too short: -22
+vfio: mapped from nowhere: -14
+vfio: told, no room: 0 72 3 0
+  pages of 0xfffffffffffff000
+vfio: told: 0 72 3 24
+  a part: kind, version, first number: 3 1 4294967295
+  a part: kind, version, first number: 1 1 1
+vfio: the old kind: 0
+vfio: the second kind: 0
+vfio: kind 9: -22
+vfio: the middle taken out: 0 4096
+vfio: the rest: 0 12288
+vfio: all: 0 20480
+vfio: all, with a place: -22
+vfio: with dirty pages: -22
+vfio: dirty pages: -25
+vfio: a call nobody knows: -25
+vfio: its space forgotten: 0
+the first destroyed: 0
+again: -2
+the second: 0
+number 0: -2
+a third with a page, left open: 0
+closed: 0
+our pages after all that: 36
+init: part iommu: through
+init: part rom
+the net card: 0000:00:08.0
+its ROM opened: 0
+read, not allowed yet: -22
+allowed: 1
+read: the end, bytes, first two, a sum: 0 160768 85 170 1684182454
+forbidden again: 1
+read: -22
+/sys/bus/pci/devices/0000:00:08.0/class: 0x020000
+/sys/bus/pci/devices/0000:00:08.0/current_link_speed: -2
+its configuration, bytes: 256
+init: part rom: through
+init: part again
+the balloon: 0000:00:0a.0
+write 1 to /sys/bus/pci/devices/0000:00:0a.0/enable: -16
+/sys/bus/pci/devices/0000:00:0a.0/enable: 1
+write 1 to /sys/bus/pci/devices/0000:00:0a.0/reset: -2
+/sys/bus/pci/devices/0000:00:0a.0/reset_method: -2
+write 1 to /sys/bus/pci/devices/0000:00:0a.0/remove: through
+still there: 0
+pci 0000:00:0a.0: [1af4:1002] type 00 class 0x00ff00 conventional PCI endpoint
+pci 0000:00:0a.0: BAR 0 [io  0xc0c0-0xc0ff]
+pci 0000:00:0a.0: BAR 1 [mem 0xfebd4000-0xfebd4fff]
+pci 0000:00:0a.0: BAR 4 [mem 0xfebf4000-0xfebf7fff 64bit pref]
+pci 0000:00:0a.0: BAR 4 [mem 0x100000000-0x100003fff 64bit pref]: assigned
+pci 0000:00:0a.0: BAR 1 [mem 0x40000000-0x40000fff]: assigned
+pci 0000:00:0a.0: BAR 0 [io  0x1000-0x103f]: assigned
+write 1 to /sys/bus/pci/rescan: through
+there again: 1
+write 2 to /sys/bus/pci/rescan: through
+its driver: virtio-pci
+init: part again: through
+init: part serials
+the serial card:  none
+init: part serials: through
+init: part consoles
+/dev/hvc0: 0
+  written: 2700
+  its window: 0 0 0
+  all out: 0
+  closed: 0
+/dev/hvc1: 0
+  written: 2700
+  its window: 0 0 0
+  all out: 0
+  closed: 0
+/proc/consoles: ttyS0                -W- (EC Np a)    4:64
+init: part consoles: through
+init: part slots
+/sys/bus/pci/slots/1: -2
+/sys/bus/pci/slots/1/address: -2
+/sys/bus/pci/slots/1/power: -2
+/sys/bus/pci/slots/1/attention: -2
+/sys/bus/pci/slots/1/latch: -2
+/sys/bus/pci/slots/1/adapter: -2
+/sys/bus/pci/slots/1/max_bus_speed: -2
+/sys/bus/pci/slots/1/cur_bus_speed: -2
+the card in it: 
+init: part slots: through
+init: part memory
+pieces of memory: 8
+/sys/bus/memory/devices: memory0 memory1 memory2 memory3 memory4 memory5 memory6 memory7
+init: part memory: through
+init: part monitor
+a port called monitor: none
+init: part monitor: through
+init: part stays
+memory that stays: none
+init: part stays: through
+init: part more
+/sys/firmware: acpi dmi memmap
+/sys/firmware/efi: -2
+/sys/firmware/efi/fw_platform_size: -2
+/sys/firmware/efi/runtime: -2
+/sys/firmware/efi/config_table_type: -2
+/sys/firmware/efi/runtime-map: -2
+/sys/firmware/acpi: hotplug interrupts pm_profile tables
+/sys/firmware/acpi/bgrt: -2
+/sys/firmware/acpi/bgrt/status: -2
+/sys/firmware/acpi/bgrt/type: -2
+/sys/firmware/acpi/bgrt/version: -2
+/sys/devices/system/node: has_cpu has_generic_initiator has_memory has_normal_memory node0 online possible power uevent
+/sys/devices/system/node/online: 0
+/sys/devices/system/node/has_cpu: 0
+/sys/devices/system/node/has_memory: 0
+/sys/devices/system/node/node0: compact cpu0 cpu1 cpulist cpumap distance hugepages meminfo memory0 memory1 memory2 memory3 memory4 memory5 memory6 memory7 numastat power reclaim subsystem uevent vmstat
+/sys/devices/system/node/node0/distance: 10
+/sys/devices/system/node/node0/cpulist: 0-1
+/sys/devices/system/node/node1/distance: -2
+/sys/devices/system/node/node1/cpulist: -2
+/sys/devices/system/node/node0/access0/initiators: -2
+/sys/devices/system/node/node0/access0/initiators/read_latency: -2
+/sys/devices/system/node/node0/access0/initiators/read_bandwidth: -2
+/sys/devices/system/node/node0/access0/initiators/write_latency: -2
+/sys/devices/system/node/node1/access0/initiators/read_latency: -2
+/sys/devices/system/node/node1/access0/initiators/read_bandwidth: -2
+/sys/bus/pci/devices/0000:00:00.0/vendor: 0x8086
+/sys/bus/pci/devices/0000:00:00.0/device: 0x29c0
+/sys/bus/pci/devices/0000:00:00.0/class: 0x060000
+/sys/bus/pci/devices/0000:00:00.0/subsystem_device: 0x1100
+/sys/bus/pci/devices/0000:00:00.0/irq: 0
+/sys/bus/pci/devices/0000:00:00.0/msi_bus: 1
+/sys/bus/pci/devices/0000:00:00.0/enable: 0
+/sys/bus/pci/devices/0000:00:00.0/numa_node: -1
+/sys/bus/pci/devices/0000:00:00.0/broken_parity_status: 0
+/sys/bus/pci/devices/0000:00:00.0/d3cold_allowed: 0
+/sys/bus/pci/devices/0000:00:00.0/power_state: D0
+/sys/bus/pci/devices/0000:00:00.0/current_link_speed: -2
+/sys/bus/pci/devices/0000:00:00.0/current_link_width: -2
+/sys/bus/pci/devices/0000:00:00.0/reset_method: -2
+/sys/bus/pci/devices/0000:00:00.0/label: -2
+/sys/bus/pci/devices/0000:00:00.0/local_cpus: 3
+/sys/bus/pci/devices/0000:00:00.0: ari_enabled broken_parity_status class config consistent_dma_mask_bits d3cold_allowed device dma_mask_bits driver_override enable firmware_node irq link local_cpulist local_cpus modalias msi_bus numa_node power power_state remove rescan resource revision subsystem subsystem_device subsystem_vendor uevent vendor waiting_for_supplier wakeup
+/sys/bus/pci/devices/0000:00:00.0/msi_irqs: -2
+  its configuration, bytes: 256
+/sys/bus/pci/devices/0000:00:01.0/vendor: 0x1b36
+/sys/bus/pci/devices/0000:00:01.0/device: 0x0010
+/sys/bus/pci/devices/0000:00:01.0/class: 0x010802
+/sys/bus/pci/devices/0000:00:01.0/subsystem_device: 0x1100
+/sys/bus/pci/devices/0000:00:01.0/irq: 21
+/sys/bus/pci/devices/0000:00:01.0/msi_bus: 1
+/sys/bus/pci/devices/0000:00:01.0/enable: 1
+/sys/bus/pci/devices/0000:00:01.0/numa_node: -1
+/sys/bus/pci/devices/0000:00:01.0/broken_parity_status: 0
+/sys/bus/pci/devices/0000:00:01.0/d3cold_allowed: 1
+/sys/bus/pci/devices/0000:00:01.0/power_state: D0
+/sys/bus/pci/devices/0000:00:01.0/current_link_speed: Unknown
+/sys/bus/pci/devices/0000:00:01.0/current_link_width: 0
+/sys/bus/pci/devices/0000:00:01.0/reset_method: flr
+/sys/bus/pci/devices/0000:00:01.0/label: -2
+/sys/bus/pci/devices/0000:00:01.0/local_cpus: 3
+/sys/bus/pci/devices/0000:00:01.0: ari_enabled broken_parity_status class config consistent_dma_mask_bits current_link_speed current_link_width d3cold_allowed device dma_mask_bits driver driver_override enable firmware_node irq link local_cpulist local_cpus max_link_speed max_link_width modalias msi_bus msi_irqs numa_node nvme pools power power_state remove rescan reset reset_method resource resource0 revision subsystem subsystem_device subsystem_vendor uevent vendor wakeup
+/sys/bus/pci/devices/0000:00:01.0/msi_irqs: 34 35 36
+  its configuration, bytes: 4096
+/sys/bus/pci/devices/0000:00:02.0/vendor: 0x1af4
+/sys/bus/pci/devices/0000:00:02.0/device: 0x1001
+/sys/bus/pci/devices/0000:00:02.0/class: 0x010000
+/sys/bus/pci/devices/0000:00:02.0/subsystem_device: 0x0002
+/sys/bus/pci/devices/0000:00:02.0/irq: 22
+/sys/bus/pci/devices/0000:00:02.0/msi_bus: 1
+/sys/bus/pci/devices/0000:00:02.0/enable: 1
+/sys/bus/pci/devices/0000:00:02.0/numa_node: -1
+/sys/bus/pci/devices/0000:00:02.0/broken_parity_status: 0
+/sys/bus/pci/devices/0000:00:02.0/d3cold_allowed: 0
+/sys/bus/pci/devices/0000:00:02.0/power_state: D0
+/sys/bus/pci/devices/0000:00:02.0/current_link_speed: -2
+/sys/bus/pci/devices/0000:00:02.0/current_link_width: -2
+/sys/bus/pci/devices/0000:00:02.0/reset_method: -2
+/sys/bus/pci/devices/0000:00:02.0/label: -2
+/sys/bus/pci/devices/0000:00:02.0/local_cpus: 3
+/sys/bus/pci/devices/0000:00:02.0: ari_enabled broken_parity_status class config consistent_dma_mask_bits d3cold_allowed device dma_mask_bits driver driver_override enable firmware_node irq link local_cpulist local_cpus modalias msi_bus msi_irqs numa_node power power_state remove rescan resource resource0 resource1 resource4 resource4_wc revision subsystem subsystem_device subsystem_vendor uevent vendor virtio0 wakeup
+/sys/bus/pci/devices/0000:00:02.0/msi_irqs: 43 44 45
+  its configuration, bytes: 256
+/sys/bus/pci/devices/0000:00:03.0/vendor: 0x1af4
+/sys/bus/pci/devices/0000:00:03.0/device: 0x1004
+/sys/bus/pci/devices/0000:00:03.0/class: 0x010000
+/sys/bus/pci/devices/0000:00:03.0/subsystem_device: 0x0008
+/sys/bus/pci/devices/0000:00:03.0/irq: 23
+/sys/bus/pci/devices/0000:00:03.0/msi_bus: 1
+/sys/bus/pci/devices/0000:00:03.0/enable: 1
+/sys/bus/pci/devices/0000:00:03.0/numa_node: -1
+/sys/bus/pci/devices/0000:00:03.0/broken_parity_status: 0
+/sys/bus/pci/devices/0000:00:03.0/d3cold_allowed: 0
+/sys/bus/pci/devices/0000:00:03.0/power_state: D0
+/sys/bus/pci/devices/0000:00:03.0/current_link_speed: -2
+/sys/bus/pci/devices/0000:00:03.0/current_link_width: -2
+/sys/bus/pci/devices/0000:00:03.0/reset_method: -2
+/sys/bus/pci/devices/0000:00:03.0/label: -2
+/sys/bus/pci/devices/0000:00:03.0/local_cpus: 3
+/sys/bus/pci/devices/0000:00:03.0: ari_enabled broken_parity_status class config consistent_dma_mask_bits d3cold_allowed device dma_mask_bits driver driver_override enable firmware_node irq link local_cpulist local_cpus modalias msi_bus msi_irqs numa_node power power_state remove rescan resource resource0 resource1 resource4 resource4_wc revision subsystem subsystem_device subsystem_vendor uevent vendor virtio1 wakeup
+/sys/bus/pci/devices/0000:00:03.0/msi_irqs: 29 30 31 32 33
+  its configuration, bytes: 256
+/sys/bus/pci/devices/0000:00:04.0/vendor: 0x1b36
+/sys/bus/pci/devices/0000:00:04.0/device: 0x000d
+/sys/bus/pci/devices/0000:00:04.0/class: 0x0c0330
+/sys/bus/pci/devices/0000:00:04.0/subsystem_device: 0x1100
+/sys/bus/pci/devices/0000:00:04.0/irq: 20
+/sys/bus/pci/devices/0000:00:04.0/msi_bus: 1
+/sys/bus/pci/devices/0000:00:04.0/enable: 1
+/sys/bus/pci/devices/0000:00:04.0/numa_node: -1
+/sys/bus/pci/devices/0000:00:04.0/broken_parity_status: 0
+/sys/bus/pci/devices/0000:00:04.0/d3cold_allowed: 0
+/sys/bus/pci/devices/0000:00:04.0/power_state: D0
+/sys/bus/pci/devices/0000:00:04.0/current_link_speed: Unknown
+/sys/bus/pci/devices/0000:00:04.0/current_link_width: 0
+/sys/bus/pci/devices/0000:00:04.0/reset_method: -2
+/sys/bus/pci/devices/0000:00:04.0/label: -2
+/sys/bus/pci/devices/0000:00:04.0/local_cpus: 3
+/sys/bus/pci/devices/0000:00:04.0: ari_enabled broken_parity_status class config consistent_dma_mask_bits current_link_speed current_link_width d3cold_allowed device dma_mask_bits driver driver_override enable firmware_node irq link local_cpulist local_cpus max_link_speed max_link_width modalias msi_bus msi_irqs numa_node pools power power_state remove rescan resource resource0 revision subsystem subsystem_device subsystem_vendor uevent usb1 usb2 vendor wakeup
+/sys/bus/pci/devices/0000:00:04.0/msi_irqs: 37 38 39
+  its configuration, bytes: 4096
+/sys/bus/pci/devices/0000:00:05.0/vendor: 0x8086
+/sys/bus/pci/devices/0000:00:05.0/device: 0x24cd
+/sys/bus/pci/devices/0000:00:05.0/class: 0x0c0320
+/sys/bus/pci/devices/0000:00:05.0/subsystem_device: 0x1100
+/sys/bus/pci/devices/0000:00:05.0/irq: 20
+/sys/bus/pci/devices/0000:00:05.0/msi_bus: 1
+/sys/bus/pci/devices/0000:00:05.0/enable: 1
+/sys/bus/pci/devices/0000:00:05.0/numa_node: -1
+/sys/bus/pci/devices/0000:00:05.0/broken_parity_status: 0
+/sys/bus/pci/devices/0000:00:05.0/d3cold_allowed: 0
+/sys/bus/pci/devices/0000:00:05.0/power_state: D0
+/sys/bus/pci/devices/0000:00:05.0/current_link_speed: -2
+/sys/bus/pci/devices/0000:00:05.0/current_link_width: -2
+/sys/bus/pci/devices/0000:00:05.0/reset_method: -2
+/sys/bus/pci/devices/0000:00:05.0/label: -2
+/sys/bus/pci/devices/0000:00:05.0/local_cpus: 3
+/sys/bus/pci/devices/0000:00:05.0: ari_enabled broken_parity_status class companion config consistent_dma_mask_bits d3cold_allowed device dma_mask_bits driver driver_override enable firmware_node irq link local_cpulist local_cpus modalias msi_bus numa_node pools power power_state remove rescan resource resource0 revision subsystem subsystem_device subsystem_vendor uevent uframe_periodic_max usb3 vendor wakeup
+/sys/bus/pci/devices/0000:00:05.0/msi_irqs: -2
+  its configuration, bytes: 256
+/sys/bus/pci/devices/0000:00:06.0/vendor: 0x8086
+/sys/bus/pci/devices/0000:00:06.0/device: 0x7020
+/sys/bus/pci/devices/0000:00:06.0/class: 0x0c0300
+/sys/bus/pci/devices/0000:00:06.0/subsystem_device: 0x1100
+/sys/bus/pci/devices/0000:00:06.0/irq: 21
+/sys/bus/pci/devices/0000:00:06.0/msi_bus: 1
+/sys/bus/pci/devices/0000:00:06.0/enable: 1
+/sys/bus/pci/devices/0000:00:06.0/numa_node: -1
+/sys/bus/pci/devices/0000:00:06.0/broken_parity_status: 0
+/sys/bus/pci/devices/0000:00:06.0/d3cold_allowed: 0
+/sys/bus/pci/devices/0000:00:06.0/power_state: D0
+/sys/bus/pci/devices/0000:00:06.0/current_link_speed: -2
+/sys/bus/pci/devices/0000:00:06.0/current_link_width: -2
+/sys/bus/pci/devices/0000:00:06.0/reset_method: -2
+/sys/bus/pci/devices/0000:00:06.0/label: -2
+/sys/bus/pci/devices/0000:00:06.0/local_cpus: 3
+/sys/bus/pci/devices/0000:00:06.0: ari_enabled broken_parity_status class config consistent_dma_mask_bits d3cold_allowed device dma_mask_bits driver driver_override enable firmware_node irq link local_cpulist local_cpus modalias msi_bus numa_node pools power power_state remove rescan resource resource4 revision subsystem subsystem_device subsystem_vendor uevent usb4 vendor wakeup
+/sys/bus/pci/devices/0000:00:06.0/msi_irqs: -2
+  its configuration, bytes: 256
+/sys/bus/pci/devices/0000:00:07.0/vendor: 0x8086
+/sys/bus/pci/devices/0000:00:07.0/device: 0x10d3
+/sys/bus/pci/devices/0000:00:07.0/class: 0x020000
+/sys/bus/pci/devices/0000:00:07.0/subsystem_device: 0x0000
+/sys/bus/pci/devices/0000:00:07.0/irq: 23
+/sys/bus/pci/devices/0000:00:07.0/msi_bus: 1
+/sys/bus/pci/devices/0000:00:07.0/enable: 1
+/sys/bus/pci/devices/0000:00:07.0/numa_node: -1
+/sys/bus/pci/devices/0000:00:07.0/broken_parity_status: 0
+/sys/bus/pci/devices/0000:00:07.0/d3cold_allowed: 1
+/sys/bus/pci/devices/0000:00:07.0/power_state: D0
+/sys/bus/pci/devices/0000:00:07.0/current_link_speed: Unknown
+/sys/bus/pci/devices/0000:00:07.0/current_link_width: 0
+/sys/bus/pci/devices/0000:00:07.0/reset_method: pm
+/sys/bus/pci/devices/0000:00:07.0/label: -2
+/sys/bus/pci/devices/0000:00:07.0/local_cpus: 3
+/sys/bus/pci/devices/0000:00:07.0: ari_enabled broken_parity_status class config consistent_dma_mask_bits current_link_speed current_link_width d3cold_allowed device dma_mask_bits driver driver_override enable firmware_node irq link local_cpulist local_cpus max_link_speed max_link_width modalias msi_bus msi_irqs net numa_node power power_state ptp remove rescan reset reset_method resource resource0 resource1 resource2 resource3 revision serial_number subsystem subsystem_device subsystem_vendor uevent vendor wakeup
+/sys/bus/pci/devices/0000:00:07.0/msi_irqs: 40 41 42
+  its configuration, bytes: 4096
+/sys/bus/pci/devices/0000:00:08.0/vendor: 0x1af4
+/sys/bus/pci/devices/0000:00:08.0/device: 0x1000
+/sys/bus/pci/devices/0000:00:08.0/class: 0x020000
+/sys/bus/pci/devices/0000:00:08.0/subsystem_device: 0x0001
+/sys/bus/pci/devices/0000:00:08.0/irq: 20
+/sys/bus/pci/devices/0000:00:08.0/msi_bus: 1
+/sys/bus/pci/devices/0000:00:08.0/enable: 1
+/sys/bus/pci/devices/0000:00:08.0/numa_node: -1
+/sys/bus/pci/devices/0000:00:08.0/broken_parity_status: 0
+/sys/bus/pci/devices/0000:00:08.0/d3cold_allowed: 0
+/sys/bus/pci/devices/0000:00:08.0/power_state: D0
+/sys/bus/pci/devices/0000:00:08.0/current_link_speed: -2
+/sys/bus/pci/devices/0000:00:08.0/current_link_width: -2
+/sys/bus/pci/devices/0000:00:08.0/reset_method: -2
+/sys/bus/pci/devices/0000:00:08.0/label: -2
+/sys/bus/pci/devices/0000:00:08.0/local_cpus: 3
+/sys/bus/pci/devices/0000:00:08.0: ari_enabled broken_parity_status class config consistent_dma_mask_bits d3cold_allowed device dma_mask_bits driver driver_override enable firmware_node irq link local_cpulist local_cpus modalias msi_bus msi_irqs numa_node power power_state remove rescan resource resource0 resource1 resource4 resource4_wc revision rom subsystem subsystem_device subsystem_vendor uevent vendor virtio2 wakeup
+/sys/bus/pci/devices/0000:00:08.0/msi_irqs: 46 47 48
+  its configuration, bytes: 256
+/sys/bus/pci/devices/0000:00:09.0/vendor: 0x8086
+/sys/bus/pci/devices/0000:00:09.0/device: 0x293e
+/sys/bus/pci/devices/0000:00:09.0/class: 0x040300
+/sys/bus/pci/devices/0000:00:09.0/subsystem_device: 0x1100
+/sys/bus/pci/devices/0000:00:09.0/irq: 53
+/sys/bus/pci/devices/0000:00:09.0/msi_bus: 1
+/sys/bus/pci/devices/0000:00:09.0/enable: 1
+/sys/bus/pci/devices/0000:00:09.0/numa_node: -1
+/sys/bus/pci/devices/0000:00:09.0/broken_parity_status: 0
+/sys/bus/pci/devices/0000:00:09.0/d3cold_allowed: 0
+/sys/bus/pci/devices/0000:00:09.0/power_state: D0
+/sys/bus/pci/devices/0000:00:09.0/current_link_speed: -2
+/sys/bus/pci/devices/0000:00:09.0/current_link_width: -2
+/sys/bus/pci/devices/0000:00:09.0/reset_method: -2
+/sys/bus/pci/devices/0000:00:09.0/label: -2
+/sys/bus/pci/devices/0000:00:09.0/local_cpus: 3
+/sys/bus/pci/devices/0000:00:09.0: ari_enabled broken_parity_status class config consistent_dma_mask_bits d3cold_allowed device dma_mask_bits driver driver_override enable firmware_node hdaudioC0D0 irq link local_cpulist local_cpus modalias msi_bus msi_irqs numa_node power power_state remove rescan resource resource0 revision sound subsystem subsystem_device subsystem_vendor uevent vendor wakeup
+/sys/bus/pci/devices/0000:00:09.0/msi_irqs: 53
+  its configuration, bytes: 256
+/sys/bus/pci/devices/0000:00:0a.0/vendor: 0x1af4
+/sys/bus/pci/devices/0000:00:0a.0/device: 0x1002
+/sys/bus/pci/devices/0000:00:0a.0/class: 0x00ff00
+/sys/bus/pci/devices/0000:00:0a.0/subsystem_device: 0x0005
+/sys/bus/pci/devices/0000:00:0a.0/irq: 22
+/sys/bus/pci/devices/0000:00:0a.0/msi_bus: 1
+/sys/bus/pci/devices/0000:00:0a.0/enable: 1
+/sys/bus/pci/devices/0000:00:0a.0/numa_node: -1
+/sys/bus/pci/devices/0000:00:0a.0/broken_parity_status: 0
+/sys/bus/pci/devices/0000:00:0a.0/d3cold_allowed: 0
+/sys/bus/pci/devices/0000:00:0a.0/power_state: D0
+/sys/bus/pci/devices/0000:00:0a.0/current_link_speed: -2
+/sys/bus/pci/devices/0000:00:0a.0/current_link_width: -2
+/sys/bus/pci/devices/0000:00:0a.0/reset_method: -2
+/sys/bus/pci/devices/0000:00:0a.0/label: -2
+/sys/bus/pci/devices/0000:00:0a.0/local_cpus: 3
+/sys/bus/pci/devices/0000:00:0a.0: ari_enabled broken_parity_status class config consistent_dma_mask_bits d3cold_allowed device dma_mask_bits driver driver_override enable firmware_node irq link local_cpulist local_cpus modalias msi_bus msi_irqs numa_node power power_state remove rescan resource resource0 resource1 resource4 resource4_wc revision subsystem subsystem_device subsystem_vendor uevent vendor virtio3 wakeup
+/sys/bus/pci/devices/0000:00:0a.0/msi_irqs: 49 50
+  its configuration, bytes: 256
+/sys/bus/pci/devices/0000:00:0b.0/vendor: 0x1af4
+/sys/bus/pci/devices/0000:00:0b.0/device: 0x1005
+/sys/bus/pci/devices/0000:00:0b.0/class: 0x00ff00
+/sys/bus/pci/devices/0000:00:0b.0/subsystem_device: 0x0004
+/sys/bus/pci/devices/0000:00:0b.0/irq: 23
+/sys/bus/pci/devices/0000:00:0b.0/msi_bus: 1
+/sys/bus/pci/devices/0000:00:0b.0/enable: 1
+/sys/bus/pci/devices/0000:00:0b.0/numa_node: -1
+/sys/bus/pci/devices/0000:00:0b.0/broken_parity_status: 0
+/sys/bus/pci/devices/0000:00:0b.0/d3cold_allowed: 0
+/sys/bus/pci/devices/0000:00:0b.0/power_state: D0
+/sys/bus/pci/devices/0000:00:0b.0/current_link_speed: -2
+/sys/bus/pci/devices/0000:00:0b.0/current_link_width: -2
+/sys/bus/pci/devices/0000:00:0b.0/reset_method: -2
+/sys/bus/pci/devices/0000:00:0b.0/label: -2
+/sys/bus/pci/devices/0000:00:0b.0/local_cpus: 3
+/sys/bus/pci/devices/0000:00:0b.0: ari_enabled broken_parity_status class config consistent_dma_mask_bits d3cold_allowed device dma_mask_bits driver driver_override enable firmware_node irq link local_cpulist local_cpus modalias msi_bus msi_irqs numa_node power power_state remove rescan resource resource0 resource1 resource4 resource4_wc revision subsystem subsystem_device subsystem_vendor uevent vendor virtio4 wakeup
+/sys/bus/pci/devices/0000:00:0b.0/msi_irqs: 51 52
+  its configuration, bytes: 256
+/sys/bus/pci/devices/0000:00:0c.0/vendor: 0x1af4
+/sys/bus/pci/devices/0000:00:0c.0/device: 0x1003
+/sys/bus/pci/devices/0000:00:0c.0/class: 0x078000
+/sys/bus/pci/devices/0000:00:0c.0/subsystem_device: 0x0003
+/sys/bus/pci/devices/0000:00:0c.0/irq: 20
+/sys/bus/pci/devices/0000:00:0c.0/msi_bus: 1
+/sys/bus/pci/devices/0000:00:0c.0/enable: 1
+/sys/bus/pci/devices/0000:00:0c.0/numa_node: -1
+/sys/bus/pci/devices/0000:00:0c.0/broken_parity_status: 0
+/sys/bus/pci/devices/0000:00:0c.0/d3cold_allowed: 0
+/sys/bus/pci/devices/0000:00:0c.0/power_state: D0
+/sys/bus/pci/devices/0000:00:0c.0/current_link_speed: -2
+/sys/bus/pci/devices/0000:00:0c.0/current_link_width: -2
+/sys/bus/pci/devices/0000:00:0c.0/reset_method: -2
+/sys/bus/pci/devices/0000:00:0c.0/label: -2
+/sys/bus/pci/devices/0000:00:0c.0/local_cpus: 3
+/sys/bus/pci/devices/0000:00:0c.0: ari_enabled broken_parity_status class config consistent_dma_mask_bits d3cold_allowed device dma_mask_bits driver driver_override enable firmware_node irq link local_cpulist local_cpus modalias msi_bus msi_irqs numa_node power power_state remove rescan resource resource0 resource1 resource4 resource4_wc revision subsystem subsystem_device subsystem_vendor uevent vendor virtio5 wakeup
+/sys/bus/pci/devices/0000:00:0c.0/msi_irqs: 24 25
+  its configuration, bytes: 256
+/sys/bus/pci/devices/0000:00:0d.0/vendor: 0x1af4
+/sys/bus/pci/devices/0000:00:0d.0/device: 0x1003
+/sys/bus/pci/devices/0000:00:0d.0/class: 0x078000
+/sys/bus/pci/devices/0000:00:0d.0/subsystem_device: 0x0003
+/sys/bus/pci/devices/0000:00:0d.0/irq: 21
+/sys/bus/pci/devices/0000:00:0d.0/msi_bus: 1
+/sys/bus/pci/devices/0000:00:0d.0/enable: 1
+/sys/bus/pci/devices/0000:00:0d.0/numa_node: -1
+/sys/bus/pci/devices/0000:00:0d.0/broken_parity_status: 0
+/sys/bus/pci/devices/0000:00:0d.0/d3cold_allowed: 0
+/sys/bus/pci/devices/0000:00:0d.0/power_state: D0
+/sys/bus/pci/devices/0000:00:0d.0/current_link_speed: -2
+/sys/bus/pci/devices/0000:00:0d.0/current_link_width: -2
+/sys/bus/pci/devices/0000:00:0d.0/reset_method: -2
+/sys/bus/pci/devices/0000:00:0d.0/label: -2
+/sys/bus/pci/devices/0000:00:0d.0/local_cpus: 3
+/sys/bus/pci/devices/0000:00:0d.0: ari_enabled broken_parity_status class config consistent_dma_mask_bits d3cold_allowed device dma_mask_bits driver driver_override enable firmware_node irq link local_cpulist local_cpus modalias msi_bus msi_irqs numa_node power power_state remove rescan resource resource0 resource1 revision subsystem subsystem_device subsystem_vendor uevent vendor virtio6 wakeup
+/sys/bus/pci/devices/0000:00:0d.0/msi_irqs: 26 27
+  its configuration, bytes: 256
+/sys/bus/pci/devices/0000:00:1f.0/vendor: 0x8086
+/sys/bus/pci/devices/0000:00:1f.0/device: 0x2918
+/sys/bus/pci/devices/0000:00:1f.0/class: 0x060100
+/sys/bus/pci/devices/0000:00:1f.0/subsystem_device: 0x1100
+/sys/bus/pci/devices/0000:00:1f.0/irq: 0
+/sys/bus/pci/devices/0000:00:1f.0/msi_bus: 1
+/sys/bus/pci/devices/0000:00:1f.0/enable: 0
+/sys/bus/pci/devices/0000:00:1f.0/numa_node: -1
+/sys/bus/pci/devices/0000:00:1f.0/broken_parity_status: 0
+/sys/bus/pci/devices/0000:00:1f.0/d3cold_allowed: 0
+/sys/bus/pci/devices/0000:00:1f.0/power_state: D0
+/sys/bus/pci/devices/0000:00:1f.0/current_link_speed: -2
+/sys/bus/pci/devices/0000:00:1f.0/current_link_width: -2
+/sys/bus/pci/devices/0000:00:1f.0/reset_method: -2
+/sys/bus/pci/devices/0000:00:1f.0/label: -2
+/sys/bus/pci/devices/0000:00:1f.0/local_cpus: 3
+/sys/bus/pci/devices/0000:00:1f.0: PNP0B00:00 ari_enabled broken_parity_status class config consistent_dma_mask_bits d3cold_allowed device dma_mask_bits driver_override enable firmware_node irq link local_cpulist local_cpus modalias msi_bus numa_node power power_state remove rescan resource revision subsystem subsystem_device subsystem_vendor uevent vendor waiting_for_supplier wakeup
+/sys/bus/pci/devices/0000:00:1f.0/msi_irqs: -2
+  its configuration, bytes: 256
+/sys/bus/pci/devices/0000:00:1f.2/vendor: 0x8086
+/sys/bus/pci/devices/0000:00:1f.2/device: 0x2922
+/sys/bus/pci/devices/0000:00:1f.2/class: 0x010601
+/sys/bus/pci/devices/0000:00:1f.2/subsystem_device: 0x1100
+/sys/bus/pci/devices/0000:00:1f.2/irq: 28
+/sys/bus/pci/devices/0000:00:1f.2/msi_bus: 1
+/sys/bus/pci/devices/0000:00:1f.2/enable: 1
+/sys/bus/pci/devices/0000:00:1f.2/numa_node: -1
+/sys/bus/pci/devices/0000:00:1f.2/broken_parity_status: 0
+/sys/bus/pci/devices/0000:00:1f.2/d3cold_allowed: 0
+/sys/bus/pci/devices/0000:00:1f.2/power_state: D0
+/sys/bus/pci/devices/0000:00:1f.2/current_link_speed: -2
+/sys/bus/pci/devices/0000:00:1f.2/current_link_width: -2
+/sys/bus/pci/devices/0000:00:1f.2/reset_method: -2
+/sys/bus/pci/devices/0000:00:1f.2/label: -2
+/sys/bus/pci/devices/0000:00:1f.2/local_cpus: 3
+/sys/bus/pci/devices/0000:00:1f.2: ari_enabled ata1 ata2 ata3 ata4 ata5 ata6 broken_parity_status class config consistent_dma_mask_bits d3cold_allowed device dma_mask_bits driver driver_override enable firmware_node irq link local_cpulist local_cpus modalias msi_bus msi_irqs numa_node power power_state remapped_nvme remove rescan resource resource4 resource5 revision subsystem subsystem_device subsystem_vendor uevent vendor wakeup
+/sys/bus/pci/devices/0000:00:1f.2/msi_irqs: 28
+  its configuration, bytes: 256
+/sys/bus/pci/devices/0000:00:1f.3/vendor: 0x8086
+/sys/bus/pci/devices/0000:00:1f.3/device: 0x2930
+/sys/bus/pci/devices/0000:00:1f.3/class: 0x0c0500
+/sys/bus/pci/devices/0000:00:1f.3/subsystem_device: 0x1100
+/sys/bus/pci/devices/0000:00:1f.3/irq: 10
+/sys/bus/pci/devices/0000:00:1f.3/msi_bus: 1
+/sys/bus/pci/devices/0000:00:1f.3/enable: 0
+/sys/bus/pci/devices/0000:00:1f.3/numa_node: -1
+/sys/bus/pci/devices/0000:00:1f.3/broken_parity_status: 0
+/sys/bus/pci/devices/0000:00:1f.3/d3cold_allowed: 0
+/sys/bus/pci/devices/0000:00:1f.3/power_state: D0
+/sys/bus/pci/devices/0000:00:1f.3/current_link_speed: -2
+/sys/bus/pci/devices/0000:00:1f.3/current_link_width: -2
+/sys/bus/pci/devices/0000:00:1f.3/reset_method: -2
+/sys/bus/pci/devices/0000:00:1f.3/label: -2
+/sys/bus/pci/devices/0000:00:1f.3/local_cpus: 3
+/sys/bus/pci/devices/0000:00:1f.3: ari_enabled broken_parity_status class config consistent_dma_mask_bits d3cold_allowed device dma_mask_bits driver_override enable firmware_node irq link local_cpulist local_cpus modalias msi_bus numa_node power power_state remove rescan resource resource4 revision subsystem subsystem_device subsystem_vendor uevent vendor waiting_for_supplier wakeup
+/sys/bus/pci/devices/0000:00:1f.3/msi_irqs: -2
+  its configuration, bytes: 256
+/proc/bus/pci/00: 00.0 01.0 02.0 03.0 04.0 05.0 06.0 07.0 08.0 09.0 0a.0 0b.0 0c.0 0d.0 1f.0 1f.2 1f.3
+devices under /proc, some: 1
+/sys/class/iommu/dmar0/intel-iommu/version: -2
+/sys/class/iommu/dmar0/intel-iommu/domains_supported: -2
+/sys/class/iommu/dmar0/intel-iommu/domains_used: -2
+/sys/kernel/iommu_groups:
+/sys/kernel/debug/iommu: -2
+/sys/kernel/debug/iommu/intel: -2
+iommu_regset can be read: -2
+dmar_translation_struct can be read: -2
+invalidation_queue can be read: -2
+ir_translation_struct can be read: -2
+dmar_perf_latency can be read: -2
+/sys/class/net: eth0 eth1 lo
+/sys/class/sound: card0 controlC0 hwC0D0 pcmC0D0c pcmC0D0p timer
+/sys/class/input: input0 input3 input4 input5
+/sys/class/hidraw: hidraw0 hidraw1 hidraw2
+/sys/class/hwmon: -2
+/sys/class/ptp: ptp0
+/sys/class/tpm: -2
+/proc/bus/input/devices: I: Bus=0011 Vendor=0001 Product=0001 Version=ab41 | N: Name="AT Translated Set 2 keyboard" | P: Phys=isa0060/serio0/input0 | S: Sysfs=/devices/platform/i8042/serio0/input/input0 | U: Uniq= | H: Handlers=sysrq kbd  | B: PROP=0 | B: EV=120013 | B: KEY=402000007 ff803078f800d001 feffffdfffcfffff fffffffffffffffe | B: MSC=10 | B: LED=7 |  | I: Bus=0003 Vendor=0627 Product=0001 Version=0111 | N: Name="QEMU QEMU USB Keyboard" | P: Phys=usb-0000:00:04.0-1/input0 | S: Sysfs=/devices/pci0000:00/0000:00:04.0/usb1/1-1/1-1:1.0/0003:0627:0001.0001/input/input3 | U: Uniq=68284-0000:00:04.0-1 | H: Handlers=sysrq kbd  | B: PROP=0 | B: EV=120013 | B: KEY=1000000000007 ff9f207ac14057ff febeffdfffefffff fffffffffffffffe | B: MSC=10 | B: LED=1f |  | I: Bus=0003 Vendor=0627 Product=0001 Version=0001 | N: Name="QEMU QEMU USB Mouse" | P: Phys=usb-0000:00:06.0-1/input0 | S: Sysfs=/devices/pci0000:00/0000:00:06.0/usb4/4-1/4-1:1.0/0003:0627:0001.0002/input/input4 | U:
+/proc/asound/cards:  0 [Intel          ]: HDA-Intel - HDA Intel |                       HDA Intel at 0xfebcc000 irq 53
+/sys/kernel/debug/usb: devices ehci uhci xhci
+/sys/class/pci_bus/0000:00/cpulistaffinity: 0-1
+interrupts have PCI-MSI: yes
+interrupts have PCI-MSIX: yes
+interrupts have IO-APIC: yes
+interrupts have DMAR-MSI: no
+interrupts have IR-: no
+interrupts have ahci: yes
+interrupts have virtio: yes
+interrupts have acpi: yes
+interrupts have pciehp: no
+interrupts have aerdrv: no
+erst_dbg: -2
+init: part more: through
+init: part ended
+traced devres_log: yes
+traced add_device_to_group: no
+traced remove_device_from_group: no
+traced attach_device_to_domain: no
+traced  map: : no
+traced  unmap: : no
+traced io_page_fault: no
+interrupts under /proc that are gone, some there: 0 1
+devices on platform: 7
+  PNP0B00:00 rtc_cmos
+  alarmtimer.0.auto alarmtimer
+  i8042 i8042
+  serial8250 serial8250
+devices on pci: 17
+  0000:00:01.0 nvme
+  0000:00:02.0 virtio-pci
+  0000:00:03.0 virtio-pci
+  0000:00:04.0 xhci_hcd
+  0000:00:05.0 ehci-pci
+  0000:00:06.0 uhci_hcd
+  0000:00:07.0 e1000e
+  0000:00:08.0 virtio-pci
+  0000:00:09.0 snd_hda_intel
+  0000:00:0a.0 virtio-pci
+  0000:00:0b.0 virtio-pci
+  0000:00:0c.0 virtio-pci
+  0000:00:0d.0 virtio-pci
+  0000:00:1f.2 ahci
+/sys/fs/pstore:
+init: part ended: through
+init: the kernel's complaints of itself in its log's end: 0
+init: ends
+sd 7:0:0:0: [sdc] Synchronizing SCSI cache
+sd 8:0:0:0: [sdb] Synchronizing SCSI cache
+sd 6:0:0:0: [sda] Synchronizing SCSI cache
+e1000e: EEE TX LPI TIMER: 00000000
+ACPI: PM: Preparing to enter system sleep state S5
+reboot: Power down

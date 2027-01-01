@@ -1,0 +1,6 @@
+;; What a build of Alpine's whole configuration (bin/ref-alp, plan/ALP.md) needs of the host beside pin/toolchain.edn's packages, by exact version
+;; (installed by the user, 2026-12-25; `apk list --installed` checked before each configure and build): pahole makes the types' table (BTF), openssl-dev
+;; the tools that sign and read certificates, the three libraries are what gcc's plugins are compiled against (GCC_PLUGINS stays on, no plugin is),
+;; zstd compresses the image. Alpine's builder has mawk too; here busybox's awk stands for it.
+{:apk ["pahole-1.32_git20261003-r0" "openssl-3.5.10-r0" "openssl-dev-3.5.10-r0" "gmp-dev-6.3.0-r4" "mpc1-dev-1.3.1-r1" "mpfr-dev-4.2.2-r0"
+       "zstd-1.6.0-r1"]}

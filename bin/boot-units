@@ -1,0 +1,101 @@
+#!/bin/bash
+# bin/boot-units [DIR] | --record | --controls: four boots of alp's kernel (the store's tree a, bin/ref-alp's build) that enter units
+# OpenRC's boot does not (plan/PROGRAMS.md; bin/reach alp counts them): init/init-units.sh runs the parts of init/units.c, sockets, netlink, 32-bit calls, files, memory,
+# processes, keys, landlock, io_uring, bpf, tracing, kexec (`units`); or, on a machine with ACPI's tables (kdvmm -acpi full, vmm/acpi.go), what the kernel
+# made of them, to a real power-off (`acpi`); or init/modules.c's parts, with more of Alpine's modules (plan/alp.modules, built by
+# bin/ref-alp --tree modules build): zram, device mapper, ciphers' sockets, ext4 with keys and seals, tun, a bridge, IPsec (`modules`); or init/more.c's, one
+# thing each whose answer is known without the kernel, for the units a program could still reach (`more`). Each is judged against ref/alp/NAME.txt; the host's e2fsck must find the disk clean.
+#   --record    two boots of each, ref/alp/NAME.txt, NAME.edn and NAME-2.txt, NAME-2.edn
+#   --controls  the records alone: the second boot passes; with one value changed, or a line lost, it fails by that line
+# What it makes goes to DIR (the store's work/VERSION/alp/units). Needs /dev/kvm, the host's e2fsprogs, zstd and lzop; a boot takes half a minute.
+set -euo pipefail
+export LC_ALL=C
+repo=$(cd "$(dirname "$0")/.." && pwd)
+. "$repo/bin/lib/store.bash"
+case ${1:-} in -h | --help) sed -n '2,11s/^# \{0,1\}//p' "$0"; exit ;; esac
+refs=$repo/ref/alp
+cmdline='console=ttyS0 nokaslr initramfs_async=0 kexec_load_disabled=0 lsm=landlock,lockdown,yama,loadpin,safesetid,integrity,bpf,apparmor'
+if [ "${1:-}" = --controls ]; then
+  t=$(mktemp -d "${TMPDIR:-$repo/.tmp}/units.XXXXXX"); trap 'rm -rf "${t:?}"' EXIT; bad=0
+  mkdir -p "$t/pin" "$t/ref"; cp "$repo/pin/linux.edn" "$t/pin/"; cp "$repo/ref/build-alp.edn" "$t/ref/"
+  try() { # try PASS|FAIL WHAT FILE [WORD]: the verdict, and on a FAIL a word that it must say
+    local got=PASS o; o=$("$repo/bin/judge-boot" "$refs/$n.txt" "$3" 2>&1) || got=FAIL
+    if [ $got = "$1" ] && { [ $1 = PASS ] || grep -q "$4" <<< "$o"; }; then echo "ok: $n: $2: $got"; else echo "WRONG: $n: $2: $got"; tail -3 <<< "$o"; bad=1; fi
+  }
+  for n in units acpi modules more; do try PASS 'its second boot' "$refs/$n-2.txt"; done
+  while IFS='|' read -r n from to; do
+    s=$refs/$n-2
+    [ "$(grep -c -- "$from" "$s.txt")" = 1 ] || { echo "WRONG: $n: '$from' is not on one line"; bad=1; continue; }
+    cp "$s.edn" "$t/$n.edn"
+    sed "s/$from/$to/" "$s.txt" > "$t/$n.txt"; try FAIL "$to for $from" "$t/$n.txt" "$to"
+    sed "/$from/d" "$s.txt" > "$t/$n.txt"; try FAIL "without the line of '$from'" "$t/$n.txt" 'lines'
+  done <<'END'
+units|handled 1|handled 0
+units|one has it 1|one has it 2
+units|version 11|version 12
+units|gives 20|gives 21
+acpi|uid 70 7 7|uid 70 7 8
+acpi|reboot: Power down|reboot: System halted
+modules|gives 3ad77b|gives 3ad77c
+modules|digest 0 is 173c04|digest 0 is 173c05
+modules|compressed 11958|compressed 11959
+modules|hops left 8|hops left 9
+more|3:0 4:65536|3:1 4:65535
+more|bytes 67108864|bytes 67104768
+more|999 -22|999 15
+more|0:233|0:101
+more|exit 1280|exit 5
+more|both 0 reads -13|both 0 reads 3
+more|registers 38|registers 37
+more|waits 5|waits 4
+more|calls 7|calls 8
+more|bytes 8000|bytes 7000
+more|send -13|send 1000
+more|the sum 0e2e|the sum 0e2f
+more|which 8192|which 4096
+more|begins 23fb63|begins 23fb64
+more|99:-22|99:-19
+more|word 51|word 59
+more|sleep -16|sleep 6
+more|both away 12288|both away 8192
+more|1373 -90|1373 1373
+more|asked 0 1:2|asked 0 1:3
+more|head: 473200|head: 473256
+END
+  exit $bad
+fi
+rec=0; [ "${1:-}" != --record ] || { rec=1; shift; }
+out=$KERNEL_DEMO_WORK/alp/a/out img=$out/arch/x86/boot/bzImage dir=${1:-$KERNEL_DEMO_WORK/alp/units}
+[ -f "$img" ] || { echo "boot-units: no $img (bin/ref-alp config build)" >&2; exit 1; }
+sha() { sha256sum < "$1" | cut -d' ' -f1; }
+[ "$(sha "$img")" = "$(edn_str "$repo/ref/boot-alp.edn" bzImage-sha256)" ] || { echo "boot-units: $img is not the image of ref/boot-alp.edn" >&2; exit 1; }
+"$repo/bin/initramfs-units" "$out" "$dir" > /dev/null
+build=$repo/ref/build-alp.edn; [ $rec = 0 ] || build=ref/build-alp.edn     # (DIR is outside the repository)
+boot() { # boot NAME OUT: OUT.txt and its record OUT.edn
+  local o=$2 at line=$cmdline stop='system halted' more=() disk=$dir/disk.img; [ "$1" = units ] || line+=" UNITS=$1"
+  [ "$1" != acpi ] || { stop='powered off'; more=(-acpi full); }; [ "$1" != modules ] && [ "$1" != more ] || disk=$dir/ext4.img
+  at=$(date +%s.%N)
+  "$repo/bin/kdvmm" -timeout 120s -mem 1024 -cmdline "$line" "${more[@]}" -rtc -irq -initrd "$dir/initramfs.cpio" -disk "$disk" -disk-out "$dir/after.img" "$img" > "$o.txt" 2> "$o.err" \
+    || { cat "$o.err" >&2; exit 1; }
+  grep -q "^kdvmm: $stop;" "$o.err" || { cat "$o.err" >&2; exit 1; }
+  e2fsck -fn "$dir/after.img" > "$dir/after.fsck" 2>&1 || { cat "$dir/after.fsck" >&2; echo "boot-units: the disk is not clean" >&2; exit 1; }
+  { echo ";; bin/boot-units's boot $1, of alp's kernel, tree a."
+    echo "{:build \"$build\" :transcript \"${o##*/}.txt\" :bzImage-sha256 \"$(sha "$img")\""
+    echo " :vmm {:source \"vmm/\" :build \"$("$repo/bin/kdvmm" --build | cut -d' ' -f2-)\"}"
+    echo " :cmdline \"$line\" :mem-mib 1024"
+    echo " :started \"$at\"  ;; the host's clock, in seconds"
+    echo " :irq true :rtc true${more:+ :acpi \"full\"} :initrd {:source \"init/units.c\" :archive-sha256 \"$(sha "$dir/initramfs.cpio")\" :program-sha256 \"$(sha "$dir/units")\"}"
+    echo " :disk {:image-sha256 \"$(sha "$disk")\" :after \"clean, by e2fsck -fn\"}"
+    echo " :stop \"$stop\" :elapsed-ns $(sed -n 's/.*; elapsed_ns \([0-9]*\);.*/\1/p' "$o.err")"
+    echo " :lines $(grep -c '' "$o.txt") :bytes $(stat -c %s "$o.txt") :sha256 \"$(sha "$o.txt")\""
+    echo " :host {:cpu \"$(grep -m1 '^model name' /proc/cpuinfo | sed 's/.*: //')\" :kernel \"$(uname -r)\"}}"; } > "$o.edn"
+}
+for n in units acpi modules more; do
+  if [ $rec = 1 ]; then
+    mkdir -p "$refs"
+    for k in '' -2; do boot $n "$dir/$n$k"; cp "$dir/$n$k.txt" "$dir/$n$k.edn" "$refs/"; done
+    "$repo/bin/judge-boot" "$refs/$n.txt" "$refs/$n-2.txt"
+  else
+    boot $n "$dir/$n"; "$repo/bin/judge-boot" "$refs/$n.txt" "$dir/$n.txt"
+  fi
+done

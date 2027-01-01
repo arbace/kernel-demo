@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT OR GPL-2.0-only
+# Copyright (c) the Arbace authors
+obj-m := deep.o
+deep-y := main.o text.o bits.o codes.o trees.o memory.o files.o kern.o lines.o disk.o
+ccflags-y := -Wno-unused -Wno-frame-larger-than -Wno-declaration-after-statement -Wno-misleading-indentation

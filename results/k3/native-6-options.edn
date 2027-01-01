@@ -1,0 +1,8 @@
+;; K3's boot record (bin/run-k3 boot): the VMM's run of the build results/k3/build-native-6.edn.
+{:tree "k3/native-6" :boot 1 :build "results/k3/build-native-6.edn" :transcript "results/k3/native-6-options.txt"
+ :bzImage-sha256 "5fbfc5c9b8712ae90e968a0e8ef8eb700569751e00ab3dc4f996d325b97c3a7e"
+ :vmm {:source "vmm/" :build "6f33861dcf736c4f175e84b82443f298fa95b70e8c930363d274d7eef4266d8b go1.27.1"}
+ :cmdline "earlycon=uart8250,io,0x3f8,115200n8 console=ttyS0,115200n8 debug quiet loglevel=7 ignore_loglevel bootconfig rodata=x oops=panic panic_on_taint=0x1000,nousertaint panic_print=0 panic_sys_info= log_buf_len=512K printk.devkmsg=ratelimit no_console_suspend console_msg_format=default reset_devices initcall_blacklist=none,neither init=/sbin/none rdinit=/none ro rw rootwait rootwait=1 rootdelay=1 rootflags=size=1M rootfstype=nofs,ramfs root=nodev unknown_option unknown.value=3 VAR=1 -- one two=2" :typed "hi there\\x7f\\r\\x13\\x11\\u2407\\x03" :after "before mounting root" :mem-mib 128
+ :stop "panic end marker" :elapsed-ns 2188097986 :exits {2 15855}
+ :lines 138 :bytes 8096 :sha256 "23e9b9685446efc05ec53affd05a2a88678d8e217d34ba3f9211b631cde332d6"
+ :host {:cpu "AMD EPYC 7763 64-Core Processor" :kernel "7.3.11-0-virt"}}

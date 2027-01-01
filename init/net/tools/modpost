@@ -1,0 +1,3 @@
+#!/bin/sh
+# The kernel's modpost, told what C's kernel exports (mods.sh sets MO, the build directory)
+exec "${MO:?set by mods.sh}/scripts/mod/modpost" -i "$MO/kernel.symvers" "$@"

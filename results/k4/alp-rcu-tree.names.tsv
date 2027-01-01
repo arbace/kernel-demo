@@ -1,0 +1,6 @@
+;; bin/ladder batch alp-rcu-tree: a unit, a name gcc's object of it asks the kernel for and its Rust does not, the cause (plan/names-known.tsv)
+kernel__rcu__tree	__fortify_panic	not explained
+kernel__rcu__tree	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+kernel__rcu__tree	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+kernel__rcu__tree	__x86_indirect_thunk_rax	a call through another register
+kernel__rcu__tree	__x86_indirect_thunk_rdx	a call through another register

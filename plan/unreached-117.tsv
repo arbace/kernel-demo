@@ -1,0 +1,122 @@
+# The 117 units in which no boot of K0, B2 and B3 enters a function (ref/reach.tsv's column `any` is 0), and what does or would.
+# boot: a boot of bin/reach enters it, with the number of functions (measured, 2026-12-26). Every other row is read from the sources and from the
+# objects' symbols, not run. program: a call in an init program; line: words on the kernel's command line; monitor: a device or an entry kdvmm
+# lacks; cpu: another CPU, so Arbace's x86-64 machine (bin/emulate), not KVM; harness: a caller of our own (bin/run-kh).
+unit	batch	how	what
+drivers/base/attribute_container.c	drivers-1	harness	its callers are drivers, tracing or a broken state that these images do not have
+drivers/base/component.c	drivers-1	harness	nothing in the C images names it: only its exports
+drivers/base/devres.c	drivers-1	boot	b4 6, alpine 6, calls 11, line 6, oom 6, b4c 1, input 1, clock 6
+drivers/base/transport_class.c	drivers-1	harness	nothing in the C images names it: only its exports
+drivers/rtc/lib.c	drivers-1	boot	clock 1
+drivers/rtc/rtc-mc146818-lib.c	drivers-1	boot	clock 3
+drivers/tty/serial/8250/8250_early.c	drivers-2	boot	options 5
+drivers/tty/vt/ucs.c	drivers-2	boot	calls 3, input 1
+drivers/hid/hid-input.c	drivers-3	harness	its callers are drivers, tracing or a broken state that these images do not have
+drivers/hid/hid-quirks.c	drivers-3	harness	its callers are drivers, tracing or a broken state that these images do not have
+drivers/input/ff-core.c	drivers-3	boot	input 1
+drivers/input/input-compat.c	drivers-3	boot	input 1
+drivers/input/input-mt.c	drivers-3	boot	input 2
+drivers/input/input-poller.c	drivers-3	boot	input 1
+drivers/input/mouse/alps.c	drivers-3	boot	input 3
+drivers/input/mouse/byd.c	drivers-3	boot	input 1
+drivers/input/mouse/cypress_ps2.c	drivers-3	boot	input 4
+drivers/input/mouse/focaltech.c	drivers-3	boot	input 1
+drivers/input/mouse/logips2pp.c	drivers-3	boot	input 1
+drivers/input/mouse/trackpoint.c	drivers-3	boot	input 1
+drivers/input/serio/libps2.c	drivers-3	boot	input 10
+drivers/input/touch-overlay.c	drivers-3	harness	nothing in the C images names it: only its exports
+drivers/input/touchscreen.c	drivers-3	harness	nothing in the C images names it: only its exports
+drivers/input/vivaldi-fmap.c	drivers-3	harness	its one function shows a row of keys that firmware describes: a plain keyboard (ref/input) never calls it
+fs/file_attr.c	fs-2	boot	calls 8
+fs/fsopen.c	fs-2	boot	calls 4
+fs/kernel_read_file.c	fs-2	harness	nothing in the C images names it: only its exports
+fs/ramfs/file-mmu.c	fs-2	boot	calls 1
+fs/remap_range.c	fs-2	boot	calls 1
+fs/splice.c	fs-2	boot	alpine 6, calls 19, b4c 7
+fs/stack.c	fs-2	harness	nothing in the C images names it: only its exports
+init/version.c	kernel-1	boot	line 1
+kernel/power/qos.c	kernel-1	harness	nothing in the C images names it: only its exports
+kernel/static_call.c	kernel-1	harness	its callers are drivers, tracing or a broken state that these images do not have
+kernel/dma/direct.c	kernel-2	boot	b4 1, alpine 1, calls 1, line 1, oom 1, clock 1
+kernel/dma/mapping.c	kernel-2	boot	b4 2, alpine 2, calls 2, line 2, oom 2, clock 2
+kernel/dma/remap.c	kernel-2	harness	nothing in the C images names it: only its exports
+kernel/entry/syscall-common.c	kernel-2	harness	its callers are drivers, tracing or a broken state that these images do not have
+kernel/events/ring_buffer.c	kernel-2	boot	calls 10
+kernel/irq/autoprobe.c	kernel-2	boot	calls 2
+kernel/irq/devres.c	kernel-2	harness	nothing in the C images names it: only its exports
+kernel/irq/dummychip.c	kernel-2	harness	its callers are drivers, tracing or a broken state that these images do not have
+kernel/irq/kexec.c	kernel-2	harness	nothing in the C images names it: only its exports
+kernel/time/posix-stubs.c	kernel-2	harness	its callers are drivers, tracing or a broken state that these images do not have
+kernel/time/timeconv.c	kernel-2	boot	b4 1, alpine 1, calls 1, line 1, clock 1
+kernel/time/timecounter.c	kernel-2	harness	nothing in the C images names it: only its exports
+kernel/unwind/user.c	kernel-2	boot	calls 1
+lib/buildid.c	lib-1	boot	calls 6
+lib/llist.c	lib-1	boot	options 1, b4c 1, input 1
+lib/siphash.c	lib-1	boot	calls 1, b4c 5
+lib/argv_split.c	lib-2	harness	its callers are drivers, tracing or a broken state that these images do not have
+lib/base64.c	lib-2	harness	nothing in the C images names it: only its exports
+lib/bcd.c	lib-2	boot	clock 1
+lib/bitmap-str.c	lib-2	boot	calls 1
+lib/bucket_locks.c	lib-2	harness	nothing in the C images names it: only its exports
+lib/clz_ctz.c	lib-2	harness	its callers are drivers, tracing or a broken state that these images do not have
+lib/dec_and_lock.c	lib-2	boot	calls 1
+lib/devres.c	lib-2	boot	b4 2, alpine 2, calls 3, line 2, oom 2, clock 2
+lib/dump_stack.c	lib-2	boot	oom 3
+lib/earlycpio.c	lib-2	cpu	no hypervisor bit, and an initial RAM disk with a microcode file
+lib/generic-radix-tree.c	lib-2	boot	calls 3
+lib/group_cpus.c	lib-2	boot	b4 1, alpine 1, calls 1, line 1, oom 1, clock 1
+lib/iomap.c	lib-2	boot	b4 1, alpine 1, calls 1, line 1, oom 1, clock 1
+lib/iomap_copy.c	lib-2	harness	nothing in the C images names it: only its exports
+lib/is_single_threaded.c	lib-2	boot	calls 1
+lib/list_sort.c	lib-2	harness	its callers are drivers, tracing or a broken state that these images do not have
+lib/logic_pio.c	lib-2	harness	nothing in the C images names it: only its exports
+lib/lwq.c	lib-2	harness	nothing in the C images names it: only its exports
+lib/math/div64.c	lib-2	harness	nothing in the C images names it: only its exports
+lib/math/gcd.c	lib-2	boot	calls 1
+lib/math/int_log.c	lib-2	harness	nothing in the C images names it: only its exports
+lib/math/int_pow.c	lib-2	harness	its callers are drivers, tracing or a broken state that these images do not have
+lib/math/lcm.c	lib-2	harness	its callers are drivers, tracing or a broken state that these images do not have
+lib/memcat_p.c	lib-2	harness	nothing in the C images names it: only its exports
+lib/memweight.c	lib-2	harness	nothing in the C images names it: only its exports
+lib/nmi_backtrace.c	lib-2	line	a panic with panic_sys_info=all_bt; its stacks need a class in the judge (sysrq l is of SMP kernels alone)
+lib/objpool.c	lib-2	harness	nothing in the C images names it: only its exports
+lib/parser.c	lib-2	boot	calls 1
+lib/scatterlist.c	lib-2	boot	b4 2, alpine 2, calls 2, line 2, oom 2, clock 2
+lib/seq_buf.c	lib-2	boot	b4 1, alpine 1, calls 1, line 1, oom 3, clock 1
+lib/syscall.c	lib-2	boot	calls 2
+lib/win_minmax.c	lib-2	boot	b4c 1
+mm/debug.c	mm-2	harness	its callers are drivers, tracing or a broken state that these images do not have
+mm/dmapool.c	mm-2	harness	nothing in the C images names it: only its exports
+mm/mincore.c	mm-2	boot	calls 4
+mm/mseal.c	mm-2	boot	calls 3
+mm/page_frag_cache.c	mm-2	harness	nothing in the C images names it: only its exports
+mm/page_vma_mapped.c	mm-2	boot	calls 1
+arch/x86/lib/csum-partial_64.c	x86-1	boot	b4c 2
+arch/x86/lib/csum-wrappers_64.c	x86-1	boot	b4c 2
+arch/x86/lib/iomem.c	x86-1	harness	its callers are drivers, tracing or a broken state that these images do not have
+arch/x86/lib/misc.c	x86-1	harness	nothing in the C images names it: only its exports
+arch/x86/lib/msr.c	x86-1	cpu	an AMD model with the extended topology leaf, or that needs a bit set in an MSR
+arch/x86/lib/usercopy_64.c	x86-1	harness	its callers are drivers, tracing or a broken state that these images do not have
+arch/x86/platform/pvh/enlighten.c	x86-1	monitor	the PVH entry instead of the 64-bit one
+arch/x86/virt/svm/cmdline.c	x86-1	boot	line 1
+arch/x86/kernel/perf_regs.c	x86-2	boot	calls 3
+arch/x86/kernel/resource.c	x86-2	harness	its callers are drivers, tracing or a broken state that these images do not have
+arch/x86/kernel/trace_clock.c	x86-2	harness	nothing in the C images names it: only its exports
+arch/x86/kernel/tsc_msr.c	x86-2	boot	clock 1
+arch/x86/kernel/unwind_guess.c	x86-2	harness	its callers are drivers, tracing or a broken state that these images do not have
+arch/x86/kernel/cpu/centaur.c	x86-3	cpu	vendor hygon, centaur, zhaoxin
+arch/x86/kernel/cpu/feat_ctl.c	x86-3	cpu	an Intel model with FEAT_CTL; an Atom whose clock is in an MSR
+arch/x86/kernel/cpu/hygon.c	x86-3	cpu	vendor hygon, centaur, zhaoxin
+arch/x86/kernel/cpu/perfctr-watchdog.c	x86-3	boot	calls 4
+arch/x86/kernel/cpu/topology_ext.c	x86-3	cpu	an AMD model with the extended topology leaf, or that needs a bit set in an MSR
+arch/x86/kernel/cpu/zhaoxin.c	x86-3	cpu	vendor hygon, centaur, zhaoxin
+arch/x86/kernel/fpu/bugs.c	x86-3	harness	nothing in the C images names it: only its exports
+arch/x86/events/intel/ds.c	x86-4	boot	calls 2
+arch/x86/events/intel/knc.c	x86-4	cpu	an Intel model with its PMU: one model for each
+arch/x86/events/intel/lbr.c	x86-4	cpu	an Intel model with its PMU: one model for each
+arch/x86/events/intel/p4.c	x86-4	cpu	an Intel model with its PMU: one model for each
+arch/x86/events/intel/p6.c	x86-4	cpu	an Intel model with its PMU: one model for each
+arch/x86/events/utils.c	x86-4	cpu	an Intel model with its PMU: one model for each
+arch/x86/events/zhaoxin/core.c	x86-4	cpu	vendor hygon, centaur, zhaoxin
+arch/x86/kernel/apic/apic_common.c	x86-4	monitor	an I/O APIC and its table, so that a vector is allocated
+arch/x86/kernel/apic/apic_noop.c	x86-4	boot	line 2

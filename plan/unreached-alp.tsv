@@ -1,0 +1,965 @@
+# The 961 units of alp of which its boot enters no function (ref/reach-alp.tsv), and what would. Sorted by the units' names and places, read, not run;
+# `entered` alone is measured: how many of the unit's functions ran in any boot of ref/reach-alp.tsv, those of bin/boot-units among them; more than 0 says no more than that. program: a part of init/units.c (plan/PROGRAMS.md); modules: a module that the reference does not build; hardware, cpu, machine: what
+# kdvmm's machine lacks, by name; unread: neither.
+unit	functions	how	what	entered
+init/version.c	1	unread	no call found by its name alone	0
+init/do_mounts_initrd.c	4	unread	no call found by its name alone	0
+arch/x86/coco/tdx/debug.c	2	machine	SEV or TDX	0
+arch/x86/coco/tdx/tdx-shared.c	3	machine	SEV or TDX	0
+arch/x86/coco/sev/noinstr.c	5	machine	SEV or TDX	0
+arch/x86/coco/sev/vc-handle.c	20	machine	SEV or TDX	0
+arch/x86/coco/sev/svsm.c	7	machine	SEV or TDX	0
+arch/x86/entry/common.c	1	machine	a guest of its own: only KVM in the guest calls it	0
+arch/x86/entry/vdso/extable.c	1	program	process	1
+arch/x86/entry/syscall_32.c	8	program	int80	3
+arch/x86/events/utils.c	5	cpu	another maker's or an older processor	0
+arch/x86/events/intel/knc.c	12	cpu	another maker's or an older processor	0
+arch/x86/events/intel/lbr.c	40	cpu	another maker's or an older processor	0
+arch/x86/events/intel/p4.c	14	cpu	another maker's or an older processor	0
+arch/x86/events/intel/p6.c	13	cpu	another maker's or an older processor	0
+arch/x86/events/intel/uncore_nhmex.c	51	cpu	another maker's or an older processor	0
+arch/x86/events/intel/uncore_snb.c	65	cpu	another maker's or an older processor	0
+arch/x86/events/intel/uncore_snbep.c	231	cpu	another maker's or an older processor	0
+arch/x86/events/intel/uncore_discovery.c	32	cpu	another maker's or an older processor	0
+arch/x86/events/zhaoxin/core.c	15	cpu	another maker's or an older processor	0
+arch/x86/xen/enlighten.c	20	machine	Xen	0
+arch/x86/xen/mmu.c	3	machine	Xen	0
+arch/x86/xen/time.c	27	machine	Xen	0
+arch/x86/xen/suspend.c	6	machine	Xen	0
+arch/x86/xen/mmu_hvm.c	3	machine	Xen	0
+arch/x86/xen/suspend_hvm.c	1	machine	Xen	0
+arch/x86/xen/setup.c	19	machine	Xen	0
+arch/x86/xen/pmu.c	8	machine	Xen	0
+arch/x86/xen/suspend_pv.c	4	machine	Xen	0
+arch/x86/xen/p2m.c	22	machine	Xen	0
+arch/x86/xen/mmu_pv.c	122	machine	Xen	0
+arch/x86/xen/irq.c	4	machine	Xen	0
+arch/x86/xen/enlighten_pvh.c	4	machine	Xen	0
+arch/x86/xen/trace.c	148	machine	Xen	0
+arch/x86/xen/smp.c	15	machine	Xen	0
+arch/x86/xen/smp_hvm.c	4	machine	Xen	0
+arch/x86/xen/smp_pv.c	18	machine	Xen	0
+arch/x86/xen/spinlock.c	7	machine	Xen	0
+arch/x86/xen/vga.c	1	machine	Xen	0
+arch/x86/xen/efi.c	3	machine	Xen	0
+arch/x86/platform/pvh/enlighten.c	1	machine	a guest of its own (KVM or vhost is a module)	0
+arch/x86/hyperv/mmu.c	33	machine	Hyper-V	0
+arch/x86/hyperv/nested.c	3	machine	Hyper-V	0
+arch/x86/hyperv/irqdomain.c	12	machine	Hyper-V	0
+arch/x86/hyperv/hv_apic.c	18	machine	Hyper-V	0
+arch/x86/hyperv/hv_spinlock.c	6	machine	Hyper-V	0
+arch/x86/kernel/ioport.c	8	program	process	5
+arch/x86/kernel/fred.c	2	cpu	another maker's or an older processor	0
+arch/x86/kernel/sys_ia32.c	30	program	int80	18
+arch/x86/kernel/signal_32.c	5	program	int80	3
+arch/x86/kernel/espfix_64.c	2	cpu	another maker's or an older processor	0
+arch/x86/kernel/tsc_msr.c	1	cpu	an Atom whose clock is told by an MSR	0
+arch/x86/kernel/resource.c	1	machine	a PCI bus whose windows meet the BIOS's reserved places	0
+arch/x86/kernel/fpu/bugs.c	1	cpu	another maker's or an older processor	0
+arch/x86/kernel/fpu/regset.c	13	program	process	8
+arch/x86/kernel/tls.c	12	program	int80	6
+arch/x86/kernel/cpu/feat_ctl.c	2	cpu	another maker's or an older processor	0
+arch/x86/kernel/cpu/hygon.c	4	cpu	another maker's or an older processor	0
+arch/x86/kernel/cpu/centaur.c	4	cpu	another maker's or an older processor	0
+arch/x86/kernel/cpu/zhaoxin.c	4	cpu	another maker's or an older processor	0
+arch/x86/kernel/cpu/mce/apei.c	6	cpu	another maker's or an older processor	0
+arch/x86/kernel/acpi/sleep.c	4	hardware	ACPI tables (kdvmm -acpi)	0
+arch/x86/kernel/acpi/apei.c	3	hardware	ACPI tables (kdvmm -acpi)	0
+arch/x86/kernel/acpi/cppc.c	8	hardware	ACPI tables (kdvmm -acpi)	2
+arch/x86/kernel/acpi/madt_wakeup.c	10	hardware	ACPI tables (kdvmm -acpi)	0
+arch/x86/kernel/smp.c	15	cpu	a second processor	1
+arch/x86/kernel/apic/apic_common.c	4	unread	no call found by its name alone	1
+arch/x86/kernel/apic/apic_noop.c	13	unread	no call found by its name alone	0
+arch/x86/kernel/trace_clock.c	1	program	trace	1
+arch/x86/kernel/rethook.c	4	program	trace	4
+arch/x86/kernel/machine_kexec_64.c	11	program	kexec	5
+arch/x86/kernel/crash_dump_64.c	4	unread	no call found by its name alone	0
+arch/x86/kernel/crash.c	12	program	kexec	1
+arch/x86/kernel/kprobes/opt.c	12	program	trace	7
+arch/x86/kernel/perf_regs.c	4	program	process	3
+arch/x86/kernel/itmt.c	7	cpu	another maker's or an older processor	0
+arch/x86/kernel/umip.c	2	program	bpf	2
+arch/x86/kernel/cet.c	2	cpu	another maker's or an older processor	0
+arch/x86/kernel/mmconf-fam10h_64.c	5	cpu	another maker's or an older processor	0
+arch/x86/ia32/audit.c	1	program	a rule of audit for one kind of call, asked from 32 bits: not written, costs more than its one function shows	0
+arch/x86/platform/efi/memmap.c	4	hardware	EFI firmware or its tables	0
+arch/x86/platform/efi/efi.c	13	hardware	EFI firmware or its tables	0
+arch/x86/platform/efi/efi_64.c	16	hardware	EFI firmware or its tables	0
+arch/x86/virt/svm/cmdline.c	1	machine	SEV or TDX	0
+kernel/sys_ni.c	67	program	int80	1
+kernel/regset.c	3	program	process	1
+kernel/ksyms_common.c	1	unread	no call found by its name alone	1
+kernel/vhost_task.c	5	machine	a guest of its own (KVM or vhost is a module)	0
+kernel/locking/qspinlock.c	8	cpu	a second processor	0
+kernel/locking/qrwlock.c	2	cpu	a second processor	0
+kernel/power/console.c	5	program	sleep	3
+kernel/power/process.c	5	program	sleep	5
+kernel/irq/dummychip.c	3	unread	no call found by its name alone	0
+kernel/irq/devres.c	9	unread	no call found by its name alone	0
+kernel/irq/kexec.c	1	unread	no call found by its name alone	0
+kernel/irq/autoprobe.c	3	unread	no call found by its name alone	0
+kernel/irq/migration.c	5	cpu	a second processor	0
+kernel/irq/cpuhotplug.c	2	cpu	a second processor	0
+kernel/irq/msi.c	55	hardware	a PCI bus: the monitor has none	0
+kernel/irq/affinity.c	3	hardware	a PCI bus: the monitor has none	0
+kernel/dma/ops_helpers.c	5	hardware	an IOMMU	0
+kernel/dma/dummy.c	6	hardware	an IOMMU	0
+kernel/dma/remap.c	4	hardware	an IOMMU	0
+kernel/entry/virt.c	1	machine	a guest of its own (KVM or vhost is a module)	0
+kernel/unwind/user.c	2	program	process	2
+kernel/time/timecounter.c	2	hardware	a clock chip, a pulse, a sensor, a display, a serial port with DMA	0
+kernel/time/posix-clock.c	12	hardware	a clock chip, a pulse, a sensor, a display, a serial port with DMA	0
+kernel/time/itimer.c	15	program	process	12
+kernel/time/tick-broadcast-hrtimer.c	4	cpu	a second processor	0
+kernel/futex/syscalls.c	24	program	process	9
+kernel/futex/pi.c	10	program	process	5
+kernel/futex/requeue.c	2	program	process	1
+kernel/futex/waitwake.c	12	program	process	8
+kernel/uid16.c	36	program	int80	21
+kernel/module_signature.c	1	unread	no call found by its name alone	1
+kernel/elfcorehdr.c	1	machine	a kernel started by a crash	0
+kernel/kexec.c	4	program	kexec	2
+kernel/compat.c	8	program	int80	8
+kernel/trace/trace_seq.c	14	program	trace	5
+kernel/trace/trace_stat.c	11	uncalled	only the function profiler and the branch tracer register with it, both off in the configuration	0
+kernel/trace/trace_pid.c	7	program	trace	2
+kernel/trace/trace_nop.c	3	program	trace	1
+kernel/trace/blktrace.c	1	program	trace	1
+kernel/trace/trace_export.c	2	program	trace	1
+kernel/trace/trace_event_perf.c	12	program	trace	12
+kernel/trace/error_report-traces.c	6	trouble	KFENCE's or a warning's report	0
+kernel/trace/power-traces.c	90	program	trace	3
+kernel/trace/rpm-traces.c	24	program	trace	4
+kernel/trace/trace_probe.c	54	program	trace	30
+kernel/trace/trace_btf.c	3	program	bpf	2
+kernel/bpf/tnum.c	27	program	bpf	13
+kernel/bpf/cnum.c	34	program	bpf	25
+kernel/bpf/log.c	21	program	bpf	17
+kernel/bpf/token.c	12	program	bpf	3
+kernel/bpf/liveness.c	29	program	bpf	25
+kernel/bpf/const_fold.c	2	program	bpf	2
+kernel/bpf/diagnostics.c	61	program	bpf	28
+kernel/bpf/hashtab.c	110	program	bpf	38
+kernel/bpf/arraymap.c	64	program	bpf	29
+kernel/bpf/percpu_freelist.c	8	program	bpf	7
+kernel/bpf/bpf_lru_list.c	9	program	bpf	7
+kernel/bpf/lpm_trie.c	9	program	bpf	7
+kernel/bpf/map_in_map.c	6	program	bpf	6
+kernel/bpf/bloom_filter.c	13	program	bpf	8
+kernel/bpf/local_storage.c	20	program	bpf	3
+kernel/bpf/queue_stack_maps.c	15	program	bpf	10
+kernel/bpf/ringbuf.c	22	program	bpf	6
+kernel/bpf/bpf_local_storage.c	19	program	bpf	13
+kernel/bpf/fixups.c	23	program	bpf	16
+kernel/bpf/cfg.c	11	program	bpf	7
+kernel/bpf/backtrack.c	5	program	bpf	4
+kernel/bpf/check_btf.c	4	program	bpf	3
+kernel/bpf/bpf_inode_storage.c	11	program	bpf	9
+kernel/bpf/disasm.c	3	program	bpf	3
+kernel/bpf/mprog.c	7	program	bpf	4
+kernel/bpf/range_tree.c	8	program	bpf	5
+kernel/bpf/dispatcher.c	3	unread	no call found by its name alone	2
+kernel/bpf/cpumap.c	17	program	bpf	9
+kernel/bpf/tcx.c	11	program	bpf	3
+kernel/bpf/stackmap.c	28	program	bpf	6
+kernel/bpf/bpf_cgrp_storage.c	10	program	bpf	8
+kernel/bpf/reuseport_array.c	11	program	bpf	8
+kernel/bpf/bpf_lsm_proto.c	1	program	bpf	1
+kernel/bpf/bpf_lsm.c	274	program	bpf	162
+kernel/bpf/relo_core.c	13	program	a bpf program with its own type information and relocations against the kernel's: some 60 lines of bytes by hand; not written	0
+kernel/bpf/btf_iter.c	2	modules	a module with a base of types of its own	0
+kernel/bpf/btf_relocate.c	5	unread	no call found by its name alone	0
+kernel/events/ring_buffer.c	21	program	trace	12
+kernel/user-return-notifier.c	3	machine	a guest of its own (KVM or vhost is a module)	0
+kernel/iomem.c	6	unread	no call found by its name alone	0
+mm/fadvise.c	7	program	files	4
+mm/debug.c	2	trouble	a fault of the kernel or a debugging option of the line	0
+mm/mincore.c	10	program	memory	6
+mm/msync.c	3	program	memory	2
+mm/page_vma_mapped.c	3	program	memory	3
+mm/pagewalk.c	15	program	memory	10
+mm/process_vm_access.c	6	program	memory	4
+mm/mseal.c	5	program	memory	3
+mm/shuffle.c	5	trouble	a fault of the kernel or a debugging option of the line	0
+mm/page_frag_cache.c	4	program	memory	1
+mm/madvise.c	30	program	memory	13
+mm/page_io.c	20	program	memory	12
+mm/dmapool.c	9	unread	no call found by its name alone	0
+mm/mmu_notifier.c	21	machine	a guest of its own (KVM or vhost is a module)	0
+mm/kfence/report.c	9	trouble	a fault of the kernel or a debugging option of the line	0
+mm/page_isolation.c	13	trouble	a fault of the kernel or a debugging option of the line	0
+mm/mapping_dirty_helpers.c	9	modules	vmwgfx, a graphics card's driver	0
+mm/page_reporting.c	6	trouble	a fault of the kernel or a debugging option of the line	0
+fs/stack.c	2	modules	ecryptfs	0
+fs/fs_pin.c	6	program	files	3
+fs/fsopen.c	11	program	files	8
+fs/remap_range.c	6	program	files	1
+fs/file_attr.c	15	program	files	10
+fs/notify/notification.c	7	program	files	6
+fs/notify/fdinfo.c	3	program	files	3
+fs/notify/inotify/inotify_fsnotify.c	7	program	files	6
+fs/notify/fanotify/fanotify.c	9	program	files	7
+fs/eventfd.c	17	program	files	8
+fs/crypto/fname.c	11	modules	ext4 (the policy and the pages of fs/crypto and fs/verity)	8
+fs/crypto/hkdf.c	2	modules	ext4 (the policy and the pages of fs/crypto and fs/verity)	2
+fs/crypto/hooks.c	12	modules	ext4 (the policy and the pages of fs/crypto and fs/verity)	4
+fs/crypto/keysetup.c	15	modules	ext4 (the policy and the pages of fs/crypto and fs/verity)	10
+fs/crypto/keysetup_v1.c	7	modules	ext4 (the policy and the pages of fs/crypto and fs/verity)	2
+fs/crypto/policy.c	19	modules	ext4 (the policy and the pages of fs/crypto and fs/verity)	14
+fs/verity/enable.c	6	modules	ext4 (the policy and the pages of fs/crypto and fs/verity)	6
+fs/verity/pagecache.c	3	modules	ext4 (the policy and the pages of fs/crypto and fs/verity)	2
+fs/verity/read_metadata.c	2	modules	ext4 (the policy and the pages of fs/crypto and fs/verity)	2
+fs/nfs_common/nfs_ssc.c	4	modules	a file system on fs/iomap or fs/nls, fs/unicode	0
+fs/nfs_common/common.c	3	modules	a file system on fs/iomap or fs/nls, fs/unicode	0
+fs/fhandle.c	8	program	files	5
+fs/iomap/trace.c	56	modules	a file system on fs/iomap or fs/nls, fs/unicode	0
+fs/iomap/iter.c	3	modules	a file system on fs/iomap or fs/nls, fs/unicode	3
+fs/iomap/buffered-io.c	36	modules	a file system on fs/iomap or fs/nls, fs/unicode	5
+fs/iomap/fiemap.c	3	modules	a file system on fs/iomap or fs/nls, fs/unicode	3
+fs/iomap/seek.c	2	modules	a file system on fs/iomap or fs/nls, fs/unicode	2
+fs/iomap/bio.c	8	modules	a file system on fs/iomap or fs/nls, fs/unicode	0
+fs/iomap/swapfile.c	3	modules	a file system on fs/iomap or fs/nls, fs/unicode	2
+fs/quota/quota.c	21	program	files	7
+fs/quota/kqid.c	5	program	files	1
+fs/proc/fd.c	15	program	files	10
+fs/proc/namespaces.c	5	program	files	4
+fs/ramfs/file-mmu.c	1	program	files	1
+fs/exportfs/expfs.c	8	program	files	4
+fs/nls/nls_base.c	12	modules	a file system on fs/iomap or fs/nls, fs/unicode	1
+fs/unicode/utf8-norm.c	5	modules	a file system on fs/iomap or fs/nls, fs/unicode	4
+ipc/compat.c	4	program	int80	1
+ipc/syscall.c	2	program	int80	2
+security/keys/gc.c	7	program	keys	5
+security/keys/keyctl.c	37	program	keys	30
+security/keys/request_key.c	9	program	keys	5
+security/keys/request_key_auth.c	12	program	keys	7
+security/keys/user_defined.c	9	program	keys	9
+security/keys/compat.c	1	program	int80	1
+security/keys/compat_dh.c	1	program	int80	1
+security/keys/dh.c	3	program	keys	3
+security/keys/keyctl_pkey.c	5	program	keys	4
+security/lsm_syscalls.c	7	program	process	3
+security/lsm_audit.c	5	line	lsm= with apparmor, which Alpine leaves out of its list	0
+security/apparmor/apparmorfs.c	89	line	lsm= with apparmor, which Alpine leaves out of its list	8
+security/apparmor/audit.c	9	line	lsm= with apparmor, which Alpine leaves out of its list	0
+security/apparmor/capability.c	3	line	lsm= with apparmor, which Alpine leaves out of its list	0
+security/apparmor/task.c	12	line	lsm= with apparmor, which Alpine leaves out of its list	1
+security/apparmor/ipc.c	3	line	lsm= with apparmor, which Alpine leaves out of its list	2
+security/apparmor/lib.c	17	line	lsm= with apparmor, which Alpine leaves out of its list	3
+security/apparmor/match.c	9	line	lsm= with apparmor, which Alpine leaves out of its list	1
+security/apparmor/path.c	3	line	lsm= with apparmor, which Alpine leaves out of its list	1
+security/apparmor/domain.c	13	line	lsm= with apparmor, which Alpine leaves out of its list	3
+security/apparmor/policy.c	30	line	lsm= with apparmor, which Alpine leaves out of its list	4
+security/apparmor/policy_unpack.c	26	line	lsm= with apparmor, which Alpine leaves out of its list	0
+security/apparmor/procattr.c	2	line	lsm= with apparmor, which Alpine leaves out of its list	1
+security/apparmor/lsm.c	104	line	lsm= with apparmor, which Alpine leaves out of its list	67
+security/apparmor/resource.c	5	line	lsm= with apparmor, which Alpine leaves out of its list	0
+security/apparmor/secid.c	7	line	lsm= with apparmor, which Alpine leaves out of its list	1
+security/apparmor/file.c	14	line	lsm= with apparmor, which Alpine leaves out of its list	1
+security/apparmor/policy_ns.c	11	line	lsm= with apparmor, which Alpine leaves out of its list	3
+security/apparmor/label.c	45	line	lsm= with apparmor, which Alpine leaves out of its list	5
+security/apparmor/mount.c	12	line	lsm= with apparmor, which Alpine leaves out of its list	0
+security/apparmor/net.c	10	line	lsm= with apparmor, which Alpine leaves out of its list	1
+security/apparmor/policy_compat.c	5	line	lsm= with apparmor, which Alpine leaves out of its list	0
+security/apparmor/af_unix.c	13	line	lsm= with apparmor, which Alpine leaves out of its list	3
+security/apparmor/af_inet.c	13	line	lsm= with apparmor, which Alpine leaves out of its list	8
+security/apparmor/crypto.c	4	line	lsm= with apparmor, which Alpine leaves out of its list	1
+security/bpf/hooks.c	1	program	bpf	1
+security/landlock/syscalls.c	14	program	landlock	9
+security/landlock/object.c	2	program	landlock	2
+security/landlock/ruleset.c	6	program	landlock	6
+security/landlock/tsync.c	2	program	landlock	2
+security/landlock/log.c	2	program	landlock	2
+security/landlock/audit.c	2	program	landlock	2
+security/landlock/trace.c	87	program	landlock	2
+security/integrity/iint.c	4	unread	no call found by its name alone	0
+security/integrity/integrity_audit.c	3	unread	no call found by its name alone	0
+security/integrity/efi_secureboot.c	1	hardware	EFI firmware or its tables	0
+crypto/cipher.c	4	modules	a cipher that only a module asks for	3
+crypto/scatterwalk.c	7	program	keys	5
+crypto/lskcipher.c	27	modules	a cipher that only a module asks for	15
+crypto/ahash.c	44	program	keys	9
+crypto/dh_helper.c	5	program	keys	5
+crypto/rsa-pkcs1pad.c	13	program	keys	8
+crypto/testmgr.c	1	unread	no call found by its name alone	0
+crypto/asymmetric_keys/restrict.c	7	program	keys	1
+crypto/asymmetric_keys/pkcs7_parser.c	20	program	keys	14
+crypto/asymmetric_keys/pkcs7_trust.c	1	program	keys	1
+crypto/asymmetric_keys/pkcs7_verify.c	4	program	keys	3
+block/blk-lib.c	8	program	files	3
+block/ioprio.c	7	program	files	5
+block/badblocks.c	15	hardware	persistent memory	0
+block/blk-rq-qos.c	18	modules	a block device or a policy over it (dm, blk-cgroup policies, inline encryption)	8
+block/early-lookup.c	5	unread	no call found by its name alone	0
+block/bsg-lib.c	12	hardware	a disk controller of SCSI or ATA	0
+block/blk-cgroup-rwstat.c	5	modules	a block device or a policy over it (dm, blk-cgroup policies, inline encryption)	2
+block/bfq-wf2q.c	29	program	files	19
+block/t10-pi.c	10	hardware	a disk controller of SCSI or ATA	0
+block/blk-pm.c	5	modules	a block device or a policy over it (dm, blk-cgroup policies, inline encryption)	0
+block/blk-crypto-profile.c	18	modules	a block device or a policy over it (dm, blk-cgroup policies, inline encryption)	9
+block/blk-crypto-fallback.c	11	modules	a block device or a policy over it (dm, blk-cgroup policies, inline encryption)	10
+block/holder.c	2	modules	a block device or a policy over it (dm, blk-cgroup policies, inline encryption)	2
+io_uring/kbuf.c	18	program	io_uring	5
+io_uring/rsrc.c	37	program	io_uring	19
+io_uring/notif.c	4	program	io_uring	4
+io_uring/tctx.c	12	program	io_uring	8
+io_uring/filetable.c	6	program	io_uring	2
+io_uring/rw.c	36	program	io_uring	21
+io_uring/poll.c	18	program	io_uring	16
+io_uring/tw.c	12	program	io_uring	4
+io_uring/wait.c	6	program	io_uring	3
+io_uring/eventfd.c	6	program	io_uring	5
+io_uring/uring_cmd.c	17	program	io_uring	5
+io_uring/openclose.c	14	program	io_uring	8
+io_uring/sqpoll.c	18	program	io_uring	13
+io_uring/xattr.c	9	program	io_uring	4
+io_uring/nop.c	2	program	io_uring	2
+io_uring/fs.c	14	program	io_uring	10
+io_uring/splice.c	6	program	io_uring	5
+io_uring/sync.c	6	program	io_uring	6
+io_uring/msg_ring.c	8	program	io_uring	3
+io_uring/advise.c	4	program	io_uring	4
+io_uring/statx.c	3	program	io_uring	3
+io_uring/timeout.c	21	program	io_uring	17
+io_uring/cancel.c	18	program	io_uring	11
+io_uring/waitid.c	11	program	io_uring	9
+io_uring/register.c	10	program	io_uring	3
+io_uring/truncate.c	2	program	io_uring	2
+io_uring/memmap.c	6	program	io_uring	6
+io_uring/alloc_cache.c	3	program	io_uring	3
+io_uring/query.c	1	program	io_uring	1
+io_uring/loop.c	1	program	a set of bpf functions attached to a ring: needs the type information of the kernel; not written	0
+io_uring/zcrx.c	27	hardware	a network card	2
+io_uring/futex.c	15	program	io_uring	10
+io_uring/epoll.c	4	program	io_uring	4
+io_uring/napi.c	9	program	io_uring	2
+io_uring/net.c	38	program	io_uring	28
+io_uring/cmd_net.c	1	program	io_uring	1
+io_uring/fdinfo.c	2	program	io_uring	1
+io_uring/bpf_filter.c	8	program	io_uring	1
+lib/parser.c	10	program	files	5
+lib/debug_locks.c	1	trouble	a fault of the kernel or a debugging option of the line	0
+lib/bust_spinlocks.c	1	trouble	a fault of the kernel or a debugging option of the line	0
+lib/list_sort.c	2	program	memory	2
+lib/clz_ctz.c	4	unread	no call found by its name alone	0
+lib/lwq.c	2	modules	sunrpc	0
+lib/memweight.c	1	modules	file systems' debugging, dm-log, a camera's driver	0
+lib/base64.c	2	hardware	a disk controller of SCSI or ATA	0
+lib/rcuref.c	2	program	net	1
+lib/bucket_locks.c	2	unread	no call found by its name alone	0
+lib/generic-radix-tree.c	7	program	bpf	3
+lib/bitmap-str.c	8	program	netlink	4
+lib/math/div64.c	1	unread	no call found by its name alone	0
+lib/math/gcd.c	1	unread	no call found by its name alone	1
+lib/math/lcm.c	2	unread	no call found by its name alone	1
+lib/math/int_log.c	2	unread	no call found by its name alone	0
+lib/math/int_pow.c	1	unread	no call found by its name alone	0
+lib/crypto/utils.c	1	program	memory	1
+lib/crypto/md5.c	13	modules	a cipher that only a module asks for	8
+lib/crypto/mpi/generic_mpih-lshift.c	1	uncalled	RSA with a private key: the parser of PKCS#8 is off in the configuration, so no key gets in	0
+lib/crypto/mpi/generic_mpih-rshift.c	1	uncalled	RSA with a private key: the parser of PKCS#8 is off in the configuration, so no key gets in	0
+lib/crypto/mpi/mpi-add.c	4	uncalled	RSA with a private key: the parser of PKCS#8 is off in the configuration, so no key gets in	0
+lib/crypto/mpi/mpi-div.c	3	uncalled	RSA with a private key: the parser of PKCS#8 is off in the configuration, so no key gets in	0
+lib/crypto/mpi/mpi-mod.c	1	uncalled	RSA with a private key: the parser of PKCS#8 is off in the configuration, so no key gets in	0
+lib/crypto/mpi/mpi-mul.c	2	uncalled	RSA with a private key: the parser of PKCS#8 is off in the configuration, so no key gets in	0
+lib/iomap_copy.c	2	hardware	a PCI bus: the monitor has none	0
+lib/interval_tree.c	10	program	memory	6
+lib/zlib_inflate/inffast.c	1	program	archive	1
+lib/zlib_inflate/inflate.c	7	program	archive	6
+lib/zlib_inflate/infutil.c	1	uncalled	no caller in the configuration: it is exported for modules	0
+lib/zlib_inflate/inftrees.c	1	program	archive	1
+lib/zlib_deflate/deflate.c	12	program	memory	8
+lib/zlib_deflate/deftree.c	12	program	memory	9
+lib/lzo/lzo1x_compress.c	4	program	memory	3
+lib/lzo/lzo1x_compress_safe.c	4	program	memory	3
+lib/lzo/lzo1x_decompress_safe.c	1	program	archive	1
+lib/lz4/lz4_decompress.c	12	program	archive	1
+lib/zstd/zstd_compress_module.c	27	modules	zstd as a module of crypto	12
+lib/zstd/compress/fse_compress.c	11	modules	zstd as a module of crypto	8
+lib/zstd/compress/hist.c	6	modules	zstd as a module of crypto	3
+lib/zstd/compress/huf_compress.c	21	modules	zstd as a module of crypto	8
+lib/zstd/compress/zstd_compress.c	156	modules	zstd as a module of crypto	47
+lib/zstd/compress/zstd_compress_literals.c	3	modules	zstd as a module of crypto	2
+lib/zstd/compress/zstd_compress_sequences.c	8	modules	zstd as a module of crypto	5
+lib/zstd/compress/zstd_compress_superblock.c	3	modules	zstd as a module of crypto	0
+lib/zstd/compress/zstd_double_fast.c	8	modules	zstd as a module of crypto	6
+lib/zstd/compress/zstd_fast.c	9	modules	zstd as a module of crypto	3
+lib/zstd/compress/zstd_lazy.c	91	modules	zstd as a module of crypto	8
+lib/zstd/compress/zstd_ldm.c	9	modules	zstd as a module of crypto	2
+lib/zstd/compress/zstd_opt.c	33	modules	zstd as a module of crypto	13
+lib/zstd/compress/zstd_preSplit.c	5	modules	zstd as a module of crypto	0
+lib/zstd/zstd_decompress_module.c	17	program	archive	14
+lib/zstd/decompress/huf_decompress.c	23	program	archive	9
+lib/zstd/decompress/zstd_ddict.c	12	program	archive	6
+lib/zstd/decompress/zstd_decompress.c	68	program	archive	18
+lib/zstd/decompress/zstd_decompress_block.c	24	program	archive	13
+lib/zstd/common/entropy_common.c	13	program	archive	6
+lib/zstd/common/error_private.c	1	uncalled	a name for an error that no caller here prints	0
+lib/zstd/common/fse_decompress.c	5	program	archive	3
+lib/zstd/common/zstd_common.c	6	program	archive	2
+lib/xz/xz_dec_stream.c	6	program	archive	6
+lib/xz/xz_dec_lzma2.c	13	program	archive	9
+lib/xz/xz_dec_bcj.c	5	program	archive	5
+lib/textsearch.c	6	modules	a socket module (tun, veth, xfrm_user, nf_*)	0
+lib/syscall.c	2	program	process	2
+lib/errname.c	1	trouble	a failure whose message names the error	0
+lib/cpu_rmap.c	11	modules	a socket module (tun, veth, xfrm_user, nf_*)	0
+lib/closure.c	9	hardware	a clock chip, a pulse, a sensor, a display, a serial port with DMA	0
+lib/glob.c	3	program	files	2
+lib/dim/dim.c	5	modules	a socket module (tun, veth, xfrm_user, nf_*)	0
+lib/dim/net_dim.c	15	modules	a socket module (tun, veth, xfrm_user, nf_*)	0
+lib/dim/rdma_dim.c	1	modules	a socket module (tun, veth, xfrm_user, nf_*)	0
+lib/net_utils.c	1	unread	no call found by its name alone	0
+lib/memregion.c	2	hardware	persistent memory	0
+lib/fonts/fonts.c	9	hardware	an input device	0
+lib/ucs2_string.c	7	hardware	EFI firmware or its tables	0
+lib/fw_table.c	2	hardware	ACPI tables (kdvmm -acpi)	1
+arch/x86/lib/msr-smp.c	14	cpu	a second processor	0
+arch/x86/lib/cache-smp.c	7	cpu	a second processor	0
+arch/x86/lib/msr.c	18	unread	no call found by its name alone	0
+drivers/irqchip/irq-msi-lib.c	2	hardware	a PCI bus: the monitor has none	0
+drivers/pci/access.c	39	hardware	a PCI bus: the monitor has none	0
+drivers/pci/bus.c	21	hardware	a PCI bus: the monitor has none	0
+drivers/pci/host-bridge.c	6	hardware	a PCI bus: the monitor has none	0
+drivers/pci/remove.c	7	hardware	a PCI bus: the monitor has none	0
+drivers/pci/rebar.c	12	hardware	a PCI bus: the monitor has none	0
+drivers/pci/rom.c	5	hardware	a PCI bus: the monitor has none	0
+drivers/pci/setup-res.c	10	hardware	a PCI bus: the monitor has none	0
+drivers/pci/irq.c	11	hardware	a PCI bus: the monitor has none	0
+drivers/pci/vpd.c	20	hardware	a PCI bus: the monitor has none	0
+drivers/pci/vc.c	4	hardware	a PCI bus: the monitor has none	0
+drivers/pci/mmap.c	2	hardware	a PCI bus: the monitor has none	0
+drivers/pci/devres.c	23	hardware	a PCI bus: the monitor has none	0
+drivers/pci/msi/pcidev_msi.c	2	hardware	a PCI bus: the monitor has none	0
+drivers/pci/msi/api.c	15	hardware	a PCI bus: the monitor has none	0
+drivers/pci/msi/msi.c	20	hardware	a PCI bus: the monitor has none	0
+drivers/pci/msi/irqdomain.c	20	hardware	a PCI bus: the monitor has none	0
+drivers/pci/pcie/rcec.c	8	hardware	a PCI bus: the monitor has none	0
+drivers/pci/pcie/aspm.c	46	hardware	a PCI bus: the monitor has none	0
+drivers/pci/pci-sysfs.c	80	hardware	a PCI bus: the monitor has none	0
+drivers/pci/iomap.c	4	hardware	a PCI bus: the monitor has none	0
+drivers/pci/hotplug/acpi_pcihp.c	4	hardware	a PCI bus: the monitor has none	0
+drivers/pci/hotplug/pciehp_ctrl.c	9	hardware	a PCI bus: the monitor has none	0
+drivers/pci/hotplug/pciehp_pci.c	3	hardware	a PCI bus: the monitor has none	0
+drivers/pci/hotplug/pciehp_hpc.c	30	hardware	a PCI bus: the monitor has none	0
+drivers/pci/hotplug/acpiphp_core.c	12	hardware	a PCI bus: the monitor has none	1
+drivers/pci/hotplug/acpiphp_glue.c	21	hardware	a PCI bus: the monitor has none	0
+drivers/pci/ats.c	23	hardware	a PCI bus: the monitor has none	0
+drivers/pci/iov.c	44	hardware	a PCI bus: the monitor has none	0
+drivers/pci/pci-label.c	9	hardware	a PCI bus: the monitor has none	0
+drivers/pci/trace.c	20	hardware	a PCI bus: the monitor has none	0
+drivers/video/aperture.c	7	hardware	a clock chip, a pulse, a sensor, a display, a serial port with DMA	0
+drivers/video/cmdline.c	4	hardware	a clock chip, a pulse, a sensor, a display, a serial port with DMA	0
+drivers/video/nomodeset.c	2	hardware	a clock chip, a pulse, a sensor, a display, a serial port with DMA	0
+drivers/video/hdmi.c	29	hardware	a clock chip, a pulse, a sensor, a display, a serial port with DMA	0
+drivers/video/fbdev/core/fb_notify.c	3	hardware	a clock chip, a pulse, a sensor, a display, a serial port with DMA	0
+drivers/video/display_timing.c	1	hardware	a clock chip, a pulse, a sensor, a display, a serial port with DMA	0
+drivers/video/videomode.c	2	hardware	a clock chip, a pulse, a sensor, a display, a serial port with DMA	0
+drivers/acpi/osi.c	11	hardware	ACPI tables (kdvmm -acpi)	2
+drivers/acpi/utils.c	37	hardware	ACPI tables (kdvmm -acpi)	8
+drivers/acpi/reboot.c	1	hardware	ACPI tables (kdvmm -acpi)	0
+drivers/acpi/nvs.c	6	hardware	ACPI tables (kdvmm -acpi)	0
+drivers/acpi/wakeup.c	6	hardware	ACPI tables (kdvmm -acpi)	2
+drivers/acpi/sleep.c	30	hardware	ACPI tables (kdvmm -acpi)	5
+drivers/acpi/proc.c	4	hardware	ACPI tables (kdvmm -acpi)	1
+drivers/acpi/mipi-disco-img.c	9	hardware	ACPI tables (kdvmm -acpi)	5
+drivers/acpi/resource.c	20	hardware	ACPI tables (kdvmm -acpi)	12
+drivers/acpi/acpi_processor.c	16	hardware	ACPI tables (kdvmm -acpi)	9
+drivers/acpi/processor_core.c	8	hardware	ACPI tables (kdvmm -acpi)	5
+drivers/acpi/processor_pdc.c	3	hardware	ACPI tables (kdvmm -acpi)	3
+drivers/acpi/ec.c	57	hardware	ACPI tables (kdvmm -acpi)	6
+drivers/acpi/pci_root.c	16	hardware	ACPI tables (kdvmm -acpi)	2
+drivers/acpi/pci_link.c	20	hardware	ACPI tables (kdvmm -acpi)	4
+drivers/acpi/pci_irq.c	4	hardware	ACPI tables (kdvmm -acpi)	0
+drivers/acpi/acpi_apd.c	2	hardware	ACPI tables (kdvmm -acpi)	1
+drivers/acpi/acpi_platform.c	4	hardware	ACPI tables (kdvmm -acpi)	2
+drivers/acpi/acpi_pnp.c	4	hardware	ACPI tables (kdvmm -acpi)	4
+drivers/acpi/power.c	29	hardware	ACPI tables (kdvmm -acpi)	3
+drivers/acpi/sysfs.c	23	hardware	ACPI tables (kdvmm -acpi)	10
+drivers/acpi/debugfs.c	1	hardware	ACPI tables (kdvmm -acpi)	1
+drivers/acpi/acpi_lpat.c	4	hardware	ACPI tables (kdvmm -acpi)	0
+drivers/acpi/acpi_lpit.c	6	hardware	ACPI tables (kdvmm -acpi)	1
+drivers/acpi/acpi_pcc.c	4	hardware	ACPI tables (kdvmm -acpi)	1
+drivers/acpi/acpica/dsargs.c	6	hardware	ACPI tables (kdvmm -acpi)	3
+drivers/acpi/acpica/dscontrol.c	2	hardware	ACPI tables (kdvmm -acpi)	2
+drivers/acpi/acpica/dsdebug.c	1	hardware	ACPI tables (kdvmm -acpi)	0
+drivers/acpi/acpica/dsfield.c	6	hardware	ACPI tables (kdvmm -acpi)	5
+drivers/acpi/acpica/dsinit.c	2	hardware	ACPI tables (kdvmm -acpi)	2
+drivers/acpi/acpica/dsmethod.c	7	hardware	ACPI tables (kdvmm -acpi)	5
+drivers/acpi/acpica/dsmthdat.c	6	hardware	ACPI tables (kdvmm -acpi)	6
+drivers/acpi/acpica/dsobject.c	4	hardware	ACPI tables (kdvmm -acpi)	4
+drivers/acpi/acpica/dsopcode.c	7	hardware	ACPI tables (kdvmm -acpi)	5
+drivers/acpi/acpica/dspkginit.c	3	hardware	ACPI tables (kdvmm -acpi)	2
+drivers/acpi/acpica/dsutils.c	9	hardware	ACPI tables (kdvmm -acpi)	8
+drivers/acpi/acpica/dswexec.c	3	hardware	ACPI tables (kdvmm -acpi)	3
+drivers/acpi/acpica/dswload.c	3	hardware	ACPI tables (kdvmm -acpi)	1
+drivers/acpi/acpica/dswload2.c	2	hardware	ACPI tables (kdvmm -acpi)	2
+drivers/acpi/acpica/dswscope.c	3	hardware	ACPI tables (kdvmm -acpi)	3
+drivers/acpi/acpica/dswstate.c	11	hardware	ACPI tables (kdvmm -acpi)	10
+drivers/acpi/acpica/evevent.c	4	hardware	ACPI tables (kdvmm -acpi)	3
+drivers/acpi/acpica/evgpe.c	13	hardware	ACPI tables (kdvmm -acpi)	9
+drivers/acpi/acpica/evgpeblk.c	3	hardware	ACPI tables (kdvmm -acpi)	2
+drivers/acpi/acpica/evgpeinit.c	3	hardware	ACPI tables (kdvmm -acpi)	2
+drivers/acpi/acpica/evgpeutil.c	5	hardware	ACPI tables (kdvmm -acpi)	3
+drivers/acpi/acpica/evglock.c	5	hardware	ACPI tables (kdvmm -acpi)	1
+drivers/acpi/acpica/evhandler.c	5	hardware	ACPI tables (kdvmm -acpi)	5
+drivers/acpi/acpica/evmisc.c	4	hardware	ACPI tables (kdvmm -acpi)	2
+drivers/acpi/acpica/evregion.c	7	hardware	ACPI tables (kdvmm -acpi)	6
+drivers/acpi/acpica/evrgnini.c	9	hardware	ACPI tables (kdvmm -acpi)	3
+drivers/acpi/acpica/evsci.c	5	hardware	ACPI tables (kdvmm -acpi)	2
+drivers/acpi/acpica/evxface.c	12	hardware	ACPI tables (kdvmm -acpi)	3
+drivers/acpi/acpica/evxfevnt.c	6	hardware	ACPI tables (kdvmm -acpi)	4
+drivers/acpi/acpica/evxfgpe.c	20	hardware	ACPI tables (kdvmm -acpi)	7
+drivers/acpi/acpica/evxfregn.c	4	hardware	ACPI tables (kdvmm -acpi)	1
+drivers/acpi/acpica/exconcat.c	3	hardware	ACPI tables (kdvmm -acpi)	2
+drivers/acpi/acpica/exconfig.c	3	hardware	ACPI tables (kdvmm -acpi)	0
+drivers/acpi/acpica/exconvrt.c	5	hardware	ACPI tables (kdvmm -acpi)	4
+drivers/acpi/acpica/excreate.c	7	hardware	ACPI tables (kdvmm -acpi)	4
+drivers/acpi/acpica/exdebug.c	1	hardware	ACPI tables (kdvmm -acpi)	1
+drivers/acpi/acpica/exfield.c	3	hardware	ACPI tables (kdvmm -acpi)	2
+drivers/acpi/acpica/exfldio.c	5	hardware	ACPI tables (kdvmm -acpi)	5
+drivers/acpi/acpica/exmisc.c	4	hardware	ACPI tables (kdvmm -acpi)	4
+drivers/acpi/acpica/exmutex.c	6	hardware	ACPI tables (kdvmm -acpi)	5
+drivers/acpi/acpica/exnames.c	3	hardware	ACPI tables (kdvmm -acpi)	3
+drivers/acpi/acpica/exoparg1.c	4	hardware	ACPI tables (kdvmm -acpi)	4
+drivers/acpi/acpica/exoparg2.c	4	hardware	ACPI tables (kdvmm -acpi)	4
+drivers/acpi/acpica/exoparg3.c	2	hardware	ACPI tables (kdvmm -acpi)	1
+drivers/acpi/acpica/exoparg6.c	2	hardware	ACPI tables (kdvmm -acpi)	2
+drivers/acpi/acpica/exprep.c	2	hardware	ACPI tables (kdvmm -acpi)	2
+drivers/acpi/acpica/exregion.c	6	hardware	ACPI tables (kdvmm -acpi)	2
+drivers/acpi/acpica/exresnte.c	1	hardware	ACPI tables (kdvmm -acpi)	1
+drivers/acpi/acpica/exresolv.c	2	hardware	ACPI tables (kdvmm -acpi)	2
+drivers/acpi/acpica/exresop.c	2	hardware	ACPI tables (kdvmm -acpi)	2
+drivers/acpi/acpica/exserial.c	4	hardware	ACPI tables (kdvmm -acpi)	0
+drivers/acpi/acpica/exstore.c	2	hardware	ACPI tables (kdvmm -acpi)	2
+drivers/acpi/acpica/exstoren.c	2	hardware	ACPI tables (kdvmm -acpi)	2
+drivers/acpi/acpica/exstorob.c	2	hardware	ACPI tables (kdvmm -acpi)	1
+drivers/acpi/acpica/exsystem.c	7	hardware	ACPI tables (kdvmm -acpi)	6
+drivers/acpi/acpica/extrace.c	6	hardware	ACPI tables (kdvmm -acpi)	2
+drivers/acpi/acpica/exutils.c	9	hardware	ACPI tables (kdvmm -acpi)	8
+drivers/acpi/acpica/hwacpi.c	2	hardware	ACPI tables (kdvmm -acpi)	1
+drivers/acpi/acpica/hwesleep.c	4	hardware	ACPI tables (kdvmm -acpi)	1
+drivers/acpi/acpica/hwgpe.c	15	hardware	ACPI tables (kdvmm -acpi)	11
+drivers/acpi/acpica/hwregs.c	9	hardware	ACPI tables (kdvmm -acpi)	9
+drivers/acpi/acpica/hwsleep.c	3	hardware	ACPI tables (kdvmm -acpi)	1
+drivers/acpi/acpica/hwvalid.c	4	hardware	ACPI tables (kdvmm -acpi)	4
+drivers/acpi/acpica/hwxface.c	6	hardware	ACPI tables (kdvmm -acpi)	3
+drivers/acpi/acpica/hwxfsleep.c	6	hardware	ACPI tables (kdvmm -acpi)	2
+drivers/acpi/acpica/hwpci.c	1	hardware	ACPI tables (kdvmm -acpi)	0
+drivers/acpi/acpica/nsaccess.c	2	hardware	ACPI tables (kdvmm -acpi)	2
+drivers/acpi/acpica/nsalloc.c	7	hardware	ACPI tables (kdvmm -acpi)	4
+drivers/acpi/acpica/nsarguments.c	3	hardware	ACPI tables (kdvmm -acpi)	3
+drivers/acpi/acpica/nsconvert.c	6	hardware	ACPI tables (kdvmm -acpi)	2
+drivers/acpi/acpica/nseval.c	1	hardware	ACPI tables (kdvmm -acpi)	1
+drivers/acpi/acpica/nsinit.c	6	hardware	ACPI tables (kdvmm -acpi)	6
+drivers/acpi/acpica/nsload.c	1	hardware	ACPI tables (kdvmm -acpi)	1
+drivers/acpi/acpica/nsnames.c	8	hardware	ACPI tables (kdvmm -acpi)	5
+drivers/acpi/acpica/nsobject.c	7	hardware	ACPI tables (kdvmm -acpi)	6
+drivers/acpi/acpica/nsparse.c	3	hardware	ACPI tables (kdvmm -acpi)	2
+drivers/acpi/acpica/nspredef.c	2	hardware	ACPI tables (kdvmm -acpi)	2
+drivers/acpi/acpica/nsprepkg.c	3	hardware	ACPI tables (kdvmm -acpi)	1
+drivers/acpi/acpica/nsrepair.c	4	hardware	ACPI tables (kdvmm -acpi)	2
+drivers/acpi/acpica/nsrepair2.c	9	hardware	ACPI tables (kdvmm -acpi)	2
+drivers/acpi/acpica/nssearch.c	2	hardware	ACPI tables (kdvmm -acpi)	1
+drivers/acpi/acpica/nsutils.c	12	hardware	ACPI tables (kdvmm -acpi)	9
+drivers/acpi/acpica/nswalk.c	3	hardware	ACPI tables (kdvmm -acpi)	2
+drivers/acpi/acpica/nsxfeval.c	9	hardware	ACPI tables (kdvmm -acpi)	7
+drivers/acpi/acpica/nsxfname.c	5	hardware	ACPI tables (kdvmm -acpi)	4
+drivers/acpi/acpica/nsxfobj.c	3	hardware	ACPI tables (kdvmm -acpi)	2
+drivers/acpi/acpica/psargs.c	6	hardware	ACPI tables (kdvmm -acpi)	6
+drivers/acpi/acpica/psloop.c	1	hardware	ACPI tables (kdvmm -acpi)	1
+drivers/acpi/acpica/psobject.c	4	hardware	ACPI tables (kdvmm -acpi)	4
+drivers/acpi/acpica/psopinfo.c	3	hardware	ACPI tables (kdvmm -acpi)	2
+drivers/acpi/acpica/psparse.c	5	hardware	ACPI tables (kdvmm -acpi)	5
+drivers/acpi/acpica/psscope.c	6	hardware	ACPI tables (kdvmm -acpi)	6
+drivers/acpi/acpica/pstree.c	3	hardware	ACPI tables (kdvmm -acpi)	2
+drivers/acpi/acpica/psutils.c	7	hardware	ACPI tables (kdvmm -acpi)	6
+drivers/acpi/acpica/pswalk.c	1	hardware	ACPI tables (kdvmm -acpi)	1
+drivers/acpi/acpica/psxface.c	3	hardware	ACPI tables (kdvmm -acpi)	2
+drivers/acpi/acpica/rsaddr.c	2	hardware	ACPI tables (kdvmm -acpi)	1
+drivers/acpi/acpica/rscalc.c	3	hardware	ACPI tables (kdvmm -acpi)	1
+drivers/acpi/acpica/rscreate.c	4	hardware	ACPI tables (kdvmm -acpi)	1
+drivers/acpi/acpica/rslist.c	2	hardware	ACPI tables (kdvmm -acpi)	1
+drivers/acpi/acpica/rsmisc.c	2	hardware	ACPI tables (kdvmm -acpi)	1
+drivers/acpi/acpica/rsutils.c	13	hardware	ACPI tables (kdvmm -acpi)	4
+drivers/acpi/acpica/rsxface.c	10	hardware	ACPI tables (kdvmm -acpi)	3
+drivers/acpi/acpica/tbdata.c	22	hardware	ACPI tables (kdvmm -acpi)	13
+drivers/acpi/acpica/tbfadt.c	2	hardware	ACPI tables (kdvmm -acpi)	2
+drivers/acpi/acpica/tbfind.c	1	hardware	ACPI tables (kdvmm -acpi)	0
+drivers/acpi/acpica/tbinstal.c	4	hardware	ACPI tables (kdvmm -acpi)	3
+drivers/acpi/acpica/tbprint.c	1	hardware	ACPI tables (kdvmm -acpi)	1
+drivers/acpi/acpica/tbutils.c	6	hardware	ACPI tables (kdvmm -acpi)	5
+drivers/acpi/acpica/tbxfload.c	7	hardware	ACPI tables (kdvmm -acpi)	2
+drivers/acpi/acpica/utaddress.c	4	hardware	ACPI tables (kdvmm -acpi)	1
+drivers/acpi/acpica/utalloc.c	4	hardware	ACPI tables (kdvmm -acpi)	3
+drivers/acpi/acpica/utascii.c	3	hardware	ACPI tables (kdvmm -acpi)	1
+drivers/acpi/acpica/utbuffer.c	2	hardware	ACPI tables (kdvmm -acpi)	0
+drivers/acpi/acpica/utcksum.c	4	hardware	ACPI tables (kdvmm -acpi)	1
+drivers/acpi/acpica/utcopy.c	7	hardware	ACPI tables (kdvmm -acpi)	5
+drivers/acpi/acpica/utdecode.c	9	hardware	ACPI tables (kdvmm -acpi)	2
+drivers/acpi/acpica/utdelete.c	4	hardware	ACPI tables (kdvmm -acpi)	4
+drivers/acpi/acpica/uterror.c	5	hardware	ACPI tables (kdvmm -acpi)	0
+drivers/acpi/acpica/uteval.c	4	hardware	ACPI tables (kdvmm -acpi)	4
+drivers/acpi/acpica/uthex.c	3	hardware	ACPI tables (kdvmm -acpi)	3
+drivers/acpi/acpica/utids.c	4	hardware	ACPI tables (kdvmm -acpi)	4
+drivers/acpi/acpica/utinit.c	2	hardware	ACPI tables (kdvmm -acpi)	1
+drivers/acpi/acpica/utlock.c	6	hardware	ACPI tables (kdvmm -acpi)	3
+drivers/acpi/acpica/utmath.c	5	hardware	ACPI tables (kdvmm -acpi)	3
+drivers/acpi/acpica/utmisc.c	5	hardware	ACPI tables (kdvmm -acpi)	5
+drivers/acpi/acpica/utnonansi.c	3	hardware	ACPI tables (kdvmm -acpi)	0
+drivers/acpi/acpica/utobject.c	11	hardware	ACPI tables (kdvmm -acpi)	9
+drivers/acpi/acpica/utosi.c	7	hardware	ACPI tables (kdvmm -acpi)	2
+drivers/acpi/acpica/utownerid.c	2	hardware	ACPI tables (kdvmm -acpi)	2
+drivers/acpi/acpica/utpredef.c	3	hardware	ACPI tables (kdvmm -acpi)	1
+drivers/acpi/acpica/utresrc.c	7	hardware	ACPI tables (kdvmm -acpi)	7
+drivers/acpi/acpica/utstate.c	8	hardware	ACPI tables (kdvmm -acpi)	8
+drivers/acpi/acpica/utstring.c	2	hardware	ACPI tables (kdvmm -acpi)	1
+drivers/acpi/acpica/utstrsuppt.c	9	hardware	ACPI tables (kdvmm -acpi)	5
+drivers/acpi/acpica/utstrtoul64.c	3	hardware	ACPI tables (kdvmm -acpi)	1
+drivers/acpi/acpica/utxface.c	8	hardware	ACPI tables (kdvmm -acpi)	3
+drivers/acpi/acpica/utxfinit.c	3	hardware	ACPI tables (kdvmm -acpi)	3
+drivers/acpi/acpica/utxfmutex.c	2	hardware	ACPI tables (kdvmm -acpi)	0
+drivers/acpi/pci_slot.c	5	hardware	ACPI tables (kdvmm -acpi)	1
+drivers/acpi/processor_thermal.c	9	hardware	ACPI tables (kdvmm -acpi)	3
+drivers/acpi/processor_idle.c	21	hardware	ACPI tables (kdvmm -acpi)	5
+drivers/acpi/processor_throttling.c	15	hardware	ACPI tables (kdvmm -acpi)	2
+drivers/acpi/processor_perflib.c	13	hardware	ACPI tables (kdvmm -acpi)	2
+drivers/acpi/container.c	7	hardware	ACPI tables (kdvmm -acpi)	1
+drivers/acpi/thermal_lib.c	9	hardware	ACPI tables (kdvmm -acpi)	0
+drivers/acpi/nhlt.c	9	hardware	ACPI tables (kdvmm -acpi)	0
+drivers/acpi/acpi_memhotplug.c	8	hardware	ACPI tables (kdvmm -acpi)	1
+drivers/acpi/ioapic.c	5	hardware	ACPI tables (kdvmm -acpi)	0
+drivers/acpi/cppc_acpi.c	49	hardware	ACPI tables (kdvmm -acpi)	1
+drivers/acpi/spcr.c	1	hardware	ACPI tables (kdvmm -acpi)	1
+drivers/acpi/apei/apei-base.c	27	hardware	ACPI tables (kdvmm -acpi)	0
+drivers/acpi/apei/hest.c	3	hardware	ACPI tables (kdvmm -acpi)	1
+drivers/acpi/viot.c	6	hardware	ACPI tables (kdvmm -acpi)	3
+drivers/acpi/x86/apple.c	1	hardware	ACPI tables (kdvmm -acpi)	1
+drivers/acpi/x86/cmos_rtc.c	3	hardware	ACPI tables (kdvmm -acpi)	2
+drivers/acpi/x86/lpss.c	1	hardware	ACPI tables (kdvmm -acpi)	1
+drivers/acpi/x86/s2idle.c	9	hardware	ACPI tables (kdvmm -acpi)	1
+drivers/acpi/x86/utils.c	6	hardware	ACPI tables (kdvmm -acpi)	2
+drivers/acpi/x86/blacklist.c	1	hardware	ACPI tables (kdvmm -acpi)	1
+drivers/pnp/card.c	15	hardware	ACPI tables (kdvmm -acpi)	0
+drivers/pnp/resource.c	26	hardware	ACPI tables (kdvmm -acpi)	4
+drivers/pnp/manager.c	7	hardware	ACPI tables (kdvmm -acpi)	1
+drivers/pnp/support.c	6	hardware	ACPI tables (kdvmm -acpi)	1
+drivers/pnp/interface.c	6	hardware	ACPI tables (kdvmm -acpi)	4
+drivers/pnp/quirks.c	10	hardware	ACPI tables (kdvmm -acpi)	1
+drivers/pnp/pnpacpi/rsparser.c	9	hardware	ACPI tables (kdvmm -acpi)	2
+drivers/dma/acpi-dma.c	8	hardware	ACPI tables (kdvmm -acpi)	0
+drivers/virtio/virtio_pci_modern_dev.c	22	hardware	a PCI bus: the monitor has none	0
+drivers/virtio/virtio_pci_legacy_dev.c	12	hardware	a PCI bus: the monitor has none	0
+drivers/virtio/virtio_pci_modern.c	33	hardware	a PCI bus: the monitor has none	0
+drivers/virtio/virtio_pci_legacy.c	12	hardware	a PCI bus: the monitor has none	0
+drivers/virtio/virtio_pci_admin_legacy_io.c	8	hardware	a PCI bus: the monitor has none	0
+drivers/xen/features.c	1	machine	Xen	0
+drivers/xen/time.c	6	machine	Xen	0
+drivers/xen/mem-reservation.c	4	machine	Xen	0
+drivers/xen/xlate_mmu.c	11	machine	Xen	0
+drivers/xen/events/events_base.c	75	machine	Xen	0
+drivers/xen/events/events_2l.c	13	machine	Xen	0
+drivers/xen/events/events_fifo.c	18	machine	Xen	0
+drivers/xen/xenbus/xenbus_client.c	28	machine	Xen	0
+drivers/xen/xenbus/xenbus_comms.c	5	machine	Xen	0
+drivers/xen/xenbus/xenbus_xs.c	30	machine	Xen	0
+drivers/xen/dbgp.c	3	machine	Xen	0
+drivers/xen/acpi.c	6	machine	Xen	0
+drivers/xen/biomerge.c	2	machine	Xen	0
+drivers/xen/xen-balloon.c	10	machine	Xen	0
+drivers/xen/xenfs/xenstored.c	5	machine	Xen	0
+drivers/xen/swiotlb-xen.c	16	machine	Xen	0
+drivers/xen/privcmd-buf.c	7	machine	Xen	0
+drivers/xen/efi.c	15	machine	Xen	0
+drivers/xen/grant-dma-ops.c	11	machine	Xen	0
+drivers/tty/vt/ucs.c	3	program	files	3
+drivers/tty/hvc/hvc_irq.c	4	machine	Xen	0
+drivers/tty/serial/8250/8250_dma.c	9	hardware	a clock chip, a pulse, a sensor, a display, a serial port with DMA	0
+drivers/tty/serial/8250/8250_pcilib.c	2	hardware	a PCI bus: the monitor has none	0
+drivers/tty/serial/8250/8250_early.c	7	hardware	a clock chip, a pulse, a sensor, a display, a serial port with DMA	0
+drivers/iommu/iommufd/device.c	32	hardware	an IOMMU	0
+drivers/iommu/iommufd/eventq.c	14	hardware	an IOMMU	0
+drivers/iommu/iommufd/hw_pagetable.c	9	hardware	an IOMMU	0
+drivers/iommu/iommufd/io_pagetable.c	33	hardware	an IOMMU	12
+drivers/iommu/iommufd/ioas.c	15	hardware	an IOMMU	6
+drivers/iommu/iommufd/pages.c	42	hardware	an IOMMU	4
+drivers/iommu/iommufd/vfio_compat.c	8	hardware	an IOMMU	1
+drivers/iommu/iommufd/viommu.c	7	hardware	an IOMMU	0
+drivers/iommu/iommufd/iova_bitmap.c	4	hardware	an IOMMU	0
+drivers/iommu/iommufd/driver.c	8	hardware	an IOMMU	0
+drivers/iommu/intel/iommu.c	86	hardware	an IOMMU	0
+drivers/iommu/intel/pasid.c	21	hardware	an IOMMU	0
+drivers/iommu/intel/nested.c	5	hardware	an IOMMU	0
+drivers/iommu/intel/cache.c	11	hardware	an IOMMU	0
+drivers/iommu/intel/prq.c	5	hardware	an IOMMU	0
+drivers/iommu/intel/trace.c	31	hardware	an IOMMU	0
+drivers/iommu/intel/perfmon.c	59	hardware	an IOMMU	0
+drivers/iommu/generic_pt/fmt/iommu_vtdss.c	20	hardware	an IOMMU	0
+drivers/iommu/generic_pt/fmt/iommu_x86_64.c	17	hardware	an IOMMU	0
+drivers/iommu/hyperv/hv-irq-remap-x86.c	7	hardware	an IOMMU	1
+drivers/iommu/iommu-pages.c	6	hardware	an IOMMU	0
+drivers/iommu/iommu-traces.c	33	hardware	an IOMMU	0
+drivers/iommu/io-pgfault.c	11	hardware	an IOMMU	0
+drivers/base/power/generic_ops.c	20	machine	a sleep that goes as far as the devices, and an alarm to end it	0
+drivers/base/auxiliary_sysfs.c	2	unread	no call found by its name alone	0
+drivers/base/regmap/regcache.c	21	hardware	a clock chip, a pulse, a sensor, a display, a serial port with DMA	0
+drivers/base/regmap/regcache-rbtree.c	11	hardware	a clock chip, a pulse, a sensor, a display, a serial port with DMA	0
+drivers/base/regmap/regcache-flat.c	7	hardware	a clock chip, a pulse, a sensor, a display, a serial port with DMA	0
+drivers/base/regmap/regcache-maple.c	9	hardware	a clock chip, a pulse, a sensor, a display, a serial port with DMA	0
+drivers/base/platform-msi.c	4	hardware	a PCI bus: the monitor has none	0
+drivers/base/trace.c	7	program	trace	3
+drivers/misc/eeprom/eeprom_93cx6.c	10	hardware	a Management Engine	0
+drivers/misc/mei/init.c	11	hardware	a Management Engine	0
+drivers/misc/mei/hbm.c	22	hardware	a Management Engine	0
+drivers/misc/mei/interrupt.c	6	hardware	a Management Engine	0
+drivers/misc/mei/client.c	54	hardware	a Management Engine	0
+drivers/misc/mei/dma-ring.c	9	hardware	a Management Engine	0
+drivers/misc/mei/bus-fixup.c	12	hardware	a Management Engine	0
+drivers/misc/mei/debugfs.c	9	hardware	a Management Engine	0
+drivers/misc/mei/mei-trace.c	21	hardware	a Management Engine	0
+drivers/misc/mei/hw-me.c	39	hardware	a Management Engine	0
+drivers/nvdimm/dimm_devs.c	47	hardware	persistent memory	0
+drivers/nvdimm/nd_perf.c	8	hardware	persistent memory	0
+drivers/nvdimm/region_devs.c	80	hardware	persistent memory	0
+drivers/nvdimm/namespace_devs.c	49	hardware	persistent memory	0
+drivers/nvdimm/badrange.c	6	hardware	persistent memory	0
+drivers/nvdimm/claim.c	9	hardware	persistent memory	0
+drivers/nvdimm/btt_devs.c	16	hardware	persistent memory	0
+drivers/dma-buf/dma-fence-array.c	14	hardware	a clock chip, a pulse, a sensor, a display, a serial port with DMA	0
+drivers/dma-buf/dma-fence-chain.c	11	hardware	a clock chip, a pulse, a sensor, a display, a serial port with DMA	0
+drivers/dma-buf/dma-fence-unwrap.c	5	hardware	a clock chip, a pulse, a sensor, a display, a serial port with DMA	0
+drivers/dma-buf/dma-resv.c	17	hardware	a clock chip, a pulse, a sensor, a display, a serial port with DMA	0
+drivers/dma-buf/dma-buf-mapping.c	2	hardware	a clock chip, a pulse, a sensor, a display, a serial port with DMA	0
+drivers/dma-buf/sync_file.c	9	hardware	a clock chip, a pulse, a sensor, a display, a serial port with DMA	0
+drivers/scsi/scsi_ioctl.c	9	hardware	a disk controller of SCSI or ATA	0
+drivers/scsi/scsicam.c	3	hardware	a disk controller of SCSI or ATA	0
+drivers/scsi/scsi_error.c	34	hardware	a disk controller of SCSI or ATA	0
+drivers/scsi/scsi_lib.c	81	hardware	a disk controller of SCSI or ATA	0
+drivers/scsi/scsi_lib_dma.c	2	hardware	a disk controller of SCSI or ATA	0
+drivers/scsi/scsi_scan.c	27	hardware	a disk controller of SCSI or ATA	0
+drivers/scsi/scsi_debugfs.c	1	hardware	a disk controller of SCSI or ATA	0
+drivers/scsi/scsi_trace.c	1	hardware	a disk controller of SCSI or ATA	0
+drivers/scsi/scsi_logging.c	12	hardware	a disk controller of SCSI or ATA	0
+drivers/scsi/scsi_pm.c	24	hardware	a disk controller of SCSI or ATA	0
+drivers/scsi/scsi_bsg.c	5	hardware	a disk controller of SCSI or ATA	0
+drivers/scsi/scsi_common.c	10	hardware	a disk controller of SCSI or ATA	0
+drivers/ata/libata-scsi.c	68	hardware	a disk controller of SCSI or ATA	0
+drivers/ata/libata-eh.c	54	hardware	a disk controller of SCSI or ATA	0
+drivers/ata/libata-trace.c	7	hardware	a disk controller of SCSI or ATA	0
+drivers/ata/libata-sata.c	39	hardware	a disk controller of SCSI or ATA	0
+drivers/ata/libata-pmp.c	12	hardware	a disk controller of SCSI or ATA	0
+drivers/ata/libata-acpi.c	22	hardware	ACPI tables (kdvmm -acpi)	0
+drivers/ata/libata-pata-timings.c	3	hardware	a disk controller of SCSI or ATA	0
+drivers/ata/libahci.c	64	hardware	a disk controller of SCSI or ATA	0
+drivers/net/phy/mii_timestamper.c	4	hardware	a network card	0
+drivers/net/hyperv/rndis_filter.c	20	machine	Hyper-V	0
+drivers/net/hyperv/netvsc_trace.c	26	machine	Hyper-V	0
+drivers/net/hyperv/netvsc_bpf.c	7	machine	Hyper-V	0
+drivers/usb/host/pci-quirks.c	18	hardware	a PCI bus: the monitor has none	0
+drivers/input/serio/libps2.c	12	hardware	an input device	0
+drivers/input/input-compat.c	4	hardware	an input device	0
+drivers/input/input-mt.c	13	hardware	an input device	0
+drivers/input/input-poller.c	15	hardware	an input device	0
+drivers/input/ff-core.c	7	hardware	an input device	0
+drivers/input/touchscreen.c	4	hardware	an input device	0
+drivers/input/touch-overlay.c	5	hardware	an input device	0
+drivers/input/vivaldi-fmap.c	1	hardware	an input device	0
+drivers/i2c/i2c-boardinfo.c	1	hardware	a clock chip, a pulse, a sensor, a display, a serial port with DMA	0
+drivers/pps/kapi.c	4	hardware	a clock chip, a pulse, a sensor, a display, a serial port with DMA	0
+drivers/pps/sysfs.c	6	hardware	a clock chip, a pulse, a sensor, a display, a serial port with DMA	0
+drivers/ptp/ptp_chardev.c	10	hardware	a clock chip, a pulse, a sensor, a display, a serial port with DMA	0
+drivers/ptp/ptp_sysfs.c	23	hardware	a clock chip, a pulse, a sensor, a display, a serial port with DMA	0
+drivers/ptp/ptp_vclock.c	13	hardware	a clock chip, a pulse, a sensor, a display, a serial port with DMA	1
+drivers/thermal/thermal_sysfs.c	40	hardware	a clock chip, a pulse, a sensor, a display, a serial port with DMA	1
+drivers/thermal/thermal_trip.c	5	hardware	a clock chip, a pulse, a sensor, a display, a serial port with DMA	0
+drivers/thermal/thermal_helpers.c	9	hardware	a clock chip, a pulse, a sensor, a display, a serial port with DMA	0
+drivers/thermal/thermal_thresholds.c	9	hardware	a clock chip, a pulse, a sensor, a display, a serial port with DMA	0
+drivers/thermal/gov_step_wise.c	1	hardware	a clock chip, a pulse, a sensor, a display, a serial port with DMA	0
+drivers/md/md-autodetect.c	4	modules	a block device or a policy over it (dm, blk-cgroup policies, inline encryption)	0
+drivers/md/dm-builtin.c	1	modules	a block device or a policy over it (dm, blk-cgroup policies, inline encryption)	1
+drivers/cpufreq/freq_table.c	9	hardware	a clock chip, a pulse, a sensor, a display, a serial port with DMA	0
+drivers/cpufreq/cpufreq_governor_attr_set.c	5	hardware	a clock chip, a pulse, a sensor, a display, a serial port with DMA	0
+drivers/cpufreq/amd-pstate-trace.c	18	hardware	a clock chip, a pulse, a sensor, a display, a serial port with DMA	0
+drivers/cpuidle/poll_state.c	2	hardware	a clock chip, a pulse, a sensor, a display, a serial port with DMA	0
+drivers/firmware/sysfb_simplefb.c	2	hardware	EFI firmware or its tables	0
+drivers/firmware/efi/efi-bgrt.c	1	hardware	EFI firmware or its tables	0
+drivers/firmware/efi/vars.c	12	hardware	EFI firmware or its tables	0
+drivers/firmware/efi/memattr.c	2	hardware	EFI firmware or its tables	0
+drivers/firmware/efi/tpm.c	1	hardware	EFI firmware or its tables	0
+drivers/firmware/efi/memmap.c	4	hardware	EFI firmware or its tables	0
+drivers/firmware/efi/cper.c	16	hardware	EFI firmware or its tables	0
+drivers/firmware/efi/cper_cxl.c	1	hardware	EFI firmware or its tables	0
+drivers/firmware/efi/runtime-wrappers.c	21	hardware	EFI firmware or its tables	0
+drivers/firmware/efi/cper-x86.c	4	hardware	EFI firmware or its tables	0
+drivers/clocksource/hyperv_timer.c	22	machine	Hyper-V	0
+drivers/virt/coco/guest/tsm-mr.c	24	machine	SEV or TDX	0
+drivers/hv/hv.c	12	machine	Hyper-V	0
+drivers/hv/connection.c	8	machine	Hyper-V	0
+drivers/hv/channel.c	27	machine	Hyper-V	0
+drivers/hv/channel_mgmt.c	23	machine	Hyper-V	0
+drivers/hv/ring_buffer.c	11	machine	Hyper-V	0
+drivers/hv/hv_trace.c	121	machine	Hyper-V	0
+drivers/hv/hv_common.c	15	machine	Hyper-V	0
+net/devres.c	5	modules	a socket module (tun, veth, xfrm_user, nf_*)	0
+net/core/stream.c	6	program	net	4
+net/core/scm.c	12	program	net	9
+net/core/gen_estimator.c	7	program	netlink	2
+net/core/secure_seq.c	4	program	net	4
+net/core/dev_api.c	20	program	net	6
+net/core/dst.c	22	program	net	8
+net/core/netevent.c	3	modules	a socket module (tun, veth, xfrm_user, nf_*)	1
+net/core/utils.c	11	program	net	1
+net/core/dev_ioctl.c	10	program	net	3
+net/core/tso.c	7	hardware	a network card	0
+net/core/sock_reuseport.c	17	program	net	11
+net/core/flow_offload.c	43	modules	a socket module (tun, veth, xfrm_user, nf_*)	0
+net/core/netdev-genl-gen.c	2	hardware	a card that gives its queues to a program	0
+net/core/netdev_work.c	7	modules	a socket module (tun, veth, xfrm_user, nf_*)	5
+net/core/gso.c	6	program	net	4
+net/core/netdev_config.c	4	hardware	a card that gives its queues to a program	0
+net/core/netdev_rx_queue.c	15	modules	a socket module (tun, veth, xfrm_user, nf_*)	3
+net/core/netdev_queues.c	4	hardware	a card that gives its queues to a program	0
+net/core/netpoll.c	14	hardware	a network card	2
+net/core/net-traces.c	340	program	net	8
+net/core/timestamping.c	2	program	net	2
+net/core/dst_cache.c	9	modules	tunnels (ip_tunnel, sit, wireguard, vxlan)	0
+net/core/skmsg.c	33	program	bpf	12
+net/core/devmem.c	18	hardware	a network card	0
+net/compat.c	13	program	net	4
+net/sched/sch_mq.c	15	program	netlink	5
+net/sched/sch_frag.c	5	modules	act_ct	0
+net/sched/sch_fifo.c	13	program	netlink	4
+net/sched/ematch.c	7	modules	cls_basic and the em_* kinds	0
+net/netlink/policy.c	9	program	netlink	7
+net/ethtool/ioctl.c	59	program	netlink	2
+net/ethtool/bitset.c	11	program	netlink	6
+net/ethtool/strset.c	5	program	netlink	5
+net/ethtool/linkinfo.c	5	program	netlink	2
+net/ethtool/linkmodes.c	5	program	netlink	2
+net/ethtool/rss.c	21	program	netlink	12
+net/ethtool/linkstate.c	3	program	netlink	3
+net/ethtool/debug.c	5	program	netlink	2
+net/ethtool/wol.c	5	program	netlink	2
+net/ethtool/features.c	4	program	netlink	4
+net/ethtool/privflags.c	7	program	netlink	2
+net/ethtool/rings.c	5	program	netlink	2
+net/ethtool/channels.c	5	program	netlink	2
+net/ethtool/coalesce.c	8	program	netlink	2
+net/ethtool/pause.c	6	program	netlink	3
+net/ethtool/eee.c	5	program	netlink	2
+net/ethtool/tsinfo.c	11	program	netlink	9
+net/ethtool/cabletest.c	11	program	netlink	2
+net/ethtool/tunnels.c	4	program	netlink	4
+net/ethtool/fec.c	7	program	netlink	2
+net/ethtool/eeprom.c	5	program	netlink	1
+net/ethtool/stats.c	17	program	netlink	11
+net/ethtool/phc_vclocks.c	4	program	netlink	4
+net/ethtool/mm.c	15	program	netlink	2
+net/ethtool/module.c	11	program	netlink	5
+net/ethtool/cmis_fw_update.c	9	hardware	an optical module on a card	0
+net/ethtool/cmis_cdb.c	18	hardware	an optical module on a card	0
+net/ethtool/pse-pd.c	6	program	netlink	2
+net/ethtool/plca.c	7	program	netlink	3
+net/ethtool/phy.c	4	program	netlink	1
+net/ethtool/tsconfig.c	4	program	netlink	2
+net/ethtool/mse.c	4	program	netlink	1
+net/netfilter/nf_queue.c	7	modules	a socket module (tun, veth, xfrm_user, nf_*)	1
+net/netfilter/nf_sockopt.c	5	modules	a socket module (tun, veth, xfrm_user, nf_*)	2
+net/netfilter/utils.c	6	modules	a socket module (tun, veth, xfrm_user, nf_*)	0
+net/netfilter/nf_bpf_link.c	11	program	bpf	5
+net/ipv4/ip_input.c	11	program	net	6
+net/ipv4/ip_forward.c	2	modules	a socket module (tun, veth, xfrm_user, nf_*)	2
+net/ipv4/ip_options.c	9	program	net	6
+net/ipv4/ip_sockglue.c	26	program	net	9
+net/ipv4/inet_timewait_sock.c	10	program	net	4
+net/ipv4/inet_connection_sock.c	35	program	net	24
+net/ipv4/tcp_input.c	83	program	net	58
+net/ipv4/tcp_timer.c	13	program	net	5
+net/ipv4/tcp_minisocks.c	9	program	net	7
+net/ipv4/tcp_fastopen.c	15	program	net	10
+net/ipv4/tcp_recovery.c	5	program	net	2
+net/ipv4/tcp_plb.c	3	modules	tcp_dctcp	0
+net/ipv4/datagram.c	3	program	net	2
+net/ipv4/metrics.c	1	program	net	1
+net/ipv4/netlink.c	1	modules	a socket module (tun, veth, xfrm_user, nf_*)	1
+net/ipv4/syncookies.c	11	program	net	10
+net/ipv4/netfilter.c	2	modules	a socket module (tun, veth, xfrm_user, nf_*)	0
+net/ipv4/xfrm4_input.c	6	modules	a socket module (tun, veth, xfrm_user, nf_*)	3
+net/ipv4/xfrm4_output.c	3	modules	a socket module (tun, veth, xfrm_user, nf_*)	2
+net/xfrm/xfrm_output.c	10	modules	a socket module (tun, veth, xfrm_user, nf_*)	4
+net/xfrm/xfrm_replay.c	10	modules	a socket module (tun, veth, xfrm_user, nf_*)	7
+net/ipv6/ip6_output.c	29	program	net	20
+net/ipv6/ip6_input.c	11	program	net	7
+net/ipv6/ipv6_sockglue.c	14	program	net	2
+net/ipv6/datagram.c	15	program	net	7
+net/ipv6/inet6_connection_sock.c	3	program	net	2
+net/ipv6/rpl.c	4	modules	a socket module (tun, veth, xfrm_user, nf_*)	0
+net/ipv6/xfrm6_input.c	8	modules	a socket module (tun, veth, xfrm_user, nf_*)	2
+net/ipv6/xfrm6_output.c	5	modules	a socket module (tun, veth, xfrm_user, nf_*)	2
+net/ipv6/netfilter.c	3	modules	a socket module (tun, veth, xfrm_user, nf_*)	0
+net/ipv6/syncookies.c	5	program	net	5
+net/ipv6/exthdrs_core.c	4	program	net	1
+net/ipv6/ip6_checksum.c	1	modules	ip6_udp_tunnel, l2tp	0
+net/ipv6/ip6_icmp.c	1	modules	ip6_tunnel, sit, wireguard	0
+net/ipv6/output_core.c	6	program	net	3
+net/ipv6/inet6_hashtables.c	11	program	net	6
+net/ipv6/mcast_snoop.c	2	modules	a socket module (tun, veth, xfrm_user, nf_*)	2
+net/ipv6/ndisc_snoop.c	2	modules	a socket module (tun, veth, xfrm_user, nf_*)	0
+net/devlink/netlink.c	18	program	netlink	11
+net/devlink/netlink_gen.c	1	program	netlink	1
+net/devlink/dev.c	45	modules	a socket module (tun, veth, xfrm_user, nf_*)	3
+net/devlink/sb.c	26	modules	a socket module (tun, veth, xfrm_user, nf_*)	4
+net/devlink/dpipe.c	19	modules	a socket module (tun, veth, xfrm_user, nf_*)	0
+net/devlink/resource.c	19	modules	a socket module (tun, veth, xfrm_user, nf_*)	1
+net/devlink/param.c	25	modules	a socket module (tun, veth, xfrm_user, nf_*)	2
+net/devlink/region.c	26	modules	a socket module (tun, veth, xfrm_user, nf_*)	2
+net/devlink/health.c	47	modules	a socket module (tun, veth, xfrm_user, nf_*)	2
+net/devlink/trap.c	41	modules	a socket module (tun, veth, xfrm_user, nf_*)	3
+net/devlink/rate.c	21	modules	a socket module (tun, veth, xfrm_user, nf_*)	1
+net/devlink/linecard.c	19	modules	a socket module (tun, veth, xfrm_user, nf_*)	1
+net/devlink/sh_dev.c	3	modules	a socket module (tun, veth, xfrm_user, nf_*)	0
+net/dns_resolver/dns_query.c	1	modules	a socket module (tun, veth, xfrm_user, nf_*)	0
+net/l3mdev/l3mdev.c	10	modules	a socket module (tun, veth, xfrm_user, nf_*)	3
+net/xdp/xdp_umem.c	5	program	bpf	3
+net/xdp/xsk_queue.c	2	program	bpf	2
+net/xdp/xskmap.c	13	program	bpf	6
+net/xdp/xsk_buff_pool.c	28	program	bpf	11
+net/mptcp/options.c	13	program	net	7
+net/mptcp/crypto.c	2	program	net	1
+net/mptcp/mib.c	2	program	net	1
+net/mptcp/sockopt.c	14	program	net	4
+net/mptcp/fastopen.c	1	program	net	1
+net/handshake/alert.c	3	modules	a socket module (tun, veth, xfrm_user, nf_*)	0
+net/handshake/tlshd.c	9	modules	sunrpc or nvme over TCP, and a daemon	0
+net/handshake/trace.c	54	modules	a socket module (tun, veth, xfrm_user, nf_*)	0
+arch/x86/pci/mmconfig_64.c	6	hardware	a PCI bus: the monitor has none	0
+arch/x86/pci/xen.c	19	hardware	a PCI bus: the monitor has none	0
+arch/x86/pci/fixup.c	40	hardware	a PCI bus: the monitor has none	0
+arch/x86/pci/irq.c	60	hardware	a PCI bus: the monitor has none	1
+arch/x86/pci/bus_numa.c	4	hardware	a PCI bus: the monitor has none	0
+arch/x86/video/video-common.c	2	hardware	a clock chip, a pulse, a sensor, a display, a serial port with DMA	0
+lib/argv_split.c	2	program	netlink	2
+lib/cpumask.c	3	unread	no call found by its name alone	1
+lib/decompress.c	1	program	archive	1
+lib/decompress_bunzip2.c	4	program	archive	3
+lib/decompress_inflate.c	2	program	archive	1
+lib/decompress_unlz4.c	1	program	archive	1
+lib/decompress_unlzma.c	8	program	archive	6
+lib/decompress_unlzo.c	2	program	archive	2
+lib/decompress_unxz.c	1	program	archive	1
+lib/decompress_unzstd.c	2	program	archive	2
+lib/dump_stack.c	5	trouble	a fault of the kernel or a debugging option of the line	0
+lib/earlycpio.c	1	unread	no call found by its name alone	0
+lib/is_single_threaded.c	1	program	process	1
+lib/logic_pio.c	6	unread	no call found by its name alone	0
+lib/memcat_p.c	1	unread	no call found by its name alone	0
+lib/min_heap.c	10	uncalled	the exported form: all callers found take the inline one	0
+lib/nmi_backtrace.c	3	trouble	a fault of the kernel or a debugging option of the line	0
+lib/objpool.c	4	program	trace	1
+lib/union_find.c	2	unread	no call found by its name alone	0
+lib/win_minmax.c	2	program	net	1
+arch/x86/lib/csum-partial_64.c	2	program	net	2
+arch/x86/lib/csum-wrappers_64.c	3	program	net	3
+arch/x86/lib/misc.c	1	machine	a second processor	0
+arch/x86/lib/usercopy.c	1	program	process	1
+arch/x86/lib/usercopy_64.c	3	hardware	persistent memory	0

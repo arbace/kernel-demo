@@ -1,0 +1,1138 @@
+;; bin/sized --ref alp (2026-12-27): of the reference's 2,227 C units those that ask __builtin_object_size or __builtin_dynamic_object_size in a function that stays: the unit, how many such functions,
+;; and the checks gcc's object of it makes with a size or a length (span: the warning of a copy past a field). A unit without the third can't lose one.
+arch__x86__coco__sev__core	8	
+arch__x86__coco__sev__vc-handle	4	span
+arch__x86__coco__tdx__tdx	4	__fortify_panic
+arch__x86__entry__vsyscall__vsyscall_64	2	
+arch__x86__events__amd__core	2	
+arch__x86__events__amd__uncore	2	__fortify_panic
+arch__x86__events__core	6	__fortify_panic
+arch__x86__events__intel__bts	1	
+arch__x86__events__intel__core	13	
+arch__x86__events__intel__ds	6	
+arch__x86__events__intel__knc	1	
+arch__x86__events__intel__p4	2	
+arch__x86__events__intel__p6	1	
+arch__x86__events__intel__pt	2	
+arch__x86__events__intel__uncore	3	
+arch__x86__events__zhaoxin__core	1	
+arch__x86__hyperv__hv_apic	1	
+arch__x86__hyperv__hv_init	3	
+arch__x86__hyperv__irqdomain	2	
+arch__x86__hyperv__ivm	3	span
+arch__x86__hyperv__mmu	6	
+arch__x86__kernel__acpi__boot	1	
+arch__x86__kernel__alternative	8	__fortify_panic span
+arch__x86__kernel__apic__apic	3	
+arch__x86__kernel__apic__io_apic	7	__fortify_panic
+arch__x86__kernel__apic__ipi	1	
+arch__x86__kernel__apic__vector	3	__fortify_panic
+arch__x86__kernel__apic__x2apic_cluster	2	
+arch__x86__kernel__callthunks	3	__fortify_panic
+arch__x86__kernel__cpu__amd	2	
+arch__x86__kernel__cpu__bus_lock	3	
+arch__x86__kernel__cpu__cacheinfo	1	
+arch__x86__kernel__cpu__common	8	
+arch__x86__kernel__cpu__cpuid-deps	1	
+arch__x86__kernel__cpu__cpuid_parser	1	
+arch__x86__kernel__cpu__mce__amd	4	
+arch__x86__kernel__cpu__mce__apei	3	
+arch__x86__kernel__cpu__mce__core	7	__fortify_panic
+arch__x86__kernel__cpu__mce__genpool	1	
+arch__x86__kernel__cpu__microcode__amd	4	
+arch__x86__kernel__cpu__microcode__core	1	__fortify_panic
+arch__x86__kernel__cpu__microcode__intel	2	
+arch__x86__kernel__cpu__mshyperv	1	
+arch__x86__kernel__cpu__mtrr__cleanup	6	
+arch__x86__kernel__cpu__mtrr__generic	4	__fortify_panic
+arch__x86__kernel__cpu__mtrr__if	3	
+arch__x86__kernel__cpu__topology	1	
+arch__x86__kernel__cpu__topology_common	1	
+arch__x86__kernel__cpu__vmware	1	
+arch__x86__kernel__crash_dump_64	1	__check_object_size
+arch__x86__kernel__e820	5	__fortify_panic
+arch__x86__kernel__fpu__core	5	__fortify_panic
+arch__x86__kernel__fpu__regset	7	__check_object_size
+arch__x86__kernel__fpu__signal	1	
+arch__x86__kernel__fpu__xstate	7	__check_object_size
+arch__x86__kernel__head64	5	__fortify_panic span
+arch__x86__kernel__hpet	3	
+arch__x86__kernel__idt	1	
+arch__x86__kernel__ioport	4	
+arch__x86__kernel__irq	10	
+arch__x86__kernel__jump_label	1	
+arch__x86__kernel__kprobes__core	2	
+arch__x86__kernel__kprobes__opt	4	__fortify_panic
+arch__x86__kernel__ksysfs	2	__fortify_panic
+arch__x86__kernel__kvm	2	
+arch__x86__kernel__kvmclock	1	
+arch__x86__kernel__ldt	3	__check_object_size
+arch__x86__kernel__module	1	
+arch__x86__kernel__mpparse	8	__fortify_panic
+arch__x86__kernel__nmi	1	
+arch__x86__kernel__paravirt	4	
+arch__x86__kernel__process	4	span
+arch__x86__kernel__ptrace	4	
+arch__x86__kernel__setup	3	__fortify_panic
+arch__x86__kernel__smp	2	
+arch__x86__kernel__smpboot	2	
+arch__x86__kernel__static_call	1	
+arch__x86__kernel__sys_ia32	1	
+arch__x86__kernel__tls	4	__check_object_size
+arch__x86__kernel__umip	3	__check_object_size __fortify_panic
+arch__x86__kernel__unwind_orc	1	
+arch__x86__kernel__uprobes	4	__check_object_size
+arch__x86__lib__copy_mc	1	
+arch__x86__lib__insn	1	
+arch__x86__lib__insn-eval	1	
+arch__x86__lib__iomem	1	
+arch__x86__lib__msr	1	
+arch__x86__lib__msr-smp	5	
+arch__x86__lib__usercopy_64	1	
+arch__x86__mm__fault	1	
+arch__x86__mm__init	4	__fortify_panic
+arch__x86__mm__init_64	5	
+arch__x86__mm__ioremap	2	
+arch__x86__mm__mem_encrypt_amd	2	
+arch__x86__mm__pat__memtype	1	
+arch__x86__mm__pat__set_memory	2	
+arch__x86__mm__pgtable	3	
+arch__x86__mm__tlb	2	
+arch__x86__net__bpf_jit_comp	4	__fortify_panic
+arch__x86__pci__acpi	1	
+arch__x86__pci__amd_bus	1	
+arch__x86__pci__irq	1	
+arch__x86__pci__xen	2	
+arch__x86__platform__efi__efi	4	
+arch__x86__platform__efi__efi_64	2	
+arch__x86__platform__efi__memmap	1	
+arch__x86__platform__efi__quirks	2	
+arch__x86__platform__efi__runtime-map	2	
+arch__x86__power__cpu	3	__fortify_panic
+arch__x86__realmode__init	1	
+arch__x86__virt__hw	3	
+arch__x86__xen__efi	2	
+arch__x86__xen__enlighten_pv	3	
+arch__x86__xen__enlighten_pvh	1	__fortify_panic span
+arch__x86__xen__mmu_pv	6	
+arch__x86__xen__multicalls	1	span
+arch__x86__xen__platform-pci-unplug	2	
+arch__x86__xen__setup	4	
+arch__x86__xen__smp_pv	1	
+arch__x86__xen__suspend_pv	1	
+arch__x86__xen__time	1	
+arch__x86__xen__trace	26	span
+block__badblocks	6	
+block__bdev	1	
+block__bio	4	__check_object_size
+block__bio-integrity	5	__check_object_size __fortify_panic
+block__bio-integrity-fs	1	
+block__blk-cgroup	1	
+block__blk-cgroup-rwstat	1	
+block__blk-core	24	
+block__blk-crypto	4	__check_object_size __copy_overflow span
+block__blk-crypto-fallback	3	
+block__blk-crypto-profile	3	
+block__blk-integrity	3	__check_object_size
+block__blk-map	3	__fortify_panic
+block__blk-merge	1	
+block__blk-mq	5	
+block__blk-mq-debugfs	1	__check_object_size
+block__blk-mq-dma	1	
+block__blk-settings	2	
+block__bsg	1	
+block__bsg-lib	2	__check_object_size
+block__early-lookup	3	
+block__elevator	2	__fortify_panic
+block__genhd	4	__fortify_panic
+block__ioctl	3	__check_object_size
+block__kyber-iosched	6	__fortify_panic
+block__partitions__core	5	__fortify_panic
+block__partitions__efi	2	
+block__t10-pi	3	
+crypto__acompress	1	
+crypto__aead	1	
+crypto__aes	3	
+crypto__ahash	5	
+crypto__akcipher	2	__fortify_panic
+crypto__algapi	2	
+crypto__algboss	2	__fortify_panic span
+crypto__api	3	__fortify_panic
+crypto__asymmetric_keys__asymmetric_type	4	__fortify_panic
+crypto__asymmetric_keys__pkcs7_parser	1	
+crypto__asymmetric_keys__pkcs7_verify	2	
+crypto__asymmetric_keys__public_key	6	__fortify_panic
+crypto__asymmetric_keys__restrict	2	
+crypto__asymmetric_keys__x509_cert_parser	3	__fortify_panic
+crypto__asymmetric_keys__x509_public_key	5	
+crypto__cbc	4	__fortify_panic
+crypto__cipher	2	
+crypto__cts	3	__fortify_panic span
+crypto__dh	1	
+crypto__dh_helper	3	
+crypto__hmac	2	
+crypto__kdf_sp800108	2	__fortify_panic
+crypto__lskcipher	6	__fortify_panic
+crypto__rsassa-pkcs1	3	__fortify_panic
+crypto__scatterwalk	4	
+crypto__sha256	4	
+crypto__sha512	4	
+crypto__shash	6	
+crypto__skcipher	6	
+crypto__xts	3	__fortify_panic
+drivers__acpi__acpi_platform	2	__fortify_panic
+drivers__acpi__acpi_pnp	3	__fortify_panic
+drivers__acpi__acpi_processor	5	__fortify_panic
+drivers__acpi__acpica__dsfield	1	
+drivers__acpi__acpica__dsinit	1	
+drivers__acpi__acpica__dsobject	3	__fortify_panic
+drivers__acpi__acpica__exconcat	7	__fortify_panic
+drivers__acpi__acpica__exconfig	2	__fortify_panic
+drivers__acpi__acpica__exconvrt	1	
+drivers__acpi__acpica__exfield	2	
+drivers__acpi__acpica__exfldio	3	__fortify_panic
+drivers__acpi__acpica__exmisc	1	
+drivers__acpi__acpica__exnames	4	__fortify_panic
+drivers__acpi__acpica__exoparg2	1	
+drivers__acpi__acpica__exoparg3	1	__fortify_panic
+drivers__acpi__acpica__exregion	1	
+drivers__acpi__acpica__exserial	1	
+drivers__acpi__acpica__exstorob	2	
+drivers__acpi__acpica__nsaccess	2	
+drivers__acpi__acpica__nsconvert	2	
+drivers__acpi__acpica__nsinit	3	
+drivers__acpi__acpica__nsnames	5	__fortify_panic
+drivers__acpi__acpica__nsxfname	2	
+drivers__acpi__acpica__psargs	1	__fortify_panic
+drivers__acpi__acpica__rscreate	3	
+drivers__acpi__acpica__rsmisc	2	
+drivers__acpi__acpica__rsutils	5	
+drivers__acpi__acpica__rsxface	3	
+drivers__acpi__acpica__tbdata	3	__fortify_panic
+drivers__acpi__acpica__tbfadt	1	
+drivers__acpi__acpica__tbfind	4	
+drivers__acpi__acpica__tbprint	2	
+drivers__acpi__acpica__tbutils	1	__fortify_panic
+drivers__acpi__acpica__tbxface	2	
+drivers__acpi__acpica__tbxfload	1	
+drivers__acpi__acpica__utalloc	1	
+drivers__acpi__acpica__utcopy	3	__fortify_panic
+drivers__acpi__acpica__utids	3	__fortify_panic
+drivers__acpi__acpica__utosi	3	__fortify_panic
+drivers__acpi__acpica__utpredef	5	__fortify_panic
+drivers__acpi__acpica__utxface	2	
+drivers__acpi__apei__apei-base	1	
+drivers__acpi__apei__erst	7	__fortify_panic
+drivers__acpi__apei__erst-dbg	1	__check_object_size
+drivers__acpi__bus	3	
+drivers__acpi__cppc_acpi	2	
+drivers__acpi__ec	3	
+drivers__acpi__event	3	__fortify_panic
+drivers__acpi__glue	3	
+drivers__acpi__ioapic	1	
+drivers__acpi__mipi-disco-img	3	__fortify_panic
+drivers__acpi__numa__srat	1	
+drivers__acpi__nvs	2	
+drivers__acpi__osi	2	__fortify_panic
+drivers__acpi__osl	6	__fortify_panic
+drivers__acpi__pci_irq	3	
+drivers__acpi__proc	1	__check_object_size
+drivers__acpi__processor_idle	3	__fortify_panic
+drivers__acpi__processor_perflib	4	
+drivers__acpi__processor_throttling	3	
+drivers__acpi__property	4	
+drivers__acpi__resource	2	
+drivers__acpi__scan	2	__fortify_panic
+drivers__acpi__spcr	3	__fortify_panic
+drivers__acpi__sysfs	5	__fortify_panic
+drivers__acpi__utils	5	__fortify_panic
+drivers__acpi__x86__apple	1	__fortify_panic
+drivers__ata__ahci	3	
+drivers__ata__libahci	2	
+drivers__ata__libata-acpi	2	
+drivers__ata__libata-core	28	__fortify_panic
+drivers__ata__libata-eh	6	
+drivers__ata__libata-pata-timings	1	
+drivers__ata__libata-pmp	2	
+drivers__ata__libata-sata	3	
+drivers__ata__libata-scsi	13	__check_object_size span
+drivers__ata__libata-sff	2	
+drivers__base__auxiliary	2	__fortify_panic
+drivers__base__class	1	
+drivers__base__component	1	__fortify_panic
+drivers__base__core	3	__fortify_panic
+drivers__base__cpu	1	
+drivers__base__dd	3	__fortify_panic
+drivers__base__devres	5	__fortify_panic
+drivers__base__platform	4	__fortify_panic
+drivers__base__power__qos	2	
+drivers__base__property	3	
+drivers__base__regmap__regcache-flat	1	
+drivers__base__regmap__regcache-maple	1	
+drivers__base__regmap__regcache-rbtree	2	__fortify_panic
+drivers__base__regmap__regmap	34	__fortify_panic
+drivers__base__regmap__regmap-debugfs	3	__check_object_size __fortify_panic
+drivers__base__swnode	5	__fortify_panic span
+drivers__base__topology	1	
+drivers__base__trace	5	
+drivers__block__xen-blkfront	11	
+drivers__char__mem	1	__check_object_size
+drivers__char__random	8	
+drivers__char__virtio_console	7	__check_object_size __fortify_panic
+drivers__connector__cn_proc	11	__fortify_panic
+drivers__connector__cn_queue	1	
+drivers__connector__connector	1	
+drivers__cpufreq__amd-pstate	3	
+drivers__cpufreq__amd-pstate-trace	3	
+drivers__cpufreq__cpufreq	7	__fortify_panic
+drivers__cpufreq__intel_pstate	2	
+drivers__cpuidle__cpuidle	1	
+drivers__cpuidle__driver	2	
+drivers__cpuidle__governors__menu	1	
+drivers__dax__bus	3	__fortify_panic
+drivers__dax__super	1	
+drivers__dma-buf__dma-buf	14	__fortify_panic
+drivers__dma-buf__dma-fence	8	
+drivers__dma-buf__sync_file	3	__check_object_size __fortify_panic
+drivers__dma__acpi-dma	1	
+drivers__dma__dmaengine	4	
+drivers__firmware__dmi-id	3	
+drivers__firmware__dmi-sysfs	12	
+drivers__firmware__dmi_scan	8	
+drivers__firmware__efi__cper	4	
+drivers__firmware__efi__cper-x86	1	
+drivers__firmware__efi__earlycon	2	
+drivers__firmware__efi__efi	2	
+drivers__firmware__efi__efi-bgrt	1	
+drivers__firmware__efi__esrt	3	
+drivers__firmware__efi__tpm	2	
+drivers__firmware__efi__unaccepted_memory	1	
+drivers__firmware__memmap	1	
+drivers__firmware__sysfb_simplefb	1	
+drivers__hv__channel	6	
+drivers__hv__channel_mgmt	10	
+drivers__hv__connection	2	
+drivers__hv__hv	3	
+drivers__hv__hv_common	1	
+drivers__hv__hv_trace	20	
+drivers__hv__ring_buffer	4	
+drivers__hv__vmbus_drv	4	
+drivers__i2c__i2c-boardinfo	1	
+drivers__input__input	5	
+drivers__input__input-compat	2	
+drivers__input__keyboard__atkbd	4	
+drivers__input__misc__xen-kbdfront	1	
+drivers__input__serio__hyperv-keyboard	4	__fortify_panic
+drivers__input__serio__i8042	3	__fortify_panic
+drivers__input__serio__libps2	2	
+drivers__iommu__dma-iommu	3	
+drivers__iommu__generic_pt__fmt__iommu_vtdss	1	
+drivers__iommu__generic_pt__fmt__iommu_x86_64	1	
+drivers__iommu__hyperv__hv-irq-remap-x86	2	
+drivers__iommu__intel__cache	1	
+drivers__iommu__intel__dmar	5	__fortify_panic
+drivers__iommu__intel__iommu	4	__fortify_panic
+drivers__iommu__intel__irq_remapping	8	
+drivers__iommu__intel__nested	2	
+drivers__iommu__intel__prq	1	
+drivers__iommu__intel__trace	14	__fortify_panic
+drivers__iommu__iommu-traces	13	
+drivers__iommu__iommufd__device	1	__check_object_size
+drivers__iommu__iommufd__driver	1	__fortify_panic
+drivers__iommu__iommufd__eventq	2	__check_object_size
+drivers__iommu__iommufd__hw_pagetable	1	__check_object_size
+drivers__iommu__iommufd__ioas	1	__check_object_size
+drivers__iommu__iommufd__iova_bitmap	1	
+drivers__iommu__iommufd__main	2	__check_object_size __fortify_panic
+drivers__iommu__iommufd__pages	2	__check_object_size
+drivers__iommu__iommufd__vfio_compat	1	__check_object_size
+drivers__iommu__iommufd__viommu	1	__check_object_size
+drivers__md__md	14	__fortify_panic
+drivers__md__md-autodetect	2	
+drivers__md__md-bitmap	6	__fortify_panic
+drivers__misc__mei__bus	3	
+drivers__misc__mei__bus-fixup	6	__fortify_panic
+drivers__misc__mei__client	3	__fortify_panic span
+drivers__misc__mei__dma-ring	3	
+drivers__misc__mei__hbm	13	
+drivers__misc__mei__hw-me	2	
+drivers__misc__mei__init	3	
+drivers__misc__mei__interrupt	2	
+drivers__misc__mei__main	2	__check_object_size
+drivers__misc__mei__mei-trace	11	
+drivers__net__hyperv__netvsc	9	
+drivers__net__hyperv__netvsc_bpf	3	
+drivers__net__hyperv__netvsc_drv	13	__fortify_panic
+drivers__net__hyperv__netvsc_trace	14	__fortify_panic
+drivers__net__hyperv__rndis_filter	13	__fortify_panic
+drivers__net__netkit	4	__fortify_panic
+drivers__net__xen-netfront	5	
+drivers__nvdimm__btt_devs	3	
+drivers__nvdimm__bus	2	__check_object_size
+drivers__nvdimm__core	1	
+drivers__nvdimm__dimm_devs	4	__fortify_panic
+drivers__nvdimm__label	11	
+drivers__nvdimm__namespace_devs	9	__fortify_panic
+drivers__nvmem__core	5	__fortify_panic
+drivers__pci__devres	1	
+drivers__pci__msi__msi	3	
+drivers__pci__pci	5	__fortify_panic
+drivers__pci__pci-acpi	2	
+drivers__pci__pci-label	2	
+drivers__pci__pci-sysfs	1	
+drivers__pci__quirks	1	
+drivers__pci__slot	2	
+drivers__pci__trace	11	
+drivers__pci__xen-pcifront	1	
+drivers__pnp__driver	3	
+drivers__pnp__pnpacpi__core	2	__fortify_panic
+drivers__pnp__pnpacpi__rsparser	3	
+drivers__pnp__quirks	2	
+drivers__power__supply__power_supply_sysfs	2	
+drivers__pps__pps	2	
+drivers__ptp__ptp_chardev	8	__check_object_size
+drivers__ptp__ptp_clock	4	__fortify_panic
+drivers__ptp__ptp_sysfs	2	__fortify_panic
+drivers__ptp__ptp_vclock	1	__fortify_panic
+drivers__rtc__dev	1	
+drivers__rtc__interface	10	
+drivers__rtc__rtc-cmos	2	
+drivers__rtc__rtc-mc146818-lib	1	
+drivers__rtc__sysfs	1	__fortify_panic
+drivers__scsi__scsi	13	
+drivers__scsi__scsi_bsg	1	__check_object_size
+drivers__scsi__scsi_common	2	
+drivers__scsi__scsi_devinfo	6	__check_object_size __fortify_panic
+drivers__scsi__scsi_error	3	
+drivers__scsi__scsi_ioctl	6	__check_object_size __fortify_panic
+drivers__scsi__scsi_lib	11	__fortify_panic span
+drivers__scsi__scsi_proc	1	__check_object_size
+drivers__scsi__scsi_scan	6	__fortify_panic
+drivers__scsi__scsi_sysfs	2	
+drivers__scsi__scsicam	1	
+drivers__scsi__vmw_pvscsi	3	span
+drivers__thermal__thermal_core	13	__fortify_panic
+drivers__thermal__thermal_sysfs	2	__fortify_panic
+drivers__tty__hvc__hvc_console	3	__fortify_panic
+drivers__tty__hvc__hvc_xen	3	
+drivers__tty__n_tty	5	
+drivers__tty__pty	2	
+drivers__tty__serial__8250__8250_dma	1	
+drivers__tty__serial__8250__8250_exar	1	
+drivers__tty__serial__8250__8250_pci	2	
+drivers__tty__serial__8250__8250_pericom	1	
+drivers__tty__serial__8250__8250_pnp	1	
+drivers__tty__serial__earlycon	3	__fortify_panic
+drivers__tty__serial__serial_base_bus	2	
+drivers__tty__serial__serial_core	10	__fortify_panic
+drivers__tty__tty_audit	4	__fortify_panic
+drivers__tty__tty_buffer	3	
+drivers__tty__tty_io	8	__check_object_size __copy_overflow
+drivers__tty__tty_ioctl	3	
+drivers__tty__tty_port	1	
+drivers__tty__vt__consolemap	8	__check_object_size
+drivers__tty__vt__keyboard	10	__check_object_size __copy_overflow __fortify_panic
+drivers__tty__vt__selection	4	
+drivers__tty__vt__vc_screen	1	__check_object_size
+drivers__tty__vt__vt	16	__check_object_size
+drivers__tty__vt__vt_ioctl	2	
+drivers__usb__host__pci-quirks	1	
+drivers__video__cmdline	2	
+drivers__video__console__vgacon	2	
+drivers__video__hdmi	13	
+drivers__video__screen_info_generic	1	
+drivers__virt__coco__guest__tsm-mr	12	
+drivers__virt__vmgenid	3	
+drivers__virtio__virtio	2	
+drivers__virtio__virtio_mmio	4	
+drivers__virtio__virtio_pci_admin_legacy_io	1	
+drivers__virtio__virtio_pci_common	1	
+drivers__virtio__virtio_pci_modern	4	
+drivers__virtio__virtio_pci_modern_dev	1	
+drivers__virtio__virtio_ring	4	
+drivers__watchdog__watchdog_core	2	
+drivers__watchdog__watchdog_dev	2	
+drivers__xen__efi	7	
+drivers__xen__events__events_2l	2	
+drivers__xen__events__events_base	2	__fortify_panic
+drivers__xen__grant-table	2	
+drivers__xen__manage	2	
+drivers__xen__privcmd	1	__check_object_size
+drivers__xen__swiotlb-xen	1	
+drivers__xen__sys-hypervisor	1	__fortify_panic
+drivers__xen__time	1	
+drivers__xen__xenbus__xenbus_client	1	__fortify_panic
+drivers__xen__xenbus__xenbus_comms	2	span
+drivers__xen__xenbus__xenbus_dev_frontend	6	__check_object_size
+drivers__xen__xenbus__xenbus_probe	3	__fortify_panic
+drivers__xen__xenbus__xenbus_probe_backend	2	
+drivers__xen__xenbus__xenbus_probe_frontend	4	
+drivers__xen__xenbus__xenbus_xs	3	__fortify_panic
+drivers__xen__xenfs__super	2	__fortify_panic
+drivers__xen__xenfs__xenstored	2	
+fs__aio	2	__check_object_size __fortify_panic
+fs__anon_inodes	2	
+fs__binfmt_elf	11	__check_object_size __fortify_panic
+fs__bpf_fs_kfuncs	1	
+fs__buffer	1	
+fs__char_dev	3	__fortify_panic
+fs__compat_binfmt_elf	10	__check_object_size __fortify_panic
+fs__coredump	16	__fortify_panic
+fs__crypto__block	1	
+fs__crypto__crypto	1	
+fs__crypto__fname	5	__fortify_panic
+fs__crypto__hkdf	1	
+fs__crypto__hooks	3	
+fs__crypto__keyring	10	__check_object_size __fortify_panic
+fs__crypto__keysetup	2	
+fs__crypto__keysetup_v1	3	__fortify_panic
+fs__crypto__policy	7	__check_object_size
+fs__d_path	3	__check_object_size
+fs__dcache	2	span
+fs__debugfs__file	3	__fortify_panic
+fs__debugfs__inode	2	
+fs__direct-io	2	
+fs__eventfd	1	
+fs__eventpoll	2	
+fs__exec	8	__check_object_size __fortify_panic span
+fs__exportfs__expfs	3	__fortify_panic
+fs__fcntl	4	
+fs__fhandle	1	__check_object_size
+fs__file	4	
+fs__file_attr	6	
+fs__file_table	4	
+fs__filesystems	3	__fortify_panic
+fs__fs-writeback	56	__fortify_panic
+fs__fs_context	3	
+fs__fserror	1	
+fs__fsopen	3	__check_object_size
+fs__hugetlbfs__inode	11	
+fs__inode	7	
+fs__ioctl	5	__check_object_size __fortify_panic
+fs__iomap__buffered-io	6	
+fs__iomap__direct-io	2	__check_object_size
+fs__iomap__iter	1	
+fs__iomap__swapfile	1	
+fs__iomap__trace	7	
+fs__kernfs__dir	3	__fortify_panic
+fs__kernfs__file	3	__check_object_size __fortify_panic
+fs__kernfs__mount	3	
+fs__kernfs__symlink	3	__fortify_panic
+fs__libfs	6	__check_object_size __fortify_panic
+fs__locks	10	
+fs__mnt_idmapping	1	
+fs__mpage	1	
+fs__namei	8	__check_object_size
+fs__namespace	9	__check_object_size __fortify_panic
+fs__notify__fanotify__fanotify	3	
+fs__notify__fanotify__fanotify_user	3	__check_object_size
+fs__notify__fsnotify	5	
+fs__notify__inotify__inotify_fsnotify	2	__fortify_panic
+fs__notify__inotify__inotify_user	1	__check_object_size
+fs__notify__mark	1	
+fs__nsfs	2	
+fs__open	2	
+fs__pidfs	5	__check_object_size
+fs__pipe	2	__fortify_panic
+fs__posix_acl	1	
+fs__proc__array	5	__fortify_panic
+fs__proc__base	5	__check_object_size __copy_overflow __fortify_panic
+fs__proc__generic	5	__fortify_panic
+fs__proc__namespaces	3	__fortify_panic
+fs__proc__proc_net	1	
+fs__proc__proc_sysctl	7	__check_object_size __fortify_panic
+fs__proc__task_mmu	4	__check_object_size __copy_overflow __fortify_panic
+fs__proc__vmcore	5	__check_object_size
+fs__proc_namespace	2	
+fs__pstore__platform	3	__fortify_panic
+fs__quota__dquot	4	
+fs__quota__quota	9	
+fs__ramfs__inode	2	
+fs__read_write	1	
+fs__readdir	1	
+fs__remap_range	1	
+fs__select	4	__check_object_size __fortify_panic
+fs__seq_file	5	__check_object_size
+fs__signalfd	2	
+fs__splice	1	
+fs__stat	5	
+fs__statfs	8	
+fs__super	2	__fortify_panic
+fs__sysfs__file	3	
+fs__timerfd	1	
+fs__tracefs__event_inode	2	
+fs__tracefs__inode	1	
+fs__unicode__utf8-norm	2	
+fs__utimes	1	
+fs__verity__enable	4	__check_object_size
+fs__verity__hash_algs	2	__fortify_panic
+fs__verity__init	7	
+fs__verity__measure	4	__check_object_size
+fs__verity__open	4	span
+fs__verity__pagecache	1	
+fs__verity__read_metadata	1	__check_object_size
+fs__verity__signature	1	__fortify_panic
+fs__verity__verify	3	__fortify_panic
+fs__xattr	10	__check_object_size
+init__do_mounts	4	__fortify_panic
+init__initramfs	5	__fortify_panic
+init__main	12	__fortify_panic
+init__version	2	__fortify_panic
+io_uring__alloc_cache	1	__fortify_panic
+io_uring__bpf_filter	3	
+io_uring__cancel	1	
+io_uring__epoll	1	
+io_uring__eventfd	1	
+io_uring__filetable	1	
+io_uring__io-wq	1	
+io_uring__io_uring	42	
+io_uring__kbuf	4	
+io_uring__memmap	2	
+io_uring__napi	1	
+io_uring__net	3	__check_object_size __copy_overflow
+io_uring__openclose	2	
+io_uring__query	5	__check_object_size __copy_overflow
+io_uring__register	6	__check_object_size
+io_uring__rsrc	6	
+io_uring__rw	1	
+io_uring__tctx	1	
+io_uring__uring_cmd	1	
+io_uring__waitid	1	
+io_uring__zcrx	7	__fortify_panic
+ipc__compat	1	
+ipc__ipc_sysctl	2	
+ipc__mq_sysctl	1	
+ipc__mqueue	7	__fortify_panic
+ipc__msg	6	
+ipc__msgutil	2	__check_object_size
+ipc__sem	6	__check_object_size
+ipc__shm	9	
+ipc__syscall	1	
+ipc__util	1	
+kernel__acct	3	__fortify_panic
+kernel__audit	9	__fortify_panic
+kernel__audit_tree	3	__fortify_panic
+kernel__audit_watch	2	
+kernel__auditfilter	6	
+kernel__auditsc	16	__fortify_panic
+kernel__bpf__arraymap	2	
+kernel__bpf__backtrack	2	
+kernel__bpf__bpf_insn_array	1	__fortify_panic
+kernel__bpf__bpf_iter	4	__check_object_size
+kernel__bpf__bpf_local_storage	1	
+kernel__bpf__bpf_struct_ops	5	
+kernel__bpf__btf	14	__check_object_size __fortify_panic
+kernel__bpf__cfg	1	__fortify_panic
+kernel__bpf__cgroup	12	__check_object_size __fortify_panic
+kernel__bpf__check_btf	2	__check_object_size
+kernel__bpf__const_fold	1	__fortify_panic
+kernel__bpf__core	25	__check_object_size __fortify_panic
+kernel__bpf__cpumap	4	__fortify_panic
+kernel__bpf__cpumask	5	span
+kernel__bpf__devmap	3	__fortify_panic
+kernel__bpf__diagnostics	4	__fortify_panic
+kernel__bpf__disasm	3	
+kernel__bpf__fixups	9	span
+kernel__bpf__hashtab	12	__check_object_size __fortify_panic
+kernel__bpf__helpers	21	__check_object_size __fortify_panic
+kernel__bpf__inode	3	__fortify_panic
+kernel__bpf__liveness	5	__fortify_panic
+kernel__bpf__local_storage	3	
+kernel__bpf__log	6	__check_object_size
+kernel__bpf__lpm_trie	3	
+kernel__bpf__memalloc	2	
+kernel__bpf__mprog	5	span
+kernel__bpf__net_namespace	1	
+kernel__bpf__offload	2	__check_object_size
+kernel__bpf__queue_stack_maps	3	
+kernel__bpf__relo_core	3	
+kernel__bpf__ringbuf	1	
+kernel__bpf__stackmap	10	
+kernel__bpf__states	3	__fortify_panic
+kernel__bpf__stream	4	__check_object_size
+kernel__bpf__syscall	14	__check_object_size __fortify_panic
+kernel__bpf__sysfs_btf	1	
+kernel__bpf__task_iter	2	
+kernel__bpf__tcx	2	
+kernel__bpf__token	2	__check_object_size
+kernel__bpf__trampoline	1	
+kernel__bpf__verifier	22	__check_object_size __fortify_panic
+kernel__capability	1	__check_object_size __copy_overflow
+kernel__cgroup__cgroup	21	__fortify_panic
+kernel__cgroup__cgroup-v1	3	__fortify_panic
+kernel__cgroup__cpuset	5	__fortify_panic
+kernel__cgroup__rstat	1	
+kernel__compat	6	
+kernel__context_tracking	1	
+kernel__cpu	8	
+kernel__crash_core	5	__fortify_panic
+kernel__crash_reserve	2	
+kernel__cred	1	
+kernel__dma__direct	2	
+kernel__dma__mapping	35	
+kernel__dma__ops_helpers	1	
+kernel__dma__pool	1	
+kernel__dma__swiotlb	10	
+kernel__entry__syscall-common	2	
+kernel__entry__syscall_user_dispatch	2	
+kernel__events__core	13	__check_object_size __fortify_panic
+kernel__events__hw_breakpoint	1	
+kernel__events__ring_buffer	1	
+kernel__events__uprobes	3	
+kernel__exit	2	
+kernel__fork	24	__check_object_size __fortify_panic
+kernel__futex__core	2	
+kernel__futex__pi	1	
+kernel__futex__requeue	2	
+kernel__futex__syscalls	1	
+kernel__irq__affinity	1	__fortify_panic span
+kernel__irq__chip	1	
+kernel__irq__irqdesc	3	__fortify_panic
+kernel__irq__irqdomain	1	
+kernel__irq__manage	2	
+kernel__irq__matrix	4	
+kernel__irq__migration	1	
+kernel__irq__msi	3	
+kernel__irq__proc	5	__fortify_panic
+kernel__kallsyms	3	
+kernel__kcmp	1	
+kernel__kexec	2	span
+kernel__kexec_core	4	__check_object_size
+kernel__kprobes	5	__fortify_panic
+kernel__ksysfs	1	
+kernel__kthread	6	__fortify_panic
+kernel__latencytop	4	__fortify_panic span
+kernel__locking__mutex	3	
+kernel__locking__rtmutex_api	2	
+kernel__module__kallsyms	3	__fortify_panic
+kernel__module__main	21	__check_object_size __fortify_panic
+kernel__module__signing	2	
+kernel__module__sysfs	3	__fortify_panic
+kernel__module__tracking	2	__fortify_panic
+kernel__module__version	2	
+kernel__notifier	1	
+kernel__nstree	3	
+kernel__padata	1	
+kernel__panic	3	
+kernel__params	6	__fortify_panic
+kernel__pid	1	
+kernel__power__main	4	__fortify_panic
+kernel__power__qos	2	
+kernel__printk__nbcon	5	
+kernel__printk__printk	17	__check_object_size __copy_overflow __fortify_panic span
+kernel__printk__printk_ringbuffer	8	
+kernel__profile	4	__check_object_size __fortify_panic
+kernel__ptrace	2	__check_object_size __copy_overflow
+kernel__range	1	
+kernel__rcu__sync	1	
+kernel__rcu__tree	4	__fortify_panic
+kernel__rcu__update	3	
+kernel__reboot	3	
+kernel__regset	1	__check_object_size
+kernel__rseq	3	
+kernel__sched__build_policy	7	__check_object_size
+kernel__sched__build_utility	17	__check_object_size
+kernel__sched__core	81	__fortify_panic
+kernel__sched__fair	9	
+kernel__seccomp	10	__check_object_size
+kernel__signal	12	__check_object_size __copy_overflow
+kernel__smp	3	
+kernel__softirq	8	
+kernel__stop_machine	1	
+kernel__sys	16	__check_object_size __copy_overflow __fortify_panic
+kernel__sysctl	8	__fortify_panic
+kernel__taskstats	4	
+kernel__time__alarmtimer	2	
+kernel__time__clocksource	5	__fortify_panic
+kernel__time__hrtimer	2	
+kernel__time__itimer	3	
+kernel__time__posix-cpu-timers	3	
+kernel__time__posix-timers	3	
+kernel__time__tick-broadcast	3	
+kernel__time__tick-common	1	
+kernel__time__tick-sched	3	
+kernel__time__time	3	
+kernel__time__timekeeping	4	
+kernel__time__timer	13	
+kernel__time__timer_migration	9	
+kernel__trace__bpf_trace	16	__check_object_size
+kernel__trace__error_report-traces	1	
+kernel__trace__power-traces	22	
+kernel__trace__ring_buffer	9	__fortify_panic
+kernel__trace__rpm-traces	11	
+kernel__trace__trace	18	__check_object_size __fortify_panic
+kernel__trace__trace_dynevent	3	
+kernel__trace__trace_eprobe	5	__fortify_panic
+kernel__trace__trace_event_perf	1	
+kernel__trace__trace_events	7	__fortify_panic
+kernel__trace__trace_events_filter	6	__fortify_panic span
+kernel__trace__trace_events_trigger	2	
+kernel__trace__trace_kprobe	6	__fortify_panic
+kernel__trace__trace_output	2	__fortify_panic
+kernel__trace__trace_printk	5	
+kernel__trace__trace_probe	7	__fortify_panic
+kernel__trace__trace_sched_switch	3	__fortify_panic
+kernel__trace__trace_seq	2	
+kernel__trace__trace_syscalls	7	__check_object_size __fortify_panic
+kernel__trace__trace_uprobe	10	__check_object_size __fortify_panic
+kernel__tsacct	3	__fortify_panic
+kernel__ucount	1	
+kernel__umh	2	
+kernel__unwind__deferred	2	
+kernel__unwind__user	1	
+kernel__user	1	
+kernel__user_namespace	3	__check_object_size __fortify_panic
+kernel__utsname	1	
+kernel__utsname_sysctl	1	
+kernel__vmcore_info	6	__fortify_panic
+kernel__watchdog	2	
+kernel__watchdog_perf	2	__fortify_panic
+kernel__workqueue	13	__fortify_panic
+lib__assoc_array	2	
+lib__bitmap	4	
+lib__bitmap-str	5	
+lib__buildid	5	
+lib__cmdline	2	
+lib__cpu_rmap	1	
+lib__crypto__aes	17	
+lib__crypto__blake2s	3	span
+lib__crypto__chacha-block-generic	1	
+lib__crypto__gf128hash	2	
+lib__crypto__md5	5	span
+lib__crypto__mpi__mpicoder	2	__fortify_panic
+lib__crypto__mpi__mpih-mul	1	
+lib__crypto__mpi__mpiutil	1	__fortify_panic
+lib__crypto__sha1	5	span
+lib__crypto__sha256	6	span
+lib__crypto__sha512	5	span
+lib__decompress	1	__fortify_panic
+lib__decompress_bunzip2	1	
+lib__decompress_unlzo	1	
+lib__dim__net_dim	1	__fortify_panic
+lib__dynamic_debug	2	
+lib__dynamic_queue_limits	1	
+lib__earlycpio	4	__fortify_panic
+lib__fonts__fonts	3	__fortify_panic
+lib__genalloc	1	
+lib__group_cpus	2	__fortify_panic
+lib__iov_iter	3	
+lib__irq_poll	1	
+lib__kfifo	3	__check_object_size
+lib__kobject	3	__fortify_panic
+lib__kobject_uevent	5	__fortify_panic
+lib__kstrtox	1	__check_object_size
+lib__lz4__lz4_decompress	1	
+lib__lzo__lzo1x_compress	1	
+lib__lzo__lzo1x_compress_safe	1	
+lib__lzo__lzo1x_decompress_safe	1	
+lib__maple_tree	8	span
+lib__min_heap	3	
+lib__net_utils	1	__fortify_panic
+lib__nlattr	14	
+lib__nmi_backtrace	1	
+lib__objpool	2	
+lib__parser	3	
+lib__radix-tree	3	
+lib__rhashtable	2	
+lib__scatterlist	6	
+lib__seq_buf	5	__check_object_size
+lib__stackdepot	1	
+lib__string_helpers	3	
+lib__strncpy_from_user	0	__check_object_size
+lib__sys_info	2	
+lib__syscall	1	
+lib__usercopy	1	
+lib__vdso__datastore	1	
+lib__vsprintf	8	__fortify_panic
+lib__xarray	2	
+lib__xxhash	2	span
+lib__xz__xz_dec_bcj	2	span
+lib__xz__xz_dec_lzma2	3	span
+lib__xz__xz_dec_stream	3	span
+lib__zlib_deflate__deflate	5	
+lib__zlib_deflate__deftree	1	
+lib__zlib_inflate__inflate	2	
+lib__zstd__zstd_compress_module	1	
+mm__backing-dev	2	
+mm__compaction	9	
+mm__dmapool	4	__fortify_panic
+mm__early_ioremap	1	
+mm__filemap	7	
+mm__folio	5	
+mm__gup	1	
+mm__huge_memory	8	__check_object_size __fortify_panic
+mm__hugetlb	5	__fortify_panic
+mm__hugetlb_sysfs	1	
+mm__kfence__core	1	span
+mm__kfence__report	2	
+mm__khugepaged	16	__fortify_panic
+mm__ksm	8	
+mm__maccess	0	__check_object_size
+mm__madvise	1	
+mm__memblock	10	__fortify_panic
+mm__memcontrol	6	
+mm__memfd	3	
+mm__memory	6	
+mm__memory_hotplug	4	
+mm__mempolicy	9	__check_object_size __fortify_panic
+mm__mempool	3	__fortify_panic
+mm__migrate	3	__check_object_size
+mm__mincore	5	__check_object_size __copy_overflow
+mm__mlock	1	
+mm__mm_init	1	
+mm__mmap	3	
+mm__mmap_lock	2	
+mm__mmzone	1	
+mm__mprotect	2	
+mm__numa	1	
+mm__numa_memblks	3	span
+mm__oom_kill	14	__fortify_panic
+mm__page-writeback	1	
+mm__page_alloc	5	
+mm__page_io	1	
+mm__page_isolation	1	
+mm__percpu	14	
+mm__readahead	3	
+mm__rmap	4	
+mm__secretmem	1	
+mm__shmem	11	__fortify_panic
+mm__shrinker	1	__fortify_panic
+mm__slab_common	25	
+mm__slub	21	
+mm__sparse-vmemmap	3	
+mm__swapfile	1	
+mm__truncate	1	
+mm__util	9	__check_object_size __fortify_panic
+mm__vma	2	
+mm__vma_init	3	
+mm__vmalloc	8	__fortify_panic
+mm__vmscan	28	__check_object_size
+mm__vmstat	2	
+mm__zsmalloc	5	
+mm__zswap	2	__fortify_panic
+net__8021q__vlan_core	1	
+net__bpf__bpf_dummy_struct_ops	1	__check_object_size __copy_overflow
+net__bpf__test_run	9	__check_object_size
+net__compat	2	__check_object_size
+net__core__bpf_ksock	1	
+net__core__bpf_sk_storage	4	
+net__core__datagram	1	__check_object_size
+net__core__dev	18	__fortify_panic span
+net__core__dev_addr_lists	5	__fortify_panic span
+net__core__dev_ioctl	2	
+net__core__dst	2	
+net__core__fib_notifier	1	
+net__core__fib_rules	4	__fortify_panic
+net__core__filter	51	__check_object_size __fortify_panic span
+net__core__flow_dissector	14	
+net__core__flow_offload	2	
+net__core__gen_stats	3	
+net__core__gro	3	span
+net__core__lwt_bpf	7	
+net__core__neighbour	11	__fortify_panic span
+net__core__net-sysfs	3	
+net__core__net-traces	102	__fortify_panic span
+net__core__net_namespace	1	
+net__core__netdev-genl	6	
+net__core__netdev_config	1	
+net__core__netdev_rx_queue	2	
+net__core__netpoll	3	__fortify_panic
+net__core__netprio_cgroup	1	__fortify_panic
+net__core__page_pool	3	
+net__core__page_pool_user	1	
+net__core__rtnetlink	16	__fortify_panic span
+net__core__scm	3	__check_object_size
+net__core__skbuff	28	__fortify_panic span
+net__core__skmsg	3	__check_object_size
+net__core__sock	13	__check_object_size __copy_overflow __fortify_panic
+net__core__sock_diag	1	
+net__core__sock_map	4	
+net__core__sock_reuseport	2	__fortify_panic
+net__core__sysctl_net_core	3	__fortify_panic
+net__core__tso	4	
+net__core__utils	6	
+net__core__xdp	8	
+net__devlink__core	21	__fortify_panic
+net__devlink__dev	6	__fortify_panic
+net__devlink__dpipe	2	
+net__devlink__health	5	__fortify_panic
+net__devlink__linecard	3	
+net__devlink__netlink	2	
+net__devlink__param	4	__fortify_panic
+net__devlink__port	5	__fortify_panic
+net__devlink__rate	4	
+net__devlink__region	4	
+net__devlink__resource	3	
+net__devlink__sb	2	
+net__devlink__trap	4	
+net__dns_resolver__dns_key	5	__fortify_panic
+net__ethernet__eth	7	
+net__ethtool__bitset	10	__fortify_panic
+net__ethtool__cmis_cdb	3	span
+net__ethtool__cmis_fw_update	3	__fortify_panic
+net__ethtool__coalesce	1	
+net__ethtool__common	3	
+net__ethtool__features	1	
+net__ethtool__fec	1	
+net__ethtool__ioctl	25	__check_object_size __copy_overflow __fortify_panic
+net__ethtool__linkmodes	2	
+net__ethtool__module	2	
+net__ethtool__netlink	6	__fortify_panic
+net__ethtool__phy	2	
+net__ethtool__plca	3	
+net__ethtool__pse-pd	1	
+net__ethtool__rss	6	__fortify_panic
+net__ethtool__stats	6	
+net__ethtool__strset	3	__fortify_panic
+net__ethtool__tsinfo	1	
+net__ethtool__tunnels	1	
+net__ethtool__wol	2	
+net__handshake__alert	1	
+net__handshake__request	1	
+net__handshake__tlshd	2	
+net__handshake__trace	10	
+net__ipv4__af_inet	3	
+net__ipv4__arp	10	__fortify_panic span
+net__ipv4__devinet	15	__check_object_size __fortify_panic
+net__ipv4__fib_frontend	5	
+net__ipv4__fib_semantics	3	__fortify_panic
+net__ipv4__fib_trie	3	
+net__ipv4__gre_demux	1	
+net__ipv4__icmp	7	
+net__ipv4__igmp	6	__check_object_size __fortify_panic
+net__ipv4__inet_connection_sock	4	
+net__ipv4__inet_fragment	3	
+net__ipv4__inet_hashtables	2	
+net__ipv4__ip_fragment	3	
+net__ipv4__ip_input	1	
+net__ipv4__ip_options	9	__check_object_size __fortify_panic
+net__ipv4__ip_output	5	__check_object_size
+net__ipv4__ip_sockglue	7	__check_object_size __copy_overflow __fortify_panic
+net__ipv4__ip_tunnel_core	8	__fortify_panic span
+net__ipv4__ipconfig	17	__fortify_panic span
+net__ipv4__ipmr	17	__check_object_size __copy_overflow __fortify_panic span
+net__ipv4__ipmr_base	1	
+net__ipv4__netfilter	1	
+net__ipv4__nexthop	1	
+net__ipv4__ping	5	__check_object_size __fortify_panic
+net__ipv4__proc	3	
+net__ipv4__raw	6	__check_object_size __fortify_panic
+net__ipv4__route	11	
+net__ipv4__syncookies	1	
+net__ipv4__sysctl_net_ipv4	4	
+net__ipv4__tcp	12	__check_object_size __copy_overflow __fortify_panic
+net__ipv4__tcp_bpf	2	
+net__ipv4__tcp_cong	5	__fortify_panic
+net__ipv4__tcp_cubic	1	
+net__ipv4__tcp_fastopen	2	
+net__ipv4__tcp_input	7	
+net__ipv4__tcp_ipv4	11	__fortify_panic span
+net__ipv4__tcp_minisocks	3	
+net__ipv4__tcp_output	9	
+net__ipv4__tcp_timer	1	
+net__ipv4__udp	7	__check_object_size __fortify_panic
+net__ipv4__xfrm4_input	1	
+net__ipv4__xfrm4_policy	3	
+net__ipv6__addrconf	28	__fortify_panic span
+net__ipv6__addrlabel	1	__fortify_panic span
+net__ipv6__af_inet6	5	
+net__ipv6__datagram	3	
+net__ipv6__exthdrs	9	
+net__ipv6__icmp	8	
+net__ipv6__inet6_connection_sock	2	
+net__ipv6__ioam6	2	
+net__ipv6__ip6_fib	1	
+net__ipv6__ip6_flowlabel	4	__check_object_size
+net__ipv6__ip6_input	1	
+net__ipv6__ip6_offload	1	
+net__ipv6__ip6_output	6	
+net__ipv6__ip6mr	9	__check_object_size __copy_overflow __fortify_panic
+net__ipv6__ipv6_sockglue	5	__check_object_size __copy_overflow __fortify_panic
+net__ipv6__mcast	5	
+net__ipv6__ndisc	17	__fortify_panic span
+net__ipv6__netfilter	1	
+net__ipv6__ping	1	
+net__ipv6__proc	2	
+net__ipv6__raw	4	__check_object_size
+net__ipv6__reassembly	3	
+net__ipv6__route	21	__fortify_panic span
+net__ipv6__rpl	2	
+net__ipv6__seg6	1	
+net__ipv6__syncookies	2	
+net__ipv6__sysctl_net_ipv6	1	
+net__ipv6__tcp_ipv6	9	
+net__ipv6__udp	2	__check_object_size
+net__ipv6__udp_offload	1	
+net__ipv6__xfrm6_input	1	
+net__ipv6__xfrm6_policy	3	
+net__mptcp__ctrl	3	__fortify_panic
+net__mptcp__mib	1	
+net__mptcp__options	6	
+net__mptcp__pm	2	
+net__mptcp__pm_kernel	4	
+net__mptcp__pm_netlink	2	
+net__mptcp__pm_userspace	2	
+net__mptcp__protocol	10	__check_object_size __fortify_panic
+net__mptcp__sockopt	11	__check_object_size __copy_overflow __fortify_panic
+net__mptcp__subflow	3	
+net__netfilter__nf_hooks_lwtunnel	1	
+net__netfilter__nf_log	4	__fortify_panic
+net__netfilter__nfnetlink	1	
+net__netlink__af_netlink	20	__check_object_size __fortify_panic
+net__netlink__genetlink	9	__fortify_panic
+net__netlink__policy	1	__fortify_panic
+net__sched__act_api	5	__fortify_panic
+net__sched__cls_api	4	__fortify_panic
+net__sched__ematch	2	
+net__sched__sch_api	8	__fortify_panic
+net__sched__sch_frag	3	span
+net__sched__sch_generic	2	
+net__shaper__shaper	1	
+net__socket	13	__check_object_size __fortify_panic span
+net__strparser__strparser	2	
+net__unix__af_unix	12	__fortify_panic
+net__unix__sysctl_net_unix	1	
+net__xdp__xsk	5	__check_object_size
+net__xdp__xsk_buff_pool	2	__fortify_panic span
+net__xdp__xskmap	1	
+net__xfrm__xfrm_input	7	
+net__xfrm__xfrm_nat_keepalive	1	
+net__xfrm__xfrm_output	10	
+net__xfrm__xfrm_policy	16	__fortify_panic span
+net__xfrm__xfrm_proc	1	
+net__xfrm__xfrm_replay	4	
+net__xfrm__xfrm_state	11	__check_object_size __fortify_panic
+net__xfrm__xfrm_sysctl	1	
+security__apparmor__apparmorfs	7	__check_object_size __fortify_panic
+security__apparmor__label	3	
+security__apparmor__lib	4	__fortify_panic
+security__apparmor__lsm	4	__check_object_size
+security__apparmor__match	1	__fortify_panic
+security__apparmor__net	2	
+security__apparmor__path	3	
+security__apparmor__policy	3	
+security__apparmor__policy_ns	2	
+security__apparmor__policy_unpack	5	__fortify_panic
+security__apparmor__procattr	2	
+security__commoncap	4	
+security__device_cgroup	2	
+security__inode	4	__fortify_panic
+security__integrity__integrity_audit	3	__fortify_panic
+security__keys__compat_dh	2	
+security__keys__dh	4	__check_object_size
+security__keys__gc	1	
+security__keys__key	7	
+security__keys__keyctl	3	__check_object_size
+security__keys__keyctl_pkey	3	__check_object_size
+security__keys__keyring	4	
+security__keys__proc	1	
+security__keys__request_key	2	
+security__keys__request_key_auth	4	__fortify_panic
+security__keys__user_defined	2	
+security__landlock__domain	4	__fortify_panic
+security__landlock__ruleset	1	__fortify_panic
+security__landlock__syscalls	2	__check_object_size __fortify_panic
+security__landlock__trace	28	__fortify_panic
+security__lockdown__lockdown	2	__fortify_panic
+security__lsm_audit	4	__fortify_panic
+security__security	5	__check_object_size

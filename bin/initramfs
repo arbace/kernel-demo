@@ -1,0 +1,17 @@
+#!/bin/bash
+# bin/initramfs [DIR]: B2's first program and its archive, DIR/init and DIR/initramfs.cpio (default the store's work/VERSION/b2/init):
+# init/init.c compiled by gcc at Arbace's pin (kd_cc) and linked by the host's ld, static, without a libc; the archive written by
+# init/mkcpio.py. The same bytes at each run and in each directory: ref/build-b2.edn records their digests. Prints the two SHA-256.
+set -euo pipefail
+export LC_ALL=C
+repo=$(cd "$(dirname "$0")/.." && pwd)
+. "$repo/bin/lib/store.bash"
+dir=${1:-$KERNEL_DEMO_WORK/b2/init}
+mkdir -p "$dir"
+kd_cc
+(cd "$repo/init" && "$KERNEL_DEMO_CC" -Wall -Wextra -Werror -O1 -ffreestanding -fno-pic -fno-pie -fno-stack-protector -fcf-protection=none \
+  -fno-asynchronous-unwind-tables -fno-ident -mgeneral-regs-only -c -o "$dir/init.o" init.c)
+ld -static -nostdlib --build-id=none -z noexecstack -s -o "$dir/init" "$dir/init.o"
+rm -f "$dir/init.o"
+python3 -I "$repo/init/mkcpio.py" "$dir/init" "$dir/initramfs.cpio"
+(cd "$dir" && sha256sum init initramfs.cpio)

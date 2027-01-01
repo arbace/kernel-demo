@@ -1,0 +1,5 @@
+;; plan/STACK.md, by bin/lib/stack.py: reference, frames counted (one: a function's own; alike: with what the other object does not have, inlined there), units, functions in both, C's sum, ours, C's median, ours, grew, same, shrank, over 1024 bytes in C, in ours, over 2048 in C, in ours, C's largest, ours
+k0	one	505	9264	201088	235660	8	8	1860	6671	733	0	2	0	1	1000	2224
+k0	alike	505	9264	242288	271100	8	8	1875	5768	1621	0	2	0	1	1008	2224
+alp	one	109	3680	53840	53584	0	0	348	2975	357	0	0	0	0	576	648
+alp	alike	109	3680	63760	66296	0	0	482	2821	377	0	0	0	0	1016	720

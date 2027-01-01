@@ -1,0 +1,14 @@
+;; bin/boot-speed: the shortest round of each load, the middle one of 3 starts, beside the first kernel's; in brackets the least and the most of its own starts
+;; C: bzImage 3a8f82c3efb73f5a9b8bbfd43f705370cb30018ba1e5c0d3110614b19c14999b
+;; alp-10: bzImage 83953557870465183ac2d4d2b50f6d1c30c27aad2218fd3f20ac5b0d9af4b2ca
+;; alp-10h: bzImage d2660380173a1b60ed31563ca45c154e72dc2b6bd22230688cb926c7f7614827
+;; init 47c417bb296c45169f0a0e1ac1257244dd620461633a1f1b3b11faabc7f4630f
+load	C	alp-10	alp-10h
+a call that does nothing (getppid)	1.00 (1.00 to 1.00)	1.16 (1.15 to 1.25)	1.17 (1.17 to 1.17)
+64 bytes read of a file in memory	1.00 (1.00 to 1.00)	1.08 (1.08 to 1.09)	1.07 (1.07 to 1.08)
+a file opened and closed	1.00 (1.00 to 1.00)	1.09 (1.08 to 1.11)	1.11 (1.11 to 1.11)
+a page touched first, and given back	1.00 (0.97 to 1.00)	0.93 (0.79 to 0.98)	0.96 (0.91 to 0.98)
+a child made, ended and waited for	1.00 (0.79 to 1.02)	1.09 (1.02 to 1.16)	1.09 (1.05 to 1.10)
+a byte by a pipe to a process and back	1.00 (1.00 to 1.01)	1.01 (0.91 to 1.02)	1.01 (1.00 to 1.01)
+64 bytes by TCP over lo and back	1.00 (0.95 to 1.01)	1.03 (0.98 to 1.05)	1.05 (1.01 to 1.07)
+64 KiB by TCP over lo, one way	1.00 (0.88 to 1.10)	0.80 (0.76 to 1.16)	1.23 (0.86 to 1.35)

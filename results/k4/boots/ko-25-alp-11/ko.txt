@@ -1,0 +1,369 @@
+[    0.000000] Linux version 7.3.11-0-virt (kd@kd) (gcc (Alpine 15.2.0) 15.2.0, GNU ld (GNU Binutils) 2.45.1) #1-Alpine SMP PREEMPT_DYNAMIC 2026-12-23 12:06:21
+[    0.000000] Command line: virtio_mmio.device=4K@0xd0000000:5 virtio_mmio.device=4K@0xd0001000:6 console=ttyS0 nokaslr initramfs_async=0
+[    0.000000] BIOS-provided physical RAM map:
+[    0.000000] BIOS-e820: [mem 0x0000000000000000-0x000000000009fbff]  System RAM
+[    0.000000] BIOS-e820: [mem 0x000000000009fc00-0x000000000009ffff]  device reserved
+[    0.000000] BIOS-e820: [gap 0x00000000000a0000-0x00000000000effff]
+[    0.000000] BIOS-e820: [mem 0x00000000000f0000-0x00000000000fffff]  device reserved
+[    0.000000] BIOS-e820: [mem 0x0000000000100000-0x000000003fffffff]  System RAM
+[    0.000000] NX (Execute Disable) protection: active
+[    0.000000] APIC: Static calls initialized
+[    0.000000] DMI: not present or invalid.
+[    0.000000] Hypervisor detected: KVM
+[    0.000000] last_pfn = 0x40000 max_arch_pfn = 0x400000000
+[    0.000000] kvm-clock: Using msrs 4b564d01 and 4b564d00
+[    0.000001] kvm-clock: using sched offset of 1053851639 cycles
+[    0.000003] clocksource: kvm-clock: mask: 0xffffffffffffffff max_cycles: 0x1cd42e4dffb, max_idle_ns: 881590591483 ns
+[    0.000007] tsc: Detected 2445.404 MHz processor
+[    0.002224] last_pfn = 0x40000 max_arch_pfn = 0x400000000
+[    0.002507] MTRRs disabled by BIOS
+[    0.002517] x86/PAT: Configuration [0-7]: WB  WC  UC- UC  WB  WP  UC- WT  
+[    0.006213] Using GB pages for direct mapping
+[    0.006374] RAMDISK: [mem 0x3fc7b000-0x3fffffff]
+[    0.006377] ACPI: Early table checksum verification disabled
+[    0.006418] ACPI BIOS Error (bug): A valid RSDP was not found (20260408/tbxfroot-222)
+[    0.006421] ACPI: Failed to initialize tables, status=0x5 (AE_NOT_FOUND)
+[    0.007450] No NUMA configuration found
+[    0.007452] Faking a node at [mem 0x0000000000000000-0x000000003fffffff]
+[    0.007455] NODE_DATA(0) allocated [mem 0x3fc769c0-0x3fc7afff]
+[    0.008622] TSC deadline timer available
+[    0.008664] CPU topo: Max. logical packages:   1
+[    0.008666] CPU topo: Max. logical nodes:      1
+[    0.008666] CPU topo: Num. nodes per package:  1
+[    0.008669] CPU topo: Max. logical dies:       1
+[    0.008669] CPU topo: Max. dies per package:   1
+[    0.008674] CPU topo: Max. threads per core:   1
+[    0.008674] CPU topo: Num. cores per package:     1
+[    0.008675] CPU topo: Num. threads per package:   1
+[    0.008675] CPU topo: Allowing 1 present CPUs plus 0 hotplug CPUs
+[    0.008718] kvm-guest: APIC: eoi() replaced with kvm_guest_apic_eoi_write()
+[    0.008791] [gap 0x40000000-0xffffffff] available for PCI devices
+[    0.008792] Booting paravirtualized kernel on KVM
+[    0.008794] clocksource: refined-jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1910969940391419 ns
+[    0.013628] Zone ranges:
+[    0.013630]   DMA      [mem 0x0000000000001000-0x0000000000ffffff]
+[    0.013632]   DMA32    [mem 0x0000000001000000-0x000000003fffffff]
+[    0.013634]   Normal   empty
+[    0.013635] Movable zone start for each node
+[    0.013636] Early memory node ranges
+[    0.013636]   node   0: [mem 0x0000000000001000-0x000000000009efff]
+[    0.013637]   node   0: [mem 0x0000000000100000-0x000000003fffffff]
+[    0.013639] Initmem setup node 0 [mem 0x0000000000001000-0x000000003fffffff]
+[    0.014141] On node 0, zone DMA: 1 pages in unavailable ranges
+[    0.016980] On node 0, zone DMA: 97 pages in unavailable ranges
+[    0.284038] setup_percpu: NR_CPUS:256 nr_cpumask_bits:1 nr_cpu_ids:1 nr_node_ids:1
+[    0.317258] percpu: Embedded 62 pages/cpu s217088 r8192 d28672 u2097152
+[    0.317430] kvm-guest: PV spinlocks disabled, single CPU
+[    0.317433] Kernel command line: virtio_mmio.device=4K@0xd0000000:5 virtio_mmio.device=4K@0xd0001000:6 console=ttyS0 nokaslr initramfs_async=0
+[    0.317483] Unknown kernel command line parameters "nokaslr", will be passed to user space.
+[    0.317503] random: crng init done
+[    0.317504] printk: log buffer data + meta data: 131072 + 557056 = 688128 bytes
+[    0.317566] Dentry cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    0.317600] Inode-cache hash table entries: 65536 (order: 7, 524288 bytes, linear)
+[    0.317732] Fallback order for Node 0: 0 
+[    0.317735] Built 1 zonelists, mobility grouping on.  Total pages: 262046
+[    0.317736] Policy zone: DMA32
+[    0.353798] mem auto-init: stack:all(zero), heap alloc:on, heap free:off
+[    0.357440] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+[    0.357988] Dynamic Preempt: lazy
+[    0.358042] rcu: Preemptible hierarchical RCU implementation.
+[    0.358044] rcu: 	RCU restricting CPUs from NR_CPUS=256 to nr_cpu_ids=1.
+[    0.358046] 	Trampoline variant of Tasks RCU enabled.
+[    0.358046] 	Tracing variant of Tasks RCU enabled.
+[    0.358047] rcu: RCU calculated value of scheduler-enlistment delay is 100 jiffies.
+[    0.358048] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=1
+[    0.358053] RCU Tasks: Setting shift to 0 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=1.
+[    0.368462] NR_IRQS: 16640, nr_irqs: 32, preallocated irqs: 16
+[    0.369055] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.369078] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1911260446275000 ns
+[    0.369188] kfence: initialized - using 2097152 bytes for 255 objects at 0x(____ptrval____)-0x(____ptrval____)
+[    0.369250] Console: colour dummy device 80x25
+[    0.369408] printk: console [ttyS0] enabled
+[    0.691102] APIC: ACPI MADT or MP tables are not detected
+[    0.696427] APIC: Switch to virtual wire mode setup with no configuration
+[    0.703654] Not enabling interrupt remapping due to skipped IO-APIC setup
+[    0.711349] clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x233fc319723, max_idle_ns: 440795258057 ns
+[    0.722849] Calibrating delay loop (skipped) preset value.. 4890.80 BogoMIPS (lpj=2445404)
+[    0.726428] x86/cpu: User Mode Instruction Prevention (UMIP) activated
+[    0.730127] Last level iTLB entries: 4KB 512, 2MB 255, 4MB 127
+[    0.731857] Last level dTLB entries: 4KB 512, 2MB 255, 4MB 127, 1GB 0
+[    0.733890] mitigations: Enabled attack vectors: user_kernel, user_user, guest_host, guest_guest, SMT mitigations: auto
+[    0.735855] Speculative Store Bypass: Mitigation: Speculative Store Bypass disabled via prctl
+[    0.737858] Transient Scheduler Attacks: Vulnerable: No microcode
+[    0.739861] Spectre V2 : Mitigation: Retpolines
+[    0.741857] Speculative Return Stack Overflow: Mitigation: Safe RET
+[    0.742860] Spectre V1 : Mitigation: usercopy/swapgs barriers and __user pointer sanitization
+[    0.745855] Spectre V2 : Spectre v2 / SpectreRSB: Filling RSB on context switch and VMEXIT
+[    0.748858] Spectre V2 : Enabling Restricted Speculation for firmware calls
+[    0.750856] Spectre V2 : mitigation: Enabling conditional Indirect Branch Prediction Barrier
+[    0.752855] active return thunk: srso_alias_return_thunk
+[    0.754992] x86/fpu: Supporting XSAVE feature 0x001: 'x87 floating point registers'
+[    0.756859] x86/fpu: Supporting XSAVE feature 0x002: 'SSE registers'
+[    0.758857] x86/fpu: Supporting XSAVE feature 0x004: 'AVX registers'
+[    0.760858] x86/fpu: xstate_offset[2]:  576, xstate_sizes[2]:  256
+[    0.762858] x86/fpu: Enabled xstate features 0x7, context size is 832 bytes, using 'compacted' format.
+[    0.794934] pid_max: default: 32768 minimum: 301
+[    0.797027] landlock: Up and running.
+[    0.797859] Yama: becoming mindful.
+[    0.800921] VFS: Disk quotas dquot_6.6.0
+[    0.802865] VFS: Dquot-cache hash table entries: 512 (4096 bytes)
+[    0.804886] Mount-cache hash table entries: 2048 (order: 2, 16384 bytes, linear)
+[    0.806862] Mountpoint-cache hash table entries: 2048 (order: 2, 16384 bytes, linear)
+[    0.808999] VFS: Finished mounting rootfs on nullfs
+[    0.811222] smpboot: SMP disabled
+[    0.813176] Performance Events: Fam17h+ core perfctr, AMD PMU driver.
+[    0.814896] ... version:                   0
+[    0.815876] ... bit width:                 48
+[    0.817856] ... generic counters:          6
+[    0.819860] ... generic bitmap:            000000000000003f
+[    0.821859] ... fixed-purpose counters:    0
+[    0.822859] ... fixed-purpose bitmap:      0000000000000000
+[    0.824862] ... value mask:                0000ffffffffffff
+[    0.825861] ... max period:                00007fffffffffff
+[    0.828861] ... global_ctrl mask:          000000000000003f
+[    0.832102] signal: max sigframe size: 1776
+[    0.833943] rcu: Hierarchical SRCU implementation.
+[    0.835856] rcu: 	Max phase no-delay instances is 400.
+[    0.844919] smp: Bringing up secondary CPUs ...
+[    0.846875] smp: Brought up 1 node, 1 CPU
+[    0.848864] smpboot: Total of 1 processors activated (4890.80 BogoMIPS)
+[    0.850962] Memory: 976252K/1048184K available (15560K kernel code, 2076K rwdata, 10920K rodata, 2948K init, 4604K bss, 67876K reserved, 0K cma-reserved)
+[    0.853180] devtmpfs: initialized
+[    0.854969] x86/mm: Memory block size: 128MB
+[    0.858131] posixtimers hash table entries: 512 (order: 1, 8192 bytes, linear)
+[    0.859880] futex hash table entries: 256 (16384 bytes on 1 NUMA nodes, total 16 KiB, linear).
+[    0.898449] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.900095] DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    0.903362] DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[    0.904878] audit: initializing netlink subsys (disabled)
+[    0.907862] audit: type=2000 audit(1798541948.380:1): state=initialized audit_enabled=0 res=1
+[    0.948191] thermal_sys: Registered thermal governor 'step_wise'
+[    0.948217] cpuidle: using governor ladder
+[    0.952858] cpuidle: using governor menu
+[    0.966207] PCI: Fatal: No config space access function found
+[    0.968135] kprobes: kprobe jump-optimization is enabled. All kprobes are optimized if possible.
+[    0.974901] HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+[    0.974904] HugeTLB: 16380 KiB vmemmap can be freed for a 1.00 GiB page
+[    0.974906] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[    0.974907] HugeTLB: 28 KiB vmemmap can be freed for a 2.00 MiB page
+[    1.071687] ACPI: Interpreter disabled.
+[    1.071783] iommu: Default domain type: Translated
+[    1.071785] iommu: DMA domain TLB invalidation policy: lazy mode
+[    1.076085] SCSI subsystem initialized
+[    1.076578] pps_core: LinuxPPS API ver. 1 registered
+[    1.076580] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    1.076611] PTP clock support registered
+[    1.084265] PCI: System does not support PCI
+[    1.087918] clocksource: Switched to clocksource kvm-clock
+[    1.088171] pnp: PnP ACPI: disabled
+[    1.106347] NET: Registered PF_INET protocol family
+[    1.106698] IP idents hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    1.127586] tcp_listen_portaddr_hash hash table entries: 512 (order: 1, 8192 bytes, linear)
+[    1.127619] TCP established hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    1.127738] TCP bind hash table entries: 8192 (order: 6, 262144 bytes, linear)
+[    1.127755] TCP: Hash tables configured (established 8192 bind 8192)
+[    1.176199] MPTCP token hash table entries: 1024 (order: 3, 24576 bytes, linear)
+[    1.176226] UDP hash table entries: 512 (order: 3, 32768 bytes, linear)
+[    1.176285] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    1.176294] NET: Registered PF_XDP protocol family
+[    1.176302] PCI: CLS 0 bytes, default 64
+[    1.176376] Unpacking initramfs...
+[    1.314241] Freeing initrd memory: 3604K
+[    1.314328] virtio-mmio: Registering device virtio-mmio.0 at 0xd0000000-0xd0000fff, IRQ 5.
+[    1.314582] virtio-mmio: Registering device virtio-mmio.1 at 0xd0001000-0xd0001fff, IRQ 6.
+[    1.314633] clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x233fc319723, max_idle_ns: 440795258057 ns
+[    1.314652] platform rtc_cmos: registered fallback platform RTC device
+[    1.382242] Initialise system trusted keyrings
+[    1.382661] workingset: timestamp_bits=40 (anon: 35) max_order=18 bucket_order=0 (anon: 0)
+[    1.406181] Key type asymmetric registered
+[    1.406185] Asymmetric key parser 'x509' registered
+[    1.406234] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 247)
+[    1.406335] io scheduler mq-deadline registered
+[    1.406337] io scheduler kyber registered
+[    1.406353] io scheduler bfq registered
+[    1.406740] ERST DBG: ERST support is disabled.
+[    1.471196] Serial: 8250/16550 driver, 4 ports, IRQ sharing enabled
+[    1.485402] serial8250: ttyS0 I/O:0x3f8 (irq = 4, base_baud = 115200) is a 16550A
+[    1.505114] VMware PVSCSI driver - version 1.0.7.0-k
+[    1.515391] i8042: PNP: No PS/2 controller found.
+[    1.515393] i8042: Probing ports directly.
+[    1.518828] i8042: No controller found
+[    1.536872] rtc_cmos rtc_cmos: registered as rtc0
+[    1.538644] rtc_cmos rtc_cmos: setting system clock to 2026-12-06T12:00:00 UTC (1796558400)
+[    1.538693] rtc_cmos rtc_cmos: alarms up to one day, 114 bytes nvram
+[    1.539812] gre: GRE over IPv4 demultiplexer driver
+[    1.539932] NET: Registered PF_INET6 protocol family
+[    1.541268] Segment Routing with IPv6
+[    1.541278] In-situ OAM (IOAM) with IPv6
+[    1.555828] Key type dns_resolver registered
+[    1.556608] IPI shorthand broadcast: enabled
+[    1.733144] registered taskstats version 1
+[    1.832150] Loading compiled-in X.509 certificates
+[    1.847538] Loaded X.509 cert 'alpinelinux.org: Build time autogenerated kernel key: 502e0abe12eec9946d7a17dfb12db9c37feab14a'
+[    1.885046] Demotion targets for Node 0: null
+[    1.885271] Key type .fscrypt registered
+[    1.885273] Key type fscrypt-provisioning registered
+[    1.894916] Unstable clock detected, switching default tracing clock to "global"
+[    1.894916] If you want to keep using the local clock, then add:
+[    1.894916]   "trace_clock=local"
+[    1.894916] on the kernel command line
+[    1.956612] Freeing unused decrypted memory: 2028K
+[    1.962738] Freeing unused kernel image (initmem) memory: 2948K
+[    1.962756] Write protecting the kernel read-only data: 28672k
+[    1.976738] Freeing unused kernel image (text/rodata gap) memory: 820K
+[    1.984486] Freeing unused kernel image (rodata/data gap) memory: 1368K
+[    1.984496] rodata_test: all tests were successful
+[    1.984505] Run /init as init process
+k: round 1
+[    2.015998] ext2: module verification failed: signature and/or required key missing - tainting kernel
+[    2.016081] ext2: Unknown symbol mb_cache_create (err -2)
+[    2.016248] ext2: Unknown symbol mb_cache_entry_wait_unused (err -2)
+[    2.016271] ext2: Unknown symbol mb_cache_entry_touch (err -2)
+[    2.016334] ext2: Unknown symbol mb_cache_destroy (err -2)
+[    2.016337] ext2: Unknown symbol __mb_cache_entry_free (err -2)
+[    2.016342] ext2: Unknown symbol mb_cache_entry_delete_or_get (err -2)
+[    2.016371] ext2: Unknown symbol mb_cache_entry_find_first (err -2)
+[    2.016462] ext2: Unknown symbol mb_cache_entry_create (err -2)
+[    2.016581] ext2: Unknown symbol mb_cache_entry_find_next (err -2)
+[    2.092549] ext2: Unknown symbol mb_cache_create (err -2)
+[    2.092731] ext2: Unknown symbol mb_cache_entry_wait_unused (err -2)
+[    2.092756] ext2: Unknown symbol mb_cache_entry_touch (err -2)
+[    2.099266] ext2: Unknown symbol mb_cache_destroy (err -2)
+[    2.099273] ext2: Unknown symbol __mb_cache_entry_free (err -2)
+[    2.099281] ext2: Unknown symbol mb_cache_entry_delete_or_get (err -2)
+[    2.099319] ext2: Unknown symbol mb_cache_entry_find_first (err -2)
+[    2.099370] ext2: Unknown symbol mb_cache_entry_create (err -2)
+[    2.099544] ext2: Unknown symbol mb_cache_entry_find_next (err -2)
+k: ext2 before mbcache: insmod: can't insert '/mod/ext2.ko': unknown symbol in module, or unknown parameter
+k: mbcache in
+k: ext2 in
+[    2.497732] virtio_blk virtio0: 1/0/0 default/read/poll queues
+[    2.506220] virtio_blk virtio0: [vda] 32768 512-byte logical blocks (16.8 MB/16.0 MiB)
+[    2.519335] virtio_blk virtio1: 1/0/0 default/read/poll queues
+[    2.528235] virtio_blk virtio1: [vdb] 32768 512-byte logical blocks (16.8 MB/16.0 MiB)
+k: virtio_blk in
+k: ext2 again: insmod: can't insert '/mod/ext2.ko': File exists
+k: loaded: ext2 used 0 by - Live; mbcache used 1 by ext2, Live; virtio_blk used 0 by - Live;
+k: disks: vda 32768 0 1 1 write back [kdvmm]; vdb 32768 1 1 1 write back [kdvmm]; 
+k: filesystems: 1 parameters: num_request_queues:0 poll_queues:0 queue_depth:0 
+k: vda's cache stays as it is
+/dev/vda : 0 size 0  16777216 sector 0  512 shape 0  40201000 read only 0 no such -25
+sectors: read 4096 write 4096 sync 0 the same yes in its place yes read 4096 write 4096 sync 0 the same yes in its place yes read 4096 write 4096 sync 0 the same yes in its place yes read 4096 write 4096 sync 0 the same yes in its place yes read 4096 write 4096 sync 0 the same yes in its place yes
+a long one: read 131072 write 131072 read 131072 the same yes thrown away -95 zeros 0 read 65536 sum 1582341573 back 131072 sync 0 past the end 0
+[    2.957320] ext2 filesystem being mounted at /new supports timestamps until 2038-01-19 (0x7fffffff)
+k: vda is mounted
+k: vdb is mounted
+[    3.186098] vdb: Can't mount, would change RO state
+k: vdb can't be written
+k: loaded: ext2 used 2 by - Live; mbcache used 1 by ext2, Live; virtio_blk used 2 by - Live;
+k: mbcache stays: rmmod: can't unload module 'mbcache': Resource temporarily unavailable
+k: ext2 stays: rmmod: can't unload module 'ext2': Resource temporarily unavailable
+k: virtio_blk stays: rmmod: can't unload module 'virtio_blk': Resource temporarily unavailable
+the file system: type 61267 block 1024 blocks 15351 free 11098 nodes 4096 free 4084 longest name 255
+a file with holes: 0:2 11:4 12:8 267:10 268:16 1000:20 65803:24 65804:32 70000:36 taken 18
+read again:  1024977847527  102412294827  10241681139745  1024807216022  10243278840086  1024503713013  10242701928954  1024171433814  10243346338698 a hole 4096 its sum 1995431365 past the end 0 the next data 13312 the next hole 71681024
+cut:  0 70000:32  0 65803:20  0 268:10  0 12:4 made longer 0 size 100000 too long -27 reserved -95 a hole made -95 away 0 back 0
+without the cache: open 0 write 65536 read 65536 the same yes not a block's 511 sectors 132
+mapped: sync 0 read 20000 the same yes sectors 42
+the same words of three files: set 0 1:1 set 0 2:1 set 0 3:1 another in b 0 4:2 the first again 0 5:1 get 600 its sum 3201840843 away 0 6:1 away 0 7:1 gone -61
+other words: a second 0 made twice -17 changed 0 none to change -61 trusted 0 security 0 list 42 its sum 3450817609 a small room -34 get 5 too small -34 length 5 too much -34 no such kind -95
+rights: directory 0 default 0 the file's 44  0200000001000600ffffffff020006000500000004000500ffffffff10000400ffffffff20000000ffffffff mode 416 chmod 0 then 44  0200000001000600ffffffff020006000500000004000500ffffffff10000000ffffffff20000000ffffffff bad -22
+names: made 300 seen 303 their sum 1943411921 size 4096 full -39 over another 0 gone -2 link 0 links 2 directory over file -20 exchange -22 away 299 and 0 empty 0
+links: long 0 read 200 the same yes sectors 2 short 0 read 1 sectors 0 a pipe 0 without a name 0
+marks: get 0  0 append 0 open -1 fixed 0 away -1 none 0 version 0 get 0  77 window 0 get 0  16 no such -25
+full: written 11317248 then -28 free 1 back 0
+at the end: blocks 0 nodes 0
+k: vdb: 203 files, cb27a85867cd1bed
+k: vda is read only
+k: nothing written
+k: /dev/vda /new ext2 rw,noatime,errors=remount-ro,user_xattr,acl 0 0
+k: vdb is away
+k: vda is away
+k: loaded: ext2 used 0 by - Live; mbcache used 1 by ext2, Live; virtio_blk used 0 by - Live;
+k: mbcache stays: rmmod: can't unload module 'mbcache': Resource temporarily unavailable
+k: ext2 out
+k: mbcache out
+k: virtio_blk out
+k: loaded:
+k: left: 0 disks, 0 slabs, 0 filesystems, 0 names
+k: round 2
+[    5.901768] ext2: Unknown symbol mb_cache_create (err -2)
+[    5.911084] ext2: Unknown symbol mb_cache_entry_wait_unused (err -2)
+[    5.911119] ext2: Unknown symbol mb_cache_entry_touch (err -2)
+[    5.911196] ext2: Unknown symbol mb_cache_destroy (err -2)
+[    5.911200] ext2: Unknown symbol __mb_cache_entry_free (err -2)
+[    5.911206] ext2: Unknown symbol mb_cache_entry_delete_or_get (err -2)
+[    5.911242] ext2: Unknown symbol mb_cache_entry_find_first (err -2)
+[    5.911325] ext2: Unknown symbol mb_cache_entry_create (err -2)
+[    5.911475] ext2: Unknown symbol mb_cache_entry_find_next (err -2)
+[    5.993820] ext2: Unknown symbol mb_cache_create (err -2)
+[    6.003222] ext2: Unknown symbol mb_cache_entry_wait_unused (err -2)
+[    6.003258] ext2: Unknown symbol mb_cache_entry_touch (err -2)
+[    6.003369] ext2: Unknown symbol mb_cache_destroy (err -2)
+[    6.003374] ext2: Unknown symbol __mb_cache_entry_free (err -2)
+[    6.003381] ext2: Unknown symbol mb_cache_entry_delete_or_get (err -2)
+[    6.003417] ext2: Unknown symbol mb_cache_entry_find_first (err -2)
+[    6.003469] ext2: Unknown symbol mb_cache_entry_create (err -2)
+[    6.003627] ext2: Unknown symbol mb_cache_entry_find_next (err -2)
+k: ext2 before mbcache: insmod: can't insert '/mod/ext2.ko': unknown symbol in module, or unknown parameter
+k: mbcache in
+k: ext2 in
+[    6.434080] virtio_blk virtio0: 1/0/0 default/read/poll queues
+[    6.434553] virtio_blk virtio0: [vda] 32768 512-byte logical blocks (16.8 MB/16.0 MiB)
+[    6.463188] virtio_blk virtio1: 1/0/0 default/read/poll queues
+[    6.463631] virtio_blk virtio1: [vdb] 32768 512-byte logical blocks (16.8 MB/16.0 MiB)
+k: virtio_blk in
+k: ext2 again: insmod: can't insert '/mod/ext2.ko': File exists
+k: loaded: ext2 used 0 by - Live; mbcache used 1 by ext2, Live; virtio_blk used 0 by - Live;
+k: disks: vda 32768 0 1 1 write back [kdvmm]; vdb 32768 1 1 1 write back [kdvmm]; 
+k: filesystems: 1 parameters: num_request_queues:0 poll_queues:0 queue_depth:0 
+k: vda's cache stays as it is
+/dev/vda : 0 size 0  16777216 sector 0  512 shape 0  40201000 read only 0 no such -25
+sectors: read 4096 write 4096 sync 0 the same yes in its place yes read 4096 write 4096 sync 0 the same yes in its place yes read 4096 write 4096 sync 0 the same yes in its place yes read 4096 write 4096 sync 0 the same yes in its place yes read 4096 write 4096 sync 0 the same yes in its place yes
+a long one: read 131072 write 131072 read 131072 the same yes thrown away -95 zeros 0 read 65536 sum 1582341573 back 131072 sync 0 past the end 0
+[    6.940324] ext2 filesystem being mounted at /new supports timestamps until 2038-01-19 (0x7fffffff)
+k: vda is mounted
+k: vdb is mounted
+[    7.173053] vdb: Can't mount, would change RO state
+k: vdb can't be written
+k: loaded: ext2 used 2 by - Live; mbcache used 1 by ext2, Live; virtio_blk used 2 by - Live;
+k: mbcache stays: rmmod: can't unload module 'mbcache': Resource temporarily unavailable
+k: ext2 stays: rmmod: can't unload module 'ext2': Resource temporarily unavailable
+k: virtio_blk stays: rmmod: can't unload module 'virtio_blk': Resource temporarily unavailable
+the file system: type 61267 block 1024 blocks 15351 free 11096 nodes 4096 free 4082 longest name 255
+a file with holes: 0:2 11:4 12:8 267:10 268:16 1000:20 65803:24 65804:32 70000:36 taken 18
+read again:  1024977847527  102412294827  10241681139745  1024807216022  10243278840086  1024503713013  10242701928954  1024171433814  10243346338698 a hole 4096 its sum 1995431365 past the end 0 the next data 13312 the next hole 71681024
+cut:  0 70000:32  0 65803:20  0 268:10  0 12:4 made longer 0 size 100000 too long -27 reserved -95 a hole made -95 away 0 back 0
+without the cache: open 0 write 65536 read 65536 the same yes not a block's 511 sectors 132
+mapped: sync 0 read 20000 the same yes sectors 42
+the same words of three files: set 0 1:1 set 0 2:1 set 0 3:1 another in b 0 4:2 the first again 0 5:1 get 600 its sum 3201840843 away 0 6:1 away 0 7:1 gone -61
+other words: a second 0 made twice -17 changed 0 none to change -61 trusted 0 security 0 list 42 its sum 3450817609 a small room -34 get 5 too small -34 length 5 too much -34 no such kind -95
+rights: directory 0 default 0 the file's 44  0200000001000600ffffffff020006000500000004000500ffffffff10000400ffffffff20000000ffffffff mode 416 chmod 0 then 44  0200000001000600ffffffff020006000500000004000500ffffffff10000000ffffffff20000000ffffffff bad -22
+names: made 300 seen 303 their sum 1943411921 size 4096 full -39 over another 0 gone -2 link 0 links 2 directory over file -20 exchange -22 away 299 and 0 empty 0
+links: long 0 read 200 the same yes sectors 2 short 0 read 1 sectors 0 a pipe 0 without a name 0
+marks: get 0  0 append 0 open -1 fixed 0 away -1 none 0 version 0 get 0  77 window 0 get 0  16 no such -25
+full: written 11313152 then -28 free 3 back 0
+at the end: blocks 0 nodes 0
+k: vdb: 203 files, cb27a85867cd1bed
+k: vda is read only
+k: nothing written
+k: /dev/vda /new ext2 rw,noatime,errors=remount-ro,user_xattr,acl 0 0
+k: vdb is away
+k: vda is away
+k: loaded: ext2 used 0 by - Live; mbcache used 1 by ext2, Live; virtio_blk used 0 by - Live;
+k: mbcache stays: rmmod: can't unload module 'mbcache': Resource temporarily unavailable
+k: ext2 out
+k: mbcache out
+k: virtio_blk out
+k: loaded:
+k: left: 0 disks, 0 slabs, 0 filesystems, 0 names
+[    9.714429] virtio_blk virtio0: 1/0/0 default/read/poll queues
+[    9.714802] virtio_blk virtio0: [vda] 32768 512-byte logical blocks (16.8 MB/16.0 MiB)
+[    9.741204] virtio_blk virtio1: 1/0/0 default/read/poll queues
+[    9.741599] virtio_blk virtio1: [vdb] 32768 512-byte logical blocks (16.8 MB/16.0 MiB)
+[    9.773575] ext2 filesystem being mounted at /new supports timestamps until 2038-01-19 (0x7fffffff)
+k: kept: round 1 round 2  dir.1 dir.2 kept.1 kept.2 lost+found swap 
+k: vda is away
+k: a stop or a warning: 0
+k: the end
+[   10.046704] reboot: Power off not available: System halted instead

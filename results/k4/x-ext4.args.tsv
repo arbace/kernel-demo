@@ -1,0 +1,28 @@
+;; bin/ladder batch x-ext4: a unit; changed (a static function whose arguments or result LLVM or Rust's convention has otherwise than C's prototype: NAME.isra.0 in the image) or unread (a function whose unread arguments a call of its unit gives nothing for); the function; what (bin/lib/llvm_args.py)
+fs__ext4__fast_commit	changed	__track_dentry_update	update gone
+fs__ext4__fast_commit	changed	ext4_fc_add_tlv	c2r_os3_1 gone
+fs__ext4__ialloc	changed	ext4_update_inode_fsync_trans	datasync gone
+fs__ext4__indirect	changed	ext4_update_inode_fsync_trans	datasync gone
+fs__ext4__inline	changed	ext4_read_inline_data	c2r_os1_8 gone; c2r_os1_9 gone
+fs__ext4__inline	changed	ext4_write_inline_data	c2r_os2_8 gone
+fs__ext4__inline	unread	__WARN_validate_printf	fmt
+fs__ext4__inode	changed	ext4_journalled_zero_new_buffers	inode gone
+fs__ext4__inode	changed	write_end_fn	inode gone
+fs__ext4__inode	unread	ext4_getattr	query_flags
+fs__ext4__inode	unread	ext4_iomap_begin	srcmap
+fs__ext4__inode	unread	ext4_write_end	iocb
+fs__ext4__mballoc	unread	__WARN_validate_printf	fmt
+fs__ext4__migrate	changed	free_ext_block	result gone
+fs__ext4__namei	changed	dx_probe	c2r_os3_0 gone; c2r_os3_1 gone
+fs__ext4__namei	unread	__WARN_validate_printf	fmt
+fs__ext4__page-io	unread	__WARN_validate_printf	fmt
+fs__ext4__readpage	changed	ext4_mpage_readpages	result gone
+fs__ext4__verity	changed	pagecache_write	c2r_os1_8 gone
+fs__ext4__xattr	changed	ext4_xattr_inode_get	c2r_os2_8 gone
+fs__ext4__xattr	changed	ext4_xattr_inode_read	c2r_os1_8 gone
+fs__ext4__xattr	unread	__WARN_validate_printf	fmt
+fs__ext4__extents	changed	ext4_split_convert_extents	allocated gone
+fs__ext4__extents	changed	ext4_update_inode_size	result gone
+fs__ext4__super	changed	_ext4_show_options	result gone
+fs__ext4__super	changed	ext4_journal_destroy	result gone
+fs__ext4__super	changed	ext4_mark_recovery_complete	es gone

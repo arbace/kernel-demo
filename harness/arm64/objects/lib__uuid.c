@@ -1,0 +1,4 @@
+#include "h.h"
+struct id { u8 b[16]; }; bool uuid_is_valid(const char *); int guid_parse(const char *, struct id *), uuid_parse(const char *, struct id *); int hex_to_bin(unsigned char c) { return c >= '0' && c <= '9' ? c - '0' : (c | 32) >= 'a' && (c | 32) <= 'f' ? (c | 32) - 'a' + 10 : -1; }
+const u8 _ctype[256] = { ['0' ... '9'] = 4, ['A' ... 'F'] = 0x41, ['a' ... 'f'] = 0x42 }; void get_random_bytes(void *p, ul n) { for (u8 *b = p; n--;) *b++ = rnd(); }
+int main(void) { static const char *const s[] = { "00112233-4455-6677-8899-aabbccddeeff", "FFFFFFFF-0000-1111-2222-333344445555", "00112233-4455-6677-8899-aabbccddeef", "00112233+4455-6677-8899-aabbccddeeff", "0011223g-4455-6677-8899-aabbccddeeff" }; for (int i = 0; i < 5; i++) { struct id a = { { 1 } }, b = { { 2 } }; int x = guid_parse(s[i], &a), y = uuid_parse(s[i], &b); printf("%d %d %d ", uuid_is_valid(s[i]), x, y); adds(&a, 16); adds(&b, 16); } printf("\n"); said("ids"); return 0; }

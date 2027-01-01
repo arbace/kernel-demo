@@ -1,0 +1,4 @@
+#!/bin/bash
+# bin/ref-alp STEP...: Alpine's whole configuration in plain C (plan/ALP.md), booted by bin/kdvmm from B4's disk of Alpine's busybox and OpenRC to the
+# halt. bin/ref-k0's steps, with alp's names: the header there says what each is.
+exec "$(dirname "$0")/ref-k0" --ref alp "$@"

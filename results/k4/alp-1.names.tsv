@@ -1,0 +1,4 @@
+;; bin/ladder batch alp-1: a unit, a name gcc's object of it asks the kernel for and its Rust does not, the cause (plan/names-known.tsv)
+lib__rbtree	__x86_indirect_thunk_r8	a call through another register
+lib__once	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+lib__once	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not

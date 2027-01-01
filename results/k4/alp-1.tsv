@@ -1,0 +1,11 @@
+;; bin/ladder batch alp-1 (2026-12-26 14:32 UTC), Linux 7.3.11, reference alp: a unit, what became of it, how, c2r's commit (+ the digest of what differed from it), its Rust's SHA-256
+lib__find_bit	boots	28 functions in Rust, 0 in C	2e04ffe0bb00e70f418afa5a86d2a652a252c377	505d078bbf82dc25a76c8618db9189e6c0cc0ec83811addc74067c36892dc482
+lib__rbtree	boots	25 functions in Rust, 0 in C	2e04ffe0bb00e70f418afa5a86d2a652a252c377	8ef4118f9fae0fe8519c8459a81cabc9a00c8f2491b31186670c2c1289eade2e
+lib__lockref	boots	20 functions in Rust, 0 in C	2e04ffe0bb00e70f418afa5a86d2a652a252c377	f0da300ee6778a1cd78c829697eb7c13ae4199bb9dea1c9f54e16d0185150a4c
+lib__flex_proportions	boots	44 functions in Rust, 0 in C	2e04ffe0bb00e70f418afa5a86d2a652a252c377	79e9bf024dc0c32e9a1cc465b38487e57ed5c38878a57ab960e7cf9615ff98a0
+lib__extable	boots	9 functions in Rust, 0 in C	2e04ffe0bb00e70f418afa5a86d2a652a252c377	d3767d6b0ef9467d1e9dd00cf2244d039a33e3f5dd84aece08b3792822ed6887
+lib__plist	boots	18 functions in Rust, 0 in C	2e04ffe0bb00e70f418afa5a86d2a652a252c377	eddde79f8e3a27bc01435e2187f3060e461e81a954488db082485d61318cb760
+lib__siphash	boots	15 functions in Rust, 0 in C	2e04ffe0bb00e70f418afa5a86d2a652a252c377	f045af6e8ae9461d73490733ff67dc5269e2790f96207cea305bd6dc21fab05a
+lib__refcount	boots	35 functions in Rust, 0 in C	2e04ffe0bb00e70f418afa5a86d2a652a252c377	8ccc0f71086073eab1a5779be15124b47c24b103dd5f7e287cf471e92e962e9f
+lib__once	boots	16 functions in Rust, 0 in C	2e04ffe0bb00e70f418afa5a86d2a652a252c377	4c19cb1de27d39066cfd9b72f16ea048fb4047ea73f505815e2f3dc74dce6652
+lib__timerqueue	boots	13 functions in Rust, 0 in C	2e04ffe0bb00e70f418afa5a86d2a652a252c377	f43098339bd40336844c0ef209361af5f32d8b315091d710f15b81295b8ac7a2

@@ -1,0 +1,11 @@
+;; bin/ladder batch lib-1a (2026-12-25 23:46 UTC), Linux 7.3.11, reference k0: a unit, what became of it, how, c2r's commit (+ the digest of what differed from it), its Rust's SHA-256
+lib__bsearch	does not link	defines native_save_fl, which is another object's	2583a6a8e27f0616e374cfa8b723b0afab7424f1	a00b9257c3f3a244b5d65bc39da6667ad4f9f6066e3b04842df247ffbfd3cecb
+lib__bust_spinlocks	does not link	defines native_save_fl, which is another object's	2583a6a8e27f0616e374cfa8b723b0afab7424f1	8beb2d81372ed4f3860d3326d3ae8f9e99207a73a70ce969a5f3f7e433112857
+lib__debug_locks	does not link	defines native_save_fl, which is another object's	2583a6a8e27f0616e374cfa8b723b0afab7424f1	e4d4085603edf6e6fee05508438b977542c6f029684a410f9f377c48d9afae54
+lib__math__int_sqrt	boots	2 functions in Rust, 0 in C	2583a6a8e27f0616e374cfa8b723b0afab7424f1	1e0401dbb3f9741c69172f492543803375be72cab394ae5b8fb67c52abe90606
+lib__rcuref	does not link	defines native_save_fl, which is another object's	2583a6a8e27f0616e374cfa8b723b0afab7424f1	a4d2a27cfc0dc9154dab75a372c5b6084caa59c7e8fb2914398d5290a6723e6b
+lib__kasprintf	refused	c2r-frame 1	2583a6a8e27f0616e374cfa8b723b0afab7424f1	-
+lib__llist	boots	8 functions in Rust, 0 in C	2583a6a8e27f0616e374cfa8b723b0afab7424f1	1958660ec2ab0daf62c02af81196c96cd40098aa47b6c415fc5269b2b3001535
+lib__timerqueue	does not link	defines native_save_fl, which is another object's	2583a6a8e27f0616e374cfa8b723b0afab7424f1	9a4111f5c875f8557a7cdf4462814e2fb425b665337ee29588fe886668cbbc53
+lib__math__reciprocal_div	boots	3 functions in Rust, 0 in C	2583a6a8e27f0616e374cfa8b723b0afab7424f1	16adebe8ece7a009adc0dc0872bb0ce697fe0eb323117cef4604e72d348ca976
+lib__sys_info	does not link	defines native_save_fl, which is another object's	2583a6a8e27f0616e374cfa8b723b0afab7424f1	670127a901da91983573bee825229cece14f737b80d9bd9f027ce782b0794ea8

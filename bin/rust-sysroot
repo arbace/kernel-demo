@@ -1,0 +1,124 @@
+#!/bin/bash
+# bin/rust-sysroot: the Rust sysroot of the translated units (K3, KDS9 (a)): core and compiler_builtins for the kernel's own
+# code generation options, built by Arbace's pinned rustc (bin/lib/repr-rust/rustc-pin.bash) from the same version's rust-src apk
+# (pinned below) into the store's rust/k3/KEY/ (KEY the digest of the pins, the flags and this script), and its path printed.
+#   libcore.rlib               core, one codegen unit, function sections kept (bin/k3's archive link takes what a unit names)
+#   libcompiler_builtins.rlib  a stub that defines nothing: the kernel has its own memcpy, memset, memmove, memcmp; 128-bit
+#                              division, which would need the real one, is an undefined symbol at the link, never silent
+# The last three options give rustc what the kernel's C has by gcc's (Arbace's doc/core/KERNEL-RUST-RULES.md); core is built with them too:
+#   null_pointer_is_valid      -fno-delete-null-pointer-checks: a null check after an access stays, address 0 is an address
+#   merge-functions=disabled   two functions of one body keep two addresses (the kernel's own Rust sets it)
+#   override-stack-alignment   -mpreferred-stack-boundary=3: a caller aligns the stack to 8, an object of 16 realigns its frame
+#   --check      each of the three read back from the object of rust/options.rs (no other source has them: units take these flags)
+#   --controls   the same probe compiled without one of them must fail by that one's name, for each
+# A new sysroot is checked before it is used.
+# RUSTC_BOOTSTRAP=1: core is unstable Rust. RUST_FLAGS (sourced by bin/lib/k3.py through --flags) are the kernel's
+# (scripts/Makefile and arch/x86/Makefile's KBUILD_RUSTFLAGS for this configuration).
+set -euo pipefail
+repo=$(cd "$(dirname "$0")/.." && pwd)
+. "$repo/bin/lib/store.bash"
+src_apk_sha=0849c88c92333bdbe4f1867872db3499f33100851989a0760eb79685a4936cfb
+flags=(--edition=2024 --target=x86_64-unknown-none -Cpanic=abort -Cembed-bitcode=n -Clto=n -Cforce-unwind-tables=n -Ccodegen-units=1
+  -Zplt=yes -Csymbol-mangling-version=v0 -Crelocation-model=static -Ccode-model=kernel -Cno-redzone=y -Ctarget-cpu=x86-64
+  -Copt-level=s -Cdebug-assertions=n -Coverflow-checks=n
+  -Cllvm-args=-force-attribute=null_pointer_is_valid -Zmerge-functions=disabled -Zllvm_module_flag=override-stack-alignment:u32:8:max)
+# RUST_CONFIG: the .config of the kernel the units go into (K0's, and any without these, when unset): what its C is given by gcc's options its Rust is given by
+# rustc's, as the kernel's own arch/x86/Makefile does for its Rust. core is built with them too: rustc refuses to mix.
+cfg=()
+on() { [ -n "${RUST_CONFIG:-}" ] && grep -qxE "CONFIG_$1=y" "$RUST_CONFIG"; }
+[ -z "${RUST_CONFIG:-}" ] || [ -r "$RUST_CONFIG" ] || { echo "rust-sysroot: no $RUST_CONFIG" >&2; exit 2; }
+! on CC_OPTIMIZE_FOR_PERFORMANCE || flags=("${flags[@]/#-Copt-level=s/-Copt-level=2}")
+! on X86_KERNEL_IBT || cfg+=(-Zcf-protection=branch -Cjump-tables=no)
+! on MITIGATION_RETPOLINE || cfg+=(-Zretpoline-external-thunk=yes -Zindirect-branch-cs-prefix=yes)
+! on MITIGATION_RETHUNK || cfg+=(-Zfunction-return=thunk-extern)
+if on CALL_PADDING; then
+  pad=$(sed -n 's/^CONFIG_FUNCTION_PADDING_BYTES=//p' "$RUST_CONFIG") align=$(sed -n 's/^CONFIG_FUNCTION_ALIGNMENT=//p' "$RUST_CONFIG")
+  # (LLVM's option, not -Zmin-function-alignment: that one aligns every static too, and an entry of 24 bytes in a table the kernel walks, .init.setup or __param,
+  # stands 32 from the next: with kernel/rcu/tree in Rust Alpine's kernel died before its first line, 2026-12-26)
+  case $align in 4) log=2 ;; 8) log=3 ;; 16) log=4 ;; 32) log=5 ;; 64) log=6 ;; *) echo "rust-sysroot: CONFIG_FUNCTION_ALIGNMENT=$align" >&2; exit 2 ;; esac
+  cfg+=("-Zpatchable-function-entry=$pad,$pad" "-Cllvm-args=-align-all-functions=$log")
+fi
+for x in CFI LTO_CLANG FUNCTION_TRACER SHADOW_CALL_STACK; do ! on $x || { echo "rust-sysroot: CONFIG_$x=y: nobody has given the Rust its options" >&2; exit 2; }; done
+flags+=(${cfg[@]+"${cfg[@]}"})
+if [ "${1:-}" = --lacks ]; then   # what the C has here and the Rust has not: rustc reads the guard as a plain global, where the kernel's is per CPU, so it would protect nothing
+  ! on STACKPROTECTOR || echo "stack protector"
+  ! on ZERO_CALL_USED_REGS || echo "registers zeroed at a return"
+  exit 0
+fi
+if [ "${1:-}" = --flags ]; then printf '%s\n' "${flags[@]}"; exit 0; fi
+root=$ARBACE
+. "$ARBACE/bin/lib/repr-rust/rustc-pin.bash"; rustc_pin_path
+command -v "$ARBACE_RUSTC" > /dev/null || { echo "rust-sysroot: no rustc at its pin (Arbace's bin/repr-rust rustc)" >&2; exit 2; }
+if [ "${1:-}" = --rustc ]; then command -v "$ARBACE_RUSTC"; exit 0; fi
+# options_check WHAT FLAG...: rust/options.rs compiled with FLAGS, what its object says of each option; status 1 and a line for each it lacks
+options_check() {
+  local what=$1 o f d n=0 bad=0; shift
+  o=$(mktemp -d "${TMPDIR:-$out}/options.XXXXXX")
+  RUSTC_BOOTSTRAP=1 "$ARBACE_RUSTC" "$@" --sysroot "$out" --crate-type lib --crate-name options -Awarnings -Zfunction-sections=n --emit "obj=$o/o" "$repo/rust/options.rs" >&2 || { rm -rf "$o"; echo "$what: rustc refuses the probe"; return 1; }
+  while read -r f; do
+    n=$((n + 1)); d=$(objdump -d --no-show-raw-insn --disassemble="$f" "$o/o")
+    case $f in
+      *null_wrapped | *own_*) ;;   # (its question is null_wrapper's; two functions, below)
+      *null_*) /bin/grep -qE 'test +%rdi,%rdi|cmp +\$0x1,%rdi|test +%rbx,%rbx' <<< "$d" || { echo "$what: null_pointer_is_valid: $f lost its null check"; bad=1; } ;;
+      stack_*) /bin/grep -qE 'and +\$0xfffffffffffffff0,%rsp' <<< "$d" || { echo "$what: override-stack-alignment: $f trusts its caller's stack"; bad=1; } ;;
+      same_own) ;;
+    esac
+  done < <(nm "$o/o" | awk '$2 ~ /^[Tt]$/ && $3 ~ /(null_|stack_|same_|own_)/ { print $3 }')
+  [ "$(nm "$o/o" | awk '$3 == "same_a" || $3 == "same_b" { print $1 }' | sort -u | wc -l)" = 2 ] || { echo "$what: merge-functions: same_a and same_b have one address"; bad=1; }
+  [ "$(nm "$o/o" | awk '$3 ~ /own_[ab]$/ && $2 == "t" { print $1 }' | sort -u | wc -l)" = 2 ] || { echo "$what: merge-functions: own_a and own_b are one function"; bad=1; }
+  # (no `| grep -q`: it leaves at its first line, and under pipefail the writer's SIGPIPE would be a fault of the options)
+  # the configuration's (RUST_CONFIG): each asked of the whole object, a call through a pointer and a return among it
+  d=$(objdump -dr --no-show-raw-insn "$o/o")
+  if on X86_KERNEL_IBT; then [ "$(/bin/grep -c 'endbr64' <<< "$d")" -ge 13 ] || { echo "$what: cf-protection: a global function does not begin with endbr64"; bad=1; }; fi
+  if on MITIGATION_RETPOLINE; then
+    ! /bin/grep -qE '(call|jmp) +\*' <<< "$d" || { echo "$what: retpoline: a call through a register"; bad=1; }
+    if ! /bin/grep -q '__x86_indirect_thunk_' <<< "$d"; then echo "$what: retpoline: no call of a thunk"; bad=1
+    else [ "$(/bin/grep -B1 '__x86_indirect_thunk_' <<< "$d" | /bin/grep -cE 'cs (call|jmp)')" -ge 1 ] || { echo "$what: indirect-branch-cs-prefix: a thunk called without it"; bad=1; }; fi
+  fi
+  if on MITIGATION_RETHUNK; then ! /bin/grep -qE '\sret$' <<< "$d" || { echo "$what: function-return: a bare ret"; bad=1; }; fi
+  if on CALL_PADDING; then [ "$(objdump -h "$o/o" | /bin/grep -c patchable_function_entries)" -ge 1 ] || { echo "$what: patchable-function-entry: no padding before a function"; bad=1; }
+    [ -z "$(nm "$o/o" | awk -v a="$align" '$2 ~ /^[Tt]$/ && $3 !~ /^\./ && index("0123456789abcdef", substr($1, length($1))) != 1 { print $3 }')" ] || { echo "$what: align-all-functions: a function at no multiple of $align"; bad=1; }
+  fi
+  # two entries of 24 bytes in a section of their own, as a table's: end to end, whatever the options
+  [ "$(objdump -h "$o/o" | awk '$2 == "options_rows" { n++; if ($3 != "00000018" || $NF != "2**3") n = 9 } END { print n + 0 }')" = 2 ] || { echo "$what: a table's entry is not at its type's alignment"; bad=1; }
+  [ "$n" = 15 ] || [ $bad = 1 ] || { echo "$what: the probe has $n of its 15 functions"; bad=1; }
+  rm -rf "$o"
+  [ $bad = 0 ] && echo "$what: the null checks stay, equal functions are two, the stack is trusted to 8 ($n functions)${cfg:+, and of the configuration: ${cfg[*]} (jump tables: only that there is none, a retpoline forbids them too)}"
+}
+key=$( (cat "$0"; echo "${flags[@]}"; "$ARBACE_RUSTC" -vV) | sha256sum | cut -c1-16)
+out=$KERNEL_DEMO_STORE/rust/k3/$key
+if [ ! -f "$out/done" ]; then
+  apk=$(rustc_pin_dir)/rust-src-1.99.1-r0.apk
+  [ "$(sha256sum < "$apk" | cut -c1-64)" = "$src_apk_sha" ] || { echo "rust-sysroot: $apk is not the pinned rust-src" >&2; exit 1; }
+  rm -rf "${out:?}"; mkdir -p "$out/src" "$out/lib/rustlib/x86_64-unknown-none/lib"
+  tar --warning=no-unknown-keyword -xzf "$apk" -C "$out/src" usr/src/rust/library/core usr/src/rust/library/portable-simd \
+    usr/src/rust/library/stdarch
+  L=$out/lib/rustlib/x86_64-unknown-none/lib
+  printf '#![feature(compiler_builtins)]\n#![compiler_builtins]\n#![no_builtins]\n#![no_std]\n' > "$out/cb.rs"
+  RUSTC_BOOTSTRAP=1 "$ARBACE_RUSTC" "${flags[@]}" --sysroot "$out" --crate-type rlib --crate-name core -Awarnings \
+    -Zfunction-sections=y -o "$L/libcore.rlib" "$out/src/usr/src/rust/library/core/src/lib.rs" >&2
+  RUSTC_BOOTSTRAP=1 "$ARBACE_RUSTC" "${flags[@]}" --sysroot "$out" --crate-type rlib --crate-name compiler_builtins -Awarnings \
+    -o "$L/libcompiler_builtins.rlib" "$out/cb.rs" >&2
+  options_check 'rust-sysroot: options' "${flags[@]}" >&2
+  touch "$out/done"
+fi
+case ${1:-} in
+  --check) options_check 'rust-sysroot: options' "${flags[@]}"; exit ;;
+  --controls)
+    rc=0
+    of=(); for f in ${cfg[@]+"${cfg[@]}"}; do case $f in -Zcf* | -Zretpoline* | -Zindirect* | -Zfunction-return* | -Zpatchable*) f=${f#-Z}; of+=("${f%%=*}") ;; -Cllvm-args=-align-all*) of+=(align-all-functions) ;; esac; done
+    for x in null_pointer_is_valid merge-functions override-stack-alignment ${of[@]+"${of[@]}"}; do
+      left=(); for f in "${flags[@]}"; do [[ $f == *"$x"* ]] || left+=("$f"); done
+      [ ${#left[@]} = $((${#flags[@]} - 1)) ] || { echo "FAIL no one option $x to take out"; rc=1; continue; }
+      # (a probe that names core's generic functions only: a mix is what is asked here)
+      [[ $x != retpoline* && $x != indirect* ]] || left+=(-Cunsafe-allow-abi-mismatch=retpoline,retpoline-external-thunk,indirect-branch-cs-prefix)
+      if r=$(options_check without "${left[@]}"); then echo "FAIL without $x the probe passes"; rc=1
+      elif [ -n "$(/bin/grep -v "^without: ${x%-external-thunk}: " <<< "$r")" ]; then echo "FAIL without $x another fault: $(/bin/grep -v "^without: ${x%-external-thunk}: " <<< "$r" | head -1)"; rc=1
+      else echo "ok   without $x: $(wc -l <<< "$r") faults named: $(head -1 <<< "$r")"; fi
+    done
+    # an option too many: rustc's own alignment of functions, which takes the statics with it
+    if r=$(options_check with "${flags[@]}" -Zmin-function-alignment=16); then echo "FAIL with -Zmin-function-alignment the probe passes"; rc=1
+    else echo "ok   with -Zmin-function-alignment: $(head -1 <<< "$r")"; fi
+    exit $rc ;;
+esac
+echo "$out"

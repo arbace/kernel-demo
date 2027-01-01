@@ -1,0 +1,10 @@
+#!/bin/bash
+# bin/run-k3 STEP [ARGS...]: K3's driver, the ladder (bin/lib/k3.py's header lists the steps). Environment: K3 (the scratch: a tree a
+# rung, work/; default the store's work/VERSION/k3), K1_SRC, K1_REF (the kernel's tree, default the pinned one, and K0's reference build,
+# default work/VERSION/k0/a/out), K1_ENV_SH as bin/run-k1. The oracle tier: gcc at its pin, the host's binutils, the pinned rustc, /dev/kvm.
+set -euo pipefail
+repo=$(cd "$(dirname "$0")/.." && pwd)
+. "$repo/bin/lib/store.bash"
+kd_cc
+export K3=${K3:-$KERNEL_DEMO_WORK/k3}
+exec python3 -I "$repo/bin/lib/k3.py" "$@"

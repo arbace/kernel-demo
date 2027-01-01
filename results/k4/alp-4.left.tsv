@@ -1,0 +1,95 @@
+;; bin/ladder batch alp-4: a unit, a function of it that is not in Rust, why (the class of c2r's refusal)
+net__dns_resolver__dns_key	memcmp	c2r-symbol
+net__dns_resolver__dns_key	dns_resolver_preparse	V, not yet
+kernel__unwind__deferred	fortify_memset_chk	c2r-symbol
+kernel__unwind__deferred	unwind_deferred_init	V, not yet
+kernel__unwind__deferred	unwind_task_init	V, not yet
+crypto__sha512	fortify_memcpy_chk	c2r-symbol
+crypto__sha512	__crypto_sha512_export	V, not yet
+crypto__sha512	__crypto_sha512_import	V, not yet
+crypto__sha512	__crypto_sha512_export_core	V, not yet
+crypto__sha512	__crypto_sha512_import_core	V, not yet
+fs__verity__open	fortify_memset_chk	c2r-symbol
+fs__verity__open	fsverity_init_merkle_tree_params	V, not yet
+fs__iomap__iter	fortify_memset_chk	c2r-symbol
+fs__iomap__iter	iomap_iter_continue	V, not yet
+drivers__ata__libata-pata-timings	fortify_memcpy_chk	c2r-symbol
+drivers__ata__libata-pata-timings	ata_timing_compute	V, not yet
+kernel__time__timekeeping	fortify_memcpy_chk	c2r-symbol
+kernel__time__timekeeping	update_fast_timekeeper	V, not yet
+kernel__time__timekeeping	halt_fast_timekeeper	V, not yet
+kernel__time__timekeeping	timekeeping_restore_shadow	V, not yet
+kernel__time__timekeeping	timekeeping_update_from_shadow	V, not yet
+kernel__time__timekeeping	do_settimeofday64	V, not yet
+kernel__time__timekeeping	__timekeeping_inject_offset	V, not yet
+kernel__time__timekeeping	timekeeping_inject_offset	V, not yet
+kernel__time__timekeeping	change_clocksource	V, not yet
+kernel__time__timekeeping	timekeeping_init	V, not yet
+kernel__time__timekeeping	timekeeping_inject_sleeptime64	V, not yet
+kernel__time__timekeeping	timekeeping_resume	V, not yet
+kernel__time__timekeeping	timekeeping_suspend	V, not yet
+kernel__time__timekeeping	__timekeeping_advance	V, not yet
+kernel__time__timekeeping	timekeeping_advance	V, not yet
+kernel__time__timekeeping	__do_adjtimex	V, not yet
+kernel__time__timekeeping	do_adjtimex	V, not yet
+kernel__kprobes	fortify_memcpy_chk	c2r-symbol
+kernel__kprobes	copy_kprobe	V, not yet
+drivers__ata__libata-scsi	fortify_memset_chk	c2r-symbol
+drivers__ata__libata-scsi	fortify_memcpy_chk	c2r-symbol
+drivers__ata__libata-scsi	check_copy_size	c2r-symbol
+drivers__ata__libata-scsi	copy_from_user	V, not yet
+drivers__ata__libata-scsi	copy_to_user	V, not yet
+drivers__ata__libata-scsi	ata_tf_init	V, not yet
+drivers__ata__libata-scsi	ata_get_identity	V, not yet
+drivers__ata__libata-scsi	ata_cmd_ioctl	V, not yet
+drivers__ata__libata-scsi	ata_task_ioctl	V, not yet
+drivers__ata__libata-scsi	ata_scsi_rbuf_fill	V, not yet
+drivers__ata__libata-scsi	ata_scsiop_inq_std	V, not yet
+drivers__ata__libata-scsi	ata_scsiop_inq_80	V, not yet
+drivers__ata__libata-scsi	ata_scsiop_inq_83	V, not yet
+drivers__ata__libata-scsi	ata_scsiop_inq_89	V, not yet
+drivers__ata__libata-scsi	modecpy	V, not yet
+drivers__ata__libata-scsi	ata_msense_caching	V, not yet
+drivers__ata__libata-scsi	ata_msense_control_spg0	V, not yet
+drivers__ata__libata-scsi	ata_msense_rw_recovery	V, not yet
+drivers__ata__libata-scsi	ata_scsiop_mode_sense	V, not yet
+drivers__ata__libata-scsi	atapi_xlat	V, not yet
+drivers__ata__libata-scsi	ata_scsi_write_same_xlat	c2r-symbol
+drivers__ata__libata-scsi	ata_scsi_cmd_is_supported	V, not yet
+drivers__ata__libata-scsi	ata_scsi_report_all_supported_opcodes	V, not yet
+drivers__ata__libata-scsi	ata_scsi_report_supported_opcodes	V, not yet
+drivers__ata__libata-scsi	ata_mselect_caching	V, not yet
+drivers__ata__libata-scsi	ata_mselect_control_spg0	V, not yet
+mm__ksm	fortify_memset_chk	c2r-symbol
+mm__ksm	mas_init	V, not yet
+mm__ksm	vma_iter_init	V, not yet
+mm__ksm	scan_get_next_rmap_item	V, not yet
+kernel__bpf__stackmap	fortify_memcpy_chk	c2r-symbol
+kernel__bpf__stackmap	stack_map_build_id_set_valid	V, not yet
+kernel__bpf__stackmap	stack_map_get_build_id_offset_sleepable	V, not yet
+kernel__bpf__stackmap	stack_map_get_build_id_offset	V, not yet
+kernel__bpf__stackmap	bpf_stackmap_extract	V, not yet
+kernel__bpf__liveness	fortify_memset_chk	c2r-symbol
+kernel__bpf__liveness	bitmap_zero	V, not yet
+kernel__bpf__liveness	bpf_live_stack_query_init	V, not yet
+kernel__bpf__liveness	merge_instances	V, not yet
+net__ipv4__arp	fortify_memcpy_chk	c2r-symbol
+net__ipv4__arp	ip_ipgre_mc_map	V, not yet
+net__ipv4__arp	arp_constructor	V, not yet
+net__ipv4__arp	arp_create	V, not yet
+net__ipv4__arp	arp_process	V, not yet
+net__ipv4__arp	arp_req_get	V, not yet
+net__ipv4__arp	arp_ioctl	V, not yet
+security__security	fortify_memset_chk	c2r-symbol
+security__security	lsmprop_init	V, not yet
+security__security	security_release_secctx	V, not yet
+security__security	security_inode_getsecctx	V, not yet
+arch__x86__kernel__process	fortify_memcpy_chk	c2r-symbol
+arch__x86__kernel__process	force_reload_TR	V, not yet
+arch__x86__kernel__process	tss_copy_io_bitmap	V, not yet
+arch__x86__kernel__fpu__regset	fortify_memset_chk	c2r-symbol
+arch__x86__kernel__fpu__regset	fortify_memcpy_chk	c2r-symbol
+arch__x86__kernel__fpu__regset	xfpregs_set	V, not yet
+arch__x86__kernel__fpu__regset	__convert_from_fxsr	V, not yet
+arch__x86__kernel__fpu__regset	convert_to_fxsr	V, not yet
+mm__slub	get_random_u32_below	c2r-symbol

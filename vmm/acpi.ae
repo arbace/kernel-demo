@@ -1,0 +1,227 @@
+;; ACPI's tables for the guest, as data: what vmm/acpi.go's newACPI writes at 0xf0000, byte for byte (vmm/acpi-check.ae compares them). The registers
+;; that the tables name are still acpi.go's. Written from that file, which is the demo's own; the sections and the operators are named as the specification
+;; names them (ACPI 6.5: 5.2 the tables, chapter 20 the machine language AML). Nothing of ACPICA or of Linux.
+;;
+;;   (acpi/image {:mode :full :rtc true})   the bytes from 0xf0000 on: the RSDP, the FACS, the DSDT, the FADT, the MADT, the XSDT
+;;   (acpi/aml FORM)                        a form of AML in bytes
+;;
+;; A form of AML: an integer, a string, a symbol (a name of four characters), a keyword (a local, or an operator without operands) or a vector
+;; [OPERATOR OPERAND...], the operator one of `operators` or one of `aml-form`'s, which have a package length, a list or bytes of another kind.
+;; Bytes are sequences of 0..255 up to `image`, which gives an array.
+(ns acpi)
+
+(def base 0xf0000)
+(def most "The tables' end: the kernel is loaded there." 0x100000)
+(def scratch "64 bytes of the BIOS area, the test device's." 0xf1000)
+(def irq 9)
+(def ports "The registers' places (acpi.go has what they do)."
+  {:event 0x600 :control 0x604 :timer 0x608 :sleep 0x610 :sleep-status 0x611 :gpe 0x620 :bell 0x62e})
+(def sleep-s5 "What \\_S5 names." 5)
+
+;; ---------------------------------------------------------------- bytes
+(defn- le "V in N bytes, the lowest first." [n v] (map #(bit-and 0xff (bit-shift-right (long v) (* 8 %))) (range n)))
+(defn- text [s] (map int s))
+(defn- checksum "What makes the sum of BS 0." [bs] (bit-and 0xff (- (long (reduce + 0 bs)))))
+(defn- lay "BS with the bytes of each [OFFSET BYTES] of FIELDS written over it." [bs fields]
+  (reduce (fn [v [at xs]] (reduce-kv (fn [v i x] (assoc v (+ (long at) (long i)) x)) v (vec xs))) (vec bs) fields))
+
+;; ---------------------------------------------------------------- AML
+(def operators
+  {:store [0x70] :ref-of [0x71] :add [0x72] :concat [0x73] :subtract [0x74] :increment [0x75] :multiply [0x77] :divide [0x78]
+   :shift-left [0x79] :shift-right [0x7a] :and [0x7b] :or [0x7d] :xor [0x7f] :find-set-left [0x81] :find-set-right [0x82]
+   :deref [0x83] :concat-resources [0x84] :mod [0x85] :notify [0x86] :size-of [0x87] :index [0x88] :match [0x89]
+   :dword-field [0x8a] :word-field [0x8b] :byte-field [0x8c] :bit-field [0x8d] :object-type [0x8e]
+   :land [0x90] :lnot [0x92] :lequal [0x93] :lgreater [0x94] :lless [0x95]
+   :to-buffer [0x96] :to-decimal [0x97] :to-hex [0x98] :to-integer [0x99] :to-string [0x9c] :copy [0x9d] :mid [0x9e]
+   :continue [0x9f] :return [0xa4] :name [0x08]
+   :cond-ref-of [0x5b 0x12] :create-field [0x5b 0x13] :stall [0x5b 0x21] :sleep [0x5b 0x22] :signal [0x5b 0x24] :wait [0x5b 0x25]
+   :reset [0x5b 0x26] :release [0x5b 0x27] :from-bcd [0x5b 0x28] :to-bcd [0x5b 0x29] :debug [0x5b 0x31] :timer [0x5b 0x33]
+   :event [0x5b 0x02]
+   :l0 [0x60] :l1 [0x61] :l2 [0x62] :l3 [0x63] :l4 [0x64]})
+(def spaces "An operation region's address spaces." {:memory 0 :io 1})
+(def access "A field's widths of access." {:any 0 :byte 1 :word 2})
+
+(defn- length "N as a package length: in one byte below 64, else 4 bits and a byte or two more." [n]
+  (let [n (long n)]
+    (cond (< n 0x40) [n]
+          (< n 0x1000) [(bit-or 0x40 (bit-and n 15)) (bit-shift-right n 4)]
+          (< n 0x100000) (cons (bit-or 0x80 (bit-and n 15)) (le 2 (bit-shift-right n 4)))
+          :else (throw (ex-info "a package too long" {:bytes n})))))
+(defn- sized "BODY behind its length, which counts its own bytes." [body]
+  (let [n (count body)
+        k (cond (< (+ n 1) 0x40) 1 (< (+ n 2) 0x1000) 2 :else 3)]
+    (concat (length (+ n k)) body)))
+(defn- number [v]
+  (cond (< -1 v 2) [v]
+        (< 1 v 0x100) (cons 0x0a (le 1 v))
+        (< 1 v 0x10000) (cons 0x0b (le 2 v))
+        (< 1 v 0x100000000) (cons 0x0c (le 4 v))
+        :else (throw (ex-info "no number of 32 bits" {:number v}))))
+(defn- name4 [s]
+  (when-not (re-matches #"[A-Z_][A-Z0-9_]{3}" (str s)) (throw (ex-info "no name of AML's" {:name s})))
+  (text (str s)))
+
+(declare aml)
+(defn- all [forms] (mapcat aml forms))
+(defn- fields "NAME BITS ... of a region; nil for a name leaves bits out." [parts]
+  (mapcat (fn [[n bits]] (concat (if n (name4 n) [0]) (length bits))) (partition 2 parts)))
+
+(defn- aml-form [op args]
+  (let [[a b c & more] args]
+    (case op
+      :bytes args
+      :root (concat [0x5c] (when (next args) [0x2e]) (mapcat name4 args)) ; a name from the root, of one or two parts
+      :buffer (cons 0x11 (sized (concat (number (count a)) a)))
+      :package (cons 0x12 (sized (cons (count args) (all args))))
+      :scope (cons 0x10 (sized (all args)))
+      :device (concat [0x5b 0x82] (sized (all args)))
+      :method (cons 0x14 (sized (concat (aml a) [0] (all (rest args))))) ; without arguments, not serialized
+      :if (cons 0xa0 (sized (all args)))
+      :else (cons 0xa1 (sized (all args)))
+      :while (cons 0xa2 (sized (all args)))
+      :mutex (concat [0x5b 0x01] (name4 a) [0])
+      :acquire (concat [0x5b 0x23] (name4 a) (le 2 b)) ; b: how long, in ms; 0xffff for ever
+      :region (concat [0x5b 0x80] (name4 a) [(spaces b)] (number c) (number (first more)))
+      :field (concat [0x5b 0x81] (sized (concat (name4 a) [(access b)] (fields (drop 2 args)))))
+      :index-field (concat [0x5b 0x86] (sized (concat (name4 a) (name4 b) [(access c)] (fields more))))
+      (if-let [code (operators op)]
+        (concat code (all args))
+        (throw (ex-info "no operator of AML's here" {:operator op}))))))
+
+(defn aml "FORM in bytes." [form]
+  (cond (integer? form) (number form)
+        (string? form) (concat [0x0d] (text form) [0])
+        (symbol? form) (name4 form)
+        (keyword? form) (aml-form form nil)
+        (vector? form) (aml-form (first form) (rest form))
+        :else (throw (ex-info "no form of AML" {:form form}))))
+
+(defn- eisa "A device's number as EISA packs it: three letters of 5 bits, four hexadecimal digits; the highest byte first." [id]
+  (let [[a b c] (map #(- (int %) 0x40) id)
+        v (bit-or (bit-shift-left a 26) (bit-shift-left b 21) (bit-shift-left c 16) (Long/parseLong (subs id 3) 16))]
+    (reduce bit-or (map-indexed (fn [i x] (bit-shift-left x (* 8 (- 3 i)))) (le 4 v)))))
+(def end-of-resources [0x79 0])
+(defn- io-port "N ports at BASE, 16 bits decoded." [base n] (concat [0x47 1] (le 2 base) (le 2 base) [1 n]))
+(defn- interrupt [n] (concat [0x23] (le 2 (bit-shift-left 1 n)) [1])) ; edge, high
+(defn- memory "SIZE bytes of memory space at BASE." [base size]
+  (concat [0x87 0x17 0 0 0x0c 1] (le 4 0) (le 4 base) (le 4 (+ base (dec size))) (le 4 0) (le 4 size)))
+
+;; ---------------------------------------------------------------- the devices
+(defn- more "Statements: V and a blank behind the text." [v] [[:concat 'TXT_ v 'TXT_] [:concat 'TXT_ " " 'TXT_]])
+(defn- dec-of [v] (more [:to-decimal v 0]))
+(defn- hex-of [v] (more [:to-hex v 0]))
+
+(def calculations
+  "The test device's _INI: each kind of operation, its results in memory, in names and as text in TXT_, which _UID gives and the kernel shows."
+  (apply concat
+    [[[:store "" 'TXT_]]
+     ;; numbers: (7 + 5) * 6 - 2 = 70; 70 / 9 = 7, 7 over; shifts, bits: (64 | 3) & 0x42 ^ 0xff = 0xbd
+     [[:add 7 5 :l0] [:multiply :l0 6 :l0] [:subtract :l0 2 :l0]] (dec-of :l0)
+     [[:divide :l0 9 :l1 :l2]] (dec-of :l1) (dec-of :l2)
+     [[:shift-left 1 9 :l0] [:shift-right :l0 3 :l0] [:or :l0 3 :l0] [:and :l0 0x42 :l0] [:xor :l0 0xff :l0]] (hex-of :l0)
+     [[:find-set-left 0x50 :l1]] (dec-of :l1) [[:find-set-right 0x50 :l1]] (dec-of :l1) [[:mod 23 7 :l1]] (dec-of :l1)
+     [[:to-bcd 42 :l1] [:from-bcd :l1 :l2]] (hex-of :l1) (dec-of :l2)
+     ;; a loop: 1 + ... + 10, the 5 left out
+     [[:store 0 :l0] [:store 0 :l1]
+      [:while [:lless :l0 10] [:increment :l0] [:if [:lequal :l0 5] :continue] [:add :l1 :l0 :l1]]] (dec-of :l1)
+     [(into [:if [:land [:lgreater :l1 9] [:lnot [:lequal :l1 10]]]] (more "yes")) (into [:else] (more "no"))]
+     ;; strings and buffers
+     [[:mid "a longer text" 2 6 :l2]] (more :l2) [[:to-integer "0x1F" :l2]] (dec-of :l2) [[:store "four" :l2]] (dec-of [:size-of :l2])
+     [[:store [:buffer [1 2 3 4 0x35 0x36 0 0]] :l3] [:dword-field :l3 0 'BFD_] [:word-field :l3 4 'BFW_] [:byte-field :l3 1 'BFB_]
+      [:bit-field :l3 0 'BFT_] [:create-field :l3 4 12 'BFX_]] (hex-of 'BFD_) (hex-of 'BFX_)
+     [[:store 0x41 'BFB_] [:concat :l3 [:buffer [9]] :l4]] (dec-of [:size-of :l4]) [[:to-buffer "ab" :l4]] (dec-of [:size-of :l4])
+     [[:to-string [:buffer (text "made of bytes")] 4 :l4]] (more :l4) [[:concat-resources 'RES_ 'RES_ :l4]] (dec-of [:size-of :l4])
+     ;; a package, a reference
+     [[:store [:deref [:index 'PKG_ 1 0]] :l2]] (dec-of :l2) [[:store [:match 'PKG_ 1 22 0 0 0] :l2]] (dec-of :l2)
+     [[:store 77 [:index 'PKG_ 0 0]]] (dec-of [:deref [:index 'PKG_ 0 0]]) [[:copy "copied" 'ANY_]] (more 'ANY_)
+     [[:store [:ref-of :l2] :l4]] (dec-of [:object-type 'PKG_]) [(into [:if [:cond-ref-of 'NONE :l4]] (more "there"))]
+     ;; the regions: memory, ports, fields across their borders
+     [[:store 0x12345678 'MEM0] [:store 5 'MEM1] [:store 0x1ff 'MEM2]] (hex-of 'MEM0) (dec-of 'MEM1) (hex-of 'MEM2)
+     [[:store 1 'IDX_] [:store 0x5a 'THRU]] (hex-of 'THRU)
+     [[:store [:buffer (range 1 13)] 'WIDE] [:store 'WIDE :l4]] (dec-of [:size-of :l4])
+     ;; waiting
+     [[:acquire 'MTX_ 0xffff] [:stall 10] [:sleep 1] [:release 'MTX_] [:signal 'EVT_] [:wait 'EVT_ 100] [:reset 'EVT_] [:store :timer :l4]
+      [:store "a word for the debugger" :debug] [:store 2 'BELL]]]))
+
+(def test-device
+  [:device 'TST0
+   [:name '_HID "KDEM0001"] [:name 'TXT_ ""] [:name 'ANY_ 0] [:name 'PKG_ [:package 11 22 "three"]]
+   [:name 'RES_ [:buffer (concat (io-port 0x80 1) end-of-resources)]]
+   [:name '_CRS [:buffer (concat (memory 0xd1000000 0x1000) end-of-resources)]]
+   [:mutex 'MTX_] [:event 'EVT_]
+   [:region 'RAM_ :memory scratch 64]
+   [:field 'RAM_ :any 'MEM0 32 'MEM1 3 'MEM2 9 nil 20 'IDX_ 8 'DAT_ 8 nil 48 'WIDE 96]
+   [:index-field 'IDX_ 'DAT_ :byte nil 8 'THRU 8]
+   [:region 'IO__ :io (:bell ports) 2] [:field 'IO__ :word 'BELL 16]
+   (into [:method '_INI] calculations)
+   [:method '_UID [:return 'TXT_]]
+   [:name '_STR [:buffer (mapcat #(le 2 (int %)) "kd\0")]]
+   [:method '_STA [:return 15]]])
+
+(defn devices "The DSDT's forms." [{:keys [rtc]}]
+  [[:name [:root '_S5_] [:package sleep-s5 sleep-s5 0 0]]
+   (into [:scope [:root '_SB_]
+          [:device 'CPU0 [:name '_HID "ACPI0007"] [:name '_UID 0]]
+          [:device 'COM1 [:name '_HID (eisa "PNP0501")] [:name '_UID 1]
+           [:name '_CRS [:buffer (concat (io-port 0x3f8 8) (interrupt 4) end-of-resources)]]]]
+         (concat (when rtc [[:device 'RTC0 [:name '_HID (eisa "PNP0B00")]
+                             [:name '_CRS [:buffer (concat (io-port 0x70 2) (interrupt 8) end-of-resources)]]]])
+                 [test-device]))
+   [:scope [:root '_GPE] [:method '_L01 [:notify [:root '_SB_ 'TST0] 0x80]]]])
+
+;; ---------------------------------------------------------------- the tables
+(defn- table "BODY behind a table's head of 36 bytes: the signature, the length, the revision, the sum, whose it is." [signature revision body]
+  (let [bs (concat (text signature) (le 4 (+ 36 (count body))) [revision 0] (text "KDEMO KDVMM   ") (le 4 1) (text "KDVM") (le 4 1) body)]
+    (lay bs [[9 [(checksum bs)]]])))
+
+(defn- register "A generic address: BITS bits of ports at PORT, reached SIZE (1: a byte) at a time." [port bits size]
+  (concat [1 bits 0 size] (le 8 port)))
+(defn- flags [& bits] (reduce bit-or 0 (map #(bit-shift-left 1 %) bits)))
+
+(defn- fadt "The fields by their offsets in the specification's 5.2.9." [{:keys [mode rtc]} facs dsdt]
+  (let [common [[40 (le 4 dsdt)] [140 (le 8 dsdt)]
+                [109 (le 2 (apply flags 0 2 (when-not rtc [5])))] ; legacy devices, no VGA, no CMOS clock
+                [131 [5]]]                                        ; the minor revision
+        fixed (fn [& more] [112 (le 4 (apply flags 0 2 5 more))]) ; WBINVD, C1 on each processor, no sleep button
+        own (case mode
+              :full [(fixed 8) ; the timer has 32 bits
+                     [36 (le 4 facs)] [46 (le 2 irq)]
+                     [56 (le 4 (:event ports))] [64 (le 4 (:control ports))] [76 (le 4 (:timer ports))] [80 (le 4 (:gpe ports))]
+                     [88 [4 2]] [91 [4 4]]                 ; how many bytes each has
+                     [96 (le 2 0xffff)] [98 (le 2 0xffff)]] ; no C2, no C3
+              :reduced [(fixed 20)
+                        [244 (register (:sleep ports) 8 1)] [256 (register (:sleep-status ports) 8 1)]])]
+    (table "FACP" 6 (drop 36 (lay (repeat 276 0) (concat common own))))))
+
+(def madt
+  (table "APIC" 5
+         (concat (le 4 0xfee00000) (le 4 1)            ; the two 8259s are there
+                 [0 8 0 0] (le 4 1)                    ; the processor 0, enabled
+                 [1 12 1 0] (le 4 0xfec00000) (le 4 0) ; the I/O APIC 1, its first interrupt
+                 [2 10 0 irq] (le 4 irq) (le 2 0x0d)   ; ACPI's interrupt: high, by its level
+                 [4 6 0xff 0 0 1])))                   ; the NMI at LINT1 of every processor
+
+(def facs (lay (repeat 64 0) [[0 (text "FACS")] [4 (le 4 64)] [32 [2]]]))
+
+(defn- rsdp [xsdt]
+  (let [bs (lay (repeat 36 0) [[0 (text "RSD PTR ")] [9 (text "KDEMO ")] [15 [2]] [20 (le 4 36)] [24 (le 8 xsdt)]])
+        bs (lay bs [[8 [(checksum (take 20 bs))]]])]
+    (lay bs [[32 [(checksum bs)]]])))
+
+(defn- up "N, or the next multiple of 64." [n] (bit-and (+ (long n) 63) -64))
+
+(defn image
+  "The tables' bytes from `base` on, an array. MODE :full, a PC's registers, or :reduced, the sleep registers alone; RTC: the CMOS clock is there."
+  ^bytes [{:keys [mode] :as machine}]
+  (when-not (#{:full :reduced} mode) (throw (ex-info ":mode is :full or :reduced" {:mode mode})))
+  (let [put (fn [[bs places] make] ; each behind the ones before, which it may name by their places
+              (let [at (up (count bs)) b (make places)]
+                [(into (into bs (repeat (- at (count bs)) 0)) b) (conj places (+ base at))]))
+        [bs places] (reduce put [(vec (repeat 64 0)) []]
+                            [(fn [_] facs)
+                             (fn [_] (table "DSDT" 2 (all (devices machine))))
+                             (fn [[facs dsdt]] (fadt machine facs dsdt))
+                             (fn [_] madt)
+                             (fn [[_ _ fadt madt]] (table "XSDT" 1 (concat (le 8 fadt) (le 8 madt))))])]
+    (when (> (+ base (up (count bs))) most) (throw (ex-info "the tables do not fit" {:bytes (count bs)})))
+    (byte-array (map unchecked-byte (lay bs [[0 (rsdp (peek places))]])))))

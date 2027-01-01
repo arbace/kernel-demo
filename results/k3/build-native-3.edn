@@ -1,0 +1,32 @@
+;; K3's build record (bin/run-k3 boot): the reference build with the units of :native replaced by Arbace's own native back end's objects, relinked
+;; by Kbuild: the facts of the build, none of its products.
+{:tree "k3/native-3" :native ["lib__ctype" "lib__sort" "lib__hexdump" "lib__cmdline" "lib__kstrtox" "lib__string" "lib__bitmap" "lib__find_bit" "lib__llist" "lib__refcount" "lib__rbtree" "lib__list_sort" "lib__ratelimit"]
+ :origin {:native 306 :native-bytes 69724}  ;; the units' functions in vmlinux with their object's bytes
+ :units {  ;; Arbace's commit that compiled each, and its object after objtool
+  "lib__ctype" {:arbace "201073653f11298b91516a85d9b1d3568ac7d380" :object "75fbb358be9b16ef801d21f27febf1ac4c15343b59f8e1f35a7f994fb5086a20" :functions 0 :bytes 0 :regs "body"}
+  "lib__sort" {:arbace "201073653f11298b91516a85d9b1d3568ac7d380" :object "738941ac3c9c1b15f886a268204412f5c668aaceec9c3374e071213d7fd3b27f" :functions 14 :bytes 3339 :regs "body"}
+  "lib__hexdump" {:arbace "201073653f11298b91516a85d9b1d3568ac7d380" :object "c65002f48dace7451fbc7e38d0aa45c10c6a2e6e79a2b201f676e6f878d86ffb" :functions 8 :bytes 4442 :regs "body"}
+  "lib__cmdline" {:arbace "201073653f11298b91516a85d9b1d3568ac7d380" :object "62e7ace19f41fe6368d10127efa917540edac8dbc2e372fa78845c31f61ab0cf" :functions 7 :bytes 4038 :regs "body"}
+  "lib__kstrtox" {:arbace "201073653f11298b91516a85d9b1d3568ac7d380" :object "59163c23289b860d1563332d0ffb7df589bc6e9e02fbbf4c059fcbb7bf877d00" :functions 35 :bytes 10959 :regs "body"}
+  "lib__string" {:arbace "201073653f11298b91516a85d9b1d3568ac7d380" :object "32c145be556abd9706b48d397129a386f9d9001cd75612b8d089dbb438a07d66" :functions 35 :bytes 7284 :regs "body"}
+  "lib__bitmap" {:arbace "201073653f11298b91516a85d9b1d3568ac7d380" :object "a2827525a39f1bcf75a6d85ec5f797284f7e99d82dbf1185d468b2ab1c202e27" :functions 59 :bytes 13821 :regs "body"}
+  "lib__find_bit" {:arbace "201073653f11298b91516a85d9b1d3568ac7d380" :object "798a794fc3004e1659ca1efe14153e27f6f3772e93ad0b96bece128b6fd7df23" :functions 28 :bytes 6865 :regs "body"}
+  "lib__llist" {:arbace "201073653f11298b91516a85d9b1d3568ac7d380" :object "9e1a4329e0d48eae8399802b10049e056f8760098c0c2e4677240d0d991d0b59" :functions 8 :bytes 1423 :regs "body"}
+  "lib__refcount" {:arbace "201073653f11298b91516a85d9b1d3568ac7d380" :object "824b689b50315b909e8b56437129898cae573f240a64933fdead8046bdda6590" :functions 45 :bytes 4532 :regs "body"}
+  "lib__rbtree" {:arbace "201073653f11298b91516a85d9b1d3568ac7d380" :object "c5f5f4d3b6eb83ddb6f5eefb8edac4e81b6945181dccc1bb7051d2f5b47b58d2" :functions 26 :bytes 8020 :regs "body"}
+  "lib__list_sort" {:arbace "201073653f11298b91516a85d9b1d3568ac7d380" :object "09f4557742b86d8b334c07e6266826065ea872f2d8ae31208c37c60afe7050ab" :functions 3 :bytes 1212 :regs "body"}
+  "lib__ratelimit" {:arbace "201073653f11298b91516a85d9b1d3568ac7d380" :object "d79fdda20e62c7fa039558d9fd244fe9820fa052dfb0f322952ee85c2791a220" :functions 38 :bytes 3789 :regs "body"}}
+ :kernel {:pin "pin/linux.edn" :version "7.3.11" :sha256 "8113b22d40f3b971283e134e5c666b3ad7f3874d9c1e9bbc0356ca3ff6cfc65e"}
+ :work "native-3"  ;; a scratch outside the store
+ :reference "work/7.3.11/k0/a/out"
+ :config {:fragment "plan/k0.config" :fragment-sha256 "345090f8fe6ee89813fb7a785c6785363b776415305c7958a430ff305782706f"
+          :options-y 493 :dotconfig-sha256 "8c7ca5a38e8fb0bc1359afb2f95a966e3309a99ef38964ed254886f5595ccee0"}
+ :toolchain {:gcc "gcc (Alpine 15.2.0) 15.2.0" :ld "GNU ld (GNU Binutils) 2.45.1" :make "GNU Make 4.4.1"
+             :pin "pin/toolchain.edn" :pin-sha256 "d8fb7e47e7dd8fcc9d546ef4647fa41901c718b6212d2f48a7b6560f8374cbed"}
+ :knobs {:KBUILD_BUILD_TIMESTAMP "2026-12-23" :KBUILD_BUILD_USER "kd" :KBUILD_BUILD_HOST "kd" :KBUILD_BUILD_VERSION "1"}
+ :banner "Linux version 7.3.11 (kd@kd) (gcc (Alpine 15.2.0) 15.2.0, GNU ld (GNU Binutils) 2.45.1) #1 PREEMPT 2026-12-23"
+ :vmlinux {:bytes 8375192 :sha256 "faa858111ab2a9f27c4db28d0c5a93d17d656fd7091b7a7dfc32e8b5dd872b6b" :text 1726592 :data 1512748 :bss 335872
+           :objects 568}
+ :bzImage {:bytes 930816 :sha256 "7df4bba6bfaaef05ed0362c6e95efbb2e727d5a89037cc171153b4e3bcdcf395"}
+ :system-map-sha256 "5ac702b5f8e46e6fc91e5f23d009c96634854700dfafb03290f7f9730aacb3ce"
+ :symbols {"_text" "ffffffff81000000" "_stext" "ffffffff81000000" "_etext" "ffffffff8117a040" "_sinittext" "ffffffff814bd000" "_einittext" "ffffffff814e05c7" "__start_rodata" "ffffffff81200000" "__end_rodata" "ffffffff81251000" "__end_rodata_hpage_align" "ffffffff81400000" "_sdata" "ffffffff81400000" "_edata" "ffffffff814bc3c0" "__init_begin" "ffffffff814bd000" "__init_end" "ffffffff8154f000" "__bss_start" "ffffffff8154f000" "__bss_stop" "ffffffff81589000" "_brk_end" "ffffffff814305c0" "kvm_guest_apic_eoi_write" "ffffffff8102add0"}}

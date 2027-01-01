@@ -1,0 +1,49 @@
+;; bin/ladder batch c-one: a unit, a name gcc's object of it asks the kernel for and its Rust does not, the cause (plan/names-known.tsv)
+arch__x86__events__amd__core	strcpy	a sprintf of a plain string, which gcc makes a strcpy and LLVM leaves as it is: every one, in the same five functions (read in both objects)
+arch__x86__events__amd__ibs	strcpy	a sprintf of a plain string, which gcc makes a strcpy and LLVM leaves as it is, in the same functions, 3 and 14 (read in both objects)
+arch__x86__events__core	strcpy	a sprintf of a plain string, which gcc makes a strcpy and LLVM leaves as it is: five of the eight calls in the same function (read in both objects)
+arch__x86__events__intel__core	__kmalloc_large_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+arch__x86__events__intel__core	strcpy	a sprintf of a plain string, which gcc makes a strcpy and LLVM leaves as it is: every one, in the same eighteen functions; the two of umask2_show are one, its string chosen before (read in both objects)
+arch__x86__events__intel__knc	strcpy	a sprintf of a plain string, which gcc makes a strcpy and LLVM leaves as it is: every one, in the same five and three functions (read in both objects)
+arch__x86__events__intel__p4	strcpy	a sprintf of a plain string, which gcc makes a strcpy and LLVM leaves as it is: every one, in the same five and three functions (read in both objects)
+arch__x86__events__intel__p6	strcpy	a sprintf of a plain string, which gcc makes a strcpy and LLVM leaves as it is: every one, in the same functions, 6 and 1 (read in both objects)
+arch__x86__events__intel__pt	strcpy	a sprintf of a plain string, which gcc makes a strcpy and LLVM leaves as it is, in the same functions, 3 and 14 (read in both objects)
+arch__x86__events__msr	strcpy	a sprintf of a plain string, which gcc makes a strcpy and LLVM leaves as it is: every one, in the same functions, 6 and 1 (read in both objects)
+arch__x86__events__zhaoxin__core	strcpy	a sprintf of a plain string, which gcc makes a strcpy and LLVM leaves as it is: every one, in the same five functions (read in both objects)
+arch__x86__kernel__apic__io_apic	memcmp	eight bytes compared in place by LLVM, in the same function (read in both objects)
+arch__x86__kernel__apic__x2apic_cluster	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+arch__x86__kernel__cpu__mshyperv	memcmp	twelve and four bytes compared in place by LLVM, in the same function (read in both objects)
+arch__x86__kernel__cpu__vmware	memcmp	twelve bytes compared in place by LLVM (read in both objects by the lists of batch B, not a second time)
+arch__x86__kernel__hpet	__cpuhp_remove_state	a branch behind a static that is only ever 0 in K0, which LLVM drops and gcc keeps (read in both objects by the third list of batch B, not a second time)
+arch__x86__kernel__hpet	__cpuhp_setup_state	a branch behind a static that is only ever 0 in K0, which LLVM drops and gcc keeps (read in both objects by the third list of batch B, not a second time)
+arch__x86__kernel__mpparse	memcmp	twelve and four bytes compared in place by LLVM, in the same function (read in both objects)
+arch__x86__kernel__traps	strcpy	a snprintf of a plain string, which gcc makes a strcpy and LLVM leaves as it is: one call in the same function (read in both objects)
+drivers__hid__hid-core	strcpy	a sprintf of a plain string, which gcc makes a strcpy and LLVM leaves as it is: one of the three in the same function (read in both objects)
+drivers__input__input	fewer:strcpy	the text's one, of a constant, in a function that gcc puts in its caller a second time (read in the text and in both objects)
+drivers__input__keyboard__atkbd	strcpy	a snprintf of a plain string, which gcc makes a strcpy and LLVM leaves as it is: one call in the same function (read in both objects)
+drivers__input__mouse__alps	memcmp	three bytes compared in place by LLVM, two and one, in the same function (read in both objects)
+drivers__input__serio__i8042	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__input__serio__i8042	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__tty__pty	memcmp	eight bytes compared in place by LLVM, in the same function (read in both objects)
+drivers__tty__serial__serial_base_bus	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__tty__serial__serial_base_bus	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__tty__tty_io	memcmp	two, four or eight bytes compared in place by LLVM, a call in gcc's -Os (read in both objects: the ELF magic's comparison; a window's size; a compression's two magic bytes)
+init__main	fewer:strcpy	a sprintf of a plain string, which gcc makes a strcpy and LLVM leaves as it is: one, in do_one_initcall; the text's own five are five in both (read in the text and in both objects)
+kernel__capability	init_user_ns	an argument that a function of the unit never reads (capable_wrt_inode_uidgid's to privileged_wrt_inode_uidgid): LLVM leaves it out, gcc loads it (read in both objects)
+kernel__fork	more:send_sig	a branch of a header's function for one event which no caller here names: gcc drops it, the Rust keeps the function whole with the test before it (read in the text and at its two callers)
+kernel__irq__manage	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+kernel__irq__manage	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+kernel__irq__matrix	more:__bitmap_set	bits set by the function for any number, where gcc knows the number for constant and writes it in place (read in the text and in both objects)
+kernel__ksysfs	more:__start_notes	the address and the length of the notes written into a file's description that nothing reads where the configuration has no sysfs: gcc drops the two stores, the Rust makes them (read in the text and in both objects)
+kernel__ksysfs	more:__stop_notes	the address and the length of the notes written into a file's description that nothing reads where the configuration has no sysfs: gcc drops the two stores, the Rust makes them (read in the text and in both objects)
+kernel__printk__printk	kthread_stop	a static that only ever holds null: its one other store is behind a false condition, so LLVM drops the branch and gcc keeps it (read in both objects)
+kernel__sched__build_utility	memcmp	four bytes compared in place by LLVM, in the same function (read in both objects)
+kernel__workqueue	cpus_share_cache	a function handed on by pointer, never called where there is one processor: gcc keeps it, LLVM leaves it out; in neither object is there another call (read in both objects)
+lib__buildid	memcmp	two, four or eight bytes compared in place by LLVM, a call in gcc's -Os (read in both objects: the ELF magic's comparison; a window's size; a compression's two magic bytes)
+lib__decompress	memcmp	two, four or eight bytes compared in place by LLVM, a call in gcc's -Os (read in both objects: the ELF magic's comparison; a window's size; a compression's two magic bytes)
+lib__generic-radix-tree	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+lib__generic-radix-tree	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+lib__idr	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+lib__idr	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+lib__kobject_uevent	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+lib__kobject_uevent	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not

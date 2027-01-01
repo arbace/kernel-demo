@@ -1,0 +1,25 @@
+# The modules of Alpine's configuration that bin/boot-units' boot `modules` loads beside alp's own three (plan/PROGRAMS.md, "Modules"), built by
+# `bin/ref-alp --tree modules build` in a copy of tree a. In the order in which they are loaded.
+lib/lz4/lz4_compress.ko
+drivers/block/zram/zram.ko
+fs/mbcache.ko
+lib/crc/crc16.ko
+fs/jbd2/jbd2.ko
+fs/ext4/ext4.ko
+drivers/md/dm-mod.ko
+crypto/af_alg.ko
+crypto/algif_skcipher.ko
+crypto/algif_hash.ko
+crypto/cmac.ko
+crypto/md5.ko
+crypto/authenc.ko
+crypto/geniv.ko
+crypto/echainiv.ko
+net/xfrm/xfrm_algo.ko
+net/xfrm/xfrm_user.ko
+net/ipv4/esp4.ko
+net/ipv6/esp6.ko
+drivers/net/tun.ko
+net/llc/llc.ko
+net/802/stp.ko
+net/bridge/bridge.ko

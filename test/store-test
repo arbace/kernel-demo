@@ -1,0 +1,45 @@
+#!/bin/bash
+# test/store-test: bin/lib/store.bash, sourced with a $repo that isn't this checkout's absolute path, says one line, sets nothing and makes nothing; with the right one it
+# loads. The control: a copy without the refusal must be told. Every place it could write at is named here, below this test's own directory, so the control too stays in it.
+set -euo pipefail
+export LC_ALL=C
+repo=$(cd "$(dirname "$0")/.." && pwd)
+mkdir -p "$repo/.tmp"; t=$(mktemp -d "$repo/.tmp/store-test.XXXXXX"); trap 'rm -rf "$t"' EXIT
+mkdir -p "$t/plain" "$t/at"; ln -s / "$t/root"
+# refusal LIB WORDS CODE: 0 when LIB, sourced after CODE, says that one line and leaves no variable and no file
+refusal() {
+  rm -rf "$t/store"; mkdir "$t/at/now"
+  (cd "$t/at/now" && env -u repo -u TMPDIR -u KERNEL_DEMO_WORK ARBACE="$t/arbace" KERNEL_DEMO_STORE="$t/store" LIB="$1" T="$t" REPO="$repo" \
+    bash -c "$3"'; st=0; . "$LIB" || st=$?; echo "$st ${KERNEL_DEMO_WORK-unset} ${_why-unset}"') > "$t/out" 2> "$t/err" || true
+  local made=; [ ! -e "$t/store" ] && [ ! -e "$t/arbace" ] && rmdir "$t/at/now" 2> "$t/rmdir" || made=1
+  rm -rf "$t/at/now"
+  [ -z "$made" ] && [ "$(cat "$t/out")" = '1 unset unset' ] && [ "$(wc -l < "$t/err")" = 1 ] && grep -qF "store.bash: refused: $2" "$t/err"
+}
+cases=(
+  'unset|$repo is unset|:'
+  'empty|$repo is empty|repo='
+  'relative|$repo (../..) is not absolute|repo=../..'
+  'the working directory|$repo (.) is not absolute|repo=.; cd "$REPO"'
+  'the root|$repo is / (/)|repo=/'
+  'the root by another name|$repo is / |repo=$T/root'
+  'a directory that is no checkout||repo=$T/plain'
+  'one that is not there||repo=$T/none'
+  'a directory of the checkout||repo=$REPO/bin'
+)
+n=0
+for c in "${cases[@]}"; do
+  IFS='|' read -r name words code <<< "$c"
+  refusal "$repo/bin/lib/store.bash" "$words" "$code" || { echo "store-test: \$repo $name: not refused as it should be: $(cat "$t/out" "$t/err")"; exit 1; }
+  n=$((n + 1))
+done
+got=$(env -u TMPDIR ARBACE="$t/arbace" KERNEL_DEMO_STORE="$t/store" repo="$repo" bash -euc '. "$repo/bin/lib/store.bash"; echo "$KERNEL_DEMO_WORK"')
+[[ $got = "$t"/store/work/[0-9]* && -d $t/store/tmp ]] || { echo "store-test: the checkout's own path: not taken: $got"; exit 1; }
+# the control, a copy that asks nothing: each of the cases must fail with it
+mkdir -p "$t/copy/bin/lib"; sed '/^if \[ -n "\$_why" \]/d' "$repo/bin/lib/store.bash" > "$t/copy/bin/lib/store.bash"
+! cmp -s "$repo/bin/lib/store.bash" "$t/copy/bin/lib/store.bash" || { echo "store-test: the control: nothing was planted"; exit 1; }
+for c in "${cases[@]}"; do
+  IFS='|' read -r name words code <<< "$c"
+  ! refusal "$t/copy/bin/lib/store.bash" "$words" "$code" || { echo "store-test: the control: \$repo $name: a copy without the refusal passes"; exit 1; }
+  [ -d "$t/store" ] || { echo "store-test: the control: \$repo $name: the copy made nothing, so the test shows nothing"; exit 1; }
+done
+echo "store-test: $n of $n wrong paths refused in one line, nothing made; the right one taken; without the refusal $n of $n are told"

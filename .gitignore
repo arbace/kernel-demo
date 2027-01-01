@@ -1,1 +1,3 @@
 .tmp/
+__pycache__/
+init/devs/inner/ids.h

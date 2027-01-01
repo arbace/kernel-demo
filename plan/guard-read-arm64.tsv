@@ -1,0 +1,5 @@
+;; bin/lib/harden_arm.py: functions of arm64's units in which LLVM lays no guard though C's have one, each read, held to its code's digest: unit, function, digest, why it needs none.
+block-blk-merge	bio_split_io_at	da8bff6884f1ae5e	the address of its frame it makes goes nowhere else
+kernel-trace-pid-list	pid_list_refill_irq	a18e8db89cc0b1ac	the address of its frame it makes is used by its own stores alone
+lib-assoc-array	assoc_array_gc	4d8ea839b9827ff5	the address of its frame it makes is used by its own stores alone
+lib-list-sort	list_sort	899544d15dd5edc6	the address of its frame it makes is used by its own loads and stores alone

@@ -1,0 +1,46 @@
+;; bin/run-k3 unentered b-2: a unit of which the boot of results/k3/b-2.entered.tsv enters no Rust function, its Rust functions in the image, and what enters or would enter it.
+;; boot: these boots of the C kernels do, with the number of functions (bin/reach: k0, options: this kernel; b2, b3, b4, b4c: other configurations, each with a first program; alpine: Alpine's userspace;
+;; calls, line, oom: a first program's calls, words on the command line, memory run out; input: a keyboard; clock: no KVM clock, a CMOS one). The others by plan/unreached-117.tsv: cpu: another CPU than the
+;; host's; program, line, monitor: a call, a word or a device not there yet; harness: nothing in these images calls it, so a caller of our own.
+lib__ctype	0	no function	data alone, or nothing in this configuration
+lib__hexdump	5	boot	b2 2, b3 1, b4 1, alpine 1, calls 2, line 1, oom 1, b4c 1, input 1, clock 1
+arch__x86__kernel__apic__apic_noop	13	boot	line 2
+arch__x86__kernel__apic__ipi	11	boot	options 2, b2 2, b3 2, alpine 2, calls 2, oom 2, b4c 2, input 2, clock 2
+arch__x86__kernel__cpu__topology_ext	2	cpu	an AMD model with the extended topology leaf, or that needs a bit set in an MSR
+arch__x86__kernel__sys_x86_64	4	boot	b2 3, b3 2, b4 1, alpine 2, calls 2, line 1, oom 2, b4c 1, input 1, clock 1
+drivers__base__component	25	harness	nothing in the C images names it: only its exports
+fs__bad_inode	25	boot	b3 1, b4 1, alpine 1, calls 1, line 1, clock 1
+fs__read_write	78	boot	b2 31, b3 19, b4 14, alpine 21, calls 22, line 14, oom 13, b4c 15, input 13, clock 14
+kernel__power__qos	11	harness	nothing in the C images names it: only its exports
+lib__is_single_threaded	1	boot	calls 1
+mm__debug	1	harness	its callers are drivers, tracing or a broken state that these images do not have
+security__commoncap	22	boot	b2 9, b3 10, b4 8, alpine 8, calls 8, line 8, oom 8, b4c 9, input 8, clock 8
+arch__x86__kernel__apic__apic_common	4	monitor	an I/O APIC and its table, so that a vector is allocated
+arch__x86__kernel__cpu__hygon	4	cpu	vendor hygon, centaur, zhaoxin
+arch__x86__kernel__paravirt-spinlocks	0	no function	data alone, or nothing in this configuration
+arch__x86__kernel__tsc_msr	1	boot	clock 1
+arch__x86__kernel__unwind_guess	4	harness	its callers are drivers, tracing or a broken state that these images do not have
+arch__x86__lib__msr	5	cpu	an AMD model with the extended topology leaf, or that needs a bit set in an MSR
+arch__x86__platform__pvh__enlighten	5	monitor	the PVH entry instead of the 64-bit one
+drivers__base__devres	70	boot	b4 6, alpine 6, calls 11, line 6, oom 6, b4c 1, input 1, clock 6
+drivers__input__ff-core	19	boot	input 1
+drivers__input__input-poller	15	boot	input 1
+drivers__input__touch-overlay	6	harness	nothing in the C images names it: only its exports
+drivers__input__touchscreen	3	harness	nothing in the C images names it: only its exports
+fs__fs_pin	7	boot	b3 3
+fs__pnode	12	boot	options 7, b2 8, b3 5, b4 5, alpine 5, calls 5, line 5, b4c 5, clock 5
+fs__stack	2	harness	nothing in the C images names it: only its exports
+kernel__irq__autoprobe	13	boot	calls 2
+kernel__irq__devres	9	harness	nothing in the C images names it: only its exports
+kernel__irq__kexec	1	harness	nothing in the C images names it: only its exports
+lib__logic_pio	6	harness	nothing in the C images names it: only its exports
+lib__strncpy_from_user	1	boot	b2 1, b3 1, b4 1, alpine 1, calls 1, line 1, oom 1, b4c 1, input 1, clock 1
+mm__page_vma_mapped	2	boot	calls 1
+arch__x86__entry__syscall_64	3	boot	b2 2, b3 2, b4 2, alpine 2, calls 2, line 2, oom 2, b4c 2, input 2, clock 2
+arch__x86__entry__vdso__extable	1	boot	b2 1, b3 1
+arch__x86__kernel__fpu__regset	6	boot	b3 4
+arch__x86__kernel__signal_64	2	boot	b2 3, b3 3, alpine 3
+arch__x86__mm__extable	5	boot	b3 2, alpine 2
+arch__x86__mm__fault	15	boot	b2 8, b3 6, b4 1, alpine 4, calls 1, line 1, oom 1, b4c 1, input 1, clock 1
+fs__readdir	16	boot	b2 6, b3 3, b4 3, alpine 3, calls 3, line 3, input 3, clock 3
+arch__x86__kernel__fpu__bugs	1	harness	nothing in the C images names it: only its exports

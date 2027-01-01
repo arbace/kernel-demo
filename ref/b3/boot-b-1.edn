@@ -1,0 +1,11 @@
+;; B3's boot record, tree b, boot 1 (bin/ref-b3 record): the VMM's run of the build ref/b3/build-b.edn.
+{:tree "b" :boot 1 :build "ref/b3/build-b.edn" :transcript "ref/b3/boot-b-1.txt"
+ :bzImage-sha256 "d72eb24ba9118ae942c3be0cd767964c5d205ac459c90f6ff6160c7c6bf8bd7c"
+ :vmm {:source "vmm/" :build "494730ae4feca61221cd4c5a37aca596f4565f833a3cb299f8c66c1914ba8436 go1.27.1"}
+ :cmdline "console=ttyS0 rdinit=/init initramfs_async=0" :mem-mib 128
+ :irq true :initrd {:source "init/" :source-sha256 "a22df3a210b76563404e556ca6aaa10a6d5633186feea2b910f9957c59b5ad01"
+          :archive-sha256 "37ea55691c90125c453511260d886cd88aa30105a55ba5862db7638e5531a3e5"
+          :program-sha256 "3c10ee10ec68d4ad9b17fb569364c77054edf6e944b37b6c783b06e19fa0acfb"}
+ :stop "system halted" :elapsed-ns 3139763631 :exits {2 28978}
+ :lines 244 :bytes 17698 :sha256 "8d86f74a59021d8b264e8e253613102f5ca5d43ed6a17d69c2ed569f8845f498"
+ :host {:cpu "AMD EPYC 7763 64-Core Processor" :kernel "7.3.11-0-virt"}}

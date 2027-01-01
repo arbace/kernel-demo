@@ -1,0 +1,116 @@
+;; bin/ladder batch alp-9: a unit, functions of gcc's object of it, a run-time check of a size they make, at how many places there and in the Rust's object, and: less (the unit is in part: a run-time size check fewer than gcc's), narrower, same, not read; the size that is missing or the cause (plan/checks-less.tsv); weaker: added by hand, found by reading: the check is there and lets a case through that C stops, so the unit is in part
+arch__x86__coco__sev__vc-handle	-	field 43b92814 at arch/x86/coco/sev/vc-handle.c:607	1	0	same	the check of the source, which has 80 bytes, stands before it and decides it: the field has 2,032
+arch__x86__kernel__cpu__mtrr__generic	mtrr_copy_map	memmove write	1	0	less	the target: the table allocated before, by the number of its entries
+arch__x86__kernel__head64	-	field 6ec8ba4e at arch/x86/include/asm/bootparam_utils.h:83	1	0	same	the text asks; places and lengths stand in a constant table, LLVM proves each
+arch__x86__kernel__mpparse	update_mp_table	memcpy read	1	0	same	the text asks with the rest of the table, 256 sources of 8 bytes, and the index ends with the loop: LLVM proves it
+arch__x86__net__bpf_jit_comp	do_jit	memcpy read	2	1	same	one place that two jumps lead to
+block__partitions__core	bdev_disk_changed	strnlen read	2	1	same	three branches in the Rust, two in gcc's; they share a call
+crypto__cts	-	field 383149f3 at crypto/cts.c:208	1	0	same	the text asks; the field is the whole object, of which it warns only where the two differ: LLVM proves it
+drivers__acpi__acpi_pnp	acpi_pnp_match	strlen read	1	0	same	strlen's and strnlen's checks share one call
+drivers__acpi__acpica__exconcat	acpi_ex_convert_to_object_type_string acpi_ex_do_concatenate	strcat write	3	2	same	the checks of two strings put after each other share one call
+drivers__acpi__acpica__exfldio	acpi_ex_extract_from_field	memcpy read	2	1	same	one place that three jumps lead to
+drivers__acpi__acpica__exfldio	acpi_ex_insert_into_field	memcpy write	2	1	same	two branches lead to the one call, as many as in gcc's object (read again)
+drivers__acpi__acpica__nsnames	acpi_ns_build_prefixed_pathname	strcat write	3	1	same	one place that three jumps lead to
+drivers__acpi__acpica__nsnames	acpi_ns_build_prefixed_pathname acpi_ns_normalize_pathname	strnlen read	4	3	same	places that several jumps lead to; strlen's check of the second function stands in strnlen's place
+drivers__acpi__acpica__psargs	acpi_ps_get_next_simple_arg	memcpy write	1	0	same	it stands in the Rust; LLVM proves it by the condition before each copy
+drivers__acpi__acpica__utcopy	acpi_ut_copy_eobject_to_iobject acpi_ut_copy_simple_object	memcpy write	3	2	same	every target's size is asked in the Rust text (read in a later c2r's text); one call for two copies
+drivers__acpi__acpica__utids	acpi_ut_execute_CID acpi_ut_execute_HID acpi_ut_execute_UID	strcpy write	3	0	less	the target: the text's place in an identifier, or in a list of them, allocated in the function
+drivers__acpi__processor_idle	acpi_processor_register_idle_driver	strnlen read	2	1	same	one place that four jumps lead to
+drivers__acpi__spcr	acpi_parse_spcr	strlen read	1	0	same	strlen's and strnlen's checks share one call
+drivers__acpi__x86__apple	acpi_extract_apple_properties	memcpy write	3	1	same	one place that three jumps lead to
+drivers__base__devres	devm_krealloc	memcpy write	1	0	less	the target: the data of the new resource, allocated by a function of the unit (c2r tells of no lost size here)
+drivers__base__regmap__regcache-rbtree	regcache_rbtree_write	memmove read	1	0	same	the source is the target's block a word lower: the write's check, made before it, decides it (a later c2r's Rust text has both)
+drivers__connector__cn_proc	proc_comm_connector	memset write	1	0	same	the end of a name in a field of a constant size: LLVM proves it by the condition before
+drivers__cpufreq__cpufreq	cpufreq_online	memcpy read	1	0	less	the source: a mask of processors in the policy allocated in the function
+drivers__dma-buf__sync_file	sync_file_ioctl sync_file_merge	strscpy write	3	1	narrower	two targets in an array allocated by the caller: gcc's bound is the smaller of the field and the allocation's rest, ours the field; the three share one call
+drivers__input__serio__hyperv-keyboard	hv_kbd_probe	strscpy write	2	1	same	the checks of two targets of one size share one call
+drivers__input__serio__i8042	i8042_create_aux_port i8042_pnp_aux_probe i8042_pnp_kbd_probe i8042_probe	strnlen read	5	4	same	the checks of i8042_create_aux_port's two strings share one call
+drivers__iommu__iommufd__main	iommufd_fops_ioctl	memset write	1	0	less	the target: the rest of the command's buffer on the stack
+drivers__misc__mei__client	-	field a7e7e2f5 at drivers/misc/mei/client.c:1732	1	0	less	the target field's rest, in the message allocated in the function
+drivers__net__hyperv__netvsc_drv	netvsc_get_regs	memcpy read	1	0	less	the source: a table in the device's private part
+drivers__net__netkit	netkit_new_link	memset write	2	0	less	the target: the programs' table in the private part of each of the two devices
+drivers__nvdimm__dimm_devs	nvdimm_set_config_data	memcpy write	1	0	same	it stands in the Rust; LLVM proves it, for the copy is the smaller of its rest and what was allocated
+drivers__rtc__sysfs	rtc_add_groups	memcpy write	2	0	less	the target of two copies: the array of groups allocated in the function
+drivers__scsi__scsi_lib	scsi_mode_select	memcpy write	2	1	same	the checks of two branches share one call
+drivers__scsi__scsi_scan	scsi_add_lun scsi_alloc_sdev	strnlen read	4	3	same	scsi_add_lun makes both (read in a later c2r's text); the checks of scsi_alloc_sdev share one call
+drivers__scsi__scsi_scan	scsi_add_lun scsi_alloc_sdev	strscpy write	4	3	same	the checks of scsi_alloc_sdev's three targets share one call
+drivers__tty__serial__serial_core	uart_proc_show	strncat write	6	1	same	the six appends' checks share one call: six jumps come to it, one an append
+drivers__tty__serial__serial_core	uart_proc_show	strnlen read	18	4	same	three checks an append, eighteen comparisons in both objects; in the Rust's 6, 6, 4 and 2 of them share a place each
+drivers__tty__tty_audit	tty_audit_log	memset write	1	0	same	the end of a name in an array of a constant size: LLVM proves it by the condition before
+drivers__xen__events__events_base	bind_evtchn_to_cpu set_affinity_irq	memcpy read	2	1	same	bind_evtchn_to_cpu makes it; in set_affinity_irq the Rust stops before it at a processor's number above 255 (the bounds check of the table of per-CPU offsets), and up to 255 the 32 bytes always lie in the table: LLVM proves it
+drivers__xen__xenbus__xenbus_comms	-	field 0618013f at drivers/xen/xenbus/xenbus_comms.c:135	1	0	less	the target: the rest of the ring's array from an index
+drivers__xen__xenfs__super	capabilities_read	strlen read	1	0	same	strlen's and strnlen's checks share one call
+fs__aio	ioctx_alloc	memcpy write	1	0	same	the text asks with the new table's number of entries, which the condition before has larger than the old one's: LLVM proves it
+fs__coredump	proc_dostring_coredump validate_coredump_safety vfs_coredump	strnlen read	22	8	same	each object calls strnlen 22 times with a check behind each; places that several jumps lead to
+fs__kernfs__dir	kernfs_name kernfs_path_from_node_locked kernfs_walk_and_get_ns	strnlen read	5	3	same	each object calls strnlen five times; places that several jumps lead to
+fs__pipe	pipe_resize_ring	memcpy write	3	2	same	all three are asked with the rest of what was allocated; LLVM proves one by the condition before it, or shares its way
+fs__proc__array	proc_task_name	memset write	1	0	same	the end of a name in an array of a constant size: LLVM proves it by the condition before
+fs__proc__array	proc_task_name	strnlen read	2	1	same	one place that two jumps lead to
+fs__proc__base	environ_read mem_rw proc_pid_cmdline_read	user copy size	4	3	same	two checks of one function share a call
+fs__select	core_sys_select	memset write	1	0	less	the target of three memsets: a part of an array on the stack or of an allocation
+init__do_mounts	do_mount_root	memset write	1	0	same	the end of a text in a page allocated in the function: LLVM proves it by the condition before
+init__do_mounts	do_mount_root mount_root mount_root_generic root_dev_setup	strnlen read	5	4	same	each object calls strnlen six times; one place that two jumps lead to
+init__do_mounts	mount_root mount_root_generic	strlen read	3	1	same	the calls stand in the Rust; places that several jumps lead to
+kernel__audit	audit_log_multicast audit_log_task_info	memset write	2	0	same	the end of a name in an array of a constant size: LLVM proves it by the condition before
+kernel__auditsc	__audit_log_nfcfg audit_log_task	memset write	2	0	same	the text asks with the rest of the local array of 16 bytes behind the copied name: LLVM proves both
+kernel__auditsc	audit_signal_info_syscall	strscpy write	-	-	weaker	with a negative pid_count C stops the kernel, the Rust goes on; the code only counts it up from 0
+kernel__bpf__bpf_insn_array	insn_array_update_elem	memcpy write	3	2	same	two of insn_array_update_elem's three checks share one call
+kernel__bpf__btf	btf_parse_base	strscpy write	1	0	same	the text asks with the name's 56 bytes, and the length is at most that by the strnlen before: LLVM proves it
+kernel__bpf__cfg	visit_insn	memcpy write	1	0	less	the target: an array allocated anew in the function that it calls
+kernel__bpf__hashtab	__htab_map_lookup_and_delete_batch __rhtab_map_lookup_and_delete_batch	memset write	4	2	same	the checks of __htab_map_lookup_and_delete_batch's three memsets share one call
+kernel__capability	__ia32_sys_capget	__copy_overflow	1	0	same	the text asks with the local table's 24 bytes, and the length is 12 times 1 or 2: LLVM proves it (__do_sys_capget, which both entries go through)
+kernel__capability	__x64_sys_capget	__copy_overflow	1	0	same	the text asks with the local table's 24 bytes, and the length is 12 times 1 or 2: LLVM proves it (__do_sys_capget, which both entries go through)
+kernel__cgroup__cgroup-v1	cgroup1_reconfigure cgroup1_release_agent cgroup1_show_options cgroup_release_agent_write	strnlen read	7	6	same	seven ways to it in both objects, two of the Rust's share a call
+kernel__crash_core	crash_exclude_mem_range	memmove write	2	1	same	three branches in the Rust, two in gcc's; they share a call
+kernel__events__core	perf_event_comm perf_event_ksymbol perf_event_mmap	strnlen read	5	4	same	as many branches in each object, five; two share a call
+kernel__irq__affinity	-	field 0618013f at include/linux/bitmap.h:269	1	0	same	the text asks with the rest of the entry's mask; LLVM proves it by the length, a constant (read again, asm2's word)
+kernel__irq__affinity	irq_create_affinity_masks	memcpy write	3	1	same	three branches lead to the one call, as many as in gcc's object (read again)
+kernel__latencytop	-	field 6473cd62 at kernel/latencytop.c:236	1	0	same	the text asks with the table's rest, and the index was bounded before: LLVM proves it
+kernel__params	add_sysfs_param	memset write	1	0	less	the target: the table allocated anew before, its last entry
+kernel__power__main	dpm_save_failed_dev	strscpy write	-	-	weaker	with a negative last_failed_dev C stops the kernel, the Rust goes on; the code cannot make it negative
+kernel__sched__core	perf_trace_sched_kthread_stop perf_trace_sched_migrate_task perf_trace_sched_pi_setprio perf_trace_sched_process_template perf_trace_sched_process_wait perf_trace_sched_stat_runtime perf_trace_sched_stat_template trace_event_get_offsets_sched_prepare_exec trace_event_get_offsets_sched_process_fork trace_event_raw_event_sched_kthread_stop trace_event_raw_event_sched_migrate_task trace_event_raw_event_sched_pi_setprio trace_event_raw_event_sched_process_template trace_event_raw_event_sched_process_wait trace_event_raw_event_sched_stat_runtime trace_event_raw_event_sched_stat_template	strlen read	17	16	same	the checks of trace_event_get_offsets_sched_process_fork's two strings share one call
+kernel__signal	__ia32_compat_sys_rt_sigpending	__copy_overflow	1	0	same	the text asks with the set's 8 bytes, and the length is at most 8 by the condition before it: LLVM proves it
+kernel__sys	__do_sys_prctl	memset write	1	0	same	the text asks with the rest of the task's name, 16 bytes, for what the copy left of them: LLVM proves it by the condition before it
+kernel__trace__ring_buffer	alloc_buffer	memset write	1	0	less	the target: the mask of processors in the buffer allocated in the function
+kernel__trace__trace	__ftrace_trace_stack trace_init	memcpy write	2	1	less	the target: the array at the end of a record whose length a field of the record says (counted_by), set just before to the number that is copied; c2r doesn't say that it is lost
+kernel__trace__trace_events	event_enable_read	strcat write	2	1	same	both stand in the text with the buffer's 4 bytes; one call, or proved
+kernel__trace__trace_events	setup_trace_triggers	strscpy write	-	-	weaker	with a negative len C stops the kernel, the Rust goes on; the code cannot make it negative
+kernel__trace__trace_kprobe	trace_kprobe_module_callback	strlen read	1	0	less	the source: a module's name or a constant, by a condition
+kernel__trace__trace_kprobe	trace_kprobe_module_callback	strnlen read	1	0	less	the source: a module's name or a constant, by a condition
+kernel__trace__trace_uprobe	process_fetch_insn	strnlen read	4	2	same	the text asks with the 16 bytes of the task's name at its one place, which gcc has several times in the function
+lib__decompress	decompress_method	memcmp read	1	0	same	the text asks with the rest of the constant table: LLVM proves it
+lib__dim__net_dim	net_dim_init_irq_moder	kmemdup read	2	1	same	the checks of net_dim_init_irq_moder's two copies share one call
+lib__fonts__fonts	font_data_import	memset write	1	0	same	the text asks with the size that was allocated; LLVM proves it, 16 bytes at its start being the 16 that were added to it (read again, asm2's word)
+lib__kobject_uevent	init_uevent_argv	strscpy write	-	-	weaker	with a negative buflen C stops the kernel, the Rust goes on; read in the linked object
+lib__maple_tree	-	field 6da7ad63 at lib/maple_tree.c:1977	1	0	less	the target: the rest of the node's gaps from an offset known when it runs
+lib__vsprintf	-	strcpy write	1	0	same	the text asks with the local array's rest, the place moved on a constant number of times: LLVM proves it
+lib__vsprintf	-	strnlen read	3	2	same	as many branches in each object, three; two share a call
+mm__mincore	__ia32_sys_mincore __x64_sys_mincore	user copy size	2	1	same	the two entries are one function in the Rust, both go through it
+mm__vmalloc	vmalloc_info_show	memset write	1	0	less	the target: a table allocated in the caller, by the number of nodes
+net__core__filter	bpf_skb_set_tunnel_opt	memcpy write	1	0	same	the text asks with the length that was just stored in the object, of at most 255: LLVM proves it
+net__core__net-traces	perf_trace_br_fdb_add perf_trace_br_mdb_full perf_trace_napi_poll perf_trace_neigh__update perf_trace_neigh_create perf_trace_neigh_update perf_trace_net_dev_rx_verbose_template perf_trace_net_dev_start_xmit perf_trace_net_dev_template perf_trace_net_dev_xmit perf_trace_qdisc_drop trace_event_get_offsets_br_fdb_external_learn_add trace_event_get_offsets_br_fdb_update trace_event_get_offsets_fdb_delete trace_event_get_offsets_net_dev_xmit_timeout trace_event_get_offsets_qdisc_create trace_event_get_offsets_qdisc_destroy trace_event_get_offsets_qdisc_reset trace_event_raw_event_br_fdb_add trace_event_raw_event_br_mdb_full trace_event_raw_event_napi_poll trace_event_raw_event_neigh__update trace_event_raw_event_neigh_create trace_event_raw_event_neigh_update trace_event_raw_event_net_dev_rx_verbose_template trace_event_raw_event_net_dev_start_xmit trace_event_raw_event_net_dev_template trace_event_raw_event_net_dev_xmit trace_event_raw_event_qdisc_drop	strlen read	35	29	same	as many branches in each object, 35; some share a call
+net__core__skbuff	-	field 0656178f at net/core/skbuff.c:6338	1	0	less	the target: the rest of the table of pieces from an offset known when it runs
+net__core__skbuff	slab_build_skb	memset write	1	0	less	the target: the end of the buffer handed over, whose size gcc has from the allocator's own answer
+net__core__sock	sk_getsockopt	memcpy read	4	2	same	the text asks with the size of each variable, and the length was bounded by it before; three branches share two calls
+net__core__sock	sk_getsockopt	user copy size	4	3	same	the two helpers are functions of their own in the Rust, called at each place
+net__devlink__param	__devlink_nl_cmd_param_set_doit	strcpy write	1	0	less	the target: a text of 32 bytes, a member reached by the pointer handed over; c2r doesn't say of the caller that it is lost
+net__devlink__port	__devlink_port_type_set devlink_nl_port_fill	strlen read	3	1	same	the text asks with each member's size; the calls stand in nla_put_string, one function for its callers
+net__devlink__port	__devlink_port_type_set devlink_nl_port_fill	strnlen read	3	2	same	the text asks with each member's size; the calls stand in nla_put_string, one function for its callers
+net__ethtool__cmis_fw_update	cmis_fw_update_start_download cmis_fw_update_write_image_lpl	memcpy write	2	1	same	it stands in the Rust; LLVM proves the start's by the condition on its size before it
+net__ethtool__ioctl	dev_ethtool	memcpy write	5	1	same	every one is asked with the size of what was allocated (one check more than gcc's by the ways to it), five share a call
+net__ethtool__ioctl	ethtool_get_drvinfo	strscpy write	6	2	same	each is asked with the field's 32 bytes; they share two calls
+net__ipv4__devinet	inet_fill_ifaddr inet_gifconf inetdev_event	strnlen read	4	3	same	strnlen's and strlen's checks of inet_fill_ifaddr share one call
+net__ipv4__devinet	inetdev_event	strcpy write	1	0	less	the target: the rest of a label of 16 bytes behind a place
+net__ipv4__fib_semantics	fib_create_info fib_get_nhs fib_nh_match	memcmp read	5	3	less	the gateway of a next hop: the rest of the table of hops behind the route, at two of the five places
+net__ipv4__ip_sockglue	do_ip_getsockopt	memcpy read	3	1	same	the text asks with the size of each variable, and the length was bounded by it before: LLVM proves two of three
+net__ipv4__ip_tunnel_core	-	field 390a9c08 at net/ipv4/ip_tunnel_core.c:530	1	0	less	the target: the options' room behind the structure handed over, from an offset known when it runs
+net__ipv4__ip_tunnel_core	ip_tun_parse_opts	memcpy write	1	0	less	the target: the options' room behind the structure handed over, from an offset known when it runs
+net__ipv4__ipconfig	ic_proto_name ip_auto_config ip_auto_config_setup vendor_class_identifier_setup	strnlen read	7	5	same	ic_dhcp_init_options (in gcc's object inside ip_auto_config) makes the checks of its three strings and they share one call
+net__ipv6__ipv6_sockglue	do_ipv6_getsockopt	memcpy read	3	1	same	the text asks with the size of each variable, and the length was bounded by it before: LLVM proves two of three
+net__mptcp__sockopt	mptcp_getsockopt_full_info mptcp_getsockopt_subflow_addrs mptcp_getsockopt_tcpinfo	user copy size	4	1	same	four checks in each object: three of the Rust's share a call, for their helpers stand in one function
+net__unix__af_unix	unix_create_addr	memcpy write	1	0	same	the text asks with the size that was allocated, the head and the same length: LLVM proves it
+net__xfrm__xfrm_policy	-	field 3d5486ee at net/xfrm/xfrm_policy.c:2897	1	0	same	the check of the source, which has 16 bytes, stands before it and decides it: the field has 16
+security__inode	lsm_read	strcat write	2	1	same	both are asked with the length allocated; two ways lead to one call
+security__integrity__integrity_audit	integrity_audit_message	memset write	1	0	same	the end of a name in an array of a constant size: LLVM proves it by the condition before
+security__landlock__domain	get_current_details	memset write	1	0	same	the end of a name in a field of a constant size: LLVM proves it by the condition before
+security__lsm_audit	audit_log_lsm_data common_lsm_audit	memset write	2	0	same	the end of a name in an array of a constant size: LLVM proves it by the condition before (one function, inlined in the other too)

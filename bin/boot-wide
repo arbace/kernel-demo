@@ -1,0 +1,87 @@
+#!/bin/bash
+# bin/boot-wide [--record] b4|alp [DIR] | --controls: the wide program (init/wide/, plan/WIDE.md) as the first of B4's kernel and of Alpine's, the
+# store's reference builds (bin/ref-b4, bin/ref-alp): files, mounts, namespaces, futexes, signals, terminals, memory, tracing, users, counters, the
+# processor's own, in twenty-seven parts of one static binary. The boot is judged against its record ref/wide/KERNEL.txt (bin/judge-boot).
+# The binary is the same for both kernels; for Alpine's the archive has the three modules of its disk beside it. DIR: the store's work/VERSION/wide.
+#   --record    two boots, ref/wide/KERNEL.txt, KERNEL.edn and KERNEL-2.txt, KERNEL-2.edn
+#   --controls  the records alone: the second boot passes; with one value changed, or a line lost, it fails by that line; and the lines in which
+#               the two kernels differ are those of ref/wide/kernels.tsv and no others, which fails too with one more or one fewer
+# Needs /dev/kvm and the host's mke2fs; a boot takes half a minute and less than 1 GiB.
+set -euo pipefail
+export LC_ALL=C
+repo=$(cd "$(dirname "$0")/.." && pwd)
+. "$repo/bin/lib/store.bash"
+refs=$repo/ref/wide
+if [ "${1:-}" = --controls ]; then
+  t=$(mktemp -d "${TMPDIR:-$repo/.tmp}/wide.XXXXXX"); trap 'rm -rf "${t:?}"' EXIT; bad=0
+  mkdir -p "$t/pin" "$t/ref"; cp "$repo/pin/linux.edn" "$t/pin/"; cp "$repo/ref/build-b4.edn" "$repo/ref/build-alp.edn" "$t/ref/"
+  try() { # try PASS|FAIL WHAT FILE [WORD]: the verdict, and on a FAIL a word that it must say
+    local got=PASS o; o=$("$repo/bin/judge-boot" "$refs/$n.txt" "$3" 2>&1) || got=FAIL
+    if [ $got = "$1" ] && { [ $1 = PASS ] || grep -qF -- "$4" <<< "$o"; }; then echo "ok: $n: $2: $got"; else echo "WRONG: $n: $2: $got"; tail -3 <<< "$o"; bad=1; fi
+  }
+  for n in b4 alp; do
+    try PASS 'its second boot' "$refs/$n-2.txt"; cp "$refs/$n-2.edn" "$t/$n.edn"
+    while IFS='|' read -r from to; do
+      [ "$(grep -cF -- "$from" "$refs/$n-2.txt")" = 1 ] || { echo "WRONG: $n: '$from' is not on one line"; bad=1; continue; }
+      python3 -I -c 'import sys; a, b, f, t = sys.argv[1:]; d = open(a, "rb").read(); open(b, "wb").write(d.replace(f.encode(), t.encode()))' "$refs/$n-2.txt" "$t/$n.txt" "$from" "$to"
+      try FAIL "$to for $from" "$t/$n.txt" "$to"
+      grep -vF -- "$from" "$refs/$n-2.txt" > "$t/$n.txt"; try FAIL "without the line of '$from'" "$t/$n.txt" lines
+    done <<'END'
+the place stays: 6 36|the place stays: 6 0
+the rest: 1 1 2 1 4 0|the rest: 1 1 2 1 3 0
+their order: 3 2 10 12 10|their order: 3 2 10 10 12
+a second view of shared pages: 1 5|a second view of shared pages: 1 0
+back: 0 5150 1 -1|back: 0 0 1 -1
+a word watched, written three times: 1 8 3|a word watched, written three times: 1 8 2
+END
+  done
+  python3 -I "$repo/bin/lib/wide_kernels.py" "$refs" || bad=1
+  python3 -I "$repo/bin/lib/wide_kernels.py" "$refs" --controls || bad=1
+  exit $bad
+fi
+rec=0; [ "${1:-}" != --record ] || { rec=1; shift; }
+case ${1:-} in b4 | alp) n=$1 ;; *) sed -n '2,11s/^# \{0,1\}//p' "$0"; exit 2 ;; esac
+out=$KERNEL_DEMO_WORK/$n/a/out img=$out/arch/x86/boot/bzImage dir=${2:-$KERNEL_DEMO_WORK/wide}
+[ -f "$img" ] || { echo "boot-wide: no $img (bin/ref-$n config build)" >&2; exit 1; }
+sha() { sha256sum < "$1" | cut -d' ' -f1; }
+[ "$(sha "$img")" = "$(edn_str "$repo/ref/boot-$n.edn" bzImage-sha256)" ] || { echo "boot-wide: $img is not the image of ref/boot-$n.edn" >&2; exit 1; }
+kd_cc
+mkdir -p "$dir/o"
+"$repo/bin/diskimage" "$dir" > /dev/null
+objs=()
+for c in init files mounts waits terms own odds x86; do
+  (cd "$repo/init/wide" && "$KERNEL_DEMO_CC" -Wall -Wextra -Wtrampolines -Wno-sequence-point -Wno-misleading-indentation -Wno-override-init -Werror -O1 -ffreestanding -fno-builtin -fno-strict-aliasing \
+    -fno-pic -fno-pie -fno-stack-protector -fcf-protection=none -fno-asynchronous-unwind-tables -fno-ident -mgeneral-regs-only -c -o "$dir/o/$c.o" $c.c)
+  objs+=("$dir/o/$c.o")
+done
+ld -static -nostdlib --build-id=none -z noexecstack -s -o "$dir/init" "${objs[@]}"
+mem=128 cmdline='console=ttyS0 rdinit=/init initramfs_async=0 vsyscall=xonly slab_debug=FZPU,dentry nokaslr' mods=()
+if [ $n = alp ]; then
+  mem=512 mods=(mod/=)
+  for m in fs/mbcache fs/ext2/ext2 drivers/block/virtio_blk; do k=${#mods[@]}; strip -g -o "$dir/o/$k.ko" "$out/$m.ko"; mods+=("mod/$k.ko=$dir/o/$k.ko"); done
+fi
+python3 -I "$repo/init/wide/mkcpio.py" "$dir/init" "$dir/$n.cpio" "${mods[@]}" > /dev/null
+build=$repo/ref/build-$n.edn; [ $rec = 0 ] || build=ref/build-$n.edn   # (DIR is outside the repository)
+boot() { # boot OUT: OUT.txt and its record OUT.edn
+  local o=$1 at; at=$(date +%s.%N)
+  "$repo/bin/kdvmm" -timeout 120s -mem $mem -cmdline "$cmdline" -irq -initrd "$dir/$n.cpio" -disk "$dir/disk.img" -disk-out "$dir/after.img" "$img" > "$o.txt" 2> "$o.err" || { cat "$o.err" >&2; exit 1; }
+  grep -q '^kdvmm: system halted;' "$o.err" || { cat "$o.err" >&2; exit 1; }
+  e2fsck -fn "$dir/after.img" > "$dir/after.fsck" 2>&1 || { cat "$dir/after.fsck" >&2; echo "boot-wide: the disk is not clean" >&2; exit 1; }
+  { echo ";; bin/boot-wide's boot of $n's kernel."
+    echo "{:build \"$build\" :transcript \"${o##*/}.txt\" :bzImage-sha256 \"$(sha "$img")\""
+    echo " :vmm {:source \"vmm/\" :build \"$("$repo/bin/kdvmm" --build | cut -d' ' -f2-)\"}"
+    echo " :cmdline \"$cmdline\" :mem-mib $mem"
+    [ $n != alp ] || echo " :started \"$at\"  ;; the host's clock, in seconds"
+    echo " :irq true :initrd {:source \"init/wide/\" :archive-sha256 \"$(sha "$dir/$n.cpio")\" :program-sha256 \"$(sha "$dir/init")\"}"
+    echo " :disk {:image-sha256 \"$(sha "$dir/disk.img")\" :after \"clean, by e2fsck -fn\"}"
+    echo " :stop \"system halted\" :elapsed-ns $(sed -n 's/.*; elapsed_ns \([0-9]*\);.*/\1/p' "$o.err")"
+    echo " :lines $(grep -c '' "$o.txt") :bytes $(stat -c %s "$o.txt") :sha256 \"$(sha "$o.txt")\""
+    echo " :host {:cpu \"$(grep -m1 '^model name' /proc/cpuinfo | sed 's/.*: //')\" :kernel \"$(uname -r)\"}}"; } > "$o.edn"
+}
+if [ $rec = 1 ]; then
+  mkdir -p "$refs"
+  for k in '' -2; do boot "$dir/$n$k"; cp "$dir/$n$k.txt" "$dir/$n$k.edn" "$refs/"; done
+  "$repo/bin/judge-boot" "$refs/$n.txt" "$refs/$n-2.txt"
+else
+  boot "$dir/$n"; "$repo/bin/judge-boot" "$refs/$n.txt" "$dir/$n.txt"
+fi

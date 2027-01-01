@@ -1,0 +1,31 @@
+# The functions that a kernel's source calls or does without by whether the compiler knows a number (__builtin_constant_p): Arbace's compiler knows only
+# numbers that are written there, gcc what follows from them, too. bin/compare with NATIVE= lets a call of one stand in one run alone, and counts it; what the
+# call does is then seen only in what its caller does with it.
+# function	who chooses
+__bitmap_weight	bitmap_weight: at most 64 bits, a known number of them
+__bitmap_weight_and	bitmap_weight_and, the same
+__bitmap_and	bitmap_and, the same
+__bitmap_andnot	bitmap_andnot, the same
+__bitmap_or	bitmap_or, the same
+__bitmap_equal	bitmap_equal, the same
+__bitmap_intersects	bitmap_intersects, the same
+__bitmap_subset	bitmap_subset, the same
+_find_first_bit	find_first_bit, the same
+_find_first_zero_bit	find_first_zero_bit, the same
+_find_last_bit	find_last_bit, the same
+_find_next_bit	find_next_bit, the same
+_find_next_and_bit	find_next_and_bit, the same
+_find_next_zero_bit	find_next_zero_bit, the same
+__kmalloc_noprof	kmalloc: a known size has its cache chosen by the compiler
+__kmalloc_large_noprof	kmalloc, for a known size that no cache has
+__kmalloc_cache_noprof	kmalloc, the other of the two
+__kmalloc_node_noprof	kmalloc_node, the same
+__kmalloc_cache_node_noprof	kmalloc_node, the other of the two
+__udelay	udelay: a known time
+__const_udelay	udelay, the other of the two
+__msecs_to_jiffies	msecs_to_jiffies: a known time
+rhashtable_jhash2	rht_key_get_hash: a known length of the key
+sized_strscpy	strscpy: a known text of a known length is copied where it stands
+__seq_puts	seq_puts: a text whose length is not known
+seq_write	seq_puts, for one whose length is known
+seq_putc	seq_puts, for a text of one character

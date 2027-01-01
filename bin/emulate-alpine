@@ -1,0 +1,68 @@
+#!/bin/bash
+# bin/emulate-alpine [archive|kvm|x86m|judge|record]: Alpine's own kernel (its whole configuration, our build of it in plain C, the store's
+# alpine-VERSION/ref-1225, what is kept of the build of 2026-12-25) booted from its bzImage by Arbace's x86-64 machine (Arbace's bin/repr-asm x86m) and by kdvmm under KVM, from a small
+# archive of Alpine's busybox and the disk of bin/boot-alpine through OpenRC's runlevels to the halt; and the two transcripts judged. By hand:
+# a run on the machine takes four minutes. Without an argument, all of it but the record.
+#   archive   work/VERSION/own/root.cpio: the image's files, init/init-alpine.sh and the kernel's modules mbcache, ext2 and virtio_blk
+#   kvm       kvm.txt, by bin/kdvmm: the processor of Arbace's cpuid-epyc-7763-sse.txt, a CMOS clock that stands still
+#   x86m      x86m-1.txt and x86m-2.txt, two runs, which must be the same byte for byte, their disks too, and e2fsck finds the disk clean
+#   judge     x86m-1.txt against kvm.txt (bin/lib/judge_alpine.py) with its controls
+#   record    results/alpine/: x86m.txt, kvm.txt and x86m.edn
+# ARBACE names a checkout that has the machine; X86M an executable of it already built.
+set -euo pipefail
+export LC_ALL=C
+repo=$(cd "$(dirname "$0")/.." && pwd)
+. "$repo/bin/lib/store.bash"
+build=$KERNEL_DEMO_STORE/alpine-$KERNEL_DEMO_VERSION/ref-1225 img=$KERNEL_DEMO_WORK/b4/alpine/alpine.img
+dir=$KERNEL_DEMO_WORK/own; mkdir -p "$dir"
+bz=$build/bzImage cpuid=$ARBACE/test/asm/x86m/cpuid-epyc-7763-sse.txt cmdline=console=ttyS0 mem=1024
+for f in "$bz" "$img" "$cpuid"; do [ -f "$f" ] || { echo "emulate-alpine: no $f" >&2; exit 1; }; done
+archive() {
+  kd_disktools
+  local t=$dir/tree m
+  rm -rf "$t"; mkdir -p "$t"
+  debugfs -R "rdump / $t" "$img" 2> "$dir/debugfs.err"
+  rm -rf "$t/lost+found"; mkdir -p "$t/mod"
+  for m in mbcache ext2 virtio_blk; do strip -g -o "$t/mod/$m.ko" "$build/$m.ko"; done
+  install -m 755 "$repo/init/init-alpine.sh" "$t/init"
+  python3 -I "$repo/init/mktree.py" "$t" "$dir/root.cpio"
+  rm -rf "$t"
+  (cd "$dir" && sha256sum root.cpio)
+}
+kvm() {
+  "$repo/bin/kdvmm" -timeout 60s -mem $mem -irq -rtc -cpuid "$cpuid" -initrd "$dir/root.cpio" -disk "$img" -cmdline "$cmdline" "$bz" > "$dir/kvm.txt" 2> "$dir/kvm.err" \
+    || { cat "$dir/kvm.err" >&2; exit 1; }
+  tail -n 1 "$dir/kvm.err"
+}
+machine() {
+  local n run
+  if [ -n "${X86M:-}" ]; then run=("$X86M" run); else run=("$ARBACE/bin/repr-asm" x86m run); fi
+  for n in 1 2; do
+    "${run[@]}" --cpuid "$cpuid" --mem $mem --irq --rtc --initrd "$dir/root.cpio" --disk "$img" --disk-out "$dir/disk-$n.img" --cmdline "$cmdline" "$bz" \
+      > "$dir/x86m-$n.txt" 2> "$dir/x86m-$n.err" || { tail -n 1 "$dir/x86m-$n.err" >&2; exit 1; }
+    tail -n 1 "$dir/x86m-$n.err"
+  done
+  cmp "$dir/x86m-1.txt" "$dir/x86m-2.txt" && cmp "$dir/disk-1.img" "$dir/disk-2.img" || { echo "emulate-alpine: two runs differ" >&2; exit 1; }
+  rm -f "$dir/disk-2.img"
+  e2fsck -fn "$dir/disk-1.img" > "$dir/disk-1.fsck" 2>&1 || { echo "emulate-alpine: e2fsck: $(tail -n 3 "$dir/disk-1.fsck")" >&2; exit 1; }
+  echo "emulate-alpine: two runs, the same bytes; the disk clean"
+}
+judge() { python3 -I "$repo/bin/lib/judge_alpine.py" --controls "$dir/kvm.txt" "$dir/x86m-1.txt"; }
+sum() { sha256sum < "$1" | cut -d' ' -f1; }
+record() {
+  local said out=$repo/results/alpine; said=$(tail -n 1 "$dir/x86m-1.err"); mkdir -p "$out"
+  cp "$dir/kvm.txt" "$out/kvm.txt"; cp "$dir/x86m-1.txt" "$out/x86m.txt"
+  { echo ";; Alpine's own kernel on Arbace's x86-64 machine, from its bzImage to the halt (bin/emulate-alpine record); judged against kvm.txt."
+    echo "{:machine \"arbace/x86m\" :arbace \"$(git -C "$ARBACE" rev-parse HEAD)\""
+    echo " :bzimage-sha256 \"$(sum "$bz")\" :initrd-sha256 \"$(sum "$dir/root.cpio")\" :disk-sha256 \"$(sum "$img")\" :cpuid \"${cpuid##*/}\""
+    echo " :cmdline \"$cmdline\" :mem-mib $mem :instructions $(sed 's/.*, \([0-9]*\) instructions.*/\1/' <<< "$said") :ticks $(sed 's/.*, \([0-9]*\) ticks.*/\1/' <<< "$said")"
+    echo " :runs 2 :transcript-sha256 \"$(sum "$dir/x86m-1.txt")\" :disk-after-sha256 \"$(sum "$dir/disk-1.img")\""
+    echo " :judge \"$(judge | sed -n '1s/"/\\"/gp;1p' | head -n 1)\"}"; } > "$out/x86m.edn"
+  cat "$out/x86m.edn"
+}
+case ${1:-all} in
+  archive|kvm|judge|record) "$1" ;;
+  x86m) machine ;;
+  all) archive; kvm; machine; judge ;;
+  *) sed -n '2,12s/^# \{0,1\}//p' "$0" >&2; exit 2 ;;
+esac

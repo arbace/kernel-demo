@@ -1,0 +1,170 @@
+#!/usr/bin/env python3
+"""test/shared-print-test: the order of bin/shared-print's steps, its stops and its judgement, with stand-ins for every command it calls (nothing is printed, compiled or booted; seconds). What it must do: go on behind
+a stop, a signal and a full disk without printing a lot twice; end at what must be read by hand; and say no where a step's own answer, a record or an image is another than it should be."""
+import json, os, re, shutil, signal, subprocess, sys, tempfile, time
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+STUB = r'''#!/usr/bin/env python3
+import fcntl, os, sys, time, hashlib
+me, a, L, F = os.path.basename(sys.argv[0]), sys.argv[1:], os.environ['LADDER'], os.environ.get('FAULT', '')
+R = os.path.dirname(os.path.dirname(os.path.abspath(sys.argv[0]))); B = L + '/bulk-alp-crate'; K = R + '/results/k4'
+os.makedirs(L, exist_ok=True); lk = open(L + '/stub.lock', 'w'); fcntl.flock(lk, fcntl.LOCK_EX)
+open(L + '/calls', 'a').write(' '.join([me] + a) + '\n'); open(L + '/by', 'a').write('%s %s\n' % (me, os.environ.get('KERNEL_EXE', '-')))
+def w(f, s): os.makedirs(os.path.dirname(f), exist_ok=True); open(f, 'w').write(s)
+def rows(f): return [l.rstrip('\n').split('\t') for l in open(f) if l[0] != ';'] if os.path.exists(f) else []
+def rung(n):
+    w(L + '/rungs/%s/bzImage' % n, n); w(L + '/rungs/%s/objects.tsv' % n, 'a__one\tc\t%s/o/a.o\tn\tp\n' % L); w(L + '/o/a.o', n); w(L + '/o/a.o.by', 'rs\tx\n'); w(K + '/build-%s.edn' % n, hashlib.sha256(n.encode()).hexdigest()); w(K + '/%s.txt' % n, 'boot'); w(K + '/%s.entered.tsv' % n, 'a__one\tf\trust\t9\tentered\n')
+if me == 'print-bulk' and a[0] == 'plan': w(B + '/plan.tsv', open(a[a.index('--order') + 1]).read()); w(B + '/table.tsv', ''.join('%s\t%s\t-%s\n' % (x[0], x[1], '\t-' * 9) for x in rows(B + '/plan.tsv')))
+elif me == 'print-bulk' and a[0] == 'words':
+    for l in rows(R + '/plan/shared-alp.tsv'): print('%s\t%s' % (l[0], hashlib.sha256((l[0] + os.environ.get('C2R_X', '')).encode()).hexdigest()[:32]))
+elif me == 'print-bulk':
+    k = a[a.index('--lots') + 1]; mine = [x[1] for x in rows(B + '/plan.tsv') if x[0] == k]
+    if a[0] == 'run':
+        fcntl.flock(lk, fcntl.LOCK_UN); __import__('subprocess').run(['timeout', '99', 'sleep', os.environ.get('SLOW', '0') + '.0417']); fcntl.flock(lk, fcntl.LOCK_EX)
+        if F == 'silent' and k == '2': sys.exit(2)
+        t = [([k, x[1], 'part' if (F == 'part' or F.startswith('less')) and x[1] == 'a__one' else 'whole', '9', '1' if F == 'part' and x[1] == 'a__one' else '0', "a run-time size check fewer than gcc's" if F.startswith('less') else 'why', '-', '-', os.environ['HEAD10'], 'sum-' + x[1]] if x[1] in mine else x) for x in rows(B + '/table.tsv')]
+        w(B + '/table.tsv', ''.join('\t'.join(x) + '\n' for x in t)); [w(L + '/cache/print/k-%s/%s.by' % (i, i), 'c2r\tx\nrs\tsum-%s\nshim\t%s\n' % (i, 'd1' if F == 'shim' and i == 'a__one' else '-')) for i in mine if not (F == 'gone' and i == 'a__one')]; open(B + '/seconds.tsv', 'a').writelines('%s\t10\t100\tx\n' % i for i in mine)
+    else:
+        kept = {x[0] for x in rows(R + '/plan/copies-kept.tsv') if x[1] == 'sum-' + x[0]}
+        w(B + '/lots/%s.obj.tsv' % k, ''.join('%s\t%s\t%s\tc\tsum-%s\n' % (i, *(('does not link', 'no line of plan/copies-kept.tsv has this text') if F == 'copies' and i == 'a__one' and i not in kept else ('compiles', '9 functions' + ("; in part: a run-time size check fewer than gcc's" + (', not read' if F == 'lessopen' else '') if F.startswith('less') and i == 'a__one' else ''))), i) for i in mine))
+        print('lot %s: %d compiled: ' % (k, len(mine)))
+elif me == 'ladder' and a[2] == 'options': sys.exit(F == 'options')
+elif me == 'ladder':
+    n = a[3]; ids = [l.strip() for l in open(a[-1][1:])]; to = 'compiles' if '--to' in a else 'boots'
+    assert '--cached' in a and '--crate' in a and '--accepted' in a
+    if to == 'compiles': print('ladder: crate: 9 lines (1 s); its shims: %d' % (F == 'crateshim')); print('ladder: crate-check: units %d differ %d | functions' % (len(ids), F == 'differs')); w(L + '/cache/crate/k/units.tsv', ''.join('%s\t9\t5\t%s\n' % (i, 'DIFFERS 1' if F == 'back' and i == ids[0] else 'same') for i in ids))
+    elif F == 'boot': to = 'fails the boot'
+    else: rung(n)
+    w(K + '/%s.tsv' % n, ''.join('%s\t%s\t9 functions in Rust, 0 in C\tc\tsum-%s\n' % (i, to, i) for i in ids)); sys.exit(to == 'fails the boot')
+elif me == 'hardened-kernel': rung(a[1]); sys.exit(F == 'hard')
+elif me == 'boot-batch' and a[0] == '--record':
+    for b in ('acpi', 'modules', 'more', 'units', 'wide')[:4 if F == 'wide' else 5]: w(K + '/boots/%s/%s.txt' % (a[1], b), 'x')
+elif me == 'judge-boot':
+    ok = 'WRONG' not in open(a[-1]).read(); print('judge-boot: %s: x against y: 9 lines' % ('pass' if ok else 'FAIL')); sys.exit(not ok)
+'''
+
+
+def cmd(p):
+    try: return open('/proc/%s/cmdline' % p).read()
+    except OSError: return ''
+
+
+def main():
+    T = tempfile.mkdtemp(prefix='shared-print-', dir=os.environ.get('TMPDIR')); bad = 0
+    try:
+        R, A = T + '/repo', T + '/arbace'; env = {}
+        for d in R + '/bin/lib', R + '/plan', R + '/results/k4', T + '/ref/arch/x86/boot', T + '/work', A + '/arbace/asm', A + '/test/core/kernel/share', A + '/bin': os.makedirs(d)
+        for x in 'shared_print.py', 'crate_by.py': shutil.copy(REPO + '/bin/lib/' + x, R + '/bin/lib/')
+        open(R + '/bin/lib/boot_batch.py', 'w').write("BOOTS = {'alp': {}}\n")
+        for x in 'print-bulk', 'ladder', 'hardened-kernel', 'boot-batch', 'judge-boot', 'rust-sysroot': open(R + '/bin/' + x, 'w').write(STUB); os.chmod(R + '/bin/' + x, 0o755)
+        kb = {'a__one': 300, 'b__two': 9000, 'c__three': 8000, 'd__four': 700, 'e__five-x': 20, 'kernel__events__core': 1900}
+        open(R + '/plan/shared-alp.tsv', 'w').writelines('%s\t%d\n' % x for x in kb.items())
+        for f in T + '/ref/vmlinux.a', T + '/ref/arch/x86/boot/bzImage', T + '/objdump', T + '/exe', A + '/test/core/kernel/share/judge.py', A + '/bin/core-kernel': open(f, 'w').close()
+        # (Arbace's word on the compiled c2r: the file it is asked for, `compiled` the one of these tests, `other` refused)
+        open(A + '/bin/core-kernel', 'w').write('#!/bin/sh\ncase "$3" in compiled | */kernel-tools) echo %s/prog/kernel-tools ;; *) echo "KERNEL_EXE: 3 of 133 files differ" >&2; exit 1 ;; esac\n' % T); os.chmod(A + '/bin/core-kernel', 0o755); os.makedirs(T + '/prog'); open(T + '/prog/kernel-tools', 'w').write('p')
+        open(A + '/arbace/asm/guard.ae', 'w').write('(defn retargeted [])\n')
+        g = lambda *a: subprocess.run(['git', '-C', A, '-c', 'user.name=x', '-c', 'user.email=x@x'] + list(a), capture_output=True, text=True, check=True).stdout.strip()
+        g('init', '-q'); g('add', '-A'); g('commit', '-qm', 'x')
+        at = lambda n, **k: dict(os.environ, LADDER='%s/L-%s' % (T, n), ARBACE=A, K1_REF=T + '/ref', KERNEL_DEMO_WORK=T + '/work', ARBACE_HOST_EXE=T + '/exe', HARDENED_OBJDUMP=T + '/objdump', KERNEL_DEMO_HEAVY='', KERNEL_DEMO_HEAVY_FIRST='',
+                                 HEAD10=g('rev-parse', 'HEAD')[:10], MODULES='', LISPM='', **k)
+        def start(n, *a, **k): os.makedirs('%s/L-%s' % (T, n), exist_ok=True); return subprocess.Popen([sys.executable, '-I', R + '/bin/lib/shared_print.py', *(a or ('run',))[:1], n, '--floor', '0.1', *a[1:]], env=at(n, **k), stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        def go(n, *a, **k): p = start(n, *a, **k); said = p.communicate(timeout=100)[0]; return p.returncode, said
+        def calls(n): return open('%s/L-%s/calls' % (T, n)).read().splitlines()
+        def fresh():
+            shutil.rmtree(R + '/results/k4'); os.makedirs(R + '/results/k4'); open(R + '/plan/copies-kept.tsv', 'w').write(';; x\na__one\told\tf\tstack\tread\n'); open(R + '/plan/traps-kept.tsv', 'w').close()
+        def row(what, got, ok): nonlocal bad; bad += not ok; print('%s: %s%s' % ('ok' if ok else 'WRONG', what, '' if ok else ': ' + str(got)[-900:]))
+        fresh(); r = go('w'); lots = [c for c in calls('w') if c.startswith('print-bulk run')]
+        row('a whole run ends 0, a lot once', r, r[0] == 0 and len(lots) == len({c.split('--lots ')[1].split()[0] for c in lots}) == 6 and [c.split('--gib ')[1].split()[0] for c in sorted(lots, key=lambda c: c.split('--lots ')[1])].count('12') == 1)
+        d = T + '/L-w/shared-w/objects/a__one/a__one.o'; row("the plain kernel's objects stand alone", d, os.path.exists(d) and os.path.exists(d + '.by') and len(os.listdir(T + '/L-w/shared-w/objects')) == 1)
+        n = len(calls('w')); r = go('w'); more = [c for c in calls('w')[n:] if not re.match(r'judge-boot|rust-sysroot|ladder --ref alp options|print-bulk words', c)]; row('the same again does nothing but look', (r, more), r[0] == 0 and not more)
+        # what is judged at the end, one thing at a time made another
+        def planted(what, f, change):
+            s = open(f).read() if os.path.exists(f) else None; open(f, 'w').write(change(s or '')) if change else os.remove(f); r = go('w', 'judge'); row('judge: ' + what, r, r[0] == 1); open(f, 'w').write(s)
+        K = R + '/results/k4/'
+        planted('a unit whose Rust is not the print', K + 'w.tsv', lambda s: s.replace('sum-b__two', 'sum-other')); planted('a unit that is not in the kernel', K + 'w.tsv', lambda s: s.replace('boots', 'refused', 1))
+        planted('another image than the record', T + '/L-w/rungs/w/bzImage', lambda s: 'other'); planted("a boot that isn't C's", K + 'wh.txt', lambda s: 'WRONG'); planted('a wider boot missing', K + 'boots/w/more.txt', None)
+        planted('a function in C', T + '/L-w/bulk-alp-crate/table.tsv', lambda s: s.replace('whole\t9\t0', 'whole\t9\t1', 1)); r = go('w', 'judge'); row('judge: all put back', r, r[0] == 0)
+        # the stops
+        for how in 'stop', 'signal':
+            fresh(); n = 's' + how; p = start(n, 'run', SLOW='2' if how == 'stop' else '7')
+            while not os.path.exists('%s/L-%s/calls' % (T, n)) or not any('print-bulk run' in c for c in calls(n)): time.sleep(0.1)
+            if how == 'stop': go(n, 'stop')
+            else: p.send_signal(signal.SIGTERM)
+            said = p.communicate(timeout=60)[0]; row(how + ': ends 3', said, p.returncode == 3); had = [c.split('--lots ')[1].split()[0] for c in calls(n) if 'print-bulk run' in c]
+            if how == 'signal':
+                time.sleep(0.5); left = [q for q in os.listdir('/proc') if q.isdigit() and '7.0417' in cmd(q)]; row('signal: nothing that it started is left, nor what stands in a group of its own', left, not left)
+            r = go(n); lots = [c.split('--lots ')[1].split()[0] for c in calls(n) if 'print-bulk run' in c]
+            row(how + ': goes on, %s' % ('no lot twice' if how == 'stop' else 'the lot that was cut alone twice'), (r, lots), r[0] == 0 and sorted(lots) == sorted(['1', '2', '3', '4', '5', '6'] + (had if how == 'signal' else [])))
+        fresh(); r = go('disk', 'run', '--floor', '1000000', '--patience', '0'); row('a full disk: ends 3, nothing printed', r, r[0] == 3 and not any('print-bulk run' in c for c in calls('disk')))
+        fresh(); f = T + '/free'; open(f, 'w').write('5'); p = start('room', 'run', '--floor', '6', '--patience', '0.5', SHARED_PRINT_FREE=f); time.sleep(3); early = os.path.exists(T + '/L-room/calls') and any(re.match('print-bulk (plan|run)', c) for c in calls('room')); open(f, 'w').write('99')
+        said = p.communicate(timeout=60)[0]; row('a disk that others fill and empty again: waits, then goes on', said, p.returncode == 0 and not early and 'waits: ' in said and 'goes on, 99' in said)
+        fresh(); r = go('late', 'run', '--until', time.strftime('%H:%M', time.gmtime(time.time() + 61)), SLOW='0'); row('an hour that has not come', r, r[0] == 0)
+        fresh(); p = start('two', 'run', SLOW='2'); time.sleep(1.5); r = go('two'); row('two in one folder: the second ends 2', r, r[0] == 2); p.send_signal(signal.SIGTERM); p.communicate(timeout=60)
+        # what is read by hand
+        fresh(); r = go('hand', FAULT='copies'); t = open(T + '/L-hand/shared-hand/to-read.tsv').read() if os.path.exists(T + '/L-hand/shared-hand/to-read.tsv') else ''
+        row('a check of a copy not read: ends 5, the unit and its old line told, nothing linked', (r, t), r[0] == 5 and 'a__one\tsum-a__one' in t and '\told\tf\tstack' in t and not any(' batch ' in c for c in calls('hand')))
+        row('the unit is named behind its lot, before the last lot is printed', r, 'units to be read by hand: a__one' in r[1] and r[1].index('units to be read by hand: a__one') < r[1].rindex('printed in'))
+        open(R + '/plan/copies-kept.tsv', 'a').write('a__one\tsum-a__one\tf\tstack\tread\n'); r = go('hand', FAULT='copies'); row('its line written: goes on', r, r[0] == 0 and sum('print-bulk run' in c for c in calls('hand')) == 6)
+        fresh(); open(R + '/plan/copies-kept.tsv', 'w').write(';; x\n'); r = go('new', FAULT='copies'); open(R + '/plan/copies-kept.tsv', 'a').write('a__one\tsum-a__one\tf\tstack\tread\n'); q = go('new', FAULT='copies')
+        row('the first line that a unit ever had, written: goes on, no lot twice', (r, q), r[0] == 5 and q[0] == 0 and sum('print-bulk run' in c for c in calls('new')) == 5)
+        fresh(); r = go('less', FAULT='less'); row("a size check fewer than gcc's that was read before: told, the run goes on", r, r[0] == 0)
+        fresh(); r = go('lessopen', FAULT='lessopen'); row("one that nobody has read: ends 5", r, r[0] == 5 and 'a__one' in r[1])
+        # prints of another commit: those that plan/prints-by.tsv names, and no other
+        h = g('rev-parse', 'HEAD'); f = A + '/arbace/kernel/c2r.ae'; os.makedirs(os.path.dirname(f)); open(f, 'w').write('x'); g('add', '-A'); g('commit', '-qm', 'X'); X = g('rev-parse', 'HEAD'); open(A + '/arbace/asm/other.ae', 'w').write('y'); g('add', '-A'); g('commit', '-q', '--amend', '-m', 'Y'); Y = g('rev-parse', 'HEAD'); g('reset', '-q', '--hard', X); g('commit', '-q', '--allow-empty', '-m', 'Z'); Z = g('rev-parse', 'HEAD'); g('reset', '-q', '--hard', h)
+        def mixed(what, ok, lines, **w):
+            open(R + '/plan/prints-by.tsv', 'w').writelines('%s\t%s\t%s\t%s\n' % x for x in lines); w = dict({i: (h[:10], 's-' + i) for i in kb}, **w)
+            r = subprocess.run([sys.executable, '-I', '-c', 'import sys, json; sys.path.insert(0, %r); import shared_print as s; print(s.others(*json.loads(sys.argv[1])))' % (R + '/bin/lib'), json.dumps([h, w])], env=at('w'), capture_output=True, text=True); os.remove(R + '/plan/prints-by.tsv')
+            row('prints of two commits: ' + what, r, (r.returncode == 0 and ok in r.stdout) if ok[0].isdigit() else r.returncode != 0 and ok in r.stderr)
+        one = [('a__one', X, h, 's1')]
+        mixed('none', '6 by ' + h[:10], []); mixed('the one that is named', '5 by %s, 1 by %s (a__one)' % (h[:10], X[:10]), one, a__one=(X[:10], 's1')); mixed('a second one that nobody named', 'b__two', one, a__one=(X[:10], 's1'), b__two=(X[:10], 's2'))
+        mixed('the named one with another Rust', 'is not the one', one, a__one=(X[:10], 's3')); mixed('named, and printed by the head', 'and its print is by', one); mixed('a line for another head', 'does not name it', [('a__one', X, X, 's1')], a__one=(X[:10], 's1'))
+        mixed('a commit with more than cures of c2r', 'has more than', [('a__one', Y, h, 's1')], a__one=(Y[:10], 's1')); mixed('a commit that does not come behind the head', 'right behind', [('a__one', Z, h, 's1')], a__one=(Z[:10], 's1'))
+        # the crate by another commit: the one that plan/crate-by.tsv names, and no other
+        B = T + '/by'; subprocess.run(['git', 'clone', '-q', A, B], check=True, capture_output=True); b = lambda *a: subprocess.run(['git', '-C', B, '-c', 'user.name=x', '-c', 'user.email=x@x'] + list(a), capture_output=True, text=True, check=True).stdout.strip()
+        b('fetch', '-q', A, X, Z)
+        def made(base, *files):
+            b('checkout', '-q', '--detach', base)
+            for x in files: os.makedirs(os.path.dirname(B + '/' + x), exist_ok=True); open(B + '/' + x, 'a').write('c')
+            b('add', '-A'); b('commit', '-qm', 'C'); return b('rev-parse', 'HEAD')
+        k = 'arbace/kernel/c2r/crate.ae'; C, D, E, Q = made(X, k, 'bin/lib/core/c2r-crate'), made(h, k), made(X, k, 'arbace/kernel/c2r.ae'), made(Z, k)
+        def maker(what, ok, lines, stands, by=[('a__one', X, h, 's1')], changed=False, **e):
+            b('checkout', '-q', '--detach', stands)
+            if changed: open(B + '/' + k, 'a').write('d')
+            for f, x in ('prints-by', by), ('crate-by', lines): open(R + '/plan/%s.tsv' % f, 'w').writelines('\t'.join(y) + '\n' for y in x)
+            r = subprocess.run([sys.executable, '-I', '-c', 'import sys; sys.path.insert(0, %r); import shared_print as s; print(s.crate_maker()[0])' % (R + '/bin/lib')], env=dict(at('w'), **(e or {'CRATE_ARBACE': B})), capture_output=True, text=True)
+            if changed: b('checkout', '-q', '--', k)
+            for f in 'prints-by', 'crate-by': os.remove(R + '/plan/%s.tsv' % f)
+            row('the crate by another commit: ' + what, r, (r.returncode == 0 and r.stdout.strip() == ok) if len(ok) == 40 else r.returncode != 0 and ok in r.stderr)
+        maker('none', h, [], C, CRATE_ARBACE=''); maker('the one that is named, behind the prints\' second', C, [(C, h, 'why')], C); maker('the one that is named, behind the head', D, [(D, h, 'why')], D)
+        maker('a checkout and no line', 'names no commit for', [], C); maker('a line and no checkout', 'names no checkout', [(C, h, 'why')], C, CRATE_ARBACE=''); maker('a checkout of another commit', 'stands at', [(C, h, 'why')], D)
+        maker('a checkout with changes', 'has changes', [(C, h, 'why')], C, changed=True); maker('one that changes c2r too', 'changes more than', [(E, h, 'why')], E); maker('one behind a commit that nobody names', 'comes behind', [(Q, h, 'why')], Q)
+        j = 'test/core/kernel/share/judge.py'; F, G, H = made(C, j, 'bin/lib/core/c2r-crate'), made(C, j, k), made(D, j)
+        maker('and the judge\'s commit behind it', C, [(C, h, 'why', F, 'so')], F); maker('a judge\'s commit named, the checkout without it', 'stands at', [(C, h, 'why', F, 'so')], C); maker('a judge\'s commit that nobody names', 'stands at', [(C, h, 'why')], F)
+        maker('a judge\'s commit that changes the crate too', 'more than the judge', [(C, h, 'why', G, 'so')], G); maker('a judge\'s commit behind another', 'does not come right behind', [(C, h, 'why', H, 'so')], H)
+        maker('one behind a print\'s commit that is not named', 'comes behind', [(C, h, 'why')], C, by=[])
+        fresh(); r = go('part', FAULT='part'); row('a unit with a function in C: ends 5', r, r[0] == 5 and 'a__one' in r[1])
+        fresh(); r = go('shim', FAULT='shim'); row('a unit with a C shim: ends 5 before the crate, the unit named', r, r[0] == 5 and 'a C shim' in r[1] and 'a__one' in r[1] and not any(c.startswith('ladder') and ' batch ' in c for c in calls('shim')))
+        for f, what in ('gone', 'a print that is not in the cache'), ('crateshim', 'a crate with a shim'), ('options', 'an option that nobody tells c2r'), ('silent', 'a lot that ends without a word'), ('differs', 'a unit that is other code over the crate'), ('back', 'a unit that is not itself again'), ('boot', 'a boot that fails'), ('hard', 'a hardening that fails'), ('wide', 'four wider boots of five'):
+            fresh(); r = go('f-' + f, FAULT=f); row(what + ': ends 1', r, r[0] == 1 and 'NO: ' in r[1])
+        # c2r compiled ahead of time
+        fresh(); r = go('noprog', 'run', '--program', 'other'); row("a program that isn't this checkout's: ends 1 with Arbace's word, nothing printed", r, r[0] == 1 and '3 of 133 files differ' in r[1] and not any('print-bulk run' in c for c in (calls('noprog') if os.path.exists(T + '/L-noprog/calls') else [])))
+        fresh(); r = go('prog', 'run', '--program', 'compiled'); by = open(T + '/L-prog/by').read().split('\n'); row('the compiled program: every print is told of it', (r, by[:9]), r[0] == 0 and 'print-bulk %s/prog/kernel-tools' % T in by and 'print-bulk -' not in by)
+        few, more = ({c.split('--threads ')[1].split()[0] for c in calls(n) if c.startswith('print-bulk run')} for n in ('w', 'prog')); row('more units at once where c2r is compiled', (few, more), max(map(int, few)) == 3 and max(map(int, more)) == 6)
+        r = go('prog'); row('the same run without it: ends 1, another program', r, r[0] == 1 and 'another program' in r[1]); r = go('w', 'run', '--program', 'compiled'); row('a run begun without it, with it: ends 1', r, r[0] == 1 and 'another program' in r[1])
+        def prints(n, **k):
+            for u, x in k.items(): os.makedirs('%s/L-%s/cache/print/%s' % (T, n, u)); open('%s/L-%s/cache/print/%s/%s.rs' % (T, n, u, u), 'w').write(x); json.dump(dict(unit=u, text='t', c2r='h', words='w', at=n), open('%s/L-%s/cache/print/%s/print.json' % (T, n, u), 'w'))
+        prints('s1', a='1', b='2'); prints('s2', a='1', b='2'); prints('s3', a='1', b='3'); prints('s4', c='1')
+        for o, st in ('s2', 0), ('s3', 1), ('s4', 1): r = go('s1', 'same', '%s/L-%s' % (T, o)); row('same: beside %s: %d' % (o, st), r, r[0] == st and ('b: DIFFERS: b.rs' in r[1]) == (o == 's3'))
+        # an Arbace that moved, an executable that was replaced
+        fresh(); r = go('named', 'run', '--head', g('rev-parse', 'HEAD')); row('the commit that --head names', r, r[0] == 0); r = go('named', 'run', '--head', '0123456789'); row('another than --head names: ends 1', r, r[0] == 1 and 'which --head names' in r[1])
+        for what, change in ('Arbace moves', lambda: g('commit', '-qm', 'z', '--allow-empty')), ('Arbace is changed', lambda: open(A + '/arbace/asm/guard.ae', 'a').write(';')), ('its executable is replaced', lambda: os.utime(T + '/exe', (2, 2))), ('its compiled c2r is replaced', lambda: os.utime(T + '/prog/kernel-tools', (2, 2))):
+            fresh(); n = 'mid-' + what.split()[1]; p = start(n, 'run', '--side', '1', '--program', 'compiled', SLOW='2')
+            while not os.path.exists('%s/L-%s/calls' % (T, n)) or not any('print-bulk run' in c for c in calls(n)): time.sleep(0.1)
+            change(); said = p.communicate(timeout=60)[0]; row(what + ' under a run: ends 1, no lot begun after it', said, p.returncode == 1 and sum('print-bulk run' in c for c in calls(n)) == 1); g('checkout', '-q', '.')
+        fresh(); go('moved', 'run', '--to', 'prints'); g('commit', '-qm', 'y', '--allow-empty'); r = go('moved'); row('Arbace at another commit: ends 1', r, r[0] == 1 and 'another head' in r[1])
+        fresh(); go('exe', 'run', '--to', 'prints'); os.utime(T + '/exe', (1, 1)); r = go('exe'); row('another executable: ends 1', r, r[0] == 1 and 'another exe' in r[1])
+        fresh(); go('told', 'run', '--to', 'prints'); os.environ['C2R_X'] = '1'; r = go('told'); del os.environ['C2R_X']; row('another switch of c2r: ends 1', r, r[0] == 1 and 'another words' in r[1])
+    finally: shutil.rmtree(T)
+    print('shared-print-test: ' + ('all as it must be' if not bad else '%d WRONG' % bad)); return bool(bad)
+
+
+sys.exit(main())

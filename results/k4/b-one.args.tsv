@@ -1,0 +1,408 @@
+;; bin/ladder batch b-one: a unit; changed (a static function whose arguments or result LLVM or Rust's convention has otherwise than C's prototype: NAME.isra.0 in the image) or unread (a function whose unread arguments a call of its unit gives nothing for); the function; what (bin/lib/llvm_args.py)
+arch__x86__events__amd__core	changed	amd_core_pmu_init	result gone
+arch__x86__events__amd__ibs	unread	perf_ibs_start	flags
+arch__x86__events__amd__ibs	unread	perf_ibs_stop	flags
+arch__x86__events__core	changed	__x86_pmu_enable_event	enable_mask gone
+arch__x86__events__core	changed	match_prev_assignment	cpuc gone
+arch__x86__events__intel__bts	unread	bts_event_start	flags
+arch__x86__events__intel__core	changed	__intel_pmu_enable_all	added gone
+arch__x86__events__intel__core	changed	sysfs_emit	result gone
+arch__x86__events__intel__core	unread	intel_cpuc_prepare	cpu
+arch__x86__events__intel__core	unread	sysfs_emit	buf fmt
+arch__x86__events__intel__core	unread	x86_get_event_constraints	idx
+arch__x86__events__intel__ds	changed	__grt_latency_data	status gone
+arch__x86__events__intel__ds	changed	__setup_pebs_counter_group	cpuc gone
+arch__x86__events__intel__ds	changed	dsalloc_pages	cpu gone
+arch__x86__events__intel__ds	changed	intel_pmu_pebs_event_update_no_drain	cpuc gone
+arch__x86__events__intel__ds	changed	intel_pmu_save_and_restart_reload	result gone
+arch__x86__events__intel__ds	changed	pebs_update_state	cpuc gone
+arch__x86__events__intel__lbr	changed	intel_pmu_lbr_filter	cpuc gone
+arch__x86__events__intel__pt	changed	pt_buffer_reset_markers	handle gone
+arch__x86__events__intel__pt	changed	pt_handle_status	pt gone
+arch__x86__events__intel__pt	changed	pt_update_head	pt gone
+arch__x86__events__intel__pt	changed	topa_alloc	cpu gone; gfp gone
+arch__x86__kernel__apic__apic	changed	apic_bsp_setup	upmode gone
+arch__x86__kernel__apic__apic	changed	try_to_enable_x2apic	remap_mode gone
+arch__x86__kernel__apic__apic	unread	__spurious_interrupt	regs
+arch__x86__kernel__apic__apic	unread	__sysvec_error_interrupt	regs
+arch__x86__kernel__apic__apic	unread	__sysvec_spurious_apic_interrupt	regs
+arch__x86__kernel__apic__apic	unread	lapic_cal_handler	dev
+arch__x86__kernel__apic__io_apic	changed	alloc_isa_irq_from_domain	pin gone
+arch__x86__kernel__apic__io_apic	changed	find_irq_entry	type gone
+arch__x86__kernel__apic__io_apic	changed	lapic_register_intr	irq gone
+arch__x86__kernel__apic__io_apic	changed	mp_alloc_timer_irq	result gone
+arch__x86__kernel__apic__io_apic	changed	replace_pin_at_irq_node	node gone
+arch__x86__kernel__apic__vector	unread	x86_vector_free_irqs	domain
+arch__x86__kernel__cpu__common	changed	cpu_set_bug_bits	c gone
+arch__x86__kernel__cpu__common	changed	early_identify_cpu	c gone
+arch__x86__kernel__cpu__cpuid_parser	changed	__cpuid_reset_table	entries gone; nr_entries gone
+arch__x86__kernel__cpu__microcode__amd	changed	_load_microcode_amd	family gone
+arch__x86__kernel__cpu__microcode__intel	changed	calc_llc_size_per_core	c gone
+arch__x86__kernel__cpu__microcode__intel	changed	load_builtin_intel_microcode	result gone; cp gone
+arch__x86__kernel__dumpstack	unread	oops_end	regs
+arch__x86__kernel__e820	changed	-	1 functions
+arch__x86__kernel__fpu__xstate	changed	check_xtile_data_against_struct	result gone
+arch__x86__kernel__idt	changed	idt_setup_from_table	t gone
+arch__x86__kernel__irq_work	unread	__sysvec_irq_work	regs
+arch__x86__kernel__kvmclock	changed	kvm_register_clock	txt gone
+arch__x86__kernel__mpparse	changed	replace_intsrc_all	result gone
+arch__x86__kernel__ptrace	changed	copy_regset_from_user	view gone; offset gone
+arch__x86__kernel__static_call	changed	__static_call_transform	modinit gone
+arch__x86__kernel__sys_x86_64	unread	arch_get_unmapped_area	vm_flags
+arch__x86__kernel__tsc	changed	__set_cyc2ns_scale	cpu gone
+arch__x86__lib__insn-eval	changed	get_reg_offset	regs gone
+arch__x86__mm__cpu_entry_area	changed	percpu_setup_debug_store	cpu gone
+arch__x86__mm__cpu_entry_area	changed	percpu_setup_exception_stacks	cpu gone
+arch__x86__mm__cpu_entry_area	changed	setup_cpu_entry_area	cpu gone
+arch__x86__mm__cpu_entry_area	unread	get_cpu_entry_area	cpu
+arch__x86__mm__extable	changed	ex_handler_msr	result gone
+arch__x86__mm__extable	unread	early_printk	s
+arch__x86__mm__extable	unread	fixup_exception	error_code
+arch__x86__mm__fault	changed	__bad_area_nosemaphore	pkey gone
+arch__x86__mm__fault	changed	bad_area_access_error	vma gone
+arch__x86__mm__fault	changed	do_sigbus	fault gone
+arch__x86__mm__fault	changed	is_prefetch	addr gone
+arch__x86__mm__fault	changed	kernelmode_fixup_or_oops	signal gone; si_code gone; pkey gone
+arch__x86__mm__init	changed	memory_map_top_down	map_start gone
+arch__x86__mm__init	changed	split_mem_range	nr_range gone
+arch__x86__mm__init_64	changed	phys_pmd_init	init gone
+arch__x86__mm__init_64	changed	phys_pte_init	init gone
+arch__x86__mm__init_64	changed	phys_pud_init	init gone
+arch__x86__mm__ioremap	changed	__ioremap_caller	encrypted gone
+arch__x86__mm__pat__set_memory	changed	__set_pages_np	cpa_flags gone
+arch__x86__mm__pat__set_memory	changed	__set_pages_p	cpa_flags gone
+arch__x86__mm__pat__set_memory	changed	pte_alloc_one_kernel_noprof	mm gone
+arch__x86__mm__pat__set_memory	changed	pte_free_kernel	mm gone
+arch__x86__mm__tlb	unread	switch_mm_irqs_off	unused
+arch__x86__platform__pvh__enlighten	unread	xen_raw_printk	fmt
+drivers__base__bus	changed	sysfs_emit	result gone
+drivers__base__bus	unread	bus_rescan_devices_helper	data
+drivers__base__bus	unread	sysfs_emit	buf fmt
+drivers__base__cacheinfo	changed	cpu_cache_sysfs_exit	cpu gone
+drivers__base__cacheinfo	changed	sysfs_emit	result gone
+drivers__base__cacheinfo	unread	sysfs_emit	buf fmt
+drivers__base__class	changed	sysfs_emit	result gone
+drivers__base__class	unread	sysfs_emit	buf fmt
+drivers__base__core	changed	__dev_probe_failed	vargsp, 24 bytes, by its place
+drivers__base__core	changed	device_create_groups_vargs	args, 24 bytes, by its place
+drivers__base__core	changed	kref_put	result gone; release gone
+drivers__base__core	changed	sysfs_emit	result gone
+drivers__base__core	unread	device_reorder_to_tail	not_used
+drivers__base__core	unread	sysfs_emit	buf fmt
+drivers__base__cpu	changed	sysfs_emit	result gone
+drivers__base__cpu	changed	sysfs_emit_at	result gone
+drivers__base__cpu	unread	print_cpu_modalias	dev attr buf
+drivers__base__cpu	unread	sysfs_emit	buf fmt
+drivers__base__cpu	unread	sysfs_emit_at	buf at fmt
+drivers__base__dd	changed	sysfs_emit	result gone
+drivers__base__dd	unread	sysfs_emit	buf fmt
+drivers__base__devres	changed	remove_nodes	first gone
+drivers__base__platform	changed	sysfs_emit	result gone
+drivers__base__platform	unread	sysfs_emit	buf fmt
+drivers__base__topology	changed	sysfs_emit	result gone
+drivers__base__topology	unread	sysfs_emit	buf fmt
+drivers__char__misc	changed	request_module	result gone
+drivers__char__misc	unread	request_module	name
+drivers__char__random	changed	__blake2s_init	keylen gone
+drivers__char__random	changed	blake2s	keylen gone; inlen gone
+drivers__char__random	changed	extract_entropy	len gone
+drivers__char__random	changed	fast_mix	s gone
+drivers__char__random	unread	crng_reseed	work
+drivers__hid__hid-core	changed	__hid_input_report	source gone; from_bpf gone; lock_already_taken gone
+drivers__hid__hid-core	changed	sysfs_emit	result gone
+drivers__hid__hid-core	unread	__hid_hw_raw_request	source from_bpf
+drivers__hid__hid-core	unread	sysfs_emit	buf fmt
+drivers__input__input	changed	input_attach_handler	result gone
+drivers__input__input	changed	sysfs_emit	result gone
+drivers__input__input	unread	sysfs_emit	buf fmt
+drivers__input__keyboard__atkbd	changed	atkbd_activate	result gone
+drivers__input__keyboard__atkbd	changed	atkbd_reset_state	result gone
+drivers__input__keyboard__atkbd	changed	atkbd_set_leds	result gone
+drivers__input__keyboard__atkbd	changed	atkbd_set_repeat_rate	result gone
+drivers__input__mouse__cypress_ps2	changed	cypress_process_packet	zero_pkt gone
+drivers__input__mouse__cypress_ps2	changed	cypress_ps2_ext_cmd	result gone; prefix gone
+drivers__input__mouse__logips2pp	changed	ps2pp_cmd	result gone
+drivers__input__mouse__synaptics	changed	synaptics_resolution	result gone
+drivers__input__mouse__trackpoint	changed	trackpoint_sync	result gone
+drivers__input__mouse__trackpoint	changed	trackpoint_update_bit	result gone
+drivers__input__serio__i8042	changed	i8042_controller_reset	s2r_wants_reset gone
+drivers__input__serio__i8042	unread	i8042_kbd_write	port
+drivers__input__vivaldi-fmap	changed	sysfs_emit_at	result gone
+drivers__input__vivaldi-fmap	unread	sysfs_emit_at	buf at fmt
+drivers__tty__serial__8250__8250_core	changed	uart_console_registered	result gone
+drivers__tty__serial__8250__8250_early	unread	early_serial8250_setup	options
+drivers__tty__serial__8250__8250_port	changed	serial_port_out_sync	offset gone; value gone
+drivers__tty__serial__8250__8250_port	changed	sysfs_emit	result gone
+drivers__tty__serial__8250__8250_port	unread	serial8250_do_pm	oldstate
+drivers__tty__serial__8250__8250_port	unread	serial8250_do_set_divisor	baud
+drivers__tty__serial__8250__8250_port	unread	sysfs_emit	buf fmt
+drivers__tty__serial__earlycon	changed	earlycon_init	device gone
+drivers__tty__serial__earlycon	changed	earlycon_print_info	device gone
+drivers__tty__serial__earlycon	changed	parse_options	options gone
+drivers__tty__serial__serial_core	changed	uart_get_lsr_info	tty gone
+drivers__tty__serial__serial_core	changed	uart_rs485_config	result gone
+drivers__tty__tty_io	changed	file_tty_write	iocb gone
+drivers__tty__tty_io	changed	kref_put	result gone
+drivers__tty__tty_io	changed	release_tty	idx gone
+drivers__tty__tty_io	unread	tty_release_struct	idx
+drivers__tty__tty_ldisc	changed	request_module	result gone
+drivers__tty__tty_ldisc	unread	request_module	name
+drivers__tty__vt__keyboard	changed	k_brlcommit	up_flag gone
+drivers__tty__vt__keyboard	changed	tty_insert_flip_char	result gone
+drivers__tty__vt__vt	changed	sysfs_emit	result gone
+drivers__tty__vt__vt	unread	sysfs_emit	buf fmt
+drivers__video__console__vgacon	changed	vgacon_do_font_op	arg gone
+fs__anon_inodes	unread	anon_inode_make_secure_inode	context_inode
+fs__char_dev	changed	request_module	result gone
+fs__char_dev	unread	request_module	name
+fs__exec	changed	count	max gone
+fs__fcntl	changed	send_sigurg_to_task	fown gone
+fs__file	changed	__file_ref_put_badval	result gone
+fs__file_table	changed	init_file	result gone
+fs__filesystems	changed	request_module	result gone
+fs__filesystems	unread	request_module	name
+fs__fs-writeback	changed	wb_writeback	result gone
+fs__fs_parser	unread	fs_param_is_string	result
+fs__inode	unread	inode_init_always_gfp	gfp
+fs__kernel_read_file	unread	kernel_read_file	id
+fs__libfs	changed	simple_attr_write_xsigned	ppos gone
+fs__namei	changed	HAS_UNMAPPED_ID	result gone
+fs__namei	changed	d_delete_notify	dir gone
+fs__namei	changed	do_getname	incomplete gone
+fs__namei	changed	do_getname_kernel	incomplete gone
+fs__namei	changed	may_o_create	dentry gone; mode gone
+fs__namei	unread	vfs_create	di
+fs__namei	unread	vfs_link	delegated_inode
+fs__namei	unread	vfs_mkdir	delegated_inode
+fs__namei	unread	vfs_mknod	delegated_inode
+fs__namei	unread	vfs_rmdir	delegated_inode
+fs__namei	unread	vfs_unlink	delegated_inode
+fs__namespace	changed	copy_mnt_id_req	c2r_os1_0 gone; c2r_os1_1 gone
+fs__ramfs__inode	unread	ramfs_mknod	idmap
+fs__read_write	changed	warn_unsupported	result gone
+fs__read_write	unread	rw_verify_area	read_write
+fs__remap_range	unread	__generic_remap_file_range_prep	dax_read_ops
+fs__splice	unread	copy_splice_read	flags
+fs__super	changed	freeze_inc	result gone
+fs__xattr	unread	__vfs_removexattr_locked	delegated_inode
+fs__xattr	unread	__vfs_setxattr_locked	delegated_inode
+init__do_mounts	changed	mount_nodev_root	result gone
+init__do_mounts	changed	parse_root_device	root_device_name gone
+init__do_mounts	changed	split_fs_names	size gone
+init__do_mounts	changed	wait_for_root	root_device_name gone
+init__main	changed	trace_initcall_finish_cb	data gone
+init__main	changed	trace_initcall_start_cb	data gone
+kernel__capability	unread	privileged_wrt_inode_uidgid	ns
+kernel__cpu	changed	cpuhp_invoke_callback	lastp gone
+kernel__dma__direct	changed	__dma_direct_alloc_pages	allow_highmem gone
+kernel__dma__direct	unread	dma_direct_map_phys	flush
+kernel__dma__mapping	changed	dma_direct_sync_single_for_cpu	flush gone
+kernel__dma__mapping	unread	dma_mmap_pages	dev
+kernel__dma__swiotlb	changed	swiotlb_init_io_tlb_pool	mem gone
+kernel__dma__swiotlb	unread	swiotlb_tbl_map_single	dir
+kernel__entry__common	changed	resume_user_mode_work	regs gone
+kernel__events__core	changed	__output_copy	result gone
+kernel__events__core	changed	__perf_pmu_install_event	ctx gone
+kernel__events__core	changed	ctx_time_update	cpuctx gone
+kernel__events__core	changed	ctx_time_update_event	event gone
+kernel__events__core	changed	find_get_context	event gone
+kernel__events__core	changed	find_get_pmu_context	event gone
+kernel__events__core	changed	idr_cmpxchg	idr gone
+kernel__events__core	changed	inherit_event	parent gone; parent_ctx gone
+kernel__events__core	changed	inherit_task_group	parent gone; parent_ctx gone
+kernel__events__core	changed	perf_copy_attr	c2r_os1_0 gone; c2r_os1_1 gone
+kernel__events__core	changed	perf_ctx_disable	event_type gone
+kernel__events__core	changed	perf_ctx_enable	event_type gone
+kernel__events__core	changed	perf_event_ctx_lock_nested	nesting gone
+kernel__events__core	changed	perf_event_exit_event	ctx gone
+kernel__events__core	changed	perf_event_groups_first	cgrp gone
+kernel__events__core	changed	perf_event_sched_in	event_type gone
+kernel__events__core	changed	perf_event_stop	result gone
+kernel__events__core	changed	perf_mux_hrtimer_restart	result gone
+kernel__events__core	changed	sysfs_emit	result gone
+kernel__events__core	changed	visit_groups_merge	result gone; cpu gone; func gone
+kernel__events__core	unread	__perf_event_disable	cpuctx info
+kernel__events__core	unread	early_printk	s
+kernel__events__core	unread	sysfs_emit	buf fmt
+kernel__events__hw_breakpoint	changed	task_bp_pinned	type gone
+kernel__events__hw_breakpoint	changed	toggle_bp_slot	type gone; weight gone
+kernel__fork	changed	mm_init	p gone
+kernel__fork	changed	set_max_threads	max_threads_suggested gone
+kernel__irq__chip	unread	irq_startup	force
+kernel__irq__irqdesc	changed	alloc_desc	affinity gone
+kernel__irq__irqdomain	unread	of_phandle_args_to_fwspec	np
+kernel__irq__manage	changed	__cleanup_nmi	irq gone
+kernel__irq__matrix	changed	matrix_alloc_area	num gone
+kernel__kthread	changed	__kthread_create_on_node	args, 24 bytes, by its place
+kernel__locking__mutex	changed	__mutex_lock	subclass gone; nest_lock gone; ip gone
+kernel__locking__mutex	changed	__mutex_unlock_slowpath	ip gone
+kernel__locking__mutex	changed	__ww_mutex_die	lock gone
+kernel__locking__mutex	changed	__ww_mutex_lock	subclass gone; ip gone
+kernel__locking__mutex	changed	raw_spin_unlock_irqrestore_wake	lock gone
+kernel__printk__printk	changed	__down_trylock_console_sem	ip gone
+kernel__printk__printk	changed	add_to_rb	rb gone
+kernel__printk__printk	changed	devkmsg_emit	result gone
+kernel__printk__printk	changed	printk_sprint	args, 24 bytes, by its place
+kernel__ptrace	changed	ptrace_get_syscall_info_entry	result gone; child gone
+kernel__ptrace	changed	ptrace_set_syscall_info_entry	child gone
+kernel__sched__build_policy	changed	__delist_rt_entity	array gone
+kernel__sched__build_policy	changed	cpu_idle_poll	result gone
+kernel__sched__build_policy	changed	dl_bw_capacity	i gone
+kernel__sched__build_policy	changed	dl_bw_manage	cpu gone
+kernel__sched__build_policy	changed	enqueue_top_rt_rq	rt_rq gone
+kernel__sched__build_policy	changed	get_push_task	rq gone
+kernel__sched__build_policy	changed	task_rq_unlock	p gone
+kernel__sched__build_policy	unread	wakeup_preempt_dl	flags
+kernel__sched__build_utility	changed	cpu_attach_domain	cpu gone
+kernel__sched__build_utility	unread	finish_wait	wq_head
+kernel__sched__core	changed	__sched_fork	clone_flags gone
+kernel__sched__core	changed	__set_cpus_allowed_ptr_locked	rq gone
+kernel__sched__core	changed	move_queued_task	result gone; new_cpu gone
+kernel__sched__core	changed	task_rq_unlock	p gone
+kernel__sched__core	changed	ttwu_do_activate	rq gone
+kernel__sched__fair	changed	__active_load_balance_cpu_stop	result gone
+kernel__sched__fair	changed	asym_fits_cpu	util_min gone; util_max gone
+kernel__sched__fair	changed	attach_entity_load_avg	cfs_rq gone
+kernel__sched__fair	changed	choose_idle_cpu	cpu gone
+kernel__sched__fair	changed	cpu_util	dst_cpu gone
+kernel__sched__fair	changed	dequeue_load_avg	cfs_rq gone
+kernel__sched__fair	changed	detach_entity_load_avg	cfs_rq gone
+kernel__sched__fair	changed	enqueue_load_avg	cfs_rq gone
+kernel__sched__fair	changed	min_vruntime_update	exit gone
+kernel__sched__fair	changed	select_idle_core	core_ gone; cpus gone
+kernel__sched__fair	changed	update_cfs_rq_load_avg	result gone
+kernel__sched__fair	changed	update_curr	cfs_rq gone
+kernel__sched__fair	changed	update_load_avg	cfs_rq gone
+kernel__sched__fair	changed	update_newidle_cost	result gone
+kernel__sched__fair	unread	update_group_capacity	cpu
+kernel__signal	changed	__copy_siginfo_from_user	c2r_os1_0 gone
+kernel__signal	changed	do_sigaltstack	min_ss_size gone
+kernel__signal	changed	flush_sigqueue_mask	p gone
+kernel__time__clocksource	changed	watchdog_check_skew	wd gone
+kernel__time__hrtimer	changed	__hrtimer_run_queues	cpu_base gone
+kernel__time__hrtimer	changed	enqueue_hrtimer	mode gone; was_armed gone
+kernel__time__hrtimer	changed	hrtimer_reprogram	reprogram gone
+kernel__time__hrtimer	unread	retrigger_next_event	arg
+kernel__time__tick-common	changed	tick_periodic	cpu gone
+kernel__time__tick-common	changed	tick_setup_device	td gone; cpu gone; cpumask gone
+kernel__time__timekeeping	changed	__timekeeping_advance	tkd gone
+kernel__time__timekeeping	changed	__timekeeping_inject_offset	tkd gone
+kernel__time__timekeeping	changed	accumulate_nsecs_to_secs	tk gone
+kernel__time__timekeeping	changed	timekeeping_update_from_shadow	tkd gone
+kernel__time__timekeeping	changed	tk_setup_internals	tk gone
+kernel__time__timer_list	changed	print_tickdevice	m gone
+kernel__time__timer_list	unread	SEQ_printf	m
+kernel__ucount	changed	find_ucounts	uid gone
+kernel__user	changed	uid_hash_find	uid gone
+kernel__workqueue	changed	alloc_workqueue_va	args, 24 bytes, by its place
+kernel__workqueue	changed	init_pod_type	cpus_share_pod gone
+kernel__workqueue	changed	jhash	length gone
+kernel__workqueue	changed	llc_calc_shard_layout	result, 12 bytes, by its place
+kernel__workqueue	changed	llc_count_cores	smt_pods gone
+kernel__workqueue	changed	llc_populate_cpu_shard_id	smt_pods gone
+kernel__workqueue	changed	wq_update_node_max_active	off_cpu gone
+lib__iov_iter	changed	iov_iter_extract_xarray_pages	extraction_flags gone
+lib__iov_iter	changed	xas_next_entry	max gone
+lib__kobject	changed	kobject_add_varg	vargs, 24 bytes, by its place
+lib__maple_tree	changed	append_mas_cp	start gone
+lib__maple_tree	changed	cp_data_write	mas gone
+lib__maple_tree	changed	mas_insert	result gone
+lib__maple_tree	changed	mt_destroy_walk	mt gone
+lib__maple_tree	changed	mte_dead_leaves	mt gone
+lib__maple_tree	changed	mte_destroy_descend	prev gone
+lib__maple_tree	changed	node_copy	mas gone
+lib__objpool	changed	__refcount_sub_and_test	oldp gone
+lib__radix-tree	changed	radix_tree_node_alloc	nr_values gone
+lib__rhashtable	changed	bucket_table_alloc	ht gone
+lib__rhashtable	changed	nested_table_alloc	ht gone
+lib__rhashtable	changed	rhashtable_rehash_alloc	ht gone
+lib__rhashtable	unread	__rhashtable_init_noprof	key
+lib__rhashtable	unread	rht_bucket_nested_insert	ht
+lib__sort	changed	__sort_r	may_schedule gone
+lib__string_helpers	unread	parse_int_array	count
+lib__vsprintf	changed	-	12 functions
+mm__backing-dev	changed	sysfs_emit	result gone
+mm__backing-dev	unread	sysfs_emit	buf fmt
+mm__dmapool	changed	sysfs_emit	result gone
+mm__dmapool	changed	sysfs_emit_at	result gone
+mm__dmapool	unread	sysfs_emit	buf fmt
+mm__dmapool	unread	sysfs_emit_at	buf at fmt
+mm__filemap	unread	__filemap_get_folio_mpol	policy
+mm__folio	changed	folio_lruvec_relock_irqsave	folio gone
+mm__folio	unread	lru_add_drain_cpu	cpu
+mm__gup	changed	follow_pfn_pte	result gone; vma gone; address gone
+mm__gup	changed	follow_pmd_mask	page_mask gone
+mm__list_lru	changed	__list_lru_walk_one	memcg gone
+mm__list_lru	changed	unlock_list_lru	l gone
+mm__list_lru	unread	list_lru_add	memcg
+mm__list_lru	unread	list_lru_del	memcg
+mm__memblock	changed	memblock_add_range	nid gone
+mm__memblock	changed	memblock_find_in_range	align gone
+mm__memblock	changed	memblock_insert_region	nid gone
+mm__memblock	changed	memmap_init_reserved_range	nid gone
+mm__memblock	changed	should_skip_region	nid gone
+mm__memblock	unread	__free_reserved_area	poison
+mm__memblock	unread	__next_mem_range	nid
+mm__memblock	unread	__next_mem_range_rev	nid
+mm__memblock	unread	memblock_reserved_kern_size	nid
+mm__memory	changed	finish_mkwrite_fault	folio gone
+mm__memory	changed	numa_rebuild_single_mapping	vmf gone; fault_addr gone
+mm__memory	changed	print_bad_page_map	entry_size gone; level gone
+mm__memory	changed	wp_page_reuse	folio gone
+mm__memory	changed	wrprotect_ptes	addr gone; ptep gone
+mm__memory	unread	__p4d_alloc	address
+mm__memory	unread	__pmd_alloc	address
+mm__memory	unread	__pud_alloc	address
+mm__memory	unread	map_anon_folio_pte_nopf	uffd_wp
+mm__memory	unread	numa_migrate_check	addr
+mm__mlock	changed	apply_mlockall_flags	result gone
+mm__mlock	changed	folio_lruvec_relock_irq	folio gone
+mm__mlock	changed	mlock_folio_batch	fbatch gone
+mm__mm_init	changed	calculate_node_totalpages	pgdat gone
+mm__mm_init	changed	free_area_init_core	pgdat gone
+mm__mm_init	changed	pgdat_init_internals	pgdat gone
+mm__mm_init	unread	memmap_init_range	nid zone_end_pfn altmap
+mm__mm_init	unread	mminit_dprintk	level prefix fmt
+mm__mmu_gather	changed	__tlb_remove_folio_pages_size	page_size gone
+mm__mremap	changed	can_align_down	mask gone
+mm__page-writeback	changed	__wb_update_bandwidth	mdtc gone
+mm__page_alloc	changed	__del_page_from_free_list	migratetype gone
+mm__page_alloc	changed	__set_pfnblock_flags_mask	page gone; mask gone
+mm__page_alloc	changed	drain_pages	cpu gone
+mm__page_alloc	changed	drain_pages_zone	cpu gone
+mm__page_alloc	changed	prepare_alloc_pages	result gone; order gone; preferred_nid gone; alloc_gfp gone; alloc_flags gone
+mm__page_alloc	changed	zone_watermark_fast	gfp_mask gone
+mm__page_alloc	unread	__alloc_frozen_pages_noprof	preferred_nid
+mm__page_alloc	unread	get_pfnblock_migratetype	page
+mm__page_alloc	unread	post_alloc_hook	alloc_flags
+mm__page_vma_mapped	changed	not_found	result gone
+mm__readahead	changed	ractl_alloc_folio	order gone
+mm__rmap	changed	set_tlb_ubc_flush_pending	start gone; end gone
+mm__slab_common	changed	create_kmalloc_cache	flags gone
+mm__slab_common	changed	new_kmalloc_cache	type gone
+mm__slab_common	unread	create_boot_cache	useroffset usersize
+mm__slub	changed	__free_slab	s gone; allow_spin gone
+mm__slub	changed	__kmem_cache_do_shrink	result gone
+mm__slub	changed	alloc_empty_sheaf	alloc_flags gone
+mm__slub	changed	alloc_from_pcs	gfp gone; alloc_flags gone; node gone
+mm__slub	changed	free_to_partial_list	addr gone
+mm__slub	changed	free_to_pcs	allow_spin gone
+mm__slub	changed	kmalloc_slab	b gone; flags gone; token gone; alloc_flags gone
+mm__slub	changed	slab_free	addr gone
+mm__slub	changed	slab_post_alloc_hook	result gone; ac gone
+mm__slub	changed	slab_update_freelist	n gone
+mm__sparse	unread	mminit_dprintk	level prefix fmt
+mm__sparse	unread	sparse_init_early_section	nid
+mm__sparse-vmemmap	changed	vmemmap_alloc_block_zero	size gone
+mm__truncate	changed	zero_user_segments	start2 gone; end2 gone
+mm__util	changed	set_ps_flags	folio gone
+mm__vma	unread	do_vmi_align_munmap	mm
+mm__vmalloc	changed	insert_vmap_area_augment	root gone; head gone
+mm__vmalloc	changed	p4d_alloc_track	mm gone
+mm__vmalloc	changed	pmd_alloc_track	mm gone
+mm__vmalloc	changed	pud_alloc_track	mm gone
+mm__vmscan	changed	folio_lruvec_relock_irq	folio gone
+mm__vmscan	changed	move_folios_to_lru	result gone
+mm__vmscan	changed	shrink_folio_list	memcg gone
+mm__workingset	unread	workingset_test_recent	flush
+security__commoncap	changed	cap_safe_nice	result gone

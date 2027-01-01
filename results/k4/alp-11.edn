@@ -1,0 +1,12 @@
+;; K4's boot record (bin/ladder batch): the VMM's run of the build results/k4/build-alp-11.edn.
+{:tree "k4/alp-11" :boot 1 :build "results/k4/build-alp-11.edn" :transcript "results/k4/alp-11.txt"
+ :bzImage-sha256 "3b2c5a74d628ccfa0f82f84bbb2e78768a601724749300f34530d3dfac4ed18d"
+ :vmm {:source "vmm/" :build "fcc8a729b7224298b0d13c1af5ab934b27ef7e27911e8445fe9909e3d307bf85 go1.27.1"}
+ :cmdline "console=ttyS0 nokaslr initramfs_async=0" :irq true :initrd {:source "init/" :source-sha256 "9ecd6e8dfc25021d20587412ddeadc3a7e1b749377da11006ed3cbde340e844c"
+          :archive-sha256 "fc3da64c9b807407b63ee4e45d23bdf312a993879f409d6f49003e3b1f0a6b97"
+          :modules-sha256 ["ext2.ko" "9a1041d51572b9a70be3c4e95ad20a1c0211f140d135fb863f35948e1cce5d2e" "mbcache.ko" "8984db4b7d6ae7568a89b1bda04cfbb8fb922ec70fede7c8e8d16d22fba0fa00" "virtio_blk.ko" "1d4fdf434de027f9aed25b18b0cb8b82009b249698e98416dddf6a0bfaaba73f"]} :rtc true
+ :disk {:image-sha256 "703b6624ccb21dc2571c35c05492a805e34faf66fd4a1b9dd44f0cea70a2e903" :after "clean, by e2fsck -fn"}
+ :started "1798541193.000169002" :mem-mib 1024
+ :stop "system halted" :elapsed-ns 6702730193 :exits {2 34297 6 1035}
+ :lines 288 :bytes 17272 :sha256 "65b193772aad841274bd3caca6be399072b02e34106a5c81cac51fe194e8b256"
+ :host {:cpu "AMD EPYC 7763 64-Core Processor" :kernel "7.3.11-0-virt"}}

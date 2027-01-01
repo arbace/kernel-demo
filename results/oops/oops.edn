@@ -1,0 +1,24 @@
+;; bin/boot-oops --record: B4c's kernel with init/oops-unit.c in it, by gcc (c), by c2r (rust), by c2r with the handler that called panic() (panic);
+;; -bug: a BUG() in the null call's place. :of-bug: the lines that C's own BUG() leaves in a process (registers, the stack's names and times left out): the handler's reports
+;; hold the same ones, and one more before them, the place in the Rust. :of-null: C's null call, another kind of oops, not compared.
+{:reference "ref/build-b4c.edn" :unit-sha256 "8173c63b77ff4a70a8574877b855841861ab9ae0be3b0eabef9d8c680869f138" :init-sha256 "651cbe85e819280b0deb55a7f71010d6eb2dc2a9d7c53fd37225ed4d5e8ab5b4" :rt-sha256 "72cce0c48e110860df4aaac6ecd7bf308cb0d3653fc740ee43dfb5c2b73b0f39"
+ :c2r "a05ec4e402231af28be7cd251fb3dbd4c3eae75b" :rs-sha256 "e4916c1ef89d9970bcc69ce3df4ab148bc5672afde7471af9e2f76883df6cd59" :vmm "1ffa77a7630be37ded3fac9bfe0629c4933ef29e2bbeaf533c7ca490dc051831 go1.27.1"
+ :cmdline "console=ttyS0 rdinit=/init initramfs_async=0" :mem-mib 128
+ :c {:image-sha256 "37be2b5cfb2b8bac80ad6cc8cbeb63d1c35591ed383716de916621ac74484902" :stop "system halted" :transcript-sha256 "b638b95a89372275fef4e4b955fe71b6f1c51f839e253cf4732a26662cde18f6"}
+ :c-bug {:image-sha256 "37be2b5cfb2b8bac80ad6cc8cbeb63d1c35591ed383716de916621ac74484902" :stop "system halted" :transcript-sha256 "98e256cd770a07bb637274c956b7c99a281c8744084a3dae53c553b023fa68d6"}
+ :rust {:image-sha256 "b91d162742ba084b2362854017d2d39613f025785c9608be507e571ff48f7131" :stop "system halted" :transcript-sha256 "891b860dd43d19cbead3138100e383d9662ab78f2e630c181fab28d3605f290b"}
+ :rust-bug {:image-sha256 "b91d162742ba084b2362854017d2d39613f025785c9608be507e571ff48f7131" :stop "system halted" :transcript-sha256 "430f193405d82ffe9ce035562f0d7cfc6cbeaccae7914cd8dd25ea1b6d6f5206"}
+ :panic {:image-sha256 "a2b8f338e8f2f25188e944f5662ff412aa8675a7ad9cf2cf65725b76bdff7e95" :stop "panic end marker" :transcript-sha256 "436f6bed173d55e1f9b0ca833aa8bbcc34c2bb944622774a37b884bf0608f72f"}
+ :of-bug ["------------[ cut here ]------------"
+  "kernel BUG at _"
+  "Oops: invalid opcode: 0000 [#_]"
+  "CPU: 0 UID: 0 PID: _ Comm: init Not tainted 7.3.11 #1 PREEMPTLAZY "
+  "---[ end trace _ ]---"]
+ :of-null ["BUG: kernel NULL pointer dereference, address: _"
+  "#PF: supervisor instruction fetch in kernel mode"
+  "#PF: error_code(0x0010) - not-present page"
+  "PGD 814067 P4D 814067 PUD 815067 PMD 0 "
+  "Oops: Oops: 0010 [#_]"
+  "CPU: 0 UID: 0 PID: _ Comm: init Not tainted 7.3.11 #1 PREEMPTLAZY "
+  "---[ end trace _ ]---"
+  "note: init[_] exited with irqs disabled"]}

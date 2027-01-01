@@ -1,0 +1,3 @@
+;; bin/ladder batch alp-sched-core: a unit; changed (a static function whose arguments or result LLVM or Rust's convention has otherwise than C's prototype: NAME.isra.0 in the image) or unread (a function whose unread arguments a call of its unit gives nothing for); the function; what (bin/lib/llvm_args.py)
+kernel__sched__core	unread	__WARN_validate_printf	fmt
+kernel__sched__core	unread	sched_move_task	for_autogroup

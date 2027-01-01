@@ -1,0 +1,6 @@
+;; Alpine's own kernel on Arbace's x86-64 machine, from its bzImage to the halt (bin/emulate-alpine record); judged against kvm.txt.
+{:machine "arbace/x86m" :arbace "b330d750bb5f0fa1e295b1c5c8066c7a972bfb52"
+ :bzimage-sha256 "3acdc3e3865c5b97c067f33e2bbfe13c6b0b3a39141737f1d98f40a11b908e4a" :initrd-sha256 "3ff1acc43d4483a410ba86ef7dfb23682a1a32473be9d447210e5322965d2977" :disk-sha256 "703b6624ccb21dc2571c35c05492a805e34faf66fd4a1b9dd44f0cea70a2e903" :cpuid "cpuid-epyc-7763-sse.txt"
+ :cmdline "console=ttyS0" :mem-mib 1024 :instructions 2540673028 :ticks 7430377442
+ :runs 2 :transcript-sha256 "574ed11a5874688bba223efa95c8ac57437877564b1c16c2df179b6f6af16a0d" :disk-after-sha256 "bb015239bba02bda175618179813934aef1792acda27390d6657c9cdb7cd39dd"
+ :judge "pass: 214 lines of the kernel and 72 of the programs, the same in the same order; 3 lines of threads the same, wherever they stand (the unpacking of the archive, a worker; the audit thread); a number left out in 2 (the offset of the clock at its start; the time of the first audit record)"}

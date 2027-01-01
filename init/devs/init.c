@@ -1,0 +1,3 @@
+/* A process 1 for an x86-64 kernel: devices that are not there, by a module of ours, and what the outside sees of them; then the ciphers, the processor's and the bus's own files. The rules are the net program's (init/net/init.c): no address, no time, no drawn number in a line. Ours. */
+#define PARTS(X) X(modules_) X(registers) X(wires) X(batteries) X(warmth) X(speeds) X(dogs) X(memories) X(clocks) X(letters) X(asking) X(sums) X(ciphers) X(slow) X(pressed) X(secret) X(cards) X(bridges) X(serials) X(everything) X(wire) X(terminal) X(keyboard) X(disks) X(drives) X(arrays) X(plates) X(guard) X(firmware) X(deeper) X(walls) X(within) X(shapes) X(ported) X(widths) X(sysrq) X(asleep) X(hands) X(plugged) X(grown) X(fatal) X(crash) X(again)
+#include "../net/init.c"

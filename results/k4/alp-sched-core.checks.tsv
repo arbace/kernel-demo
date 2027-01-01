@@ -1,0 +1,2 @@
+;; bin/ladder batch alp-sched-core: a unit, a function, a check of a copy, and: constant (asked of a size that is a number, which C exempts), more (the Rust's object makes it, gcc's does not), fewer (the other way round); bin/lib/checks.py
+kernel__sched__core	dup_user_cpus_ptr	__fortify_panic	more

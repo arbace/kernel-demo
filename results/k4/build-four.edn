@@ -1,0 +1,24 @@
+;; K4's build record (bin/ladder batch): the reference build with the units of :rust replaced by their Rust (c2r, rustc), relinked
+;; by Kbuild: the facts of the build, none of its products.
+{:tree "k4/four" :rust ["lib__ctype" "lib__cmdline" "lib__hexdump" "lib__string"]
+ :c2r {"unknown" ["lib__ctype"] "09af921d9540592ca851ceddb89aa1ffed624caf" ["lib__cmdline"] "891ee8e58971e30fa5d28efb6520ffc83be2a997" ["lib__hexdump" "lib__string"]}  ;; Arbace's commit that printed each
+ :origin {:rustc 38 :rustc-bytes 4552 :gcc 1 :gcc-bytes 4 :replaced 0}  ;; the units' functions in vmlinux, by the object their bytes came from
+ :units {  ;; :gcc the shim's; :c-whole a function of the unit that is C whole; :replaced a weak one, by a strong one elsewhere
+  "lib__ctype" {:rs "3a92759a7dd9341721c4d9b013d7a65eae152f8d0371b79b5d8f37e8854444f3" :shim "-" :rustc 0 :gcc 0}
+  "lib__cmdline" {:rs "3d5973bafa5b2b06737c35a1b6ecc93b6041ffb0d74f687a992893bff5ba2cdc" :shim "-" :rustc 5 :gcc 0}
+  "lib__hexdump" {:rs "64fd81b6470092129d2c221a46e4b27a43281dcc2ce914f18fc6ad68c3a4c3c1" :shim "-" :rustc 5 :gcc 0}
+  "lib__string" {:rs "3fbc33b5ec326b8fc3f12d53416fca6ca00f4a3b3d02d0c508256c83e98d9b80" :shim "52beb05231855182d8ed9c4396bd03b62855e5dc3800efa9122ff9aec7b46867" :rustc 28 :gcc 1}}
+ :kernel {:pin "pin/linux.edn" :version "7.3.11" :sha256 "8113b22d40f3b971283e134e5c666b3ad7f3874d9c1e9bbc0356ca3ff6cfc65e"}
+ :work "four"  ;; a scratch outside the store
+ :reference "work/7.3.11/k0/a/out"
+ :config {:fragment "plan/k0.config" :fragment-sha256 "345090f8fe6ee89813fb7a785c6785363b776415305c7958a430ff305782706f"
+          :options-y 493 :dotconfig-sha256 "8c7ca5a38e8fb0bc1359afb2f95a966e3309a99ef38964ed254886f5595ccee0"}
+ :toolchain {:gcc "gcc (Alpine 15.2.0) 15.2.0" :ld "GNU ld (GNU Binutils) 2.45.1" :make "GNU Make 4.4.1"
+             :pin "pin/toolchain.edn" :pin-sha256 "d8fb7e47e7dd8fcc9d546ef4647fa41901c718b6212d2f48a7b6560f8374cbed"}
+ :knobs {:KBUILD_BUILD_TIMESTAMP "2026-12-23" :KBUILD_BUILD_USER "kd" :KBUILD_BUILD_HOST "kd" :KBUILD_BUILD_VERSION "1"}
+ :banner "Linux version 7.3.11 (kd@kd) (gcc (Alpine 15.2.0) 15.2.0, GNU ld (GNU Binutils) 2.45.1) #1 PREEMPT 2026-12-23"
+ :vmlinux {:bytes 8371088 :sha256 "7227a7a3f798829e63fcc20e429d2131fd9d552999e4a83b80469fb5ee1ca3a2" :text 1670097 :data 1513004 :bss 335872
+           :objects 568}
+ :bzImage {:bytes 918528 :sha256 "d64f72ebf921f5e9ce648cbd044475a2228f7b2dde0b1d9cf0479412c02ec931"}
+ :system-map-sha256 "3222a5338e43e4b0ba8840ff88d5e24c1a8fb32658e388728ddf9aeda7c4af1b"
+ :symbols {"_text" "ffffffff81000000" "_stext" "ffffffff81000000" "_etext" "ffffffff8116c2c0" "_sinittext" "ffffffff814bd000" "_einittext" "ffffffff814e05c7" "__start_rodata" "ffffffff81200000" "__end_rodata" "ffffffff81251000" "__end_rodata_hpage_align" "ffffffff81400000" "_sdata" "ffffffff81400000" "_edata" "ffffffff814bc4c0" "__init_begin" "ffffffff814bd000" "__init_end" "ffffffff8154f000" "__bss_start" "ffffffff8154f000" "__bss_stop" "ffffffff81589000" "_brk_end" "ffffffff814305c0" "kvm_guest_apic_eoi_write" "ffffffff8102add0"}}

@@ -1,0 +1,27 @@
+;; K4's build record (bin/ladder batch): the reference build with the units of :rust replaced by their Rust (c2r, rustc), relinked
+;; by Kbuild: the facts of the build, none of its products.
+{:tree "k4/lib-1c" :rust ["lib__bsearch" "lib__bust_spinlocks" "lib__debug_locks" "lib__rcuref" "lib__kasprintf" "lib__timerqueue" "lib__sys_info"]
+ :c2r {"f2bc35af1468027ed2a2b2914eefbd37f5832103" ["lib__bsearch" "lib__bust_spinlocks" "lib__debug_locks" "lib__rcuref" "lib__kasprintf" "lib__timerqueue" "lib__sys_info"]}  ;; Arbace's commit that printed each
+ :origin {:rustc 16 :rustc-bytes 1311 :gcc 0 :gcc-bytes 0 :replaced 0}  ;; the units' functions in vmlinux, by the object their bytes came from
+ :units {  ;; :gcc the shim's; :c-whole a function of the unit that is C whole; :replaced a weak one, by a strong one elsewhere
+  "lib__bsearch" {:rs "b986f25a85027b1d51afea8a56facb3df391cd9d505f52f2d378ee54d7f44b43" :shim "-" :rustc 2 :gcc 0}
+  "lib__bust_spinlocks" {:rs "8683e550f11076650f78b8cd245a47d66c31491e4eac4686e23fef8da80b9696" :shim "-" :rustc 1 :gcc 0}
+  "lib__debug_locks" {:rs "d00a151a6798f02817f988969049fc4cf0bbd98aadf49f1b3f6e1c515e76585c" :shim "-" :rustc 1 :gcc 0}
+  "lib__rcuref" {:rs "6a20844658e8c9cdbd4608fb8e86de36373e081f90d9d2c34ed9eeb3dca10e72" :shim "-" :rustc 2 :gcc 0}
+  "lib__kasprintf" {:rs "111a82e62e84e9a29c74f24959c96f85f87c7d1738ec74680753467b0133fd20" :shim "-" :rustc 4 :gcc 0}
+  "lib__timerqueue" {:rs "35f85b7575f5aa5781bdf969ef468409231560e4760a0f7a44656afc0a03b1d1" :shim "-" :rustc 4 :gcc 0}
+  "lib__sys_info" {:rs "5c0ca94caf728618043f1e165d7a85831644fd5d512f00e7ba288a0767eb9329" :shim "-" :rustc 2 :gcc 0}}
+ :kernel {:pin "pin/linux.edn" :version "7.3.11" :sha256 "8113b22d40f3b971283e134e5c666b3ad7f3874d9c1e9bbc0356ca3ff6cfc65e"}
+ :work "lib-1c"  ;; a scratch outside the store
+ :reference "work/7.3.11/k0/a/out"
+ :config {:fragment "plan/k0.config" :fragment-sha256 "345090f8fe6ee89813fb7a785c6785363b776415305c7958a430ff305782706f"
+          :options-y 493 :dotconfig-sha256 "8c7ca5a38e8fb0bc1359afb2f95a966e3309a99ef38964ed254886f5595ccee0"}
+ :toolchain {:gcc "gcc (Alpine 15.2.0) 15.2.0" :ld "GNU ld (GNU Binutils) 2.45.1" :make "GNU Make 4.4.1"
+             :pin "pin/toolchain.edn" :pin-sha256 "d8fb7e47e7dd8fcc9d546ef4647fa41901c718b6212d2f48a7b6560f8374cbed"}
+ :knobs {:KBUILD_BUILD_TIMESTAMP "2026-12-23" :KBUILD_BUILD_USER "kd" :KBUILD_BUILD_HOST "kd" :KBUILD_BUILD_VERSION "1"}
+ :banner "Linux version 7.3.11 (kd@kd) (gcc (Alpine 15.2.0) 15.2.0, GNU ld (GNU Binutils) 2.45.1) #1 PREEMPT 2026-12-23"
+ :vmlinux {:bytes 8371440 :sha256 "db58215f41a401912aacd8d2d300e81c07085970de92c13152b300d52da2e372" :text 1669361 :data 1512812 :bss 335872
+           :objects 568}
+ :bzImage {:bytes 918528 :sha256 "58405f8381e111d130cd10810c4cb188301ae02e81097c8adf8c73f92d177d7a"}
+ :system-map-sha256 "888afdf777875b1aa46bbe93a9b0fbc0a38fa668551c076dedda080718047349"
+ :symbols {"_text" "ffffffff81000000" "_stext" "ffffffff81000000" "_etext" "ffffffff8116bfe0" "_sinittext" "ffffffff814bd000" "_einittext" "ffffffff814e05c7" "__start_rodata" "ffffffff81200000" "__end_rodata" "ffffffff81251000" "__end_rodata_hpage_align" "ffffffff81400000" "_sdata" "ffffffff81400000" "_edata" "ffffffff814bc400" "__init_begin" "ffffffff814bd000" "__init_end" "ffffffff8154f000" "__bss_start" "ffffffff8154f000" "__bss_stop" "ffffffff81589000" "_brk_end" "ffffffff814305c0" "kvm_guest_apic_eoi_write" "ffffffff8102add0"}}

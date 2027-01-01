@@ -1,0 +1,75 @@
+#!/bin/bash
+# bin/boot-q35 STEP..: Alpine's x86-64 kernel on QEMU's q35 and pc with real devices (plan/Q35.md), judged against C's on the same machine, line by line.
+#   run KERNEL DIR "SMPS" MACHINE..   one start each: KERNEL is c, or a directory with bzImage, System.map (a rung of the ladder's); DIR/MACHINE-SMP-NAME.txt. NAME=c2: another name
+#   judge MACHINE SMP TEXT            TEXT against ref/q35/c: exit 1 on a line that differs beyond the classes (bin/lib/judge_q35.py)
+#   program OUT.cpio                  init/q35's program and C's own driver modules (MODULES: the folder of their .ko; plan/q35.modules names them, in the order they are loaded)
+#   keep NAME DIR..                   the transcripts of the DIRs into ref/q35 (C's c1, c2; NAME's), byte for byte, and ref/q35/q35.edn, which names what made them (KERNEL: NAME's directory; CPIO, QEMU, EDK2)
+#   --records                         every record of ref/q35 judged again, and five altered ones refused. Light; reads ref/ alone
+# MACHINE: disks cards drivers hot hot-acpi piix iommu iommu-sm iommu-drv viommu uefi nodes (TCG; with one processor counted in instructions, so that a start is the same each time), hyperv (/dev/kvm).
+# QEMU=PROGRAM (a qemu-system-x86_64 11.1.4), EDK2=its edk2-x86_64-code.fd, CPIO=what program made, MEASURE=1: DIR/..asm, the addresses the kernel came to (under kvm: PLACES, a list of places, one address and byte a line, a breakpoint each).
+# A guest has 1 GiB, disks made by init/q35/mkdisk.py and opened as snapshots, and no network but QEMU's own, restricted. LIMIT=560: seconds for a start.
+set -uo pipefail
+repo=$(cd "$(dirname "$0")/.." && pwd)
+case ${1:-} in
+ judge) c=$repo/ref/q35/c/$2-$3; if [ -f "$c-c2.txt" ]; then exec python3 -I "$repo/bin/lib/judge_q35.py" --either "$c-c1.txt" "$c-c2.txt" "$4"; else exec python3 -I "$repo/bin/lib/judge_q35.py" "$c-c1.txt" "$4"; fi ;;
+ --records) exec python3 -I "$repo/bin/lib/judge_q35.py" --records "$repo/ref/q35" ;;
+ run | program | keep) ;;
+ *) sed -n '2,13s/^# \{0,1\}//p' "$0"; exit 2 ;;
+esac
+. "$repo/bin/lib/store.bash"
+if [ $1 = program ]; then
+  : "${MODULES:?the folder of the modules}" "${CLANG:?}" "${LLD:?}"; o=$(mktemp -d "$TMPDIR/q35.XXXXXX"); trap 'rm -rf "${o:?}"' EXIT
+  "$CLANG" --target=x86_64-linux-gnu -std=gnu11 -O2 -Wall -Wno-unused -Wno-unsequenced -Wno-misleading-indentation -Wno-c23-extensions -Wno-int-conversion -ffreestanding -fno-stack-protector -fno-builtin -fno-pie -fno-vectorize -fno-slp-vectorize -fno-unwind-tables -fno-asynchronous-unwind-tables -mgeneral-regs-only -mno-red-zone -c "$repo/init/q35/init.c" -o "$o/init.o" &&
+  sed "s|.*/||" "$repo/plan/q35.modules" > "$o/list" && "$LLD" -static --build-id=none -z noexecstack -s "$o/init.o" -o "$o/init" && python3 -I "$repo/init/q35/mkcpio.py" "$2" init="$o/init" mods= mods/list="$o/list" $(for m in $(LC_ALL=C sort <(sed "s|.*/||" "$repo/plan/q35.modules")); do echo "mods/$m=$MODULES/$m"; done); exit
+fi
+if [ $1 = keep ]; then
+  n=$2; shift 2; r=$repo/ref/q35; mkdir -p "$r/c" "$r/$n"
+  for d in "$@"; do for f in "$d"/*-[12]-c[12].txt; do cp "$f" "$r/c/"; done; for f in "$d"/*-[12]-"$n".txt; do [ -e "$f" ] || continue; b=${f##*/}; cp "$f" "$r/$n/${b%-$n.txt}.txt"; done; done
+  h() { sha256sum "$1" | cut -d' ' -f1; }
+  [ ! -f "$r/q35.edn" ] || cp "$r/q35.edn" "$r/q35.edn.was" # (the kernels recorded before stay named)
+  { echo ";; bin/boot-q35 keep: what made the transcripts of ref/q35, and their digests (SHA-256)"; echo "{:linux \"$KERNEL_DEMO_VERSION\" :guest-mib 1024"
+    echo " :kernels {\"c\" \"$(h "$KERNEL_DEMO_WORK/alp/a/out/arch/x86/boot/bzImage")\"$(sed -n '/^ :kernels /p' "$r/q35.edn.was" 2>/dev/null | grep -o '"[^"]*" "[0-9a-f]\{64\}"' | grep -v "^\"\(c\|$n\)\" " | sed 's/^/ /' | tr -d '\n') \"$n\" \"$(h "$KERNEL/bzImage")\"}"
+    echo " :initramfs \"$(h "$CPIO")\" :edk2 \"$(h "$EDK2")\" :qemu \"$("$QEMU" --version | sed -n '1s/^QEMU emulator version //p')\""
+    echo " :transcripts {"; (cd "$r" && for f in */*.txt; do echo "  \"$f\" \"$(h "$f")\""; done); echo " }}"; } > "$r/q35.edn"; rm -f "$r/q35.edn.was"; exit
+fi
+: "${QEMU:?a qemu-system-x86_64}" "${EDK2:?its edk2-x86_64-code.fd}" "${CPIO:?made by bin/boot-q35 program}"; F=$EDK2
+k=$2 d=$3 ss=$4; shift 4; mkdir -p "$d" && d=$(cd "$d" && pwd) || exit 1; Q=$KERNEL_DEMO_WORK/q35; mkdir -p "$Q"; [ -s "$Q/disk.img" ] || (cd "$Q" && python3 -I "$repo/init/q35/mkdisk.py") || exit 1
+if [ "$k" = c ]; then i=$KERNEL_DEMO_WORK/alp/a/out/arch/x86/boot/bzImage n=c1; else i=$k/bzImage n=$(basename "$k"); fi; n=${NAME:-$n} bad=0
+D() { echo "-drive if=none,id=$1,file=$Q/$2,format=raw,snapshot=on"; }
+DISKS="$(D a disk.img) $(D b gpt.img) $(D c cd.iso) $(D e disk.img) $(D f cd.iso) $(D g gpt.img)"
+SATA="-device ide-hd,bus=ide.0,drive=a,serial=one -device ide-hd,bus=ide.1,drive=b,serial=two,rotation_rate=1 -device ide-cd,bus=ide.2,drive=c"
+SCSI="-device pvscsi,id=pv -device scsi-hd,bus=pv.0,scsi-id=0,drive=e,serial=three -device scsi-cd,bus=pv.0,scsi-id=1,drive=f -device scsi-hd,bus=pv.0,scsi-id=2,lun=0,drive=g,serial=four,removable=on"
+con() { echo "-chardev file,id=$1,path=$o.$1"; }
+VIRT() { echo "-device virtio-serial-pci,id=vs0$P $(con v0) -device virtconsole,bus=vs0.0,chardev=v0 $(con v1) -device virtserialport,bus=vs0.0,nr=2,chardev=v1,name=ours -device virtio-serial-pci,id=vs1,disable-modern=on,disable-legacy=off $(con v2) -device virtconsole,bus=vs1.0,chardev=v2"; }
+CARDS() { echo "$(con s1) $(con s2) $(con s3) $(con s4) $(con s5) $(con s6) $(con s7) -device pci-serial,chardev=s1 -device pci-serial-2x,chardev1=s2,chardev2=s3 -device pci-serial-4x,chardev1=s4,chardev2=s5,chardev3=s6,chardev4=s7"; }
+mon() { echo "-chardev socket,id=mq,path=$o.sock,server=on,wait=off -mon chardev=mq,mode=control -chardev socket,id=mg,path=$o.sock -device virtserialport,bus=vs0.0,nr=3,chardev=mg,name=monitor"; }
+NET="-netdev hubport,id=n0,hubid=0 -netdev hubport,id=n1,hubid=0"
+DRV() { echo "$(D na gpt.img) $(D va disk.img) $(D ua disk.img) $(D ub gpt.img) $(D sa disk.img) $NET -device nvme,drive=na,serial=five$N -device virtio-blk-pci,drive=va,serial=six$P -device virtio-scsi-pci,id=vsc$P -device scsi-hd,bus=vsc.0,drive=sa,serial=seven -device qemu-xhci,id=xh,p2=8,p3=8 -device usb-kbd,bus=xh.0 -device usb-tablet,bus=xh.0 -device usb-storage,bus=xh.0,drive=ua -device usb-uas,id=uas,bus=xh.0 -device scsi-hd,bus=uas.0,drive=ub $HOSTS -device e1000e,netdev=n0,mac=02:00:00:00:00:10,romfile= -device virtio-net-pci,netdev=n1,mac=02:00:00:00:00:11$P -audiodev none,id=au -device ich9-intel-hda -device hda-duplex,audiodev=au -device virtio-balloon-pci$P -device virtio-rng-pci$P"; }
+PORTS="-device pcie-root-port,id=rp1,chassis=1,slot=1 -device pcie-root-port,id=rp2,chassis=2,slot=2 -device pcie-pci-bridge,id=br,bus=rp2 -device pci-testdev,bus=br,addr=3 -device x3130-upstream,id=up,bus=rp1 -device xio3130-downstream,id=dn,bus=up,chassis=3,slot=3 -device edu,bus=dn"
+for m in "$@"; do for s in $ss; do o=$d/$m-$s-$n; w= P= N= ACC= CP= HOSTS='-device usb-ehci,id=eh -device piix3-usb-uhci,id=uh -device usb-mouse,bus=uh.0' MACHINE=q35; a=
+case $m in
+ disks) a="$DISKS $SATA $SCSI" ;;
+ cards) a="$(VIRT) $(CARDS) $PORTS"; w="8250.nr_uarts=12" ;;
+ drivers) a="$(DRV) $(VIRT)" ;;
+ hot) a="-m 1G,slots=4,maxmem=2G -object memory-backend-ram,id=m1,size=128M -device pc-dimm,memdev=m1,id=dimm1 -device pcie-root-port,id=rp1,chassis=1,slot=1 -device virtio-rng-pci,bus=rp1 $NET -device virtio-net-pci,netdev=n0,mac=02:00:00:00:00:10 $(VIRT) $(mon)" w="pcie_ports=native md=0,/dev/vda1" ;;
+ hot-acpi) a="-m 1G,slots=4,maxmem=2G -object memory-backend-ram,id=m1,size=128M -device pc-dimm,memdev=m1,id=dimm1 -device pcie-root-port,id=rp1,chassis=1,slot=1 -device virtio-rng-pci,bus=rp1 $NET -device virtio-net-pci,netdev=n0,mac=02:00:00:00:00:10 $(VIRT) $(mon)" w="trace_event=dev:*" ;;
+ viommu) HOSTS= P=,disable-legacy=on,iommu_platform=on; a="-device virtio-iommu-pci $(DRV) $(VIRT)"; w="trace_event=iommu:*" ;;
+ iommu-drv) P=,disable-legacy=on,iommu_platform=on; a="-device intel-iommu,intremap=on,caching-mode=on,device-iotlb=on $(DRV)"; w="intel_iommu=on trace_event=iommu:*" MACHINE=q35,kernel-irqchip=off ;;
+ xen) ACC=kvm,xen-version=0x40011,kernel-irqchip=split CP=host,+xen-vapic; a="$(D xa disk.img) $(D xb cd.iso) -device xen-disk,drive=xa,vdev=xvda -device xen-cdrom,drive=xb,vdev=xvdb -netdev user,id=xn,restrict=on -device xen-net-device,netdev=xn,mac=02:00:00:00:00:20 $(con x0) -device xen-console,chardev=x0 $(D a disk.img) -device ide-hd,bus=ide.0,drive=a,serial=one" ;;
+ hyperv) ACC=kvm CP=host,kvm=off,hv-relaxed,hv-vapic,hv-spinlocks=0x1fff,hv-vpindex,hv-runtime,hv-synic,hv-time,hv-stimer,hv-tlbflush,hv-ipi,hv-frequencies,hv-reset; a="-device vmbus-bridge -device hv-balloon,id=hb $(D a disk.img) -device ide-hd,bus=ide.0,drive=a,serial=one" ;;
+ piix) MACHINE=pc a="$(D a disk.img) $(D c cd.iso) $(D b gpt.img) -device ide-hd,bus=ide.0,unit=0,drive=a,serial=one -device ide-cd,bus=ide.1,unit=0,drive=c -device ide-hd,bus=ide.1,unit=1,drive=b,serial=two" ;;
+ iommu) P=,disable-legacy=on,iommu_platform=on; a="-device intel-iommu,intremap=on,eim=off,caching-mode=on,device-iotlb=on $(D a disk.img) $(D b gpt.img) $(D c cd.iso) $SATA $(VIRT)"; w="intel_iommu=on trace_event=iommu:*,intel_iommu:*" MACHINE=q35,kernel-irqchip=off ;;
+ iommu-sm) P=,disable-legacy=on,iommu_platform=on; a="-device intel-iommu,intremap=on,scalable-mode=on,device-iotlb=on $(D a disk.img) $(D b gpt.img) $(D c cd.iso) $SATA $(VIRT)"; w="intel_iommu=on,sm_on iommu.strict=1" MACHINE=q35,kernel-irqchip=off ;;
+ uefi) a="-drive if=pflash,unit=0,readonly=on,format=raw,file=$F -device bochs-display $DISKS $SATA -device pcie-root-port,id=rp1,chassis=1,slot=1 -device virtio-serial-pci,bus=rp1 $PORTS"; a=${a//-device pcie-root-port,id=rp1,chassis=1,slot=1 -device virtio-serial-pci,bus=rp1 /}; w="efi=debug video=640x480 " ;; # (the blank stood there when C's records were made: the firmware puts its own word behind it)
+ nodes) MACHINE=q35,nvdimm=on,hmat=on; a="-m 1G,slots=4,maxmem=4G -object memory-backend-ram,id=n0,size=512M -object memory-backend-ram,id=n1,size=512M -numa node,nodeid=0,memdev=n0,cpus=0,initiator=0 -numa node,nodeid=1,memdev=n1,initiator=0 -numa dist,src=0,dst=1,val=20 -numa hmat-lb,initiator=0,target=0,hierarchy=memory,data-type=access-latency,latency=10 -numa hmat-lb,initiator=0,target=0,hierarchy=memory,data-type=access-bandwidth,bandwidth=20G -numa hmat-lb,initiator=0,target=1,hierarchy=memory,data-type=access-latency,latency=30 -numa hmat-lb,initiator=0,target=1,hierarchy=memory,data-type=access-bandwidth,bandwidth=5G -object memory-backend-ram,id=m1,size=128M -device pc-dimm,memdev=m1,id=dimm1,node=1 -object memory-backend-file,id=nv,share=off,mem-path=$Q/nvd.img,size=64M -device nvdimm,memdev=nv,id=nv1,label-size=256K -device vmgenid,guid=324e6eaf-d1d1-4bf6-bf41-b9bb6c91fb87 -device acpi-erst,memdev=er -object memory-backend-ram,id=er,size=64K"; [ $s = 1 ] || a=${a/cpus=0,/cpus=0-$((s-1)),}; ;;
+ *) echo "boot-q35: no machine $m" >&2; exit 2 ;; esac
+rm -f $o.sock;
+  ic=(); [ $s = 1 ] && [ -z "$ACC" ] && ic=(-icount shift=1,sleep=off)
+  A="console=ttyS0 earlyprintk=serial nokaslr rdinit=/init panic=-1 printk.time=0 initramfs_async=0 lsm=landlock,lockdown,yama,loadpin,safesetid,integrity,apparmor $w"
+  rm -f "$o.sock" "$o.pipe" "$o.gdb"; f=() p=
+  if [ -n "${MEASURE:-}" ] && [ -n "$ACC" ]; then f=(-S -chardev "socket,id=gd,path=$o.gdb,server=on,wait=off" -gdb chardev:gd); python3 -I "$repo/bin/lib/q35_hits.py" "$k/System.map" "$PLACES" "$o.gdb" "$o.asm" & p=$!
+  elif [ -n "${MEASURE:-}" ]; then mkfifo "$o.pipe"; f=(-d in_asm -dfilter 0xffffffff81000000+0x4000000 -D "$o.pipe"); (grep -a -o '^0x[0-9a-f]*' | cut -c3- | awk '!s[$0]++'; echo end) < "$o.pipe" > "$o.asm" & p=$!; fi
+  timeout "${LIMIT:-560}" "$QEMU" -M $MACHINE -accel "${ACC:-tcg}" -cpu "${CP:-max}" -smp $s "${ic[@]}" -seed 7 -rtc base=2026-12-27T12:00:00,clock=vm -m 1G -nodefaults -nographic -no-reboot -monitor none -serial stdio -kernel "$i" -initrd "$CPIO" -append "$A" "${f[@]}" $a < /dev/null > "$o.txt" 2> "$o.err"
+  r=$?; [ -n "$p" ] && wait $p; rm -f "$o.pipe" "$o.gdb" "$o.sock"; e=$(grep -a -c '^init: ends' "$o.txt"); [ $r = 0 ] && [ "$e" = 1 ] || bad=1
+  echo "$(basename "$o") rc $r, $(wc -l < "$o.txt") lines, $(grep -a -c ': through' "$o.txt") through, $(grep -a -c 'cut here\|WARNING:\|BUG\|Oops\|panic - ' "$o.txt") alarms, ended $e"
+done; done; exit $bad

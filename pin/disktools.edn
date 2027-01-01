@@ -1,0 +1,5 @@
+;; What makes and checks the disks of B4 and B4c (bin/diskimage, bin/alpineimage; bin/ref-b4's e2fsck): the host's e2fsprogs, by exact version, as
+;; pin/toolchain.edn names the build's packages. It is a file of its own because no kernel is built with it: every build record names toolchain.edn's
+;; digest, and those builds are the same with or without a disk. kd_disktools (bin/lib/store.bash) refuses another version; a disk's own digest is in
+;; its boot's record.
+{:apk ["e2fsprogs-1.47.4-r0" "e2fsprogs-libs-1.47.4-r0" "libcom_err-1.47.4-r0"]}

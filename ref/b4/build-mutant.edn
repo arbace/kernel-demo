@@ -1,0 +1,19 @@
+;; B4's build record, tree mutant (bin/ref-b4 record): the facts of one build of the pinned kernel, none of its products.
+{:tree "mutant"
+ :kernel {:pin "pin/linux.edn" :version "7.3.11" :sha256 "8113b22d40f3b971283e134e5c666b3ad7f3874d9c1e9bbc0356ca3ff6cfc65e"
+          :patches "pin/alpine.edn" :tree-sha256 "54b17d8165b68a44293d461610f4cc3467afe1d447c9a7ecc4c728ec2b57a787"}
+ :work "work/7.3.11/b4/mutant"  ;; in the store (KERNEL_DEMO_STORE)
+ :config {:fragment "plan/b4.config" :fragment-sha256 "8bbe3d36aa84f45ea62a03520db0c00cd73ea148be0949ed2a7a19d063734081"
+          :changed-line nil
+          :options-y 667 :dotconfig-sha256 "1eff2adbd6b87159f0a83f55d7afaa02521144fe176946fd94f9f6d22470752d"}
+ :mutant {:file "fs/ext2/super.c" :line 1461 :line-sha256 "0e92d29a472ea4aa985571c5a38fb7c875e34b5b84c131f8b34fc2c80f86145e" :column 48 :length 23 :new ""}
+ :toolchain {:gcc "gcc (Alpine 15.2.0) 15.2.0" :hostcc "gcc (Alpine 16.2.0) 16.2.0" :ld "GNU ld (GNU Binutils) 2.45.1" :make "GNU Make 4.4.1"
+             :pin "pin/toolchain.edn" :pin-sha256 "d8fb7e47e7dd8fcc9d546ef4647fa41901c718b6212d2f48a7b6560f8374cbed"}
+ :knobs {:KBUILD_BUILD_TIMESTAMP "2026-12-23" :KBUILD_BUILD_USER "kd" :KBUILD_BUILD_HOST "kd" :KBUILD_BUILD_VERSION "1"}
+ :seconds 388
+ :banner "Linux version 7.3.11 (kd@kd) (gcc (Alpine 15.2.0) 15.2.0, GNU ld (GNU Binutils) 2.45.1) #1 PREEMPT 2026-12-23"
+ :vmlinux {:bytes 12260856 :sha256 "d475620b819e91ea91b86487be896ee8a58ef7a6aaa4db81c5fc199726b67a38" :text 4609868 :data 2375656 :bss 439668
+           :objects 802}
+ :bzImage {:bytes 2659328 :sha256 "68aab6a2209a33fdc6ed1c86fa80bb20ec6b903a561ade1af1253c5a5aa6a988"}
+ :system-map-sha256 "23f8afa0a2b694cec126d27bec4520fdd38b66b9eb6c68dcd844e468a5c7e2c9"
+ :symbols {"_text" "ffffffff81000000" "_stext" "ffffffff81000000" "_etext" "ffffffff81315b38" "_sinittext" "ffffffff817f7000" "_einittext" "ffffffff818271d7" "__start_rodata" "ffffffff81400000" "__end_rodata" "ffffffff81508000" "__end_rodata_hpage_align" "ffffffff81600000" "_sdata" "ffffffff81600000" "_edata" "ffffffff816c9880" "__init_begin" "ffffffff817f7000" "__init_end" "ffffffff8189a000" "__bss_start" "ffffffff8189a000" "__bss_stop" "ffffffff818e1000" "_brk_end" "ffffffff816325c0" "kvm_guest_apic_eoi_write" "ffffffff81046e60"}}

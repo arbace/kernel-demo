@@ -1,0 +1,47 @@
+# What the keys and the mouse do while init/input.c runs (the steps: vmm/i8042.go). A step waits for the program's line that names it.
+after keys: a word
+type hello
+key enter
+after keys: capitals and digits
+press shift
+type ab
+release shift
+type c 2026
+key capslock
+type d
+key capslock
+key enter
+after keys: a line corrected
+type wrongq
+key backspace
+key enter
+after keys: arrows
+key up down left right enter
+after mouse: moves
+move 5 3
+move -7 -256
+move 255 0
+after mouse: buttons
+hold left
+let left
+hold right
+hold middle
+move 1 1
+let middle
+let right
+after keys: while inhibited
+type lost
+key enter
+after keys: again
+type again
+key enter
+after mouse: plain again
+move 2 2
+after keys: to nobody
+type nobody
+key enter
+after keys: the last
+type done
+key enter
+after mouse: the last
+move 1 -1

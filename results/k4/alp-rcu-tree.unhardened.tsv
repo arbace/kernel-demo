@@ -1,0 +1,28 @@
+;; bin/ladder batch alp-rcu-tree: what gcc gives the C of a unit against attacks and rustc has no option for: a unit, a function of it that is Rust, what it lacks
+kernel__rcu__tree	__call_rcu_common	stack protector
+kernel__rcu__tree	exp_funnel_lock	stack protector
+kernel__rcu__tree	param_set_do_rcu_barrier	stack protector
+kernel__rcu__tree	param_set_first_fqs_jiffies	stack protector
+kernel__rcu__tree	param_set_next_fqs_jiffies	stack protector
+kernel__rcu__tree	print_cpu_stall_info	stack protector
+kernel__rcu__tree	rcu_accelerate_cbs	stack protector
+kernel__rcu__tree	rcu_accelerate_cbs_unlocked	stack protector
+kernel__rcu__tree	rcu_core	stack protector
+kernel__rcu__tree	rcu_do_batch	stack protector
+kernel__rcu__tree	rcu_gp_fqs_loop	stack protector
+kernel__rcu__tree	rcu_init	stack protector
+kernel__rcu__tree	rcu_init_geometry	stack protector
+kernel__rcu__tree	rcu_nocb_cpu_toggle_offload	stack protector
+kernel__rcu__tree	rcu_nocb_flush_bypass	stack protector
+kernel__rcu__tree	rcu_nocb_rdp_deoffload	stack protector
+kernel__rcu__tree	rcu_sched_clock_irq	stack protector
+kernel__rcu__tree	rcu_spawn_cpu_nocb_kthread	stack protector
+kernel__rcu__tree	rcu_spawn_exp_par_gp_kworker	stack protector
+kernel__rcu__tree	rcu_spawn_gp_kthread	stack protector
+kernel__rcu__tree	rcutree_migrate_callbacks	stack protector
+kernel__rcu__tree	show_rcu_nocb_state	stack protector
+kernel__rcu__tree	synchronize_rcu_expedited	stack protector
+kernel__rcu__tree	synchronize_rcu_expedited_wait_once	stack protector
+kernel__rcu__tree	synchronize_rcu_normal	stack protector
+kernel__rcu__tree	nocb_gp_wait	stack protector, a function that is not in Rust
+kernel__rcu__tree	all 582	registers zeroed at a return

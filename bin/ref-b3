@@ -1,0 +1,5 @@
+#!/bin/bash
+# bin/ref-b3 [--tree NAME] STEP...: the third reference (plan/B3.md): the pinned kernel in C with plan/b3.config, B2's first program and
+# what follows it (init/init3.c, bin/initramfs-b3), booted by bin/kdvmm to its halt. bin/ref-k0's steps and trees, with B3's names: the
+# header there says what each is.
+exec "$(dirname "$0")/ref-k0" --ref b3 "$@"

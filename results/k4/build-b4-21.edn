@@ -1,0 +1,41 @@
+;; K4's build record (bin/ladder batch): the reference build with the units of :rust replaced by their Rust (c2r, rustc), relinked
+;; by Kbuild: the facts of the build, none of its products.
+{:tree "k4/b4-21" :rust ["arch__x86__entry__syscall_64" "arch__x86__kernel__process_64" "drivers__tty__n_tty" "drivers__tty__serial__8250__8250_port" "drivers__tty__tty_io" "fs__binfmt_elf" "fs__eventpoll" "fs__namespace" "fs__open" "fs__pipe" "fs__read_write" "init__initramfs" "init__main" "kernel__fork" "kernel__futex__core" "kernel__futex__syscalls" "kernel__futex__waitwake" "kernel__signal" "fs__exec" "mm__percpu" "mm__vmalloc"]
+ :c2r {"1ff86c3f827d864f41bb8fce1ca577f476997170" ["arch__x86__entry__syscall_64" "arch__x86__kernel__process_64" "drivers__tty__n_tty" "drivers__tty__serial__8250__8250_port" "drivers__tty__tty_io" "fs__binfmt_elf" "fs__eventpoll" "fs__open" "fs__pipe" "fs__read_write" "init__initramfs" "init__main" "kernel__futex__core" "kernel__futex__syscalls" "kernel__futex__waitwake" "kernel__signal"] "54c82d14667b25ce0cbbe578cdf2a5bbfed29035" ["fs__namespace" "kernel__fork"] "93395bcb5f688df97359ee3f9ebab4431d8b8917" ["fs__exec" "mm__percpu" "mm__vmalloc"]}  ;; Arbace's commit that printed each
+ :origin {:rustc 1063 :rustc-bytes 297653 :gcc 0 :gcc-bytes 0 :replaced 7}  ;; the units' functions in vmlinux, by the object their bytes came from
+ :units {  ;; :gcc the shim's; :c-whole a function of the unit that is C whole; :replaced a weak one, by a strong one elsewhere
+  "arch__x86__entry__syscall_64" {:rs "984b34508810d265346309cd0e923bcf5d42421084e1e883d89201eba92be391" :shim "-" :rustc 2 :gcc 0}
+  "arch__x86__kernel__process_64" {:rs "a9ba74ce5f22fe1d50ab42ef081c55958ebc9c7ef7c6233e594a7a71eabbb50e" :shim "-" :rustc 18 :gcc 0}
+  "drivers__tty__n_tty" {:rs "313b8b6201df3d451c5858d39548b0076935d585bf8601c6a6c1531c2ee88ac5" :shim "-" :rustc 32 :gcc 0}
+  "drivers__tty__serial__8250__8250_port" {:rs "d7ba8199786aa90dfd98bf9a88db3bb6a34ba21001e25119c32df0f403fcab1d" :shim "-" :rustc 89 :gcc 0}
+  "drivers__tty__tty_io" {:rs "7b83d81caa38364ca26129d60a4a6a8508009771148b737d5bed476582e35450" :shim "-" :rustc 87 :gcc 0}
+  "fs__binfmt_elf" {:rs "9b1b5e910b467388c586730617d88c8313eed58f7e89e88c0a2cd8c27d04e792" :shim "-" :rustc 6 :gcc 0}
+  "fs__eventpoll" {:rs "d0e2ed85d8cb81e9cfc5dc6d0f55050960c3a0fbb6e8990e4f2a5912d6389c78" :shim "-" :rustc 34 :gcc 0}
+  "fs__namespace" {:rs "d857b9e093603e988b179beb46478b1e841753bb4f023cc62b1b1aa20f593ac8" :shim "-" :rustc 149 :gcc 0}
+  "fs__open" {:rs "a22d66a6f73d17ef7f84857842a2ea21f44ab6c2192b7ec2bd895ff13f1fdc6f" :shim "-" :rustc 66 :gcc 0}
+  "fs__pipe" {:rs "f5d0bd1b5582ecfa9a5ad47edfed3a381cf6be255f4bed749f6df098602d15f0" :shim "-" :rustc 44 :gcc 0}
+  "fs__read_write" {:rs "95418dc9bf1e89bdc11b46a9bad3a7983e6c3579acfd4f4ec5cde0af262fbb81" :shim "-" :rustc 59 :gcc 0}
+  "init__initramfs" {:rs "018058519e9e73e67f4c2321a2194329a5c4ecb2d1b7c57db38db6e9d0c126aa" :shim "-" :rustc 29 :gcc 0 :replaced ["free_initrd_mem"]}
+  "init__main" {:rs "aead005bfbed87bebee7f63342f0fed8733f21f7b28f3b478e3b013195643bc7" :shim "-" :rustc 50 :gcc 0 :replaced ["arch_post_acpi_subsys_init" "free_initmem" "poking_init" "trap_init"]}
+  "kernel__fork" {:rs "cdd2ecee011b23a731bb73bc3e53c46b095eef2bc9174d927183357969c226be" :shim "-" :rustc 74 :gcc 0 :replaced ["arch_dup_task_struct" "arch_release_task_struct"]}
+  "kernel__futex__core" {:rs "403553ad98d16c757f522cd5ccfe7455441cfece43ddbc09ebc48f6786ff4354" :shim "-" :rustc 31 :gcc 0}
+  "kernel__futex__syscalls" {:rs "debe98c6c484b74fa9302efa9953ab58761a611f8becd37e8507e406fc6269d0" :shim "-" :rustc 10 :gcc 0}
+  "kernel__futex__waitwake" {:rs "18a34562a09d57d77d0eb0f730a06a050bda37747239669bd542a2de3e787729" :shim "-" :rustc 13 :gcc 0}
+  "kernel__signal" {:rs "4e162c377d240584cde55561e65e236a66ee5e373db1a53a5516397a2bcf82e6" :shim "-" :rustc 115 :gcc 0}
+  "fs__exec" {:rs "12a4ff3e0d6d91e7c42ff5cbfd69e8ca92325cb1ee1988179c20e2d0a026a727" :shim "-" :rustc 33 :gcc 0}
+  "mm__percpu" {:rs "34e67bb168e73e019eb1ff7aa2225bb851a6c55ded01eab8bc157d6ad0b7fa77" :shim "-" :rustc 26 :gcc 0}
+  "mm__vmalloc" {:rs "0ae976ca0d10904aa4055a60985ed9ee28afb2adcbf78d05ee910f39a6f9df9a" :shim "-" :rustc 96 :gcc 0}}
+ :kernel {:pin "pin/linux.edn" :version "7.3.11" :sha256 "8113b22d40f3b971283e134e5c666b3ad7f3874d9c1e9bbc0356ca3ff6cfc65e"}
+ :work "b4-21"  ;; a scratch outside the store
+ :reference "work/7.3.11/b4/a/out"
+ :config {:fragment "plan/b4.config" :fragment-sha256 "8bbe3d36aa84f45ea62a03520db0c00cd73ea148be0949ed2a7a19d063734081"
+          :options-y 667 :dotconfig-sha256 "1eff2adbd6b87159f0a83f55d7afaa02521144fe176946fd94f9f6d22470752d"}
+ :toolchain {:gcc "gcc (Alpine 15.2.0) 15.2.0" :ld "GNU ld (GNU Binutils) 2.45.1" :make "GNU Make 4.4.1"
+             :pin "pin/toolchain.edn" :pin-sha256 "d8fb7e47e7dd8fcc9d546ef4647fa41901c718b6212d2f48a7b6560f8374cbed"}
+ :knobs {:KBUILD_BUILD_TIMESTAMP "2026-12-23" :KBUILD_BUILD_USER "kd" :KBUILD_BUILD_HOST "kd" :KBUILD_BUILD_VERSION "1"} :entropy "none from the build: without gcc's plugin latent_entropy, as its reference; the random numbers' seed at the start is weaker than that of a kernel shipped with it, Alpine's"
+ :banner "Linux version 7.3.11 (kd@kd) (gcc (Alpine 15.2.0) 15.2.0, GNU ld (GNU Binutils) 2.45.1) #1 PREEMPT 2026-12-23"
+ :vmlinux {:bytes 12291760 :sha256 "7324dbad59dcdad9348c37d30e9adbdeb8a9ecdd2089440fb93cf8d3ec83a3aa" :text 4637931 :data 2392064 :bss 439924
+           :objects 802}
+ :bzImage {:bytes 2679808 :sha256 "368c65904572f2a872dab5e4d7cda40cdf123433d7efee32fdc0d54bf0a8ec0d"}
+ :system-map-sha256 "d2e57871141844d3cf5cafe0aee6bff28dada2985634b64aac9cfb7b0c55bcbd"
+ :symbols {"_text" "ffffffff81000000" "_stext" "ffffffff81000000" "_etext" "ffffffff81319bb8" "_sinittext" "ffffffff817f9000" "_einittext" "ffffffff8182a7b7" "__start_rodata" "ffffffff81400000" "__end_rodata" "ffffffff8150c000" "__end_rodata_hpage_align" "ffffffff81600000" "_sdata" "ffffffff81600000" "_edata" "ffffffff816c9780" "__init_begin" "ffffffff817f9000" "__init_end" "ffffffff8189d000" "__bss_start" "ffffffff8189d000" "__bss_stop" "ffffffff818e4000" "_brk_end" "ffffffff816325c0" "kvm_guest_apic_eoi_write" "ffffffff81046d20"}}

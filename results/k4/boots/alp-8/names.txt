@@ -1,0 +1,98 @@
+# init/names.c on kdvmm, two starts each, the same: the C kernel of ref/build-alp.edn, then alp-8 (2026-12-28)
+## C
+init: begins
+0 0 0 mounts
+kallsyms: names 163867, weak 882, ending in .c2r_weak 0
+asked: __x64_sys_sysfs
+  kallsyms: ffffffff81348f20 W __x64_sys_sysfs
+  the probe at the address: 28
+ +0:29 +1:-84 +2:-84 +3:-84 +4:29 +5:-84 +6:-84 +7:-84 +8:-84 +9:-84 +10:-84 +11:29
+  its address is called: ffffffff81348f24  k  __x64_sys_sysfs+0x4    [DISABLED]
+  its address is called: ffffffff81348f24  k  __x64_sys_sysfs+0x4    [DISABLED]
+  its address is called: ffffffff81348f24  k  __x64_sys_sysfs+0x4    [DISABLED]
+  its address is called: ffffffff81348f2b  k  __x64_sys_sysfs+0xb    [DISABLED]
+asked: __x64_sys_map_shadow_stack
+  kallsyms: ffffffff81348400 W __x64_sys_map_shadow_stack
+  the probe at the address: 28
+ +0:29 +1:-84 +2:-84 +3:-84 +4:29 +5:-84 +6:-84 +7:-84 +8:-84 +9:-84 +10:-84 +11:29
+  its address is called: ffffffff81348404  k  __x64_sys_map_shadow_stack+0x4    [DISABLED]
+  its address is called: ffffffff81348404  k  __x64_sys_map_shadow_stack+0x4    [DISABLED]
+  its address is called: ffffffff81348404  k  __x64_sys_map_shadow_stack+0x4    [DISABLED]
+  its address is called: ffffffff8134840b  k  __x64_sys_map_shadow_stack+0xb    [DISABLED]
+asked: __x64_sys_rseq_slice_yield
+  kallsyms: ffffffff813494c0 W __x64_sys_rseq_slice_yield
+  the probe at the address: 28
+ +0:29 +1:-84 +2:-84 +3:-84 +4:29 +5:-84 +6:-84 +7:-84 +8:-84 +9:-84 +10:-84 +11:29
+  its address is called: ffffffff813494c4  k  __x64_sys_rseq_slice_yield+0x4    [DISABLED]
+  its address is called: ffffffff813494c4  k  __x64_sys_rseq_slice_yield+0x4    [DISABLED]
+  its address is called: ffffffff813494c4  k  __x64_sys_rseq_slice_yield+0x4    [DISABLED]
+  its address is called: ffffffff813494cb  k  __x64_sys_rseq_slice_yield+0xb    [DISABLED]
+asked: vma_mmu_pagesize
+  kallsyms: ffffffff81625ff0 W vma_mmu_pagesize
+  the probe at the address: 28
+ +0:29 +1:-84 +2:-84 +3:-84 +4:29 +5:-84 +6:-84 +7:-84 +8:29 +9:-84 +10:-84 +11:29
+  its address is called: ffffffff81625ff4  k  vma_mmu_pagesize+0x4    [DISABLED]
+  its address is called: ffffffff81625ff4  k  vma_mmu_pagesize+0x4    [DISABLED]
+  its address is called: ffffffff81625ff4  k  vma_mmu_pagesize+0x4    [DISABLED]
+  its address is called: ffffffff81625ff8  k  vma_mmu_pagesize+0x8    [DISABLED]
+  its address is called: ffffffff81625ffb  k  vma_mmu_pagesize+0xb    [DISABLED]
+asked: __x64_sys_getpid
+  kallsyms: ffffffff81330540 T __x64_sys_getpid
+  the probe at the address: 28
+ +0:29 +1:-84 +2:-84 +3:-84 +4:29 +5:-84 +6:-84 +7:-84 +8:-84 +9:-84 +10:-84 +11:-84
+  its address is called: ffffffff81330544  k  __do_sys_getpid+0x4    [DISABLED]
+  its address is called: ffffffff81330544  k  __do_sys_getpid+0x4    [DISABLED]
+  its address is called: ffffffff81330544  k  __do_sys_getpid+0x4    [DISABLED]
+init: ends
+reboot: Power down
+## alp-8
+init: begins
+0 0 0 mounts
+kallsyms: names 173226, weak 676, ending in .c2r_weak 1972
+asked: __x64_sys_sysfs
+  kallsyms: ffffffff8131d0c0 T __x64_sys_sysfs.c2r_weak
+  kallsyms: ffffffff8131d0c0 W __x64_sys_sysfs
+  the probe at the address: 28
+ +0:29 +1:-84 +2:-84 +3:-84 +4:29 +5:-84 +6:-84 +7:-84 +8:-84 +9:-84 +10:-84 +11:29
+  its address is called: ffffffff8131d0cb  k  __x64_sys_sysfs.c2r_weak+0xb    [DISABLED]
+  its address is called: ffffffff8131d0c4  k  __x64_sys_sysfs.c2r_weak+0x4    [DISABLED]
+  its address is called: ffffffff8131d0c4  k  __x64_sys_sysfs.c2r_weak+0x4    [DISABLED]
+  its address is called: ffffffff8131d0c4  k  __x64_sys_sysfs.c2r_weak+0x4    [DISABLED]
+asked: __x64_sys_map_shadow_stack
+  kallsyms: ffffffff8131baa0 T __x64_sys_map_shadow_stack.c2r_weak
+  kallsyms: ffffffff8131baa0 W __x64_sys_map_shadow_stack
+  the probe at the address: 28
+ +0:29 +1:-84 +2:-84 +3:-84 +4:29 +5:-84 +6:-84 +7:-84 +8:-84 +9:-84 +10:-84 +11:29
+  its address is called: ffffffff8131baa4  k  __x64_sys_map_shadow_stack.c2r_weak+0x4    [DISABLED]
+  its address is called: ffffffff8131baa4  k  __x64_sys_map_shadow_stack.c2r_weak+0x4    [DISABLED]
+  its address is called: ffffffff8131baa4  k  __x64_sys_map_shadow_stack.c2r_weak+0x4    [DISABLED]
+  its address is called: ffffffff8131baab  k  __x64_sys_map_shadow_stack.c2r_weak+0xb    [DISABLED]
+asked: __x64_sys_rseq_slice_yield
+  kallsyms: ffffffff8131c5b0 T __x64_sys_rseq_slice_yield.c2r_weak
+  kallsyms: ffffffff8131c5b0 W __x64_sys_rseq_slice_yield
+  the probe at the address: 28
+ +0:29 +1:-84 +2:-84 +3:-84 +4:29 +5:-84 +6:-84 +7:-84 +8:-84 +9:-84 +10:-84 +11:29
+  its address is called: ffffffff8131c5bb  k  __x64_sys_rseq_slice_yield.c2r_weak+0xb    [DISABLED]
+  its address is called: ffffffff8131c5b4  k  __x64_sys_rseq_slice_yield.c2r_weak+0x4    [DISABLED]
+  its address is called: ffffffff8131c5b4  k  __x64_sys_rseq_slice_yield.c2r_weak+0x4    [DISABLED]
+  its address is called: ffffffff8131c5b4  k  __x64_sys_rseq_slice_yield.c2r_weak+0x4    [DISABLED]
+asked: vma_mmu_pagesize
+  kallsyms: ffffffff81620670 T vma_mmu_pagesize.c2r_weak
+  kallsyms: ffffffff81620670 W vma_mmu_pagesize
+  the probe at the address: 28
+ +0:29 +1:-84 +2:-84 +3:-84 +4:29 +5:-84 +6:-84 +7:-84 +8:29 +9:-84 +10:-84 +11:29
+  its address is called: ffffffff8162067b  k  vma_mmu_pagesize.c2r_weak+0xb    [DISABLED]
+  its address is called: ffffffff81620674  k  vma_mmu_pagesize.c2r_weak+0x4    [DISABLED]
+  its address is called: ffffffff81620674  k  vma_mmu_pagesize.c2r_weak+0x4    [DISABLED]
+  its address is called: ffffffff81620674  k  vma_mmu_pagesize.c2r_weak+0x4    [DISABLED]
+  its address is called: ffffffff81620678  k  vma_mmu_pagesize.c2r_weak+0x8    [DISABLED]
+asked: __x64_sys_getpid
+  kallsyms: ffffffff813002e0 T __x64_sys_getpid
+  the probe at the address: 28
+ +0:29 +1:-84 +2:-84 +3:-84 +4:29 +5:-84 +6:-84 +7:-84 +8:-84 +9:-84 +10:-84 +11:29
+  its address is called: ffffffff813002eb  k  __do_sys_getpid+0xb    [DISABLED]
+  its address is called: ffffffff813002e4  k  __do_sys_getpid+0x4    [DISABLED]
+  its address is called: ffffffff813002e4  k  __do_sys_getpid+0x4    [DISABLED]
+  its address is called: ffffffff813002e4  k  __do_sys_getpid+0x4    [DISABLED]
+init: ends
+reboot: Power down

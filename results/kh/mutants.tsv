@@ -1,0 +1,301 @@
+;; the generated harness's controls (bin/run-kh mutants): a unit, a function, the line of its Rust, the kind of fault, the verdict
+arch__x86__kernel__apic__apic	__apic_intr_mode_select	13808	constant	found by __apic_intr_mode_select
+arch__x86__kernel__apic__apic	__irq_msi_compose_msg	15110	store	changes nothing
+arch__x86__kernel__apic__apic	__sysvec_error_interrupt	14984	arguments	found by __sysvec_error_interrupt
+arch__x86__kernel__apic__apic	__x2apic_disable	14239	operator	found by __x2apic_disable
+arch__x86__kernel__apic__apic	apic_check_and_eoi_isr	13995	operator	found by apic_check_and_eoi_isr
+arch__x86__kernel__apic__apic	apic_check_and_eoi_isr	13998	constant	found by apic_check_and_eoi_isr in more cases
+arch__x86__kernel__apic__apic	apic_clear_isr	14049	constant	found by apic_clear_isr
+arch__x86__kernel__apic__apic	apic_intr_mode_init	13877	constant	found by apic_intr_mode_init in more cases
+arch__x86__kernel__apic__apic	apic_needs_pit	13071	operator	PASSES
+arch__x86__kernel__apic__apic	apic_soft_disable	13696	arguments	found by apic_soft_disable
+arch__x86__kernel__apic__apic	calibrate_APIC_clock	13143	store	found by calibrate_APIC_clock
+arch__x86__kernel__apic__apic	calibrate_APIC_clock	13193	operator	found by setup_boot_APIC_clock
+arch__x86__kernel__apic__apic	calibrate_APIC_clock	13207	operator	not reached
+arch__x86__kernel__apic__apic	calibrate_APIC_clock	13388	operator	not reached
+arch__x86__kernel__apic__apic	clear_local_APIC	13663	arguments	found by clear_local_APIC
+arch__x86__kernel__apic__apic	disconnect_bsp_APIC	15073	arguments	found by disconnect_bsp_APIC
+arch__x86__kernel__apic__apic	init_bsp_APIC	13849	operator	found by init_bsp_APIC
+arch__x86__kernel__apic__apic	init_bsp_APIC	13855	operator	found by init_bsp_APIC with the unit's own integers drawn
+arch__x86__kernel__apic__apic	instr_sysvec_error_interrupt	14900	operator	found by instr_sysvec_error_interrupt
+arch__x86__kernel__apic__apic	instr_sysvec_error_interrupt	14906	operator	found by instr_sysvec_error_interrupt
+arch__x86__kernel__apic__apic	lapic_insert_resource	15309	operator	found by lapic_insert_resource
+arch__x86__kernel__apic__apic	lapic_insert_resource	15313	store	found by lapic_insert_resource
+arch__x86__kernel__apic__apic	modern_apic	12472	operator	found by modern_apic
+arch__x86__kernel__apic__apic	setup_APIC_timer	12815	store	found by setup_APIC_timer
+arch__x86__kernel__cpu__common	cpu_detect	16264	store	found by cpu_detect
+arch__x86__kernel__cpu__common	cpu_detect_tlb	16164	operator	found by cpu_detect_tlb with the unit's own integers drawn
+arch__x86__kernel__cpu__common	cpu_set_bug_bits	16873	constant	the same code
+arch__x86__kernel__cpu__common	cpu_set_bug_bits	16934	constant	found by cpu_set_bug_bits
+arch__x86__kernel__cpu__common	cpu_set_bug_bits	16936	operator	not Rust
+arch__x86__kernel__cpu__common	cpu_set_bug_bits	16967	operator	found by cpu_set_bug_bits
+arch__x86__kernel__cpu__common	cpu_set_bug_bits	16985	constant	the same code
+arch__x86__kernel__cpu__common	cpu_set_bug_bits	17305	operator	found by cpu_set_bug_bits
+arch__x86__kernel__cpu__common	cpu_set_bug_bits	17374	operator	not Rust
+arch__x86__kernel__cpu__common	cpu_set_bug_bits	17588	constant	found by cpu_set_bug_bits
+arch__x86__kernel__cpu__common	detect_nopl	17596	operator	not Rust
+arch__x86__kernel__cpu__common	detect_null_seg_behavior	18079	arguments	found by detect_null_seg_behavior
+arch__x86__kernel__cpu__common	get_cpu_cap	16521	arguments	found by get_cpu_cap
+arch__x86__kernel__cpu__common	get_cpu_cap	16539	operator	found by get_cpu_cap
+arch__x86__kernel__cpu__common	get_cpu_cap	16544	store	found by get_cpu_cap
+arch__x86__kernel__cpu__common	init_cpu_info	17908	store	found by init_cpu_info
+arch__x86__kernel__cpu__common	ppin_init	15480	operator	not reached
+arch__x86__kernel__cpu__common	ppin_init	15494	store	not reached
+arch__x86__kernel__cpu__common	print_cpu_info	18340	operator	PASSES
+arch__x86__kernel__cpu__common	setup_cet	15890	arguments	the same code
+arch__x86__kernel__cpu__common	setup_cet	15894	arguments	the same code
+arch__x86__kernel__cpu__common	setup_smap	15599	operator	found by setup_smap
+arch__x86__kernel__cpu__common	tss_setup_ist	18597	operator	found by tss_setup_ist
+arch__x86__kernel__cpu__common	vulnerable_to_rfds	16739	operator	found by vulnerable_to_rfds
+arch__x86__mm__init_64	__init_extra_mapping	8300	operator	PASSES
+arch__x86__mm__init_64	__kernel_physical_mapping_init	8904	operator	found by __kernel_physical_mapping_init
+arch__x86__mm__init_64	__kernel_physical_mapping_init	8916	operator	PASSES
+arch__x86__mm__init_64	__kernel_physical_mapping_init	8936	arguments	not Rust
+arch__x86__mm__init_64	__set_pte_vaddr	8206	arguments	not Rust
+arch__x86__mm__init_64	cleanup_highmap	8428	operator	found by cleanup_highmap
+arch__x86__mm__init_64	fill_pud	8119	operator	found by fill_pud
+arch__x86__mm__init_64	ident_p4d_init	7538	constant	PASSES
+arch__x86__mm__init_64	ident_pud_init	7480	operator	PASSES
+arch__x86__mm__init_64	init_extra_mapping_uc	8410	arguments	found by init_extra_mapping_uc
+arch__x86__mm__init_64	kernel_ident_mapping_init	7605	store	found by kernel_ident_mapping_init
+arch__x86__mm__init_64	kernel_ident_mapping_init	7609	store	found by kernel_ident_mapping_init with the unit's own integers drawn
+arch__x86__mm__init_64	mark_rodata_ro	9227	constant	found by mark_rodata_ro
+arch__x86__mm__init_64	mark_rodata_ro	9232	operator	found by mark_rodata_ro
+arch__x86__mm__init_64	phys_pte_init	8500	operator	the same code
+arch__x86__mm__init_64	phys_pte_init	8504	constant	the same code
+arch__x86__mm__init_64	phys_pud_init	8697	operator	found by phys_pud_init
+arch__x86__mm__init_64	preallocate_vmalloc_pages	9160	operator	found by preallocate_vmalloc_pages
+arch__x86__mm__init_64	probe_memory_block_size	9291	constant	found by probe_memory_block_size
+arch__x86__mm__init_64	set_pte_vaddr_p4d	8227	arguments	not Rust
+arch__x86__mm__init_64	sync_global_pgds_l4	7979	operator	not Rust
+arch__x86__mm__init_64	vmemmap_set_pmd	9375	operator	found by vmemmap_set_pmd in more cases
+arch__x86__mm__pat__set_memory	__change_page_attr	9546	arguments	not Rust
+arch__x86__mm__pat__set_memory	__change_page_attr_set_clr	9726	operator	found by __change_page_attr_set_clr in more cases
+arch__x86__mm__pat__set_memory	__change_page_attr_set_clr	9750	store	found by __change_page_attr_set_clr
+arch__x86__mm__pat__set_memory	__cpa_addr	7487	operator	found by __cpa_addr
+arch__x86__mm__pat__set_memory	__set_memory_enc_pgtable	10220	store	found by __set_memory_enc_pgtable
+arch__x86__mm__pat__set_memory	_set_pages_array	10403	operator	the same code
+arch__x86__mm__pat__set_memory	_set_pages_array	10411	constant	found by _set_pages_array
+arch__x86__mm__pat__set_memory	change_page_attr_clear	9890	arguments	not Rust
+arch__x86__mm__pat__set_memory	change_page_attr_set_clr	9834	store	found by change_page_attr_set_clr
+arch__x86__mm__pat__set_memory	change_page_attr_set_clr	9837	store	found by set_memory_4k
+arch__x86__mm__pat__set_memory	collapse_pud_page	8740	operator	not reached
+arch__x86__mm__pat__set_memory	populate_pmd	9213	operator	found by populate_pmd in more cases
+arch__x86__mm__pat__set_memory	populate_pud	9319	operator	PASSES
+arch__x86__mm__pat__set_memory	populate_pud	9321	operator	PASSES
+arch__x86__mm__pat__set_memory	protect_kernel_text	7842	constant	found by protect_kernel_text
+arch__x86__mm__pat__set_memory	protect_rodata	7834	operator	found by protect_rodata
+arch__x86__mm__pat__set_memory	set_memory_np	10146	constant	PASSES
+arch__x86__mm__pat__set_memory	set_memory_uc	9942	constant	found by set_memory_uc
+arch__x86__mm__pat__set_memory	set_pages_array_uc	10424	arguments	not Rust
+arch__x86__mm__pat__set_memory	set_pages_array_wb	10453	operator	found by set_pages_array_wb
+arch__x86__mm__pat__set_memory	slow_virt_to_phys	8257	operator	found by slow_virt_to_phys
+arch__x86__mm__pat__set_memory	unmap_pud_range	8995	arguments	not Rust
+arch__x86__mm__pat__set_memory	verify_rwx	7956	operator	found by verify_rwx in more cases
+arch__x86__mm__pat__set_memory	within	7439	operator	found by within
+drivers__base__attribute_container	attribute_container_add_attrs	2693	constant	found by attribute_container_add_attrs
+drivers__base__attribute_container	attribute_container_add_device	2224	store	found by attribute_container_add_device
+drivers__base__attribute_container	attribute_container_add_device	2257	arguments	not Rust
+drivers__base__attribute_container	attribute_container_device_trigger_safe	2537	operator	found by attribute_container_device_trigger_safe in more cases
+drivers__base__attribute_container	attribute_container_remove_device	2292	operator	found by attribute_container_remove_device
+drivers__base__attribute_container	do_attribute_container_device_trigger_safe	2452	operator	found by do_attribute_container_device_trigger_safe
+drivers__base__core	__fw_devlink_link_to_suppliers	16671	arguments	found by __fw_devlink_link_to_suppliers
+drivers__base__core	__fw_devlink_pickup_dangling_consumers	13815	arguments	found by __fw_devlink_pickup_dangling_consumers
+drivers__base__core	__fw_devlink_relax_cycles	16434	store	not reached
+drivers__base__core	__fwnode_link_add	13513	operator	found by __fwnode_link_add
+drivers__base__core	device_add	18459	constant	found by other imports or variables
+drivers__base__core	device_add_of_node	20418	store	the same code
+drivers__base__core	device_check_offline	19209	operator	found by device_check_offline
+drivers__base__core	device_create_file	17698	operator	the same code
+drivers__base__core	device_create_groups_vargs	19387	operator	found by device_create_groups_vargs
+drivers__base__core	device_create_sys_dev_entry	18260	constant	the same code
+drivers__base__core	device_link_add	14495	operator	found by device_link_add
+drivers__base__core	device_link_add	14580	constant	not reached
+drivers__base__core	device_link_add	14759	operator	not Rust
+drivers__base__core	device_links_check_suppliers	15015	arguments	not Rust
+drivers__base__core	device_links_check_suppliers	15019	operator	not reached
+drivers__base__core	device_links_check_suppliers	15024	constant	not reached
+drivers__base__core	device_links_flush_sync_list	15147	operator	not Rust
+drivers__base__core	device_release	16955	operator	found by device_release
+drivers__base__core	device_remove_of_node	20362	store	the same code
+drivers__base__core	devlink_class_init	14463	operator	found by devlink_class_init
+drivers__base__core	fw_devlink_dev_sync_state	16112	operator	found by fw_devlink_dev_sync_state
+drivers__base__core	fwnode_links_check_suppliers	14920	operator	found by fwnode_links_check_suppliers
+drivers__base__core	set_secondary_fwnode	20328	store	found by set_secondary_fwnode
+drivers__base__core	uevent_show	17247	arguments	not Rust
+drivers__tty__serial__serial_core	closing_wait_show	12955	arguments	the same code
+drivers__tty__serial__serial_core	flags_show	12832	arguments	the same code
+drivers__tty__serial__serial_core	irq_show	12779	constant	the same code
+drivers__tty__serial__serial_core	serial_core_add_one_port	13375	store	found by serial_core_add_one_port
+drivers__tty__serial__serial_core	serial_core_add_one_port	13415	operator	found by serial_core_add_one_port
+drivers__tty__serial__serial_core	serial_core_register_port	13770	arguments	not Rust
+drivers__tty__serial__serial_core	uart_break_ctl	9833	operator	not Rust
+drivers__tty__serial__serial_core	uart_break_ctl	9847	constant	found by uart_break_ctl
+drivers__tty__serial__serial_core	uart_change_line_settings	8323	operator	found by uart_change_line_settings
+drivers__tty__serial__serial_core	uart_change_port	9314	store	found by uart_change_port
+drivers__tty__serial__serial_core	uart_change_port	9342	store	found by uart_change_port
+drivers__tty__serial__serial_core	uart_configure_port	12376	operator	found by uart_configure_port in more cases
+drivers__tty__serial__serial_core	uart_get_info	9196	store	found by uart_get_info
+drivers__tty__serial__serial_core	uart_get_lsr_info	9680	operator	found by uart_get_lsr_info
+drivers__tty__serial__serial_core	uart_get_rs485_mode	14026	constant	found by uart_get_rs485_mode
+drivers__tty__serial__serial_core	uart_install	11340	operator	found by uart_install
+drivers__tty__serial__serial_core	uart_parse_options	11580	operator	found by uart_parse_options
+drivers__tty__serial__serial_core	uart_port_activate	11369	operator	found by uart_port_activate
+drivers__tty__serial__serial_core	uart_resume_port	12018	operator	found by uart_resume_port in more cases
+drivers__tty__serial__serial_core	uart_resume_port	12085	operator	found by uart_resume_port
+drivers__tty__serial__serial_core	uart_rs485_config	10445	arguments	not Rust
+drivers__tty__serial__serial_core	uart_sanitize_serial_rs485_delays	10276	operator	found by uart_sanitize_serial_rs485_delays
+drivers__tty__serial__serial_core	uart_set_info	9461	operator	the same code
+drivers__tty__serial__serial_core	uart_suspend_port	11865	constant	found by uart_suspend_port
+drivers__tty__tty_io	__tty_alloc_driver	11698	operator	the same code
+drivers__tty__tty_io	__tty_hangup	7883	store	found by __tty_hangup
+drivers__tty__tty_io	alloc_tty_struct	11316	store	found by alloc_tty_struct
+drivers__tty__tty_io	destruct_tty_driver	11810	operator	found by destruct_tty_driver
+drivers__tty__tty_io	file_tty_write	8445	arguments	not Rust
+drivers__tty__tty_io	release_tty	9047	store	found by release_tty in more cases
+drivers__tty__tty_io	send_break	10184	operator	found by send_break
+drivers__tty__tty_io	send_break	10195	arguments	not Rust
+drivers__tty__tty_io	tiocgwinsz	9920	operator	not Rust
+drivers__tty__tty_io	tiocsetd	10120	operator	changes nothing
+drivers__tty__tty_io	tty_init_dev	8808	constant	found by tty_init_dev
+drivers__tty__tty_io	tty_init_dev	8847	operator	not reached
+drivers__tty__tty_io	tty_ioctl	10721	operator	the same code
+drivers__tty__tty_io	tty_ioctl	10814	operator	not reached
+drivers__tty__tty_io	tty_line_name	8559	operator	found by tty_line_name
+drivers__tty__tty_io	tty_lookup_driver	9443	store	found by tty_lookup_driver
+drivers__tty__tty_io	tty_open	9696	operator	not reached
+drivers__tty__tty_io	tty_register_device_attr	11467	constant	not Rust
+drivers__tty__tty_io	tty_register_driver	12063	operator	not reached
+drivers__tty__tty_io	tty_release	9155	arguments	not Rust
+drivers__tty__tty_io	tty_release	9186	operator	found by tty_release
+drivers__tty__tty_io	tty_release	9273	constant	not reached
+drivers__tty__tty_io	tty_reopen	8705	constant	found by tty_reopen
+drivers__tty__tty_io	tty_tiocgserial	10553	arguments	changes nothing
+fs__dcache	__d_instantiate	10437	operator	not Rust
+fs__dcache	__d_lookup_rcu	10854	arguments	not Rust
+fs__dcache	__d_move	11860	arguments	found by __d_move
+fs__dcache	__d_move	11999	operator	found by __d_move
+fs__dcache	__d_move	12017	store	found by d_exchange
+fs__dcache	d_alloc_parallel	11253	constant	changes nothing
+fs__dcache	d_alloc_parallel	11306	store	not reached
+fs__dcache	d_alloc_parallel	11418	operator	not reached
+fs__dcache	d_instantiate	10468	arguments	not Rust
+fs__dcache	d_instantiate_new	10492	operator	not Rust
+fs__dcache	d_lookup	10934	operator	found by d_lookup
+fs__dcache	d_splice_alias_ops	12272	arguments	not Rust
+fs__dcache	d_walk	9318	operator	not reached
+fs__dcache	d_walk	9375	constant	not reached
+fs__dcache	dentry_free	7735	operator	found by dentry_free
+fs__dcache	dentry_kill	8332	operator	found by dentry_kill
+fs__dcache	do_one_tree	9716	operator	found by do_one_tree
+fs__dcache	fast_dput	8551	store	found by fast_dput
+fs__dcache	select_collect	9522	operator	found by select_collect
+fs__dcache	select_collect2	9562	constant	found by select_collect2
+fs__dcache	shrink_dcache_sb	9163	operator	found by shrink_dcache_sb
+fs__dcache	swap_names	11728	store	not reached
+fs__dcache	umount_check	9696	constant	the same code
+fs__dcache	vfs_caches_init_early	12708	operator	not reached
+fs__namei	__check_sticky	18234	arguments	not Rust
+fs__namei	__do_sys_unlinkat	21348	operator	found by __do_sys_unlinkat
+fs__namei	__se_sys_symlinkat	21503	operator	PASSES
+fs__namei	__set_nameidata	14095	store	found by __set_nameidata
+fs__namei	__traverse_mounts	15245	operator	found by __traverse_mounts
+fs__namei	do_open	19767	constant	PASSES
+fs__namei	handle_mounts	15432	operator	found by handle_mounts
+fs__namei	hash_name	16521	constant	found by hash_name with the unit's own integers drawn
+fs__namei	hash_name	16541	store	found by hash_name
+fs__namei	link_path_walk	16636	operator	PASSES
+fs__namei	lookup_open	19293	constant	changes nothing
+fs__namei	may_open	18921	operator	found by may_open in more cases
+fs__namei	may_open	18951	constant	PASSES
+fs__namei	nd_jump_link	14777	store	found by nd_jump_link
+fs__namei	reserve_stack	15790	operator	not reached
+fs__namei	start_removing_noperm	18070	arguments	not Rust
+fs__namei	try_lookup_noperm	17791	operator	found by try_lookup_noperm
+fs__namei	try_lookup_noperm	17795	arguments	not Rust
+fs__namei	try_to_unlazy_next	14469	operator	found by try_to_unlazy_next
+fs__namei	vfs_lookup_open	19456	operator	PASSES
+fs__namei	vfs_lookup_open	19483	store	not reached
+fs__namei	vfs_mkobj	18860	operator	found by vfs_mkobj with the unit's own integers drawn
+fs__namei	vfs_rename	22004	operator	not reached
+fs__namei	vfs_rmdir	20913	arguments	not Rust
+fs__namespace	__do_sys_fsmount	19253	operator	not reached
+fs__namespace	__se_sys_open_tree_attr	20461	operator	found by __se_sys_open_tree_attr in more cases
+fs__namespace	change_mount_ro_state	17266	operator	found by change_mount_ro_state
+fs__namespace	clone_mnt	14282	operator	not Rust
+fs__namespace	copy_tree	15419	operator	found by copy_tree
+fs__namespace	count_mounts	16051	arguments	found by count_mounts
+fs__namespace	do_add_mount	17870	constant	found by do_add_mount
+fs__namespace	do_listmount	21795	operator	not reached
+fs__namespace	do_mount_setattr	20136	arguments	not Rust
+fs__namespace	do_move_mount	17767	operator	not reached
+fs__namespace	do_set_group	17596	operator	not reached
+fs__namespace	do_set_group	17598	store	not reached
+fs__namespace	do_statmount	21436	constant	the same code
+fs__namespace	get_detached_copy	16841	store	not reached
+fs__namespace	grab_requested_mnt_ns	21692	operator	found by grab_requested_mnt_ns
+fs__namespace	init_mount_tree	22089	arguments	not reached
+fs__namespace	lock_mount_exact	18120	store	found by lock_mount_exact in more cases
+fs__namespace	mount_too_revealing	22484	operator	not reached
+fs__namespace	needs_cover	14808	constant	found by needs_cover
+fs__namespace	path_mount	18515	constant	PASSES
+fs__namespace	path_mount	18520	operator	PASSES
+fs__namespace	path_mount	18545	operator	found by path_mount
+fs__namespace	path_pivot_root	19817	arguments	not reached
+fs__namespace	statmount_sb_source	20881	store	found by statmount_sb_source
+kernel__kthread	__kthread_bind_mask	6760	store	found by __kthread_bind_mask
+kernel__kthread	__kthread_create_on_node	6621	store	found by __kthread_create_on_node
+kernel__kthread	__kthread_create_on_node	6663	constant	found by kthread_create_worker_on_node
+kernel__kthread	__kthread_create_worker_on_node	7469	operator	found by __kthread_create_worker_on_node
+kernel__kthread	__kthread_create_worker_on_node	7476	store	found by __kthread_create_worker_on_node
+kernel__kthread	__kthread_parkme	6226	arguments	not Rust
+kernel__kthread	__kthread_queue_delayed_work	7728	operator	found by __kthread_queue_delayed_work
+kernel__kthread	kthread_affine_node	6370	operator	the same code
+kernel__kthread	kthread_affine_preferred	7061	operator	the same code
+kernel__kthread	kthread_bind_mask	6776	constant	found by kthread_bind_mask
+kernel__kthread	kthread_bind_mask	6781	operator	the same code
+kernel__kthread	kthread_cancel_delayed_work_timer	7958	arguments	not Rust
+kernel__kthread	kthread_create_on_cpu	6814	arguments	not Rust
+kernel__kthread	kthread_flush_work	7883	operator	found by kthread_flush_work
+kernel__kthread	kthread_insert_work	7544	arguments	not Rust
+kernel__kthread	kthread_insert_work_sanity_check	7526	operator	the same code
+kernel__kthread	kthread_park	6893	operator	found by kthread_park
+kernel__kthread	kthread_park	6899	constant	found by kthread_park
+kernel__kthread	kthread_queue_work	7579	constant	found by kthread_queue_work
+kernel__kthread	kthread_queue_work	7608	operator	not Rust
+kernel__kthread	kthread_worker_fn	7375	store	not reached
+kernel__kthread	kthreadd	7023	operator	PASSES
+kernel__kthread	kthreads_update_affinity	7210	operator	not reached
+kernel__kthread	set_kthread_struct	6006	operator	the same code
+kernel__params	param_array	6688	operator	found by param_array in more cases
+kernel__params	param_array	6710	operator	found by param_array
+kernel__params	param_array_get	6796	store	found by param_array_get
+kernel__params	param_set_charp	6504	constant	found by param_set_charp
+kernel__params	param_set_invbool	6600	store	found by param_set_invbool
+kernel__params	param_set_short	6348	arguments	not Rust
+kernel__params	param_set_uint_minmax	6464	arguments	not Rust
+kernel__params	parameq	6084	operator	found by parameq
+kernel__params	parse_args	6221	constant	changes nothing
+kernel__params	parse_args	6295	operator	found by parse_args
+kernel__params	parse_one	6123	operator	found by parse_one
+kernel__params	parse_one	6134	operator	found by parse_one
+lib__bcd	_bcd2bin	21	constant	found by _bcd2bin
+lib__bcd	_bcd2bin	21	operator	changes nothing
+lib__bcd	_bcd2bin	21	operator	found by _bcd2bin
+lib__bcd	_bcd2bin	21	operator	found by _bcd2bin
+lib__bcd	_bcd2bin	21	operator	found by _bcd2bin
+lib__bcd	_bcd2bin	21	operator	not Rust
+lib__bcd	_bin2bcd	25	constant	found by _bin2bcd
+lib__bcd	_bin2bcd	26	operator	found by _bin2bcd
+lib__bitmap	__bitmap_clear	3078	operator	found by __bitmap_clear
+lib__bitmap	__bitmap_complement	2522	operator	found by __bitmap_complement
+lib__bitmap	__bitmap_or	2718	operator	found by __bitmap_or
+lib__bitmap	__bitmap_replace	2798	constant	found by __bitmap_replace
+lib__bitmap	__bitmap_shift_left	2585	operator	found by __bitmap_shift_left
+lib__bitmap	__bitmap_shift_right	2535	constant	found by __bitmap_shift_right
+lib__bitmap	__bitmap_shift_right	2571	operator	found by __bitmap_shift_right
+lib__bitmap	__bitmap_weighted_xor	3023	operator	found by __bitmap_weighted_xor
+lib__bitmap	__bitmap_weighted_xor	3027	store	found by __bitmap_weighted_xor
+lib__bitmap	bitmap_bitremap	3220	arguments	found by bitmap_bitremap
+lib__bitmap	bitmap_cut	2644	store	found by bitmap_cut
+lib__bitmap	bitmap_remap	3169	arguments	not Rust

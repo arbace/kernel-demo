@@ -1,0 +1,7 @@
+;; bin/ladder batch x-three: a unit, a function of it in Rust, a question for an object's size (or the function called that asks it) that c2r can't answer though gcc may, its type: a check may be missing there (c2r's `lost`, Arbace's doc/core/SPEC.md 15.83)
+fs__ext2__namei	ext2_symlink	__builtin_dynamic_object_size	1
+drivers__block__virtio_blk	virtblk_name_format	__builtin_dynamic_object_size	0
+drivers__block__virtio_blk	virtblk_name_format	__builtin_dynamic_object_size	0
+drivers__block__virtio_blk	virtblk_name_format	__builtin_dynamic_object_size	1
+drivers__block__virtio_blk	virtblk_name_format	__builtin_dynamic_object_size	1
+drivers__block__virtio_blk	virtblk_probe	virtblk_name_format	0

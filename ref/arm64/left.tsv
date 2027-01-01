@@ -1,0 +1,5 @@
+# What stays C in a kernel that has nearly all units in Rust (link own in kernels.tsv), compiled by gcc 15.2.0: a whole file (function -) or one function of a file whose other functions are Rust. Files without any code are not listed: 16 for m2. The assembler files are no part of this.
+# m2: by the list of its link, and by the symbols of the objects it names (units.tsv has their digests). m2n is m2's code and data, m2h the same units hardened: these lines hold for them (kernels.tsv says of what a kernel is made).
+kernel	unit	function	why
+m2	lib/crc/crc64-neon.c	-	vector instructions of the compiler's, which the translation refuses by name
+m2	arch/arm64/kvm/nested.c	this_cpu_reset_vncr_fixmap	an assembler statement in it that the translation leaves to gcc

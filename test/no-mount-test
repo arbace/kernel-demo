@@ -1,0 +1,36 @@
+#!/bin/bash
+# test/no-mount-test: no tool of bin/ mounts anything or makes a namespace: a build tree is looked at as another in a plain copy (bin/lib/tree_copy.py), and what must mount runs in a guest
+# (init/, which is not looked at). Its controls: each of these ways to do it, put into a copy of a tool, must be found, and words about mounts must not.
+set -euo pipefail
+export LC_ALL=C
+repo=$(cd "$(dirname "$0")/.." && pwd)
+mkdir -p "$repo/.tmp"; t=$(mktemp -d "$repo/.tmp/no-mount-test.XXXXXX"); trap 'rm -rf "$t"' EXIT
+found() { grep -rnIE '\b(unshare|nsenter|losetup|pivot_root)\b|\bu?mount +-|(^|[;&|({] *|\b(sudo|exec|then|do|else|busybox) +)u?mount +["$/.a-z]|["'"'"']u?mount["'"'"']|bin/u?mount\b|\bmount\(|CLONE_NEW' "$1" || true; }
+n=0 bad=0
+while IFS= read -r l; do
+  rm -rf "${t:?}/bin"; mkdir "$t/bin"; { cat "$repo/bin/lib/store.bash"; printf '%s\n' "$l"; } > "$t/bin/a-tool"; n=$((n + 1))
+  [ "$(found "$t/bin" | wc -l)" = $((1 + $(found "$repo/bin/lib/store.bash" | wc -l))) ] || { echo "no-mount-test: control not found: $l"; bad=$((bad + 1)); }
+done <<'C'
+exec unshare -m --propagation private "$0"
+  mount --bind "$a" "$b"
+mount -t overlay overlay -o ro "$b"
+[ -d x ] && mount "$img" "$dir"
+umount "$dir"
+subprocess.run(['mount', '--bind', a, b], check=True)
+libc.mount(a, b, None, 4096, None)
+/bin/mount a b
+os.unshare(os.CLONE_NEWNS)
+dev=$(losetup -f --show "$img")
+C
+while IFS= read -r l; do
+  printf '%s\n' "$l" > "$t/words"; n=$((n + 1))
+  [ -z "$(found "$t/words")" ] || { echo "no-mount-test: words taken for a mount: $l"; bad=$((bad + 1)); }
+done <<'C'
+# a tmpfs and the disk's ext2 mounted again read-only and back
+services="boot/sysctl shutdown/mount-ro"
+awk '$2 == "/" { print $3 }' /proc/mounts
+C
+f=$(found "$repo/bin" | sed "s#^$repo/##"); m=$(printf '%s' "$f" | grep -c '' || true)
+[ "$m" = 0 ] || printf '%s\n' "$f" | cut -c1-160
+echo "no-mount-test: $m places in bin/ that mount or make a namespace, $((n - bad)) of $n controls as they must be"
+[ "$m$bad" = 00 ]

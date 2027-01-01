@@ -1,0 +1,27 @@
+# arm64-round.tsv: what bin/arm64-round starts from, in the store's arm64/round: SHA-256, name, what it is and where it came from. In this repository are the programs' sources, init/arm64: random, sleepers, names, faults and smash by tiny-make.sh, second to
+# fourth by their make.sh, the others by later-make.sh; not yet that of modules.cpio's program, which was written for this demo too. Kernels and modules are GPL-2.0 and stay in the store.
+# sha256	name	what
+984c798fdc502084d356be675657c4a757b39ad39b505efd0e2322d560908435	c-kernel/Image	the C kernel, Alpine's linux-virt 7.3.11 for arm64 by gcc (a64-boot)
+dbf7969430c0a9b4dc4d5c64ab32be94d8505471945da39f5f1e963fe2f4090d	programs/small.cpio	the first program, a small one: init/arm64/small (a64-boot)
+f56f1d1d49e6a0274ca42d5dd27c6d8660808a36e12d322255775ed0b9f14d30	programs/second.cpio	the second: init/arm64/second
+46183d5f1fd63a3402d97a66134eede4cc6070f28c029e3ed7a7eb39da7175cd	programs/third.cpio	the third: init/arm64/third (a64-init-3b)
+28ea7f0d8860d8495d7d0797bab7d6a2f3870c9543d884edacc54d735494e41b	programs/fourth.cpio	the fourth: init/arm64/fourth (a64-init-4)
+2172c03baed27c9ecc454a74f483133ef6cceba8d73e04dd50cafc64ed72fd7d	programs/fifth.cpio	the fifth: init/arm64/fifth: logs, seized and followed processes, execs, epoll, pipes, robust futexes, io_uring (a64-init-5)
+0268f2fb86c9be6982f697042da452b4f6769f9679227441e9d67133d1826f00	programs/sixth.cpio	the sixth: init/arm64/sixth: typed input, alarms, sleep to memory and to disk (a64-init-6)
+f30591d529d14d7a5536562a0fcf7c6cc9b8d45558aed1b8d3cdf752b4e059a3	programs/devices.cpio	devices, each where a machine has it: init/arm64/devices (a64-init-7c)
+a40c3f5307f9961dd9599ae6909985ece70b9d698e31d8b9329d466f4923eba5	programs/network.cpio	the network: init/arm64/network (a64-init-8b)
+680dee57328b3bb4efbfa8055064ee0eb172ada8626f3a38cbb35039f0179068	programs/guest.cpio	a KVM guest of its own: init/arm64/guest (a64-init-9)
+b3cf4b819ef1265ff8322c4ce599a02e11b1043c7361ff23e6f6180c21d5084a	programs/protected.cpio	a KVM guest, plain or protected: init/arm64/protected (a64-init-10)
+31279be27aedc0afc47de41d9d4718030805171617b9c09135fe470931812fac	programs/modules.cpio	38 modules of the C build, loaded, used, unloaded (a64-modules-2)
+2d823d23d6f5ccf10b8e90b49d4b6f2507a5c4ace26ebaed61e8f9492e6750da	programs/modules-rust.cpio	the same program with the 38 in Rust, linked for m2n's names (12 of them differ from those that m1 and m2 loaded, in 50 functions' names)
+1737682d8382ceabff131d3f03a01670e82bedaab62ffca5a49858cd1610dd6e	programs/random.cpio	init/arm64/random
+f3d2a739a30ae65a0431dfe20944f805e51d807c1fdeb5b352c31ca139f79be4	programs/sleepers.cpio	init/arm64/sleepers
+a7b11935be59ae9ad297357c79a867ba48e3987050b70e822ac0e4d6be4e725b	programs/names.cpio	init/arm64/names
+31e5c28bea130ffc66b93c6ca094c2c383f00aa2b4ba896b7cb2ecbb189bde4d	programs/faults.cpio	init/arm64/faults, with its five modules
+3aa89a3432321639e4abeaeecfeb0434eb1b5a845de5a61e57a72c434a9911ee	programs/smash.cpio	init/arm64/smash, with its module twice
+417081010af539cd7258867481139696f40972d58560918a9429ac70e0eb1711	tables/tables.cpio	ACPI tables of ours for the devices' program, put before its archive: init/arm64/devices/tables.py, as are the next four (a64-init-7)
+c6890fdfcab17b1a334147ec1b796acaf7fbe30ec50821500f3e085211c178b5	tables/mbigen.cpio	the same for HiSilicon's mbigen
+0c7904e315f6b5d6f8ecd9a6ec6b8cc85a94a5a5f226bfa4f86ced213b34d0db	tables/thunder.cpio	the same for ThunderX's PCI host
+ad09beebe9ccccc4510d13002b7d38f437747c98e43b21404db8012a259a6666	tables/xgene.cpio	the same for X-Gene's PCI host
+714451f8b7d217482214488b294e9ac30558dbfe7b3973eb864f189dd60a20cf	tables/flash.img	a second flash bank whose bytes stand for those devices' registers (a64-init-7)
+392a7da19f736318e1faeeae217280a0023bc878b942ee3e4b7044a1038a00f9	tables/tree.py	makes our device tree and its flash bank from QEMU's own tree: init/arm64/devices/dt.py (a64-init-7)

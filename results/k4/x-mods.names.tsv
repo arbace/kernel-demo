@@ -1,0 +1,228 @@
+;; bin/ladder batch x-mods: a unit, a name gcc's object of it asks the kernel for and its Rust does not, the cause (plan/names-known.tsv)
+crypto__af_alg	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+crypto__af_alg	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+crypto__af_alg	__x86_indirect_thunk_r9	a call through another register
+crypto__af_alg	__x86_indirect_thunk_rax	a call through another register
+crypto__algif_skcipher	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+crypto__algif_skcipher	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+crypto__authenc	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+crypto__authenc	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+crypto__authenc	__x86_indirect_thunk_rax	a call through another register
+crypto__authenc	__x86_indirect_thunk_rdx	a call through another register
+crypto__cmac	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+crypto__cmac	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+crypto__echainiv	__x86_indirect_thunk_rcx	a call through another register
+crypto__geniv	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+crypto__geniv	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+crypto__md5	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+crypto__md5	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+drivers__block__zram__backend_zstd	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+drivers__block__zram__backend_zstd	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+drivers__block__zram__zcomp	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+drivers__block__zram__zcomp	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+drivers__block__zram__zcomp	__x86_indirect_thunk_rax	a call through another register
+drivers__block__zram__zram_drv	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+drivers__block__zram__zram_drv	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+drivers__md__dm	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+drivers__md__dm	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+drivers__md__dm	__x86_indirect_thunk_r14	a call through another register
+drivers__md__dm	__x86_indirect_thunk_r9	a call through another register
+drivers__md__dm	__x86_indirect_thunk_rax	a call through another register
+drivers__md__dm	__x86_indirect_thunk_rcx	a call through another register
+drivers__md__dm-io	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+drivers__md__dm-io	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+drivers__md__dm-io	__x86_indirect_thunk_rax	a call through another register
+drivers__md__dm-io	_printk	A CHECK LESS: whether a structure of 64 bytes' alignment lies on such an address, asked after the function that holds it has written into it: LLVM takes a pointer that was written through for aligned as its type is, and drops the words and the BUG(); the text has them (read in the text and in both objects; its cache is made with the type's alignment)
+drivers__md__dm-ioctl	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+drivers__md__dm-ioctl	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+drivers__md__dm-ioctl	__x86_indirect_thunk_r9	a call through another register
+drivers__md__dm-ioctl	__x86_indirect_thunk_rax	a call through another register
+drivers__md__dm-kcopyd	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+drivers__md__dm-kcopyd	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+drivers__md__dm-kcopyd	__x86_indirect_thunk_r12	a call through another register
+drivers__md__dm-linear	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+drivers__md__dm-linear	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+drivers__md__dm-linear	__x86_indirect_thunk_r9	a call through another register
+drivers__md__dm-rq	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+drivers__md__dm-rq	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+drivers__md__dm-rq	__x86_indirect_thunk_rax	a call through another register
+drivers__md__dm-rq	__x86_indirect_thunk_rbx	a call through another register
+drivers__md__dm-rq	__x86_indirect_thunk_rdx	a call through another register
+drivers__md__dm-stats	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+drivers__md__dm-stats	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+drivers__md__dm-stripe	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+drivers__md__dm-stripe	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+drivers__md__dm-stripe	__x86_indirect_thunk_r14	a call through another register
+drivers__md__dm-sysfs	__x86_indirect_thunk_rax	a call through another register
+drivers__md__dm-table	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+drivers__md__dm-table	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+drivers__md__dm-table	__x86_indirect_thunk_rax	a call through another register
+drivers__md__dm-table	__x86_indirect_thunk_rdx	a call through another register
+drivers__md__dm-target	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+drivers__md__dm-target	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+drivers__md__dm-target	__x86_indirect_thunk_r9	a call through another register
+drivers__md__dm-target	__x86_indirect_thunk_rbp	a call through another register
+drivers__md__dm-uevent	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+drivers__md__dm-uevent	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+drivers__net__tun	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+drivers__net__tun	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+drivers__net__tun	__x86_indirect_thunk_rax	a call through another register
+fs__ext4__acl	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__acl	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__balloc	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__balloc	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__block_validity	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__block_validity	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__crypto	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__crypto	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__dir	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__dir	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__dir	__x86_indirect_thunk_r10	a call through another register
+fs__ext4__dir	__x86_indirect_thunk_rax	a call through another register
+fs__ext4__ext4_jbd2	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__ext4_jbd2	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__extents_status	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__extents_status	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__extents_status	__x86_indirect_thunk_r12	a call through another register
+fs__ext4__fast_commit	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__fast_commit	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__fast_commit	__x86_indirect_thunk_r12	a call through another register
+fs__ext4__file	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__file	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__fsmap	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__fsmap	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__fsmap	__x86_indirect_thunk_r8	a call through another register
+fs__ext4__fsmap	__x86_indirect_thunk_rax	a call through another register
+fs__ext4__hash	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__hash	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__ialloc	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__ialloc	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__indirect	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__indirect	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__inline	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__inline	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__inline	__x86_indirect_thunk_rax	a call through another register
+fs__ext4__inode	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__inode	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__inode	__x86_indirect_thunk_rax	a call through another register
+fs__ext4__ioctl	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__ioctl	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__ioctl	__x86_indirect_thunk_rax	a call through another register
+fs__ext4__mballoc	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__mballoc	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__mballoc	__x86_indirect_thunk_r14	a call through another register
+fs__ext4__mballoc	__x86_indirect_thunk_rax	a call through another register
+fs__ext4__migrate	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__migrate	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__mmp	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__mmp	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__move_extent	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__move_extent	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__namei	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__namei	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__orphan	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__orphan	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__page-io	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__page-io	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__readpage	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__readpage	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__resize	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__resize	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__sysfs	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__sysfs	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__verity	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__verity	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__verity	__x86_indirect_thunk_rax	a call through another register
+fs__ext4__xattr	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__xattr	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__xattr	__x86_indirect_thunk_rax	a call through another register
+fs__ext4__xattr_trusted	more:__x86_return_thunk	a bool that a function hands on from its last call: gcc jumps to that function, the Rust calls it, makes the byte 0 or 1 and returns (read in both objects)
+fs__jbd2__checkpoint	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__jbd2__checkpoint	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__jbd2__commit	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__jbd2__commit	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__jbd2__commit	__x86_indirect_thunk_rax	a call through another register
+fs__jbd2__journal	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__jbd2__journal	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__jbd2__journal	__x86_indirect_thunk_r10	a call through another register
+fs__jbd2__journal	__x86_indirect_thunk_rax	a call through another register
+fs__jbd2__recovery	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__jbd2__recovery	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__jbd2__recovery	__x86_indirect_thunk_rax	a call through another register
+fs__jbd2__revoke	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__jbd2__revoke	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__jbd2__transaction	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__jbd2__transaction	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__jbd2__transaction	__x86_indirect_thunk_rax	a call through another register
+net__802__stp	__x86_indirect_thunk_rcx	a call through another register
+net__bridge__br	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+net__bridge__br	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+net__bridge__br	more:net_ratelimit	the same warning of a cut text for netlink, in a unit that calls _printk elsewhere (read in the text)
+net__bridge__br_arp_nd_proxy	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+net__bridge__br_arp_nd_proxy	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+net__bridge__br_device	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+net__bridge__br_device	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+net__bridge__br_device	__x86_indirect_thunk_rax	a call through another register
+net__bridge__br_fdb	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+net__bridge__br_fdb	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+net__bridge__br_if	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+net__bridge__br_if	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+net__bridge__br_if	__x86_indirect_thunk_rax	a call through another register
+net__bridge__br_if	__x86_indirect_thunk_rdx	a call through another register
+net__bridge__br_input	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+net__bridge__br_input	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+net__bridge__br_input	__x86_indirect_thunk_rax	a call through another register
+net__bridge__br_ioctl	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+net__bridge__br_ioctl	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+net__bridge__br_mdb	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+net__bridge__br_mdb	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+net__bridge__br_mdb	more:_printk	the warning that a message of netlink is cut off, for one longer than its 80 bytes: gcc reckons the longest the format can give, LLVM asks when it runs (read in the text and in both objects)
+net__bridge__br_mdb	more:net_ratelimit	the warning that a message of netlink is cut off, for one longer than its 80 bytes: gcc reckons the longest the format can give, LLVM asks when it runs (read in the text and in both objects)
+net__bridge__br_mst	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+net__bridge__br_mst	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+net__bridge__br_multicast	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+net__bridge__br_multicast	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+net__bridge__br_multicast	__x86_indirect_thunk_rax	a call through another register
+net__bridge__br_multicast_eht	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+net__bridge__br_multicast_eht	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+net__bridge__br_multicast_eht	memcmp	addresses and ids of a bridge compared, six to sixteen bytes, whose order LLVM finds in place with two words turned round and gcc's object asks memcmp for (read in the text and in both objects)
+net__bridge__br_netlink	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+net__bridge__br_netlink	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+net__bridge__br_netlink_tunnel	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+net__bridge__br_netlink_tunnel	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+net__bridge__br_nf_core	__x86_indirect_thunk_rax	the call that copies metrics marked as read-only, by the low bit of their address: the bridge hands its own, which lie at a multiple of four, and LLVM drops the arm; the text has it, gcc keeps it (read in the text and in both objects)
+net__bridge__br_stp	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+net__bridge__br_stp	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+net__bridge__br_stp	memcmp	addresses and ids of a bridge compared, six to sixteen bytes, whose order LLVM finds in place with two words turned round and gcc's object asks memcmp for (read in the text and in both objects)
+net__bridge__br_stp_bpdu	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+net__bridge__br_stp_bpdu	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+net__bridge__br_stp_if	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+net__bridge__br_stp_if	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+net__bridge__br_stp_if	memcmp	addresses and ids of a bridge compared, six to sixteen bytes, whose order LLVM finds in place with two words turned round and gcc's object asks memcmp for (read in the text and in both objects)
+net__bridge__br_sysfs_br	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+net__bridge__br_sysfs_br	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+net__bridge__br_sysfs_br	__x86_indirect_thunk_r14	a call through another register
+net__bridge__br_sysfs_if	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+net__bridge__br_sysfs_if	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+net__bridge__br_sysfs_if	__x86_indirect_thunk_rax	a call through another register
+net__bridge__br_sysfs_if	__x86_indirect_thunk_rdx	a call through another register
+net__bridge__br_vlan	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+net__bridge__br_vlan	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+net__bridge__br_vlan	fewer:memmove	two of the text's, one of them of 12 bytes, which LLVM moves in place, all read before one is written, or two that share a call: each stands in the Rust's text as a memmove (read in the text and in both objects)
+net__bridge__br_vlan_options	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+net__bridge__br_vlan_options	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+net__bridge__br_vlan_tunnel	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+net__bridge__br_vlan_tunnel	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+net__ipv4__esp4	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+net__ipv4__esp4	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+net__ipv6__esp6	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+net__ipv6__esp6	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+net__llc__llc_input	__x86_indirect_thunk_r8	a call through another register
+net__llc__llc_input	__x86_indirect_thunk_r9	a call through another register
+net__llc__llc_input	__x86_indirect_thunk_rax	a call through another register
+net__llc__llc_output	__x86_indirect_thunk_rax	a call through another register
+net__xfrm__xfrm_user	__SCT__WARN_trap	A CHECK LESS: the warning that a copy runs past the field it names (plan/checks-less.tsv)
+net__xfrm__xfrm_user	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+net__xfrm__xfrm_user	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+net__xfrm__xfrm_user	__x86_indirect_thunk_rax	a call through another register
+net__xfrm__xfrm_user	more:net_ratelimit	the same warning of a cut text for netlink, in a unit that calls _printk elsewhere (read in the text)

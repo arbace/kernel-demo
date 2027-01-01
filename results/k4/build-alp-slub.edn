@@ -1,0 +1,21 @@
+;; K4's build record (bin/ladder batch): the reference build with the units of :rust replaced by their Rust (c2r, rustc), relinked
+;; by Kbuild: the facts of the build, none of its products.
+{:tree "k4/alp-slub" :rust ["mm__slub"]
+ :c2r {"67731f5860d9f081e5dcf39db31751b378d4d8b8" ["mm__slub"]}  ;; Arbace's commit that printed each
+ :origin {:rustc 206 :rustc-bytes 68805 :gcc 2 :gcc-bytes 18 :replaced 0}  ;; the units' functions in vmlinux, by the object their bytes came from
+ :units {  ;; :gcc the shim's; :c-whole a function of the unit that is C whole; :replaced a weak one, by a strong one elsewhere
+  "mm__slub" {:rs "288303d15ba1e858adab3259161a985422795e8a029439225ca6618d9b17b2f9" :shim "c50b1100fe139706aaad7d5bff36efd91dbe023ecc945d08017698e711b4a731" :rustc 206 :gcc 2}}
+ :kernel {:pin "pin/linux.edn" :version "7.3.11" :sha256 "8113b22d40f3b971283e134e5c666b3ad7f3874d9c1e9bbc0356ca3ff6cfc65e"}
+ :work "alp-slub"  ;; a scratch outside the store
+ :reference "work/7.3.11/alp/a/out"
+ :config {:fragment "plan/alp.config" :fragment-sha256 "99fe8a8776a1918ef5a05030b47f4fa10dca46120789291c1d24f2117b4df824"
+          :options-y 1723 :dotconfig-sha256 "dda7ed336b617d360b567a1ea9e57b9419801f2597a589559d8f5fad8fd8a79b"}
+ :toolchain {:gcc "gcc (Alpine 15.2.0) 15.2.0" :ld "GNU ld (GNU Binutils) 2.45.1" :make "GNU Make 4.4.1"
+             :pin "pin/toolchain.edn" :pin-sha256 "d8fb7e47e7dd8fcc9d546ef4647fa41901c718b6212d2f48a7b6560f8374cbed"}
+ :knobs {:KBUILD_BUILD_TIMESTAMP "2026-12-23 12:06:21" :KBUILD_BUILD_USER "kd" :KBUILD_BUILD_HOST "kd" :KBUILD_BUILD_VERSION "1-Alpine"}
+ :banner "Linux version 7.3.11-0-virt (kd@kd) (gcc (Alpine 15.2.0) 15.2.0, GNU ld (GNU Binutils) 2.45.1) #1-Alpine SMP PREEMPT_DYNAMIC 2026-12-23 12:06:21"
+ :vmlinux {:bytes 347084096 :sha256 "bec029455887e50dde8c61a3a74981f6165a73a3e7ce78085ec50c5d26a10e3f" :text 28900210 :data 11307478 :bss 3617972
+           :objects 2284}
+ :bzImage {:bytes 13173248 :sha256 "109218eca1da2ed5a16b385d69b617af654b130799c068bc51d5ac23322a88b9"}
+ :system-map-sha256 "6a228ffd2552a277b92fc3a4dba33057cb3c35b06d40a90008e088ff585f4f63"
+ :symbols {"_text" "ffffffff81000000" "_stext" "ffffffff81000000" "_etext" "ffffffff81f12ba8" "_sinittext" "ffffffff83247000" "_einittext" "ffffffff832cc08f" "__start_rodata" "ffffffff82000000" "__end_rodata" "ffffffff82a8d000" "__end_rodata_hpage_align" "ffffffff82c00000" "_sdata" "ffffffff82c00000" "_edata" "ffffffff82e1d6c0" "__init_begin" "ffffffff83247000" "__init_end" "ffffffff834f9000" "__bss_start" "ffffffff834f9000" "__bss_stop" "ffffffff83800000" "_brk_end" "ffffffff82c42ba0" "kvm_guest_apic_eoi_write" "ffffffff812e4cb0"}}

@@ -1,0 +1,15 @@
+;; K3's harness (bin/run-k3 harness 1 5000): harness: 100 functions, 0 differ; 3 data objects, 0 differ; 5 sequences, 0 differ
+;; the C object's functions and basic blocks run: by the boot (bin/run-k3 exec), by the harness, by either
+;; unit	functions	boot	harness	either	blocks	boot	harness	either
+lib__string	29	14	29	29	189	89	188	188
+lib__hexdump	5	0	5	5	66	0	66	66
+lib__kstrtox	28	7	28	28	165	43	165	165
+lib__cmdline	5	4	5	5	91	43	91	91
+lib__sort	7	4	7	7	46	31	46	46
+lib__bitmap	34	3	34	34	188	18	188	188
+lib__ctype	data alone: its object compared whole
+kernel__printk__printk_ringbuffer	24	23	24	24	221	135	207	207
+kernel__params	37	4	37	37	143	30	138	139
+arch__x86__kernel__e820	33	24	33	33	300	166	298	299
+arch__x86__boot__startup__gdt_idt	2	2	1	2	4	3	3	4
+lib__vsprintf	76	25	76	76	904	197	882	883

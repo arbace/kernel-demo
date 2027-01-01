@@ -1,0 +1,5 @@
+;; The classes of alp's lines beside K0's and B2's (plan/ALP.md): the transcripts of Alpine's whole configuration, where bin/lib/judge_boot.py reads the
+;; kernel's lines apart from the programs' (ALP there says how). Same shape as test/classes-k0.edn.
+[
+{:id :audit-start :rule :wall-clock :pattern "^audit: type=2000 audit\\((?P<wall>\\d+\\.\\d{3}):1\\): state=initialized audit_enabled=0 res=1$" :why "audit's first record carries the time of day, which this kernel takes from kvm-clock, the host's. Checked: not before the moment the boot was started (the boot record's :started, the host's clock) and not after that and the boot's elapsed-ns, with 10 ms for the clocks' steps"}
+]

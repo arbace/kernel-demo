@@ -1,0 +1,28 @@
+;; What holds each unit of r15 (bin/run-k3 held): its C object's functions and basic blocks, those one boot or another of the reference runs
+;; (bin/run-k3 exec), and those held: run by the boot, or run by the harness with C's and Rust's results equal (harness.tsv). C: functions
+;; that are gcc's code whole in the image, by the build's record; not in the other columns.
+;; unit	C	functions	boot	held	blocks	boot	held	by
+lib__ctype	0	0	0	0	0	0	0	a table, compared whole
+lib__hexdump	0	5	0	5	66	0	66	harness and boot
+lib__cmdline	0	5	4	5	91	43	91	harness and boot
+lib__sort	0	7	4	7	46	31	46	harness and boot
+lib__string	0	29	14	29	189	89	188	harness and boot
+lib__kstrtox	0	28	7	28	165	43	165	harness and boot
+lib__bitmap	0	34	3	34	188	18	188	harness and boot
+kernel__printk__printk_ringbuffer	0	24	23	24	221	135	207	harness and boot
+init__do_mounts	0	16	14	14	105	63	63	the boot alone
+kernel__panic	0	30	11	11	155	43	43	the boot alone
+arch__x86__boot__startup__gdt_idt	0	2	2	2	4	3	4	harness and boot
+arch__x86__boot__startup__map_kernel	0	1	1	1	29	22	22	the boot alone
+arch__x86__kernel__e820	0	33	24	33	300	166	299	harness and boot
+kernel__params	0	37	4	37	143	30	139	harness and boot
+arch__x86__kernel__head64	0	9	9	9	49	34	34	the boot alone
+kernel__printk__nbcon	0	40	27	27	301	174	174	the boot alone
+kernel__printk__printk	2	97	51	51	1004	459	459	the boot alone
+drivers__tty__serial__8250__8250_port	0	115	60	60	721	308	308	the boot alone
+drivers__tty__serial__8250__8250_core	0	35	15	15	276	63	63	the boot alone
+init__main	1	28	27	27	195	141	141	the boot alone
+arch__x86__kernel__setup	1	6	6	6	50	24	24	the boot alone
+lib__vsprintf	0	76	25	76	904	197	883	harness and boot
+drivers__tty__serial__serial_core	0	102	48	48	837	250	250	the boot alone
+all	4	759	379	549	6039	2336	3857	

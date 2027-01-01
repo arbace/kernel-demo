@@ -12,12 +12,33 @@
 //   - the bzImage's protected-mode part at 1 MiB, the zero page at 0x7000 with the setup header copied, type_of_loader 0xff,
 //     the command line at 0x20000, flat __BOOT_CS/__BOOT_DS segments in a GDT at 0x500, %esi the zero page.
 //
-// It stops at the panic's end marker ("---[ end Kernel panic", once its line is complete: exit 0), at a HLT exit (3), at any
-// other exit (4), or at the -timeout (124). On stderr it reports one line: why it stopped, the nanoseconds from
+// With -initrd FILE the machine has an initial RAM disk, as a loader gives it: FILE's bytes page-aligned at the end of memory, named
+// by the zero page's ramdisk_image and ramdisk_size. With -irq the 16550A raises its interrupts (below), nothing typed: a kernel
+// whose programs write to /dev/console sends their bytes from the transmitter's interrupt, and without it they wait for ever.
+//
+// With -disk FILE it has a disk, virtio's on its MMIO transport (disk.go), and with -disk2 FILE a second that is only read. With -ps2 FILE it has a keyboard and a mouse at an 8042, moved by FILE's
+// script (i8042.go). With -rtc it has a CMOS clock that stands still (rtc.go), with -acpi ACPI's tables and a power switch (acpi.go). With -cpuid FILE its processor
+// is what FILE says, as Arbace's x86-64 machine is told it (cpuid.go).
+//
+// With -setup the kernel is entered at its setup part, in real mode, and a small BIOS answers it (setup.go).
+//
+// It stops at the panic's end marker ("---[ end Kernel panic", once its line is complete: exit 0, "panic end marker"), at the
+// kernel's last word when it halts ("reboot: System halted", or the same after a power-off it has no means for: exit 0, "system
+// halted"; the guest then waits in HLT with its interrupts off, inside KVM), at a HLT exit (3), at any other exit (4), or at the
+// -timeout (124), the last two with where the guest stands (rip.go). On stderr it reports one line: why it stopped, the nanoseconds from
 // KVM_CREATE_VM to the stop ("elapsed_ns N", the judge's bound for the kvm-clock sched offset), and the exits by reason.
 //
+// With -type TEXT -after LINE the machine has a keyboard: once a line holding LINE has gone out whole, TEXT is received by the
+// 16550A, which then (and only with this option or -irq) raises its interrupts, IRQ 4, as the real one does: received data, the transmitter
+// empty. The bytes arrive in the exit that ended the line, so at the same place of the guest's run every time. TEXT is a Go string's
+// inside (\r, \x03); U+2407 in it is a break.
+//
+// With -session FILE a session is typed, a line at each prompt; with -tty a person types it (session.go).
+//
+// With -trace LIST -hits FILE it also reports which listed addresses of the kernel's text the boot runs (trace.go).
+//
 // Built by TamaGo's go1.27.1 with CGO_ENABLED=0 (bin/kdvmm), never the host's go. Evolved from the survey's 349-line
-// prototype (Arbace's doc/KERNEL-DEMO-SURVEY.md §1.4); at K7 its parts move into Arbace's box as general machinery.
+// prototype (Arbace's doc/KERNEL-DEMO-SURVEY.md §1.4).
 package main
 
 import (
@@ -26,6 +47,8 @@ import (
 	"flag"
 	"fmt"
 	"os"
+	"os/signal"
+	"strconv"
 	"sync"
 	"syscall"
 	"time"
@@ -42,6 +65,7 @@ const (
 	kvmSetTSSAddr          = 0xAE47
 	kvmSetIdentityMapAddr  = 0x4008AE48
 	kvmCreateIRQChip       = 0xAE60
+	kvmIRQLine             = 0x4008AE61
 	kvmCreatePIT2          = 0x4040AE77
 	kvmRun                 = 0xAE80
 	kvmGetRegs             = 0x8090AE81
@@ -110,6 +134,9 @@ func fail(format string, a ...any) {
 
 func must(fd, req, arg uintptr, what string) uintptr {
 	r, err := ioctl(fd, req, arg)
+	for err == syscall.EINTR { // a signal of Go's own runtime came first (seen of KVM_CREATE_VM on a loaded host): nothing was done
+		r, err = ioctl(fd, req, arg)
+	}
 	if err != nil {
 		fail("%s: %v", what, err)
 	}
@@ -120,6 +147,39 @@ func must(fd, req, arg uintptr, what string) uintptr {
 type uart struct {
 	ier, lcr, mcr, scr, fcr, dll, dlm uint8
 	out                               bytes.Buffer
+
+	// the keyboard's (-type): the interrupts, and what is received; the zero values are the polled console's
+	irqs  bool
+	in    []rune // not read yet; brk is a break
+	thri  bool   // the transmitter's empty interrupt, pending
+	level bool   // the line, as KVM has it
+	line  func(level bool)
+}
+
+const brk = '\u2407'
+
+// pending is the IIR's identification of the highest interrupt, 1 when there is none.
+func (u *uart) pending() uint8 {
+	switch {
+	case u.ier&4 != 0 && len(u.in) > 0 && u.in[0] == brk:
+		return 6
+	case u.ier&1 != 0 && len(u.in) > 0:
+		return 4
+	case u.ier&2 != 0 && u.thri:
+		return 2
+	}
+	return 1
+}
+
+// drive sets the interrupt line from the state; MCR's OUT2 gates it, as on a PC.
+func (u *uart) drive() {
+	if !u.irqs {
+		return
+	}
+	if l := u.pending() != 1 && u.mcr&0x18 == 8; l != u.level {
+		u.level = l
+		u.line(l)
+	}
 }
 
 func (u *uart) read(off uint16) uint8 {
@@ -129,6 +189,13 @@ func (u *uart) read(off uint16) uint8 {
 		if dlab {
 			return u.dll
 		}
+		if len(u.in) > 0 {
+			c := u.in[0]
+			u.in = u.in[1:]
+			if c != brk {
+				return uint8(c)
+			}
+		}
 		return 0
 	case 1:
 		if dlab {
@@ -136,15 +203,27 @@ func (u *uart) read(off uint16) uint8 {
 		}
 		return u.ier
 	case 2: // IIR: no interrupt pending, the FIFO when enabled
-		if u.fcr&1 != 0 {
-			return 0xc1
+		id := uint8(1)
+		if u.irqs {
+			if id = u.pending(); id == 2 {
+				u.thri = false
+			}
 		}
-		return 0x01
+		if u.fcr&1 != 0 {
+			return 0xc0 | id
+		}
+		return id
 	case 3:
 		return u.lcr
 	case 4:
 		return u.mcr
-	case 5: // LSR: THR and transmitter empty
+	case 5: // LSR: THR and transmitter empty; data ready, a break
+		if len(u.in) > 0 {
+			if u.in[0] == brk {
+				return 0x71
+			}
+			return 0x61
+		}
 		return 0x60
 	case 6: // MSR: loopback maps MCR's outputs, else CTS, DSR and DCD
 		if u.mcr&0x10 != 0 {
@@ -176,13 +255,19 @@ func (u *uart) write(off uint16, v uint8) {
 	case 0:
 		if dlab {
 			u.dll = v
-		} else if u.mcr&0x10 == 0 { // in loopback the byte goes nowhere
-			u.out.WriteByte(v)
+		} else {
+			u.thri = true        // sent at once: empty again
+			if u.mcr&0x10 == 0 { // in loopback the byte goes nowhere
+				u.out.WriteByte(v)
+			}
 		}
 	case 1:
 		if dlab {
 			u.dlm = v
 		} else {
+			if v&2 != 0 && u.ier&2 == 0 {
+				u.thri = true
+			}
 			u.ier = v & 0x0f
 		}
 	case 2:
@@ -198,24 +283,110 @@ func (u *uart) write(off uint16, v uint8) {
 
 // The transcript is written once, by whichever of the exit loop and the timeout stops first.
 var (
-	stopMu  sync.Mutex
-	started time.Time
+	stopMu   sync.Mutex
+	started  time.Time
+	drive    *disk    // -disk's, or nil
+	drive2   *disk    // -disk2's, or nil
+	driveOut string   // -disk-out's file
+	hands    *i8042   // -ps2's, or nil
+	typing   *session // -session's, or nil
+	trace    *tracer  // -trace's, or nil (trace.go)
+	firmware *bios    // -setup's, or nil (setup.go)
 )
 
 func stop(u *uart, code int, why string, exits map[uint32]int) {
 	stopMu.Lock()
-	os.Stdout.Write(u.out.Bytes())
-	fmt.Fprintf(os.Stderr, "kdvmm: %s; elapsed_ns %d; exits %v\n", why, time.Since(started).Nanoseconds(), exits)
+	if trace != nil {
+		trace.close()
+	}
+	show(u)
+	elapsed, about := time.Since(started).Nanoseconds(), ""
+	if drive != nil {
+		about = fmt.Sprintf("; disk read %d written %d flushed %d", drive.requests[0], drive.requests[1], drive.requests[2])
+		if drive.keep != nil {
+			about += fmt.Sprintf(" kept_ms %v", drive.kept)
+		}
+		if driveOut != "" {
+			signal.Ignore(syscall.SIGHUP, syscall.SIGTERM) // the terminal may go now: the disk is written to its end
+			if err := os.WriteFile(driveOut, drive.data, 0o644); err != nil {
+				fail("%v", err)
+			}
+		}
+	}
+	if drive2 != nil {
+		about += fmt.Sprintf("; second disk read %d refused %d", drive2.requests[0], drive2.refused)
+	}
+	if firmware != nil {
+		about += "; bios " + firmware.about()
+	}
+	if typing != nil {
+		about += fmt.Sprintf("; typed_ms %v left %d", typing.at, len(typing.lines))
+	}
+	if hands != nil {
+		about += fmt.Sprintf("; ps2 given %d unattended %d left %d lights %d rate %d resolution %d", hands.given, hands.unattended, len(hands.script),
+			hands.k.leds, hands.m.rate, hands.m.res)
+	}
+	fmt.Fprintf(os.Stderr, "kdvmm: %s; elapsed_ns %d%s; exits %v\n", why, elapsed, about, exits)
 	os.Exit(code)
+}
+
+// irqLine is an interrupt's line into the irqchip.
+func irqLine(vm uintptr, n uint32) func(level bool) {
+	return func(level bool) { // struct kvm_irq_level: the line, its level
+		l := [2]uint32{n, 0}
+		if level {
+			l[1] = 1
+		}
+		must(vm, kvmIRQLine, uintptr(unsafe.Pointer(&l)), "KVM_IRQ_LINE")
+	}
+}
+
+// begins says whether what follows the transcript so far would begin a line of the kernel's: at the line's start, or behind the time
+// the kernel puts there, "[    1.555787] ".
+func begins(out []byte) bool {
+	l := out[bytes.LastIndexByte(out, '\n')+1:]
+	return len(l) == 0 || l[0] == '[' && bytes.HasSuffix(l, []byte("] ")) && len(bytes.Trim(l[1:len(l)-2], " .0123456789")) == 0
 }
 
 func main() {
 	memMiB := flag.Int("mem", 128, "guest memory in MiB")
 	cmdline := flag.String("cmdline", "console=ttyS0", "kernel command line")
 	timeout := flag.Duration("timeout", 30*time.Second, "wall-clock limit")
+	list := flag.String("trace", "", "the executed set: a list of kernel text addresses, each reported when first run (trace.go)")
+	hits := flag.String("hits", "", "-trace's report")
+	typed := flag.String("type", "", "what is typed on the serial line, and its interrupts with it (a Go string's inside)")
+	after := flag.String("after", "", "-type's moment: the end of the first line that holds this")
+	initrd := flag.String("initrd", "", "the initial RAM disk's file")
+	irq := flag.Bool("irq", false, "the serial line's interrupts, with nothing typed")
+	diskFile := flag.String("disk", "", "a disk's file, read and never written (disk.go)")
+	diskOut := flag.String("disk-out", "", "where -disk's disk is kept as the guest left it")
+	diskKeep := flag.String("disk-keep", "", "a shell's command: at the guest's flush of a clean disk -disk-out's file is written and the command run, before the answer (disk.go)")
+	diskDMA := flag.Bool("disk-dma", false, "-disk's disk offers requests of many pieces and addresses made by the DMA layer")
+	diskRO := flag.Bool("disk-ro", false, "-disk's disk refuses to be written")
+	disk2File := flag.String("disk2", "", "a second disk's file, behind -disk's, that is only read: mapped, never copied or written")
+	ps2 := flag.String("ps2", "", "a keyboard and a mouse, and the script of what they do (i8042.go)")
+	rows := flag.String("cpuid", "", "the processor's CPUID, a row a line, instead of all that KVM supports (cpuid.go)")
+	talk := flag.String("session", "", "what is typed on the serial line, a line at each prompt (session.go)")
+	prompt := flag.String("prompt", "=> ", "-session's prompt: the end of what the guest sent when it waits for a line")
+	live := flag.Bool("tty", false, "standard input is typed on the serial line, and the transcript written as it comes; Ctrl-] ends")
+	cmos := flag.Bool("rtc", false, "a CMOS clock that stands still (rtc.go)")
+	setup := flag.Bool("setup", false, "the kernel is entered at its setup part, in real mode, with a small BIOS (setup.go)")
+	tables := flag.String("acpi", "", "ACPI's tables and registers: full (a PC's) or reduced (acpi.go)")
 	flag.Parse()
+	if why := memRefusal(*memMiB, *diskFile != ""); why != "" {
+		fail(why)
+	}
+	if *disk2File != "" { // named behind the first, so the guest finds it second
+		if *diskFile == "" {
+			fail("-disk2 without -disk")
+		}
+		*cmdline = fmt.Sprintf("virtio_mmio.device=4K@%#x:%d %s", uint64(disk2Addr), disk2IRQ, *cmdline)
+	}
+	if *diskFile != "" { // the device's place and interrupt
+		*cmdline = fmt.Sprintf("virtio_mmio.device=4K@%#x:%d %s", uint64(diskAddr), diskIRQ, *cmdline)
+	}
 	if flag.NArg() != 1 {
-		fmt.Fprintln(os.Stderr, "usage: kdvmm [-mem MiB] [-cmdline S] [-timeout D] bzImage")
+		fmt.Fprintln(os.Stderr, "usage: kdvmm [-mem MiB] [-cmdline S] [-timeout D] [-initrd FILE] [-disk FILE [-disk-ro] [-disk-dma] [-disk-out FILE [-disk-keep COMMAND]] [-disk2 FILE]] [-irq] [-ps2 SCRIPT] [-rtc] [-acpi full|reduced] [-setup] [-cpuid FILE] [-type TEXT -after LINE] [-session FILE [-prompt TEXT]] [-tty] bzImage")
 		os.Exit(2)
 	}
 	img, err := os.ReadFile(flag.Arg(0))
@@ -245,8 +416,14 @@ func main() {
 	if err != nil {
 		fail("mmap: %v", err)
 	}
-	region := memRegion{Slot: 0, GPA: 0, Size: size, UserAddr: uint64(uintptr(unsafe.Pointer(&mem[0])))}
-	must(vm, kvmSetUserMemoryRegion, uintptr(unsafe.Pointer(&region)), "KVM_SET_USER_MEMORY_REGION")
+	regions := []memRegion{{Slot: 0, GPA: 0, Size: size}}
+	if *setup { // no memory where a display's would be (setup.go)
+		regions = []memRegion{{Slot: 0, GPA: 0, Size: holeAddr}, {Slot: 1, GPA: holeEnd, Size: size - holeEnd}}
+	}
+	for i := range regions {
+		regions[i].UserAddr = uint64(uintptr(unsafe.Pointer(&mem[regions[i].GPA])))
+		must(vm, kvmSetUserMemoryRegion, uintptr(unsafe.Pointer(&regions[i])), "KVM_SET_USER_MEMORY_REGION")
+	}
 
 	// The kernel: the protected-mode part after the setup sectors, at 1 MiB.
 	setupSects := int(img[0x1f1])
@@ -266,11 +443,25 @@ func main() {
 	copy(mem[cmdlineAddr:], *cmdline+"\x00")
 	le.PutUint32(mem[zeroPage+0x228:], cmdlineAddr) // cmd_line_ptr
 
+	var ramdisk [2]uint32
+	if *initrd != "" {
+		disk, err := os.ReadFile(*initrd)
+		if err != nil {
+			fail("%v", err)
+		}
+		// at the end of memory, or below the kernel's initrd_addr_max when there is more, and well above where the kernel unpacks itself
+		at := (min(size, uint64(le.Uint32(img[0x22c:]))+1) - uint64(len(disk))) &^ 4095
+		if len(disk) == 0 || uint64(len(disk)) > size/2 {
+			fail("%s: %d bytes do not fit as an initial RAM disk", *initrd, len(disk))
+		}
+		copy(mem[at:], disk)
+		le.PutUint32(mem[zeroPage+0x218:], uint32(at))        // ramdisk_image
+		le.PutUint32(mem[zeroPage+0x21c:], uint32(len(disk))) // ramdisk_size
+		ramdisk = [2]uint32{uint32(at), uint32(len(disk))}
+	}
+
 	// e820: low memory, the EBDA, the BIOS area, the rest above 1 MiB.
-	e820 := []struct {
-		addr, size uint64
-		typ        uint32
-	}{{0, 0x9fc00, 1}, {0x9fc00, 0x400, 2}, {0xf0000, 0x10000, 2}, {kernelAddr, size - kernelAddr, 1}}
+	e820 := []e820Entry{{0, 0x9fc00, 1}, {0x9fc00, 0x400, 2}, {0xf0000, 0x10000, 2}, {kernelAddr, size - kernelAddr, 1}}
 	for i, e := range e820 {
 		o := zeroPage + 0x2d0 + 20*i
 		le.PutUint64(mem[o:], e.addr)
@@ -301,6 +492,9 @@ func main() {
 			le.PutUint32(e[12:], 0)
 		}
 	}
+	if *rows != "" {
+		cpuid = readCPUID(*rows)
+	}
 	must(vcpu, kvmSetCPUID2, uintptr(unsafe.Pointer(&cpuid[0])), "KVM_SET_CPUID2")
 
 	runSize := must(uintptr(kvm), kvmGetVcpuMmapSize, 0, "KVM_GET_VCPU_MMAP_SIZE")
@@ -312,6 +506,7 @@ func main() {
 	// 32-bit protected mode, paging off, at the kernel's 32-bit entry.
 	var s sregs
 	must(vcpu, kvmGetSregs, uintptr(unsafe.Pointer(&s)), "KVM_GET_SREGS")
+	reset := s
 	code := segment{Limit: 0xffffffff, Selector: 0x10, Type: 0xb, Present: 1, DB: 1, S: 1, G: 1}
 	data := segment{Limit: 0xffffffff, Selector: 0x18, Type: 0x3, Present: 1, DB: 1, S: 1, G: 1}
 	s.CS = code
@@ -322,16 +517,80 @@ func main() {
 	r := regs{RIP: kernelAddr, RSI: zeroPage, RFLAGS: 2}
 	must(vcpu, kvmSetRegs, uintptr(unsafe.Pointer(&r)), "KVM_SET_REGS")
 
+	if *setup { // the same machine, entered before its setup: what stands above in the zero page is the setup's to say
+		clear(mem[zeroPage : zeroPage+4096])
+		if firmware, err = newBIOS(mem, img, setupSects, e820, cmdlineAddr, ramdisk); err != nil {
+			fail("%v", err)
+		}
+		must(vcpu, kvmSetSregs, uintptr(unsafe.Pointer(&reset)), "KVM_SET_SREGS")
+		firmware.start(vcpu, run)
+	}
+
+	if *list != "" {
+		trace = newTracer(*list, *hits, vcpu, mem)
+	}
+
 	u := &uart{}
+	var keys []rune
+	if *typed != "" {
+		t, err := strconv.Unquote(`"` + *typed + `"`)
+		if err != nil || *after == "" {
+			fail("-type %s -after %q: %v", *typed, *after, err)
+		}
+		keys = []rune(t)
+	}
+	if *talk != "" {
+		if typing, err = newSession(*talk, *prompt); err != nil {
+			fail("-session: %v", err)
+		}
+	}
+	if *irq || keys != nil || typing != nil || *live {
+		u.irqs = true
+		u.line = irqLine(vm, 4)
+	}
+	if *diskFile != "" {
+		drive, driveOut = newDisk(*diskFile, *diskRO, *diskDMA, mem, irqLine(vm, diskIRQ)), *diskOut
+		if *diskKeep != "" {
+			if driveOut == "" {
+				fail("-disk-keep without -disk-out: no file to write")
+			}
+			drive.keep = drive.keeper(driveOut, *diskKeep)
+		}
+	}
+	if *disk2File != "" {
+		drive2 = newDisk2(*disk2File, mem, irqLine(vm, disk2IRQ))
+	}
+	if *ps2 != "" {
+		hands = newI8042(*ps2, irqLine(vm, 1), irqLine(vm, 12))
+	}
+	var clock *rtc
+	if *cmos {
+		clock = newRTC()
+	}
+	var firm *acpi
+	if *tables != "" {
+		if firm, err = newACPI(mem, *tables, *cmos, irqLine(vm, acpiIRQ)); err != nil {
+			fail("%v", err)
+		}
+	}
+	if *live {
+		go typist(u)
+	}
 	exits := map[uint32]int{}
+	k := newKicker()
 	go func() {
 		time.Sleep(*timeout)
+		k.kick() // the vCPU's thread stops, with where the guest stands (rip.go)
+		time.Sleep(time.Second)
 		stop(u, 124, "timeout", nil)
 	}()
-	end := []byte("---[ end Kernel panic")
+	ends := newEnder()
 	for {
 		if _, err := ioctl(vcpu, kvmRun, 0); err != nil {
 			if err == syscall.EINTR || err == syscall.EAGAIN {
+				if k.asked.Load() {
+					stop(u, 124, "timeout"+where(vcpu, mem), exits)
+				}
 				continue
 			}
 			stop(u, 4, fmt.Sprintf("KVM_RUN: %v", err), exits)
@@ -346,10 +605,35 @@ func main() {
 			for i := uint32(0); i < count; i++ {
 				p := run[off+uint64(i)*uint64(sz):]
 				switch {
+				case port == biosPort && dir == 1 && firmware != nil:
+					if ok, err := firmware.answer(); err != nil || !ok {
+						stopMu.Unlock()
+						stop(u, 4, fmt.Sprintf("a BIOS's port written from outside it (%v)%s", err, where(vcpu, mem)), exits)
+					}
 				case port >= uartBase && port < uartBase+8 && dir == 1:
 					u.write(port-uartBase, p[0])
 				case port >= uartBase && port < uartBase+8:
 					p[0] = u.read(port - uartBase)
+				case firm != nil && firm.has(port):
+					if dir == 0 {
+						firm.read(port, p[:sz])
+					} else if firm.write(port, p[:sz]) {
+						stopMu.Unlock()
+						stop(u, 0, "powered off", exits)
+					}
+				case clock != nil && (port == 0x70 || port == 0x71) && sz == 1:
+					if dir == 0 {
+						p[0] = clock.read(port)
+					} else {
+						clock.write(port, p[0])
+					}
+				case hands != nil && (port == 0x60 || port == 0x64) && sz == 1:
+					if dir == 0 {
+						p[0] = hands.read(port)
+					} else if err := hands.write(port, p[0]); err != nil {
+						stopMu.Unlock()
+						stop(u, 4, "i8042: "+err.Error(), exits)
+					}
 				case dir == 0:
 					for j := 0; j < int(sz); j++ {
 						p[j] = 0xff
@@ -357,24 +641,63 @@ func main() {
 				}
 			}
 			out := u.out.Bytes()
-			if i := bytes.LastIndex(out, end); i >= 0 && bytes.IndexByte(out[i:], '\n') >= 0 {
-				stopMu.Unlock()
-				stop(u, 0, "panic end marker", exits)
+			if keys != nil {
+				if i := bytes.Index(out, []byte(*after)); i >= 0 && bytes.IndexByte(out[i:], '\n') >= 0 {
+					u.in, keys = append(u.in, keys...), nil
+				}
 			}
-		case exitMMIO: // unbacked: reads all ones, writes ignored
+			if typing != nil {
+				u.in = append(u.in, typing.next(out)...)
+			}
+			if *live {
+				show(u)
+			}
+			if hands != nil {
+				hands.give(out)
+			}
+			u.drive()
+			if why := ends.next(out); why != "" {
+				stopMu.Unlock()
+				stop(u, 0, why, exits)
+			}
+		case exitMMIO: // struct kvm_run's mmio: address, data, length, whether it writes
+			if at := le.Uint64(run[32:]); drive != nil && at >= diskAddr && at < diskAddr+0x1000 || drive2 != nil && at >= disk2Addr && at < disk2Addr+0x1000 {
+				d := drive
+				if at >= disk2Addr {
+					d = drive2
+				}
+				at &= 0xfff
+				b, n := run[32+8:32+16], int(le.Uint32(run[32+16:]))
+				if run[32+8+8+4] == 0 {
+					clear(b)
+					le.PutUint32(b, d.read(at, min(n, 4)))
+				} else if err := d.write(at, le.Uint32(b)); err != nil {
+					stopMu.Unlock()
+					stop(u, 4, "disk: "+err.Error(), exits)
+				}
+				break
+			}
+			// unbacked: reads all ones, writes ignored
 			if run[32+8+8+4] == 0 {
 				for j := 0; j < 8; j++ {
 					run[32+8+j] = 0xff
 				}
 			}
+		case exitDebug:
+			why := "a debug exit with no -trace"
+			if trace != nil {
+				why = trace.exit(run)
+			}
+			if why != "" {
+				stopMu.Unlock()
+				stop(u, 4, why, exits)
+			}
 		case exitHLT:
 			stopMu.Unlock()
 			stop(u, 3, "HLT", exits)
 		default:
-			var rr regs
-			ioctl(vcpu, kvmGetRegs, uintptr(unsafe.Pointer(&rr)))
 			stopMu.Unlock()
-			stop(u, 4, fmt.Sprintf("exit %d at rip %#x", reason, rr.RIP), exits)
+			stop(u, 4, fmt.Sprintf("exit %d%s", reason, where(vcpu, mem)), exits)
 		}
 		stopMu.Unlock()
 	}

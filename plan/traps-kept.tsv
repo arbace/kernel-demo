@@ -1,0 +1,61 @@
+;; Traps that rustc keeps in a unit's object where an assertion's call was left out (Arbace's SPEC 15.55), and that may be linked, for no call comes to one (bin/lib/ladder.py, allowed): the unit; the sum of its Rust, a line holds for
+;; this text alone; the traps kept, each as the object's function, the trap's line in the Rust and how often (read in a marked object of the same text); the lines of the traps that bin/lib/trapcheck.py can't tell; the number of the
+;; unit's functions in C, from which it follows no call; what was read where one of these two isn't empty. trapcheck.py is asked each time and must find no call that comes to a trap. The rule is a choice made while working, not yet decided.
+drivers__rtc__interface	376b10536d4da3059b99985c04b6fb4b9a171d469c1b574ecf1d201e33751396	__rtc_read_time:13504 1, __rtc_read_time:13509 1	-	0	-
+kernel__bpf__cgroup	90aeb0c884f0990162d0e769e7d90b6c23d7cefca8f8e2b5b38ad71e8ec838a6	copy_from_sockptr:16280 1	-	0	-
+net__mptcp__ctrl	84ef9cfbcc77e1998a7c51d98c9f324fba63abdc61cc89ea21ac1da7cd6a321d	mptcp_set_path_manager:16861 1	-	0	-
+net__ipv6__ip6mr	5ff511aef092fbe3a38d1baaf446855073594a0be4699079587aba4e49ad515e	copy_from_sockptr:18456 1, copy_to_sockptr:18452 1	-	3	the two helpers are the Rust's own static functions; the three functions in C name neither them nor a sockptr
+fs__crypto__policy	74fb997bf2e9ddcf765814d5796607b2a8e3b678b9d0fd7e5583e517cbe94604	fscrypt_new_context:10003 2, fscrypt_new_context:10010 1, fscrypt_new_context:10015 2, fscrypt_new_context:9968 1, fscrypt_new_context:9973 1	-	0	-
+net__ipv6__route	b459ede0a3d51b49aafe8b8cdd0c04350513f77b21bfbe9a4dd3b2c68b4eacda	ipv6_addr_prefix:22485 1	-	0	-
+kernel__bpf__syscall	ccf1bf99397bd5622001c44d8dbca16a4e1dbcfaed42d5ee187de3df9d800a2f	copy_from_bpfptr:19540 1	-	0	-
+net__ipv6__ip6mr	dfdc642f2685b518f4263dd22d2736d189962d3d741d0701348ec166ec077e54	copy_from_sockptr:18466 1, copy_to_sockptr:18462 1	-	0	-
+kernel__time__hrtimer	842ae87d5cd0fad12115742e5d2ae83b7188f7e240dd34d58607811e6d4d2ca4	__hrtimer_setup:11596 1	-	0	-
+drivers__tty__serial__serial_core	3267e903a780b2d171248a143c71c7942d214184427aef209308399d6613dfc3	uart_sanitize_serial_rs485:11495 2	-	0	-
+arch__x86__boot__startup__map_kernel	ca5454842759d83e63699c4fab34c3f763d87b136cf305510ffbfa97ed2f0cdf	urem_u32:28 4	urem_u32:28	0	no assertion left out (the driver does not ask for this line): the remainder of c2r stops at a divisor of nought, where the div of C faults; the divisor is ptrs_per_p4d, 1 as it is laid out (arch/x86/kernel/head64.c:59) and written once, 512 (arch/x86/boot/startup/map_kernel.c:28), never nought
+net__ipv4__igmp	0253ddc00f035ae8c6d53b8433ca5956521118661e17f752348c462890dd5943	copy_to_sockptr_offset:15784 1	-	0	-
+arch__x86__boot__startup__sme	70492c94f525315df6a07888398675bf31a712fc946b06383b4a177032d8a58c	-	udiv_u64:25	0	no assertion left out (the driver does not ask for this line): the division of c2r stops at a divisor of nought, where the div of C faults; each divisor is 1 << pgdir_shift, one bit moved within 64, never nought
+net__netlink__af_netlink	ea76fe310ae001f47148da827a845c61e056f156ff27c1c4e508fdcfa1eb1e1a	-	check_copy_size:18385	0	no trap of it is left in the object: the one copy with a constant length out of a variable is netlink_getsockopt's (af_netlink.c:1824), of 4 bytes, set four lines before, out of an int; the condition asks for more than 4
+net__netlink__af_netlink	ebfd8a77c1bb41897a8ca87df7d9a650d316807e39edb8276af9f52e62a9ad8b	-	check_copy_size:18386	0	no trap of it is left in the object: the one copy with a constant length out of a variable is netlink_getsockopt's (af_netlink.c:1824), of 4 bytes, set four lines before, out of an int; the condition asks for more than 4
+net__ipv4__ipmr	e1ce4c908f02612b9cd7c7d4998bd9f91f1b7ae7cfb032762eee0207a4a665e7	copy_from_sockptr:17777 1, copy_to_sockptr:17773 1	-	0	-
+kernel__bpf__btf	16cbb6be23b348fe0b636deccec31d31b2ba8cc2aece84fb010bd2c2d07aa431	c2r_rs_a81dfbb5_btf_type_show:19654 2	19649 19654	3	called from the C side alone, by the wrapper that two functions of the shim take in, with the size of their own variable, a btf_show or a larger one around it; the cleared fields end at 144 and 200 bytes, within it, and an unknown size takes the field's own; the third function in C calls neither
+kernel__compat	94cdeded77276e3969cce3c6a367780a04620395d91ce62e8ea6149b80859114	-	10379	0	no trap of it is left in the object: the length is cpumask_size, 32 for 256 processors, into a mask of 32 bytes
+io_uring__zcrx	b4200a283421f58fe0b809c3cb0984b25b47e63feb0a4e0cb037f38e30e2bbb2	-	18227	0	no trap of it is left in the object: the callers hand in 72 bytes, less 24, 28 or 32, which is the length that is asked, 48, 44 and 40; the others are constants of variables
+net__xdp__xsk	1ffedb9dd9447e9ed11c84e8a69406b354b7285f3dff6ceec51e797daf2b3754	copy_from_sockptr:16535 1	16531	0	xsk_getsockopt's copy of its options: the length is set to 4, the size of the same variable, two lines before (net/xdp/xsk.c:2136)
+net__ipv4__igmp	8bdfd219b5e45879ea1d7a09e21c25afb0ac4b2b13812a58a5753bd8ceb44c17	copy_to_sockptr_offset:15786 1	-	0	-
+kernel__bpf__syscall	a47d262a30edbbe0b0d9c19ec238d3a7c979268dd4752584616320d5748f7e2f	copy_from_bpfptr:19540 1	-	0	-
+net__core__sock	bbe5b1f7349cdf9a84f67b45352268fe4d69b0b82686eab5b71c875a190a8f94	copy_to_sockptr_offset:21903 1	-	0	-
+net__ipv4__ip_sockglue	ada7057b9b8ebf3637c895fdf56ae12e936a7b7028079b11b38b96741f86007f	copy_to_sockptr_offset:16334 1	-	0	-
+net__ipv6__ipv6_sockglue	6f29cfcd21f3f7e641f1700c9165220a14ff021634eb5d77797083b7dca184ab	copy_to_sockptr_offset:16985 1	-	0	-
+arch__x86__boot__startup__sev-startup	9cb6420617e8358c49a957051b424492630031bd8b9e8eb38edd506f31491a14	-	snp_cpuid_postprocess:1374 snp_cpuid_postprocess:1414 snp_cpuid_postprocess:1484	0	no assertion left out (the driver does not ask for this line): the call through a pointer that is a parameter stops at a null one, where the C jumps to nought; the pointer is handed on by snp_cpuid, whose two callers each name a function (arch/x86/boot/startup/sev-shared.c:468, arch/x86/coco/sev/vc-shared.c:518)
+kernel__bpf__cgroup	dea58729a60bab227dea3963ed176c0153806a5b42700516cfd6a0ee0fff2c77	copy_from_sockptr:15897 1, copy_from_sockptr:16287 1	-	0	-
+kernel__bpf__syscall	3e0c8ba0b7c6767ec69ac83368e28b7087ea2336b3727c3558ba1fe337aefcae	copy_from_bpfptr:19540 1	-	0	-
+net__ipv4__igmp	067328b38ba90c03c905812ed1f8c949c96a97e0d42b76f655756e330f7f075d	copy_to_sockptr_offset:15787 1	-	0	-
+net__ipv4__ip_sockglue	b32ea35b3d20d75a5b4ffa9640bf71fd00cb9bf870b87564cca0276a0e9dc649	copy_to_sockptr_offset:16192 1, copy_to_sockptr_offset:16340 1	-	0	-
+net__ipv6__ipv6_sockglue	2c56fd36eb2f1e1fff69db2adc7e788623b4c4de130898d04e34fb9f61031393	copy_to_sockptr_offset:16873 1, copy_to_sockptr_offset:17020 1	-	0	-
+drivers__misc__mei__hbm	6a770e0489ea8f9f728f32f9c51451174508b7a8285f101836e06cc0c186ebc4	mei_hbm_cl_write:7621 1, mei_hbm_cl_write:7626 1	-	0	-
+net__ipv4__ipmr	618573aec67b4c975d2dadfdd8883ed12f8239b1e6e0d903e7ec6f240b1f73cd	copy_from_sockptr:17779 1, copy_to_sockptr:17775 1	-	0	-
+net__ipv6__ip6mr	5ad714476545787ce705d6d8dbe3a4ec86349a4299ca7922614f35243f6bbd8d	copy_from_sockptr:18074 1, copy_from_sockptr:18495 1, copy_to_sockptr:18491 1	-	0	-
+kernel__bpf__cgroup	619cee3317da85474ed869760050b24bfc75f5801ab0dcd9a96c768735a2517a	copy_from_sockptr:15896 1, copy_from_sockptr:16286 1	-	0	-
+kernel__bpf__syscall	1d5a438bab2d074cd9f170bb15cd564c798d268f28f2e3fad13eb13871d8971b	copy_from_bpfptr:19540 1	-	0	-
+net__ipv4__igmp	472baf1f89d06ad170650fb7462a13ef0c2cc36ee005c947276bde8d265a4824	copy_to_sockptr_offset:15801 1	-	0	-
+net__ipv4__ip_sockglue	b65c9a0a7648888c5c5c78de7adb65433c4b2367fb23815da740a5c1e84aed5a	copy_to_sockptr_offset:16192 1, copy_to_sockptr_offset:16340 1	-	0	-
+net__ipv6__ipv6_sockglue	9ea72f7522156000c4c5d0d1218b1939dc677a40371858093f92cfbe541da321	copy_to_sockptr_offset:16866 1, copy_to_sockptr_offset:17013 1	-	0	-
+net__xdp__xsk	959466f1e2bf862485f48550e576eeea3d4a66fb8261a7bf1a77f4a62a679ff7	copy_from_sockptr:16088 1, copy_from_sockptr:16100 1, copy_from_sockptr:16572 1	16568	0	xsk_getsockopt's copy of its options: the length is set to 4, the size of the same variable, just before
+net__core__sock	5533b2b7a8f1e5172853316eedb73ba805e9279f2f72ec79546efde11aa0d2c1	copy_to_sockptr_offset:21212 1, copy_to_sockptr_offset:21904 1	-	0	-
+net__ipv4__ipmr	0c302d8b690630615a5f2c385ecacbb23223e7fbdbebaa7d6e7d6a85c8e351f1	copy_from_sockptr:17782 1, copy_to_sockptr:17778 1	-	0	-
+kernel__bpf__cgroup	a84820605d501d36d27813f7824d1a716ce744c80f8ecfc032522c7b3a901a5c	copy_from_sockptr:15896 1, copy_from_sockptr:16286 1	-	0	-
+net__ipv4__ip_sockglue	da20431345bb17363824384214d2a8a47baa54f9076f70089f16897ddce3961f	copy_to_sockptr_offset:16192 1, copy_to_sockptr_offset:16340 1	-	0	-
+net__ipv6__ipv6_sockglue	f15fc3d30b536285d506b0d76c9c1581ab617ef13cd1b11036c5700e547a8f64	copy_to_sockptr_offset:16866 1, copy_to_sockptr_offset:17013 1	-	0	-
+kernel__bpf__cgroup	2b38c0d7a19caea53e2124214b5a7c57f6b18b37d8ac42437ffd678926aaf3dc	copy_from_sockptr:15896 1, copy_from_sockptr:16286 1	-	0	-
+net__ipv4__ip_sockglue	069fbec7812fc6e4ae72927a62e0ec658b461e6b93f954dab6b6ad0a26945a9a	copy_to_sockptr_offset:16192 1, copy_to_sockptr_offset:16340 1	-	0	-
+net__ipv6__ipv6_sockglue	845aa22a362241298f88cdb178937753b8a2eea32eebf3a648b15347c2cb5d63	copy_to_sockptr_offset:16866 1, copy_to_sockptr_offset:17013 1	-	0	-
+kernel__bpf__syscall	af2906d25f99c6d1ead96e181d41d8c81e63c2a9a256417a174a4a27f34890de	copy_from_bpfptr:19540 1	-	0	-
+net__core__sock	abe4e230a1058f4b93e8454334dc157af276aae5d3b3fcd2afd953030c2856bf	copy_to_sockptr_offset:22015 1, copy_to_sockptr_offset:22707 1	-	0	-
+net__ipv4__igmp	7cda387f384b65d82ef1f244d66fb519ac78668f55dfb726d6597400d2b99858	copy_to_sockptr_offset:16669 1	-	0	-
+net__xdp__xsk	e3b0aba71f0e96c7397ec4d7b3db75773adec99e6d62f6c0ffcf14896a6240c3	copy_from_sockptr_offset:16928 1, copy_from_sockptr_offset:17412 1	17408	0	17408 is xsk_getsockopt's copy of opts, 4 bytes (net/xdp/xsk.c:2137): the length is set to the size of that same variable just before (net/xdp/xsk.c:2136), so it is not longer
+kernel__bpf__cgroup	2b54131c9a5aee35a42ebcdab00f823630f094024de1f81832a408f5b92f4773	copy_from_sockptr_offset:16770 1, copy_from_sockptr_offset:17160 1	-	0	-
+net__ipv4__ip_sockglue	ea57cb92ca4bacb63fcd280eec63ca1fd640972a07a7f88eeb8d8c70b714c1ae	copy_to_sockptr_offset:17055 1, copy_to_sockptr_offset:17203 1	-	0	-
+net__ipv6__ipv6_sockglue	f9129f8720888d71feefc4f5fbadcc888f4765719814d78e725605bf0087e329	copy_to_sockptr_offset:17694 1, copy_to_sockptr_offset:17841 1	-	0	-
+net__ipv6__ip6mr	f158ea460e8361e50a76b2453263bfb66c4d58647048a7bed6efb9583c4cae01	copy_from_sockptr_offset:18889 1, copy_from_sockptr_offset:19310 1, copy_to_sockptr_offset:19306 1	-	0	-
+net__ipv4__ipmr	013efda75055d0dea44937a6a63a9696e3547a5f8251a699ea9bf28fb6199043	copy_from_sockptr_offset:18613 1, copy_to_sockptr_offset:18609 1	-	0	-
+kernel__bpf__syscall	713df9c7c6bc5967f2f4ec1ebb95f487435279ee7be2a17b78e801fbd0ab18c0	copy_from_bpfptr_offset:20414 1	-	0	-

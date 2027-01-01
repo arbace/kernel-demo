@@ -1,0 +1,50 @@
+;; bin/lib/image_rows.py of three linked kernels: gcc's (alp/a), the Rust's plain one and the hardened one; then its controls on the last
+== gcc ae608666b8059a876c592d65d7ff020b31fd7782ab66e52365452e5a7b2eb487
+  57965 .return_sites
+   8452 .retpoline_sites
+ 185098 .call_sites
+  12287 .ibt_endbr_seal
+  29475 endbr that stay
+     52 returns without a thunk, assembly's and the thunks' own
+   7648 static calls
+   3812 calls through pv_ops
+  11006 calls without a row in .init.text
+     51 sealed, in the kprobes' blacklist
+image_rows: 0 wrong
+== alp-11 7c85b879a0bf876d02f4f0c566c554582bc5765d1e5fd07e926ffd74139b275a
+  51291 .return_sites
+   8950 .retpoline_sites
+ 191244 .call_sites
+  12996 .ibt_endbr_seal
+  29437 endbr that stay
+     52 returns without a thunk, assembly's and the thunks' own
+   5119 calls through pv_ops
+   7963 static calls
+  12046 calls without a row in .init.text
+     51 sealed, in the kprobes' blacklist
+image_rows: 0 wrong
+== alp-11h bafbc39a8fc98d2030c96a6d48d8ca3614f7221475ce0fbd3cc85245e22efc6a
+  39068 .return_sites
+   8943 .retpoline_sites
+ 201878 .call_sites
+  12996 .ibt_endbr_seal
+  29437 endbr that stay
+     52 returns without a thunk, assembly's and the thunks' own
+   5119 calls through pv_ops
+   6545 returns by a piece
+   7963 static calls
+  12581 calls without a row in .init.text
+     51 sealed, in the kprobes' blacklist
+image_rows: 0 wrong
+== controls on alp-11h
+ok: .return_sites: a row taken out: ['.return_sites: no row for ffffffff81208020: jmp __x86_return_thunk perf_trace_initcall_level .text']
+ok: .retpoline_sites: a row taken out: ['.retpoline_sites: no row for ffffffff8120ac9f: jmp __x86_indirect_thunk_r11 _RNvMsa_NtCsepF9NWpjgsC_4core3fmtNtB5_9Formatter12pad_integral .text']
+ok: .call_sites: a row taken out: ['.call_sites: no row for ffffffff81208018: call _RNvCs10WLEmj8oWF_10init__main32c2r_ra_perf_trace_initcall_level perf_trace_initcall_level .text']
+ok: .return_sites: a row more, beside its instruction: ['.return_sites: a row names ffffffff81208021: no such instruction']
+ok: .retpoline_sites: a row more, beside its instruction: ['.retpoline_sites: a row names ffffffff8120aca0: no such instruction']
+ok: .call_sites: a row more, beside its instruction: ['.call_sites: a row names ffffffff81208019: no such instruction']
+ok: .ibt_endbr_seal: a row more, beside its instruction: ['.ibt_endbr_seal: a row names ffffffff812085d1: no such instruction']
+ok: a return by a jump with a condition: ['a return by a jump with a condition: ffffffff81208020: je __x86_return_thunk perf_trace_initcall_level .text']
+ok: the address of a sealed function in data: ['sealed, and its address stands in .planted at 8: _RNvCs10WLEmj8oWF_10init__main32c2r_ra_perf_trace_initcall_level']
+ok: the address of a sealed function in an instruction: ['sealed, and its address is an operand at ffffffff81208020: _RNvCs10WLEmj8oWF_10init__main32c2r_ra_perf_trace_initcall_level']
+ok: an indirect call without a thunk: ['an indirect call or jump without a thunk: ffffffff8120ac9f: * *%rax _RNvMsa_NtCsepF9NWpjgsC_4core3fmtNtB5_9Formatter12pad_integral .text']

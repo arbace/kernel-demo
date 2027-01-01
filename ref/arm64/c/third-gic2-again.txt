@@ -1,0 +1,1058 @@
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x410fd034]
+[    0.000000] Linux version 7.3.11-0-virt (reference@localhost) (cc (Alpine 15.2.0) 15.2.0, GNU ld (GNU Binutils) 2.45.1) #1-Alpine SMP PREEMPT_DYNAMIC 2026-12-23 12:06:21
+[    0.000000] random: crng init done
+[    0.000000] Machine model: linux,dummy-virt
+[    0.000000] efi: UEFI not found.
+[    0.000000] earlycon: pl11 MMIO:0x0000000009000000 (options '')
+[    0.000000] printk: legacy bootconsole [pl11] enabled
+[    0.000000] OF: reserved mem: Reserved memory: No reserved-memory node in the DT
+[    0.000000] NUMA: Faking a node at [mem 0x0000000040000000-0x000000007fffffff]
+[    0.000000] NODE_DATA(0) allocated [mem 0x7fbf0780-0x7fbf2cbf]
+[    0.000000] psci: probing for conduit method from DT.
+[    0.000000] psci: PSCIv1.1 detected in firmware.
+[    0.000000] psci: Using standard PSCI v0.2 function IDs
+[    0.000000] psci: Trusted OS migration not required
+[    0.000000] psci: SMC Calling Convention v1.0
+[    0.000000] Zone ranges:
+[    0.000000]   DMA      [mem 0x0000000040000000-0x000000007fffffff]
+[    0.000000]   DMA32    empty
+[    0.000000]   Normal   empty
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000040000000-0x000000007fffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000040000000-0x000000007fffffff]
+[    0.000000] percpu: Embedded 36 pages/cpu s106904 r8192 d32360 u147456
+[    0.000000] Detected VIPT I-cache on CPU0
+[    0.000000] CPU features: detected: ARM erratum 845719
+[    0.000000] alternatives: applying boot alternatives
+[    0.000000] Kernel command line: console=ttyAMA0 earlycon rdinit=/init panic=-1 nokaslr printk.time=0 lsm=landlock,lockdown,yama,loadpin,safesetid,integrity,apparmor
+Unknown kernel command line parameters "nokaslr", will be passed to user space.
+printk: log buffer data + meta data: 131072 + 557056 = 688128 bytes
+Dentry cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+Inode-cache hash table entries: 65536 (order: 7, 524288 bytes, linear)
+software IO TLB: SWIOTLB bounce buffer size adjusted to 1MB
+software IO TLB: area num 1.
+software IO TLB: mapped [mem 0x000000007e900000-0x000000007ea00000] (1MB)
+Fallback order for Node 0: 0 
+Built 1 zonelists, mobility grouping on.  Total pages: 262144
+Policy zone: DMA
+mem auto-init: stack:all(zero), heap alloc:on, heap free:off
+SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+Dynamic Preempt: lazy
+rcu: Preemptible hierarchical RCU implementation.
+rcu: 	RCU restricting CPUs from NR_CPUS=4096 to nr_cpu_ids=1.
+	Trampoline variant of Tasks RCU enabled.
+	Tracing variant of Tasks RCU enabled.
+rcu: RCU calculated value of scheduler-enlistment delay is 100 jiffies.
+rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=1
+RCU Tasks: Setting shift to 0 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=1.
+NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+Root IRQ handler: gic_handle_irq
+GICv2m: range[mem 0x08020000-0x08020fff], SPI[80:143]
+rcu: srcu_init: Setting srcu_struct sizes based on contention.
+clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1911260446275000 ns
+arch_timer: cp15 timer running at 62.50MHz (virt).
+clocksource: arch_sys_counter: mask: 0x1ffffffffffffff max_cycles: 0x1cd42e208c, max_idle_ns: 881590405314 ns
+sched_clock: 57 bits at 63MHz, resolution 16ns, wraps every 4398046511096ns
+kfence: initialized - using 2097152 bytes for 255 objects at 0x(____ptrval____)-0x(____ptrval____)
+Console: colour dummy device 80x25
+Calibrating delay loop (skipped), value calculated using timer frequency.. 125.00 BogoMIPS (lpj=62500)
+pid_max: default: 32768 minimum: 301
+landlock: Up and running.
+Yama: becoming mindful.
+AppArmor: AppArmor initialized
+VFS: Disk quotas dquot_6.6.0
+VFS: Dquot-cache hash table entries: 512 (4096 bytes)
+Mount-cache hash table entries: 2048 (order: 2, 16384 bytes, linear)
+Mountpoint-cache hash table entries: 2048 (order: 2, 16384 bytes, linear)
+VFS: Finished mounting rootfs on nullfs
+rcu: Hierarchical SRCU implementation.
+rcu: 	Max phase no-delay instances is 400.
+EFI services will not be available.
+smp: Bringing up secondary CPUs ...
+smp: Brought up 1 node, 1 CPU
+SMP: Total of 1 processors activated.
+CPU: All CPU(s) started at EL1
+CPU features: detected: 32-bit EL0 Support
+CPU features: detected: 32-bit EL1 Support
+CPU features: detected: CRC32 instructions
+alternatives: applying system-wide alternatives
+Memory: 981776K/1048576K available (14208K kernel code, 2098K rwdata, 9192K rodata, 2176K init, 9268K bss, 62128K reserved, 0K cma-reserved)
+devtmpfs: initialized
+posixtimers hash table entries: 512 (order: 1, 8192 bytes, linear)
+futex hash table entries: 256 (16384 bytes on 1 NUMA nodes, total 16 KiB, linear).
+23440 pages in range for non-PLT usage
+514960 pages in range for PLT usage
+DMI: not present or invalid.
+NET: Registered PF_NETLINK/PF_ROUTE protocol family
+DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+audit: initializing netlink subsys (disabled)
+audit: type=2000 audit(0.020:1): state=initialized audit_enabled=0 res=1
+thermal_sys: Registered thermal governor 'step_wise'
+cpuidle: using governor ladder
+cpuidle: using governor menu
+hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+ASID allocator initialised with 65536 entries
+Serial: AMBA PL011 UART driver
+9000000.pl011: ttyAMA0 MMIO:0x0000000009000000 (irq = 13, base_baud = 0) is a PL011 rev1
+printk: console [ttyAMA0] enabled
+printk: console [ttyAMA0] enabled
+printk: legacy bootconsole [pl11] disabled
+printk: legacy bootconsole [pl11] disabled
+HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+HugeTLB: 0 KiB vmemmap can be freed for a 1.00 GiB page
+HugeTLB: registered 32.0 MiB page size, pre-allocated 0 pages
+HugeTLB: 0 KiB vmemmap can be freed for a 32.0 MiB page
+HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+HugeTLB: 0 KiB vmemmap can be freed for a 2.00 MiB page
+HugeTLB: registered 64.0 KiB page size, pre-allocated 0 pages
+HugeTLB: 0 KiB vmemmap can be freed for a 64.0 KiB page
+ACPI: Interpreter disabled.
+iommu: Default domain type: Translated
+iommu: DMA domain TLB invalidation policy: lazy mode
+clocksource: Switched to clocksource arch_sys_counter
+AppArmor: AppArmor Filesystem Enabled
+pnp: PnP ACPI: disabled
+NET: Registered PF_INET protocol family
+IP idents hash table entries: 16384 (order: 5, 131072 bytes, linear)
+tcp_listen_portaddr_hash hash table entries: 512 (order: 1, 8192 bytes, linear)
+TCP established hash table entries: 8192 (order: 4, 65536 bytes, linear)
+TCP bind hash table entries: 8192 (order: 6, 262144 bytes, linear)
+TCP: Hash tables configured (established 8192 bind 8192)
+MPTCP token hash table entries: 1024 (order: 3, 24576 bytes, linear)
+UDP hash table entries: 512 (order: 3, 32768 bytes, linear)
+NET: Registered PF_UNIX/PF_LOCAL protocol family
+NET: Registered PF_XDP protocol family
+PCI: CLS 0 bytes, default 64
+kvm [1]: HYP mode not available
+Initialise system trusted keyrings
+Unpacking initramfs...
+Freeing initrd memory: 156K
+workingset: timestamp_bits=44 (anon: 39) max_order=18 bucket_order=0 (anon: 0)
+Key type asymmetric registered
+Asymmetric key parser 'x509' registered
+Block layer SCSI generic (bsg) driver version 0.4 loaded (major 248)
+io scheduler mq-deadline registered
+io scheduler kyber registered
+io scheduler bfq registered
+pci-host-generic 4010000000.pcie: host bridge /pcie@10000000 ranges:
+pci-host-generic 4010000000.pcie:       IO 0x003eff0000..0x003effffff -> 0x0000000000
+pci-host-generic 4010000000.pcie:      MEM 0x0010000000..0x003efeffff -> 0x0010000000
+pci-host-generic 4010000000.pcie:      MEM 0x8000000000..0xffffffffff -> 0x8000000000
+pci-host-generic 4010000000.pcie: Memory resource size exceeds max for 32 bits
+pci-host-generic 4010000000.pcie: ECAM at [mem 0x4010000000-0x401fffffff] for [bus 00-ff]
+pci-host-generic 4010000000.pcie: PCI host bridge to bus 0000:00
+pci_bus 0000:00: root bus resource [bus 00-ff]
+pci_bus 0000:00: root bus resource [io  0x0000-0xffff]
+pci_bus 0000:00: root bus resource [mem 0x10000000-0x3efeffff]
+pci_bus 0000:00: root bus resource [mem 0x8000000000-0xffffffffff]
+pci 0000:00:00.0: [1b36:0008] type 00 class 0x060000 conventional PCI endpoint
+pci_bus 0000:00: resource 4 [io  0x0000-0xffff]
+pci_bus 0000:00: resource 5 [mem 0x10000000-0x3efeffff]
+pci_bus 0000:00: resource 6 [mem 0x8000000000-0xffffffffff]
+Serial: 8250/16550 driver, 4 ports, IRQ sharing enabled
+rtc-pl031 9010000.pl031: registered as rtc0
+rtc-pl031 9010000.pl031: setting system clock to 2026-12-23T12:00:00 UTC (1798027200)
+NET: Registered PF_INET6 protocol family
+Segment Routing with IPv6
+In-situ OAM (IOAM) with IPv6
+registered taskstats version 1
+Loading compiled-in X.509 certificates
+Loaded X.509 cert 'alpinelinux.org: Build time autogenerated kernel key: 27d7549d291f60cd9ef83a9241854835f4af586f'
+Demotion targets for Node 0: null
+Key type .fscrypt registered
+Key type fscrypt-provisioning registered
+AppArmor: AppArmor sha256 policy hashing enabled
+clk: Disabling unused clocks
+PM: genpd: Disabling unused power domains
+init: begins, process 1
+init: part undefined
+Freeing unused kernel memory: 2176K
+Run /init as init process
+HWCAP says that ID registers may be read: 1
+MIDR_EL1: 0x410fd034
+MPIDR_EL1: 0x80000000
+REVIDR_EL1: 0x0
+an unnamed one, 3 0 0 0 7: signal 4, code 1, at the instruction
+ID_PFR0_EL1: signal 4, code 1, at the instruction
+ID_ISAR0_EL1: 0x0
+MVFR0_EL1: 0x200
+ID_AA64PFR0_EL1: 0x11
+ID_AA64PFR1_EL1: 0x0
+ID_AA64PFR2_EL1: 0x0
+ID_AA64ZFR0_EL1: 0x0
+ID_AA64SMFR0_EL1: 0x0
+ID_AA64DFR0_EL1: 0x6
+ID_AA64DFR1_EL1: 0x0
+ID_AA64ISAR0_EL1: 0x11120
+ID_AA64ISAR1_EL1: 0x0
+ID_AA64ISAR2_EL1: 0x0
+ID_AA64ISAR3_EL1: 0x0
+ID_AA64MMFR0_EL1: 0x111ff000000
+ID_AA64MMFR1_EL1: 0x0
+ID_AA64MMFR2_EL1: 0x0
+ID_AA64MMFR3_EL1: 0x0
+a reserved one, 3 0 0 7 7: 0x0
+CLIDR_EL1: signal 4, code 1, at the instruction
+CTR_EL0: 0x84448004
+DCZID_EL0: 0x4
+CNTFRQ_EL0: 0x3b9aca0
+TPIDRRO_EL0: 0x0
+NZCV with all four set: 0xf0000000
+FPCR: 0x0
+FPSR: 0x0
+DAIF: signal 4, code 1, at the instruction
+CurrentEL: signal 4, code 1, at the instruction
+SP_EL0: signal 4, code 1, at the instruction
+SCTLR_EL1: signal 4, code 1, at the instruction
+TTBR0_EL1: signal 4, code 1, at the instruction
+VBAR_EL1: signal 4, code 1, at the instruction
+CNTKCTL_EL1: signal 4, code 1, at the instruction
+CNTV_CTL_EL0: signal 4, code 1, at the instruction
+CNTP_CTL_EL0: signal 4, code 1, at the instruction
+PMCCNTR_EL0: signal 4, code 1, at the instruction
+PMUSERENR_EL0: 0x0
+TPIDR2_EL0: signal 4, code 1, at the instruction
+POR_EL0: signal 4, code 1, at the instruction
+FPMR: signal 4, code 1, at the instruction
+SCXTNUM_EL0: signal 4, code 1, at the instruction
+an implementation's own, 3 3 15 0 0: signal 4, code 1, at the instruction
+HCR_EL2: signal 4, code 1, at the instruction
+MDSCR_EL1: signal 4, code 1, at the instruction
+MDCCSR_EL0: signal 4, code 1, at the instruction
+CNTVCT_EL0: done
+CNTPCT_EL0: signal 4, code 1, at the instruction
+CNTVCTSS_EL0: signal 4, code 1, at the instruction
+MIDR_EL1 into xzr, x0 stays: 0x7
+MIDR_EL1 into x30: 0x410fd034
+udf #0: signal 4, code 1, at the instruction
+udf #65535: signal 4, code 1, at the instruction
+an unallocated word: signal 4, code 1, at the instruction
+hvc #0: signal 4, code 1, at the instruction
+smc #0: signal 4, code 1, at the instruction
+hlt #0: signal 4, code 1, at the instruction
+hlt #1: signal 4, code 1, at the instruction
+eret: signal 4, code 1, at the instruction
+dcps1: signal 4, code 1, at the instruction
+drps: signal 4, code 1, at the instruction
+msr daifset, #2: signal 4, code 1, at the instruction
+msr spsel, #0: signal 4, code 1, at the instruction
+msr TTBR0_EL1: signal 4, code 1, at the instruction
+msr MIDR_EL1: signal 4, code 1, at the instruction
+msr CNTFRQ_EL0: signal 4, code 1, at the instruction
+msr CTR_EL0: signal 4, code 1, at the instruction
+msr TPIDRRO_EL0: signal 4, code 1, at the instruction
+tlbi vmalle1: signal 4, code 1, at the instruction
+tlbi vae1is: signal 4, code 1, at the instruction
+at s1e0r: signal 4, code 1, at the instruction
+ic ialluis: signal 4, code 1, at the instruction
+ic iallu: signal 4, code 1, at the instruction
+dc isw: signal 4, code 1, at the instruction
+dc ivac: signal 4, code 1, at the instruction
+dc zva: done
+dc civac: done
+dc cvac: done
+dc cvau: done
+dc cvap: signal 4, code 1, at the instruction
+dc cvadp: signal 4, code 1, at the instruction
+ic ivau: done
+dc cvau at 16: done
+dc civac at 16: done
+ic ivau at 16: done
+dc zva at 16: signal 11, code 1, at the address, class 0x24, a write, 0x4
+dc zva, a page to be read only: signal 11, code 2, at the address, class 0x24, a write, 0xc
+dc civac, a page to be read only: done
+sys #3, C7, C14, #7: signal 4, code 1, at the instruction
+dsb, dmb, isb: done
+wfe after sevl: done
+wfi: done
+yield, sev: done
+sb: signal 4, code 1, at the instruction
+ldadd (LSE): signal 4, code 1, at the instruction
+ldapr (LRCPC): signal 4, code 1, at the instruction
+ldapur (LRCPC2): signal 4, code 1, at the instruction
+crc32w: done
+aese: done
+fjcvtzs: signal 4, code 1, at the instruction
+pacga: signal 4, code 1, at the instruction
+pacia, autia: signal 4, code 1, at the instruction
+irg (MTE): signal 4, code 1, at the instruction
+rdvl (SVE): signal 4, code 1, at the instruction
+ptrue (SVE): signal 4, code 1, at the instruction
+smstart (SME): signal 4, code 1, at the instruction
+zero {za} (SME): signal 4, code 1, at the instruction
+cpyfp (MOPS): signal 4, code 1, at the instruction
+setp (MOPS): signal 4, code 1, at the instruction
+rndr: signal 4, code 1, at the instruction
+cfinv: signal 4, code 1, at the instruction
+axflag: signal 4, code 1, at the instruction
+gcspushm (GCS): signal 4, code 1, at the instruction
+gcssttr (GCS): signal 4, code 1, at the instruction
+svc #4660, x8 = getppid: done
+x8 = 5000: done
+x8 = -1: done
+x8 = 1 << 32 | getppid: done
+it is getppid's: 1
+calls that are none: -38 -38
+a number of 33 bits is getppid: 1
+init: part undefined: through
+init: part breaks
+brk #0: signal 5, code 1, at the instruction
+brk #1: signal 5, code 1, at the instruction
+brk #2: signal 5, code 1, at the instruction
+brk #3: signal 5, code 1, at the instruction
+brk #4: signal 5, code 1, at the instruction
+brk #5: signal 5, code 1, at the instruction
+brk #6: signal 5, code 1, at the instruction
+brk #7: signal 5, code 1, at the instruction
+brk #8: signal 5, code 1, at the instruction
+brk #9: signal 5, code 1, at the instruction
+brk #12: signal 5, code 1, at the instruction
+brk #256: signal 5, code 1, at the instruction
+brk #257: signal 5, code 1, at the instruction
+brk #258: signal 5, code 1, at the instruction
+brk #768: signal 5, code 1, at the instruction
+brk #1024: signal 5, code 1, at the instruction
+brk #1025: signal 5, code 1, at the instruction
+brk #1535: signal 5, code 1, at the instruction
+brk #2048: signal 5, code 1, at the instruction
+brk #2049: signal 5, code 1, at the instruction
+brk #2304: signal 5, code 1, at the instruction
+brk #2559: signal 5, code 1, at the instruction
+brk #21760: signal 5, code 1, at the instruction
+brk #21778: signal 5, code 1, at the instruction
+brk #32768: signal 5, code 1, at the instruction
+brk #33280: signal 5, code 1, at the instruction
+brk #50288: signal 5, code 1, at the instruction
+brk #50292: signal 5, code 1, at the instruction
+brk #61440: signal 5, code 1, at the instruction
+brk #65535: signal 5, code 1, at the instruction
+other than a trap at the instruction: 0
+init: part breaks: through
+init: part memory
+read at 0: signal 11, code 1, at the address, class 0x24, a read or a fetch, 0x4
+write at 16: signal 11, code 1, at the address, class 0x24, a write, 0x4
+jump to 0: signal 11, code 1, at the instruction, class 0x20, a read or a fetch, 0x4
+prefetch at 16: done
+read a kernel's address: signal 11, code 1, at the address, class 0x24, a read or a fetch, 0x4
+write it: signal 11, code 1, at the address, class 0x24, a write, 0x4
+jump there: signal 11, code 1, at the instruction, class 0x20, a read or a fetch, 0x4
+read the last byte of all: signal 11, code 1, at the address, class 0x24, a read or a fetch, 0x4
+read past the program's half: signal 11, code 1, at the address, class 0x24, a read or a fetch, 0x4
+write there: signal 11, code 1, at the address, class 0x24, a write, 0x4
+jump there: signal 11, code 1, at the instruction, class 0x20, a read or a fetch, 0x4
+read with a tag in the top byte: 0x1
+write with a tag, a page that is not there: signal 11, code 1, at another address, class 0x24, a write, 0x4
+jump with a tag: 0x2a
+read a page without rights: signal 11, code 2, at the address, class 0x24, a read or a fetch, 0x4
+write it: signal 11, code 2, at the address, class 0x24, a write, 0x4
+jump there: signal 11, code 2, at the instruction, class 0x20, a read or a fetch, 0x4
+read across into it: signal 11, code 2, at another address, class 0x24, a read or a fetch, 0x4
+read a page to be read only: 0x0
+write it: signal 11, code 2, at the address, class 0x24, a write, 0xc
+write it again: signal 11, code 2, at the address, class 0x24, a write, 0xc
+jump there: signal 11, code 2, at the instruction, class 0x20, a read or a fetch, 0xc
+read a page given back: signal 11, code 1, at the address, class 0x24, a read or a fetch, 0x4
+write the program's constants: signal 11, code 2, at the address, class 0x24, a write, 0xc
+write the program's text: signal 11, code 2, at the address, class 0x24, a write, 0xc
+jump into data: signal 11, code 2, at the instruction, class 0x20, a read or a fetch, 0x4
+jump to the stack: signal 11, code 2, at the instruction, class 0x20, a read or a fetch, 0xc
+a right given, write: done
+taken again, write: signal 11, code 2, at the address, class 0x24, a write, 0xc
+read: 0x7
+code written, then made to run: 0
+run: 0x2a
+write: signal 11, code 2, at the address, class 0x24, a write, 0xc
+to run only: 0
+run: 0x2a
+read: done
+write: signal 11, code 2, at the address, class 0x24, a write, 0xc
+with branch targets guarded: -22
+jump where no target is: 0x2a
+with tags of memory: -22
+a right that is none: -22
+at an odd address: -22
+where nothing is: -12
+a word at an odd address: 0x211223344556677
+a pair at an odd address: done
+ldtr: 0x1122334455667788
+ldxr at 13: signal 7, code 1, at the address, class 0x24, a read or a fetch, 0x20
+stxr at 13: done
+ldar at 13: signal 7, code 1, at the address, class 0x24, a read or a fetch, 0x20
+stlr at 13: signal 7, code 1, at the address, class 0x24, a write, 0x20
+ldaxp at 8: signal 7, code 1, at the address, class 0x24, a read or a fetch, 0x20
+ldxr at 8: 0x2
+jump to an address and 2: signal 7, code 1, at the instruction, class 0x22
+jump to 1: signal 7, code 1, at the instruction, class 0x22
+a load by a stack pointer off by 8: done
+a file's page, write: done
+the last page's rest: 0x0
+past the file's end, read: signal 7, code 2, at the address, class 0x24, a read or a fetch, 0x4
+past the file's end, write: signal 7, code 2, at the address, class 0x24, a write, 0x4
+past the file's end, a private mapping: signal 7, code 2, at the address, class 0x24, a write, 0x4
+private: sees: 7
+private written: here, there: 9 7
+the file made longer, write: done
+made empty, read: signal 7, code 2, at the address, class 0x24, a read or a fetch, 0x4
+made empty, the private copy: signal 7, code 2, at the address, class 0x24, a read or a fetch, 0x4
+a shared page to be read only, read: 0x0
+write: signal 11, code 2, at the address, class 0x24, a write, 0xc
+a right given, write: done
+in the file: 7
+a child writes both pages: its sum, ours stay: 110 5 6
+a child reads only, then we write: 11
+ours: 7 8
+the same in common pages: 110
+ours: 50 60
+thrown away: result, now: 0 0
+given up, then written: 0 5
+asked for before it is used: 0 5
+asked for where nothing is: -12
+asked for to write, read only: -22
+two megabytes, touched: zero before, one after: 512
+one page in them to be read only, write: signal 11, code 2, at the address, class 0x24, a write, 0xc
+its neighbour, write: done
+thrown away, read: 0x0
+a mapping where nothing may be: at 0, past the half, odd: 1 -12 -22
+a mapping that grows down, a page below: done
+two more below: done
+init: part memory: through
+init: part stacks
+a stack of 256 KB: 0
+40 calls of 4 KB: 0 1
+calls without an end: signal, code, a write, near the stack's pointer: 1 11 1 1 1
+once more: 1 11 1
+and 40 calls again: 0
+without a handler: the child's signal: 11
+a handler, but no stack for it: 11
+init: part stacks: through
+init: part copies
+address 0, write, read, uname, clock_gettime, sigaction, pipe2, getcwd, nanosleep, futex: -14 0 -14 -14 0 -14 -14 -14 -14
+address 1, write, read, uname, clock_gettime, sigaction, pipe2, getcwd, nanosleep, futex: -14 -14 -14 -14 -14 -14 -14 -14 -14
+address 2, write, read, uname, clock_gettime, sigaction, pipe2, getcwd, nanosleep, futex: -14 -14 -14 -14 -14 -14 -14 -14 -14
+address 3, write, read, uname, clock_gettime, sigaction, pipe2, getcwd, nanosleep, futex: -14 -14 -14 -14 -14 -14 -14 -14 -14
+address 4, write, read, uname, clock_gettime, sigaction, pipe2, getcwd, nanosleep, futex: -14 -14 -14 -14 -14 -14 -14 -14 -14
+address 5, write, read, uname, clock_gettime, sigaction, pipe2, getcwd, nanosleep, futex: -14 -14 -14 -14 -14 -14 -14 -14 -14
+address 6, write, read, uname, clock_gettime, sigaction, pipe2, getcwd, nanosleep, futex: -14 -14 -14 -14 -14 -14 -14 -14 -14
+written from a page's last 100 and on: 100
+the file's length: 100
+read into a page's last 7 and on: 7 6
+read into a page to be read only: -14
+of three pieces the second is bad: 10 10
+the list itself is: -14
+into a pipe from a page's last 3: -14 -11
+the last 0 bytes, 16 asked: -14 -14
+the last 3 bytes, 16 asked: 3 3
+the last 6 bytes, 16 asked: 6 6
+the last 9 bytes, 16 asked: 9 9
+the last 12 bytes, 16 asked: 12 12
+the last 15 bytes, 16 asked: 15 15
+a name from a page's last 4, no end in sight: -14
+with an end: -2
+a tagged address without leave: -14 -14 -14
+leave: 0
+with it: 8 8 0
+a tagged address of nothing: -14
+a kernel's stays one: -14
+mprotect, munmap by a tag: 0 0
+leave taken: 0 -14
+init: part copies: through
+init: part clocks
+the vdso has gettime, getres, gettimeofday, rt_sigreturn, and not a name that is none: 1 1 1 1 0
+clock 0: call, vdso, call; in order: 0 0 0 1
+clock 0: how fine, in ns; the vdso agrees: 0 1 0 1
+clock 1: call, vdso, call; in order: 0 0 0 1
+clock 1: how fine, in ns; the vdso agrees: 0 1 0 1
+clock 2: call, vdso, call; in order: 0 0 0 1
+clock 2: how fine, in ns; the vdso agrees: 0 1 0 1
+clock 3: call, vdso, call; in order: 0 0 0 1
+clock 3: how fine, in ns; the vdso agrees: 0 1 0 1
+clock 4: call, vdso, call; in order: 0 0 0 1
+clock 4: how fine, in ns; the vdso agrees: 0 1 0 1
+clock 5: call, vdso, call; in order: 0 0 0 1
+clock 5: how fine, in ns; the vdso agrees: 0 1000000 0 1
+clock 6: call, vdso, call; in order: 0 0 0 1
+clock 6: how fine, in ns; the vdso agrees: 0 1000000 0 1
+clock 7: call, vdso, call; in order: 0 0 0 1
+clock 7: how fine, in ns; the vdso agrees: 0 1 0 1
+clock 10: call, vdso, call; in order: -22 -22 -22 1
+clock 11: call, vdso, call; in order: 0 0 0 1
+clock 11: how fine, in ns; the vdso agrees: 0 1 0 1
+clocks that are none: 99, -1, -2 by call and vdso: -22 -22 -22 -22 0 0
+getres: null, none: 0 0 -22 -22
+3000 reads in both ways, steps back: 0
+3000 reads of the counter, steps back: 0
+60 ms by the raw clock and by the counter: within a tenth: 1
+the counter's rate: 62500000
+gettimeofday: result, near clock 0: 0 1
+the vdso writing to 16: signal 11, code 1, at the address, class 0x24, a write, 0x4
+the call writing to 16: -14
+the counter for programs: how it is: 0 1
+wrong ones: -22 -22
+to read it nowhere: -14
+taken: result, now: 0 0 2
+the counter: signal 11, code 128, at the address, class 0x24, a write, 0x4
+once more: signal 11, code 128, at the address, class 0x24, a write, 0x4
+its rate: signal 11, code 128, at the address, class 0x24, a write, 0x4
+the vdso's clock 1: signal 11, code 128, at no address, class 0x24, a write, 0x4
+the call's: 0
+a child has it from us: 11
+another program: its end: 5 0
+after other tasks: signal 11, code 128, at the address, class 0x24, a write, 0x4
+given back: 0
+the counter: done
+the vdso's clock 1: done
+a sleep of 1 ms: not early, not two seconds: 0 1 1
+a sleep of 5 ms: not early, not two seconds: 0 1 1
+a sleep of 20 ms: not early, not two seconds: 0 1 1
+until a time: result, not before: 0 1
+until one that is over: 0
+30 ms of work, the process's own clock went on: 1
+events by the timer for wfe, says HWCAP: 1
+twenty wfe come back: 1
+init: part clocks: through
+init: part states
+a thread's register at the start: 0
+over a call: 1
+a child has it, its own is its own: 11 1
+a thread made with one of its own: 1 1 1 1
+one made without: it has ours: 1 1
+a process made with one: 1
+vfork's way, a stack of its own: 21
+wrong flags: a thread without its signals, those without memory, two parents: -22 -22 -22
+clone3 with one: 1
+clone3, a stack without a size, a size too small: -22 -22
+general registers changed over getppid, getpid, a number that is none: 0 0 0
+a child's over its first return: 0
+vectors over a call: 0
+over a sleep: 0
+over fork: ours, the child's: 0 0
+after the child's end: 0
+a handler upsets them: vectors come back, the thread's register doesn't: 0 1
+one processor: 1 0
+two threads that give way 300 times: ended, wrong, rounds: 2 0 600
+two that work 60 ms without a call between: ended, wrong: 2 0
+two processes: ours, the child's: 0 0
+two threads on every processor there is: 2 0
+personality: now, by a 32-bit program's, as before: 0 1 0
+init: part states: through
+init: part settings
+tagged addresses: now, given, now, a bit that is none, a third argument, now: 0 0 1 -22 -22 1
+get with an argument: -22
+a child has it: says so, and uses it: 1 1
+tag checks: at once, later, both, with every tag, stores only: -22 -22 -22 -22 -22
+taken, now: 0 0
+pointer authentication: the machine has it: 0 0
+keys in use, all but one, now, none, now, all: -22 -22 -22 -22 234 -22
+wrong: a value beyond its mask, the generic key, a fourth argument: -22 -22 -22
+a pointer signed and taken back, by ourselves, by a child: 1 1 1
+its key out of use: signing does nothing: 1
+in use again, the same key: 1
+a signature changed by a bit: 0x0
+new keys: one, the generic one, all, none that is: -22 -22 -22 -22
+signed and taken back by them: 1
+store bypass: now, off, now, on, now, off until exec, off for good, now, on: 0 0 0 0 0 0 0 0 -1
+branches: now, off, on: -19 -19 -19
+the first cache's flush, a kind that is none, an argument too many: -19 -19 -22
+SVE's length: now, 16, 17, until exec: -22 -22 -22 -22
+SME's: now, 16: -22 -22
+shadow stack: state, on, lock: -22 -22 -22
+other machines': unaligned get, set, endian, floating point's emulation, vectors of riscv: -22 -22 -22 -22 -22
+a number that is none: -22
+memory never both written and run: before, set, now, made to run, both at once, already running, taken back: 0 0 1 -13 -13 -22 -1
+new rights: now, given up, now, taken back: 0 0 1 -22
+dumpable: now, off, now, 7: 1 0 0 -22
+init: part settings: through
+init: part filters
+an error of the filter's: 42
+a signal, its four words, its changed answer: 42
+the end: -31
+to a tracer that isn't: 42
+audit: type=1326 audit(1798027200.996:2): auid=4294967295 uid=0 gid=0 ses=4294967295 subj=unconfined pid=392 comm="init" exe="/init" sig=31 arch=c00000b7 syscall=173 compat=0 ip=0x406464 code=0x80000000
+a note in the log: 42
+audit: type=1326 audit(1798027200.997:3): auid=4294967295 uid=0 gid=0 ses=4294967295 subj=unconfined pid=394 comm="init" exe="/init" sig=0 arch=c00000b7 syscall=173 compat=0 ip=0x4063e0 code=0x7ffc0000
+the last of two filters first: 42
+the call -1, and one that is none: 42
+flags that are none: 22
+strict: exit: 42
+strict: another call: -9
+audit: type=1326 audit(1798027200.999:4): auid=4294967295 uid=0 gid=0 ses=4294967295 subj=unconfined pid=399 comm="init" exe="/init" sig=9 arch=c00000b7 syscall=173 compat=0 ip=0x4064ac code=0x0
+init: part filters: through
+init: part registers
+a child stands: stopped by 19
+general: whole 0/272, too long 0/272, 8 bytes 0/8, 3 bytes -22, none 0, to 16 -14, begins 0x0
+vectors: whole 0/528, too long 0/528, 8 bytes 0/8, 3 bytes -22, none 0, to 16 -14, begins 0x1515151515151515
+thread: whole 0/16, too long 0/16, 8 bytes 0/8, 3 bytes -22, none 0, to 16 -14, begins 0x12345678
+breakpoints: whole 0/264, too long 0/264, 8 bytes 0/8, 3 bytes -22, none 0, to 16 -14, begins 0x606
+watchpoints: whole 0/264, too long 0/264, 8 bytes 0/8, 3 bytes -22, none 0, to 16 -14, begins 0x604
+call number: whole 0/4, too long 0/4, 8 bytes 0/4, 3 bytes -22, none 0, to 16 -14, begins 0xffffffff
+SVE: whole -22/0, too long -22/0, 8 bytes -22/0, 3 bytes -22, none -22, to 16 -22
+authentication's masks: whole -22/0, too long -22/0, 8 bytes -22/0, 3 bytes -22, none -22, to 16 -22
+address keys: whole -22/0, too long -22/0, 8 bytes -22/0, 3 bytes -22, none -22, to 16 -22
+generic key: whole -22/0, too long -22/0, 8 bytes -22/0, 3 bytes -22, none -22, to 16 -22
+tagged addresses: whole 0/8, too long 0/8, 8 bytes 0/8, 3 bytes -22, none 0, to 16 -14, begins 0x0
+keys in use: whole -22/0, too long -22/0, 8 bytes -22/0, 3 bytes -22, none -22, to 16 -22
+streaming SVE: whole -22/0, too long -22/0, 8 bytes -22/0, 3 bytes -22, none -22, to 16 -22
+ZA: whole -22/0, too long -22/0, 8 bytes -22/0, 3 bytes -22, none -22, to 16 -22
+ZT: whole -22/0, too long -22/0, 8 bytes -22/0, 3 bytes -22, none -22, to 16 -22
+FPMR: whole -22/0, too long -22/0, 8 bytes -22/0, 3 bytes -22, none -22, to 16 -22
+POE: whole -22/0, too long -22/0, 8 bytes -22/0, 3 bytes -22, none -22, to 16 -22
+GCS: whole -22/0, too long -22/0, 8 bytes -22/0, 3 bytes -22, none -22, to 16 -22
+a 32-bit program's VFP: whole -22/0, too long -22/0, 8 bytes -22/0, 3 bytes -22, none -22, to 16 -22
+a type that is none: whole -22/0, too long -22/0, 8 bytes -22/0, 3 bytes -22, none -22, to 16 -22
+the list's own address is bad: -14
+general: x20, x21, x8, flags: 0 8224 8481 129 6
+as if at EL1: -22
+interrupts masked: result, now: -22 0
+as if a 32-bit program: -22
+a step in its state: result, now: 0 0
+x20 written, now: 0 12336
+a part written: 16 bytes, 12 bytes, none: 0 -22 0
+from 16: -14
+vectors: result, right ones of 64, FPSR, FPCR: 0 64 16 4194304
+written whole; a part, the first two: 0 0
+the thread's register written: 8 bytes, 16: 0 0
+now: 2271560481
+PEEKUSER, GETREGS as others have it, block step: -5 -5 -5
+it goes on; what it saw, 7 is all three: ended itself, 7
+sent elsewhere: 0
+there: ended itself, 55
+sent to a kernel's address: 0
+there: stopped by 11
+sent to 3: 0
+there: stopped by 7
+tagged addresses given from outside, a wrong bit: 0 -22
+keys in use set from outside, now: -22 0
+a key that is none: -22
+address keys written: result: -22
+the generic key written, read again: -22 -22 0
+masks written, SVE written, POE, GCS, FPMR, ZA, ZT written: -95 -22 -22 -22 -22 -22 -22
+the child's own look at the last three: ended itself, 161
+init: part registers: through
+init: part steps
+options: 0
+  24, kind 0, machine 1, there 0
+into the first call: stopped by 133
+  80, kind 1, machine 1, there 1, call 173 1
+its number, x0, x7: 0 173 1 0
+out of it: stopped by 133
+  33, kind 2, machine 1, there 1, an error 0
+x7: 1
+its result changed: 0
+into the second: stopped by 133
+its number changed: 0
+out: stopped by 133
+into the third: stopped by 133
+no call at all: 0
+out: stopped by 133
+its result: 1
+on to its end: ended itself, 42
+calls that are only shown: the first: stopped by 133
+  80, kind 1, machine 1, there 1, call 173 1
+a step from there: stopped by 5
+instructions on, x0: 0 99
+on to its end: ended itself, 42
+by steps to a place: stopped by 5
+then, in instructions: 1 1 1; over a call, its result right: 1
+stopped: stopped by 5
+why: result, signal, code, at the instruction: 0 5 0 0
+a step with a signal for it: stopped by 5
+it stands at the handler's first, x0: 1 10
+the handler left by steps: at its way back: 1
+two steps, over the call that ends it: stopped by 5
+where it was: 1
+a step onto a brk: stopped by 5
+code, still there: 1 1
+moved on, a step: code, instructions: 2 2
+on to its end: ended itself, 42
+a family: stopped by 5, event 1
+  the new one: stopped by 19
+  it: stopped by 5, event 6
+  its end: ended itself, 5
+a family: stopped by 17
+a family: stopped by 5, event 2
+  the new one: stopped by 19
+  it: stopped by 5, event 6
+  its end: ended itself, 6
+a family: stopped by 5, event 5
+a family: stopped by 17
+a family: stopped by 5, event 4
+a family: stopped by 5, event 6
+  about to end, by: 1280
+a family: ended itself, 5
+a filter asks us: stopped by 5, event 7
+  84, kind 3, machine 1, there 1, call 173 77
+its number: 77
+another call: 0
+again: stopped by 5, event 7
+none, but a result: 0
+on to its end: ended itself, 42
+init: part steps: through
+init: part marks
+breakpoints: result, length, how many, the unit's kind: 0 264 6 6
+watchpoints: 0 264 4 6
+a place at an odd address: 0
+a kernel's address: -22
+a write among the breakpoints: -22
+two bytes apart: -22
+no bytes: -22
+off: 0
+lengths: address alone, a part of one: 0 -22
+to run among the watchpoints: -22
+sixteen of them: -28
+all off: 0
+place a marked: result, as it reads back: 0 0 1 485
+  stopped by 5, code 4, place a, standing at a
+taken away, b marked: 0 0
+  stopped by 5, code 4, place b, standing at b
+  stopped by 5, code 4, place b, standing at b
+a marked, b not: 0
+  stopped by 5, code 4, place a, standing at a
+a cell's reads watched: 0
+as it reads back: 1 8173
+  stopped by 5, code 4, cell byte 0, at the read
+its writes: 0
+  stopped by 5, code 4, cell byte 0, at the write
+four bytes of the second: 0
+  stopped by 5, code 4, cell byte 12, at the byte's write
+both ways, the last: 0
+  stopped by 5, code 4, cell byte 24, at the read
+both marked, then its own child runs over them: 0
+  stopped by 17
+  stopped by 19
+  stopped by 5, code 4, place a, standing at a
+on to its end: ended itself, 42
+init: part marks: through
+init: part programs
+  a program begins: its registers are all 0, the stack a multiple of 16, the thread's register: 1 1 0
+  its vectors are all 0, FPCR, FPSR: 1 0 0
+  signals blocked, a handler, one ignored, a stack for them: 0 0 0 2
+  tagged addresses, keys, the counter's right, no new rights: 0 -22 1 0
+  HWCAP 0x8ff, HWCAP2 0x0, a page, a signal's least stack, ticks, security: 4096 4720 100 0
+a plain start: 6
+  a program begins: its registers are all 0, the stack a multiple of 16, the thread's register: 1 1 0
+  its vectors are all 0, FPCR, FPSR: 1 0 0
+  signals blocked, a handler, one ignored, a stack for them: 549755813888 0 1 2
+  tagged addresses, keys, the counter's right, no new rights: 0 -22 1 0
+  HWCAP 0x8ff, HWCAP2 0x0, a page, a signal's least stack, ticks, security: 4096 4720 100 0
+after much was set: its end: 6
+no counter, then its use: 5
+  a program begins: its registers are all 0, the stack a multiple of 16, the thread's register: 1 1 0
+  its vectors are all 0, FPCR, FPSR: 1 0 0
+  signals blocked, a handler, one ignored, a stack for them: 0 0 0 2
+  tagged addresses, keys, the counter's right, no new rights: 0 -22 1 0
+  HWCAP 0x8ff, HWCAP2 0x0, a page, a signal's least stack, ticks, security: 4096 4720 100 0
+a stack of 128 KB at a fixed place: 6
+  a program begins: its registers are all 0, the stack a multiple of 16, the thread's register: 1 1 0
+  its vectors are all 0, FPCR, FPSR: 1 0 0
+  signals blocked, a handler, one ignored, a stack for them: 0 0 0 2
+  tagged addresses, keys, the counter's right, no new rights: 0 -22 1 0
+  HWCAP 0x8ff, HWCAP2 0x0, a page, a signal's least stack, ticks, security: 4096 4720 100 0
+begun by one with two more threads: 6
+  a program begins: its registers are all 0, the stack a multiple of 16, the thread's register: 1 1 0
+  its vectors are all 0, FPCR, FPSR: 1 0 0
+  signals blocked, a handler, one ignored, a stack for them: 0 0 0 2
+  tagged addresses, keys, the counter's right, no new rights: 0 -22 1 0
+  HWCAP 0x8ff, HWCAP2 0x0, a page, a signal's least stack, ticks, security: 4096 4720 100 0
+32-bit personality: 6
+  a program begins: its registers are all 0, the stack a multiple of 16, the thread's register: 1 1 0
+  its vectors are all 0, FPCR, FPSR: 1 0 0
+  signals blocked, a handler, one ignored, a stack for them: 0 0 0 2
+  tagged addresses, keys, the counter's right, no new rights: 0 -22 1 0
+  HWCAP 0x8ff, HWCAP2 0x0, a page, a signal's least stack, ticks, security: 4096 4720 100 0
+store bypass off until now: 6
+a program that isn't, a directory, a file that is none: 102 113 108
+one that falls: signal, core: 11 1
+a core file: type, machine: 4 183
+  note 0x1, bytes 392, signal 11, x19 as set
+  note 0x3, bytes 136
+  note 0x53494749, bytes 128
+  note 0x6
+  note 0x46494c45
+  note 0x2, bytes 528, begins 0x2c2c2c2c2c2c2c2c
+  note 0x401, bytes 16, begins 0x4545
+  note 0x402, bytes 264
+  note 0x403, bytes 264
+  note 0x404, bytes 4, -1
+  note 0x409, bytes 8
+one with a thread falls: signal, core: 11 1
+a core file: type, machine: 4 183
+  note 0x1, bytes 392, signal 11, x19 as set
+  note 0x3, bytes 136
+  note 0x53494749, bytes 128
+  note 0x6
+  note 0x46494c45
+  note 0x2, bytes 528, begins 0x2c2c2c2c2c2c2c2c
+  note 0x401, bytes 16, begins 0x4545
+  note 0x402, bytes 264
+  note 0x403, bytes 264
+  note 0x404, bytes 4, -1
+  note 0x409, bytes 8
+  note 0x1, bytes 392, signal 11
+  note 0x2, bytes 528, begins 0x0
+  note 0x401, bytes 16, begins 0x0
+  note 0x402, bytes 264
+  note 0x403, bytes 264
+  note 0x404, bytes 4, -1
+  note 0x409, bytes 8
+a 32-bit program
+  a 32-bit program on aarch64
+  getpid, getppid, a number that is none, ARM's own that is none: 1 1 -38 -38
+  udf #0: signal 4, code 1, at the instruction
+  an unallocated word: signal 4, code 1, at the instruction
+  a debugger's breakpoint: signal 5, code 1, at the instruction
+  the same, its condition failing: done
+  bkpt #0: signal 5, code 1, at the instruction
+  bkpt #9: signal 5, code 1, at the instruction
+  hvc: signal 4, code 1, at the instruction
+  smc: signal 4, code 1, at the instruction
+  cpsid i: done
+  msr cpsr_c: 0x10
+  mrs cpsr: 0x10
+  udf in Thumb: signal 4, code 1, at the instruction, in Thumb
+  a debugger's breakpoint in Thumb: signal 5, code 1, at the instruction, in Thumb
+  its 32-bit kind: signal 5, code 1, at the instruction, in Thumb
+  bkpt in Thumb: signal 5, code 1, at the instruction, in Thumb
+  udf in an IT block: signal 4, code 1, at another address, in Thumb
+  a return from Thumb: 0x2b
+  MIDR: signal 4, code 1, at the instruction
+  CTR: signal 4, code 1, at the instruction
+  SCTLR: signal 4, code 1, at the instruction
+  TTBR0: signal 4, code 1, at the instruction
+  the thread's word written: signal 4, code 1, at the instruction
+  the user's word written and read: 0x77
+  cp14: signal 4, code 1, at the instruction
+  DBGDIDR: 0x3516d000
+  FPEXC: signal 4, code 1, at the instruction
+  MVFR0: signal 4, code 1, at the instruction
+  FPSCR: 0x0
+  clean to the point of unification: signal 4, code 1, at the instruction
+  set_tls: 0
+  the thread's word: 0x5678
+  cacheflush: good, its end first, flags, a bad place: 0 -22 -22 0
+  the breakpoint call: done
+  getpid with an old number in the instruction: done
+  0xf0800: a signal, which, code: 1 4 4
+  isb by cp15: done
+  dsb: done
+  dmb: done
+  dmb in Thumb: done
+  dmb under each condition that holds: eq ne cs cc mi pl vs vc hi ls ge lt gt le al
+  swp: 0x5
+  there: 77
+  swpb: 0x5
+  there: 1614
+  swp whose condition fails: 0x5
+  there: 1614
+  swp at 16: signal 11, code 1, at the address
+  swp at an odd address: signal 7, code 1, at the address
+  swp under each condition that holds: eq 9/7 ne 9/7 cs 9/7 cc 9/7 mi 9/7 pl 9/7 vs 9/7 vc 9/7 hi 9/7 ls 9/7 ge 9/7 lt 9/7 gt 9/7 le 9/7 al 9/7
+  setend: done
+  the counter: done
+  the physical one: signal 4, code 1, at the instruction
+  its rate: 0x3b9aca0
+  the timer's control: signal 4, code 1, at the instruction
+  the counter taken: -22
+  read at 16: signal 11, code 1, at the address
+  write at 16: signal 11, code 1, at the address
+  jump to 16: signal 11, code 1, at the address
+  jump to 18: signal 7, code 1, at the address
+  read past everything: signal 11, code 1, at the address
+  write to the helpers' page: signal 11, code 2, at the address
+  read it: 0x5
+  write to the program's text: signal 11, code 2, at the address
+  jump to the stack: signal 11, code 2, at the address
+  a word at an odd address: 0x88112233
+  ldrd at 2: signal 7, code 1, at the address
+  ldm at 1: signal 7, code 1, at the address
+  ldrex at 1: signal 7, code 1, at the address
+  strex at 2: signal 4, code 1, at another address
+  ldrexd at 4: signal 7, code 1, at the address
+  vldr at 2: signal 7, code 1, at the address
+  vld1 at 1: 0x88112233
+  wfe: done
+  wfi: signal 4, code 1, at the instruction
+  sdiv: 0x7
+  the helpers: version, compare and set, once more, the word, the thread's, 64 bits: 5 0 1 6 22136 0 2
+  a plain signal to itself: 10
+  one with its words: 12
+  a clock with 32 and 64 bits: 0 0 0 1
+  to 16, to a kernel's half: -14 -14
+  a child has the thread's word: 7
+  one with its own: 7
+  a child that falls: -11
+  vectors over a call, three times: 3
+  a mapping; one where the helpers are: 1 -65536
+  a child stands: stopped by 19
+  GETREGS: result, r4, r7, mode: 0 1 37 16
+  SETREGS; with a mode that isn't its own: 0 -22
+  GETVFPREGS: result, d8's half: 0 7
+  SETVFPREGS: 0
+  the thread's word: 0 4660
+  PEEKUSR r4, text's place, past the end, odd: 0 9 0 0 0 -5
+  POKEUSR r4, odd, past the end: 0 -5 0
+  PEEKTEXT: 0 5
+  GETHBPREGS 0: result, breakpoints, watchpoints, longest: 0 6 4 8
+  a breakpoint: address, control, read again: 0 0 1 485
+  a watchpoint: 0 0 501
+  numbers that are none: -22 -22
+  into getppid: r7, r12, its number changed: 64 0 0
+  out: r12, r0 right: 1 0
+  on to the breakpoint: stopped by 5
+  why: signal, slot, code, at the place: 5 1 4 1
+  on to the watchpoint: stopped by 5
+  why: signal, slot, code, at the cell: 5 -1 4 1
+  a step: 0
+  stepped: stopped by 5
+  on to its end: ended itself, 42
+its end, 42 when all of it was done, 108 where there is no such machine: 42
+init: part programs: through
+init: part files
+proc and sys mounted: 0 0
+/proc/interrupts: there, a timer's line, the controller's name, calls between processors: 1 1 1 1
+interrupts sent to the first processor: some could: 1
+to the second: some could, as there is one: 1
+the clock's source: arch_sys_counter
+chosen again: 0
+/proc/timer_list: names the timer: 1
+/proc/cpuinfo: processors as many as we may use: 1
+where a sleeper waits: a name: 1
+its call: 101
+its stack: lines, one of them a call's entry: 1 1
+its stat: 1
+our own stack: 1
+our auxv: pairs of 16: 1
+our maps: the vdso, the stack: 1 1
+smaps: 1
+tracing: mounted: 0
+the event's own words name id and args: 1 1
+only getppid: enter, exit: 0 0
+only us: 0
+on, three calls, off: 0 0
+  sys_enter: NR 173 (1, 2, 3, ffffffffffffffff, 5, 6)
+  sys_exit: NR 173 = 1
+  sys_enter: NR 173 (2, 2, 3, ffffffffffffffff, 5, 6)
+  sys_exit: NR 173 = 1
+  sys_enter: NR 173 (3, 2, 3, ffffffffffffffff, 5, 6)
+  sys_exit: NR 173 = 1
+perf, five calls entered: mapped, filter, counted, records: 1 0 5 1
+the first one: a sample, its call, its first argument or result: 1 173 7
+perf, five calls left: mapped, filter, counted, records: 1 0 5 1
+the first one: a sample, its call, its first argument or result: 1 173 1
+perf's own watchpoint, seven writes: 1 7
+perf's own breakpoint, not reached: 1 0
+32-bit: swp left alone and done by the kernel; barriers left alone, done by the kernel, done by the machine
+  swp: 0x5
+  there: 77
+  swpb: 0x5
+  there: 1614
+  swp whose condition fails: 0x5
+  there: 1614
+  swp at 16: signal 11, code 1, at the address
+  swp at an odd address: signal 7, code 1, at the address
+  swp under each condition that holds: eq 9/7 ne 9/7 cs 9/7 cc 9/7 mi 9/7 pl 9/7 vs 9/7 vc 9/7 hi 9/7 ls 9/7 ge 9/7 lt 9/7 gt 9/7 le 9/7 al 9/7
+swp = 0: written, its end: 0 42
+  swp: 0x5
+  there: 77
+  swpb: 0x5
+  there: 1614
+  swp whose condition fails: 0x5
+  there: 1614
+  swp at 16: signal 11, code 1, at the address
+  swp at an odd address: signal 7, code 1, at the address
+  swp under each condition that holds: eq 9/7 ne 9/7 cs 9/7 cc 9/7 mi 9/7 pl 9/7 vs 9/7 vc 9/7 hi 9/7 ls 9/7 ge 9/7 lt 9/7 gt 9/7 le 9/7 al 9/7
+swp = 1: written, its end: 0 42
+  isb by cp15: done
+  dsb: done
+  dmb: done
+  dmb in Thumb: done
+  dmb under each condition that holds: eq ne cs cc mi pl vs vc hi ls ge lt gt le al
+cp15_barrier = 0: written, its end: 0 42
+  isb by cp15: done
+  dsb: done
+  dmb: done
+  dmb in Thumb: done
+  dmb under each condition that holds: eq ne cs cc mi pl vs vc hi ls ge lt gt le al
+cp15_barrier = 1: written, its end: 0 42
+  isb by cp15: done
+  dsb: done
+  dmb: done
+  dmb in Thumb: done
+  dmb under each condition that holds: eq ne cs cc mi pl vs vc hi ls ge lt gt le al
+cp15_barrier = 2: written, its end: 0 42
+shown: what the kernel says next of four that fall is its own, with numbers of a run
+Enabled cp15_barrier support
+init[446]: unhandled exception: DABT (lower EL), ESR 0x0000000092000046, level 2 translation fault in init[e30,400000+19000]
+CPU: 0 UID: 0 PID: 446 Comm: init Not tainted 7.3.11-0-virt #1-Alpine PREEMPT(lazy) 
+Hardware name: linux,dummy-virt (DT)
+pstate: 20000000 (nzCv daif -PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+pc : 0000000000400e30
+lr : 000000000040273c
+sp : 0000ffffe0b37500
+x29: 0000ffffe0b37520 x28: 0000000000412ea0 x27: 0000ffffe0b375c0
+x26: 0000000000416358 x25: 0000000000400e00 x24: 0000000000413e18
+x23: 0000000000422418 x22: 00000000004228a8 x21: 0000000000422000
+x20: 0000000000422410 x19: 00000000004141c0 x18: 0000000000416358
+x17: 0000000000000000 x16: 0000000000000000 x15: 00000000004129b3
+x14: 0000000000422418 x13: 0000000000000020 x12: 0000000000422000
+x11: 0000000000422410 x10: 00000000004130b0 x9 : 0000000000000000
+x8 : 0000000000000086 x7 : 0000000000400e00 x6 : 0000000000000001
+x5 : 0000000000000000 x4 : 0000000000000000 x3 : 0000000000000008
+x2 : 0000000000000000 x1 : 0000ffffe0b37500 x0 : 0000000000000010
+init[447]: unhandled exception: undefined instruction in init[e6c,400000+19000]
+CPU: 0 UID: 0 PID: 447 Comm: init Not tainted 7.3.11-0-virt #1-Alpine PREEMPT(lazy) 
+Hardware name: linux,dummy-virt (DT)
+pstate: 80000000 (Nzcv daif -PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+pc : 0000000000400e6c
+lr : 000000000040273c
+sp : 0000ffffe0b37500
+x29: 0000ffffe0b37520 x28: 0000000000412ea0 x27: 0000ffffe0b375c0
+x26: 0000000000416358 x25: 0000000000400e00 x24: 0000000000413e18
+x23: 0000000000422418 x22: 00000000004228a8 x21: 0000000000422000
+x20: 0000000000422410 x19: 00000000004141c0 x18: 0000000000416358
+x17: 0000000000000000 x16: 0000000000000000 x15: 00000000004129b3
+x14: 0000000000422418 x13: 0000000000000020 x12: 0000000000422000
+x11: 0000000000422410 x10: 00000000004130b0 x9 : 0000000000000000
+x8 : 0000000000000086 x7 : 0000000000400e40 x6 : 0000000000000002
+x5 : 0000000000000000 x4 : 0000000000000000 x3 : 0000000000000008
+x2 : 0000000000000000 x1 : 0000ffffe0b37500 x0 : 0000000000000000
+init[448]: unhandled exception: User debug trap in init[eac,400000+19000]
+CPU: 0 UID: 0 PID: 448 Comm: init Not tainted 7.3.11-0-virt #1-Alpine PREEMPT(lazy) 
+Hardware name: linux,dummy-virt (DT)
+pstate: 80000000 (Nzcv daif -PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+pc : 0000000000400eac
+lr : 000000000040273c
+sp : 0000ffffe0b37500
+x29: 0000ffffe0b37520 x28: 0000000000412ea0 x27: 0000ffffe0b375c0
+x26: 0000000000416358 x25: 0000000000400e00 x24: 0000000000413e18
+x23: 0000000000422418 x22: 00000000004228a8 x21: 0000000000422000
+x20: 0000000000422410 x19: 00000000004141c0 x18: 0000000000416358
+x17: 0000000000000000 x16: 0000000000000000 x15: 00000000004129b3
+x14: 0000000000422418 x13: 0000000000000020 x12: 0000000000422000
+x11: 0000000000422410 x10: 00000000004130b0 x9 : 0000000000000000
+x8 : 0000000000000086 x7 : 0000000000400e80 x6 : 0000000000000003
+x5 : 0000000000000000 x4 : 0000000000000000 x3 : 0000000000000008
+x2 : 0000000000000000 x1 : 0000ffffe0b37500 x0 : 0000000000000000
+init[449]: unhandled exception: PC Alignment, ESR 0x000000008a000000, SP/PC alignment exception
+CPU: 0 UID: 0 PID: 449 Comm: init Not tainted 7.3.11-0-virt #1-Alpine PREEMPT(lazy) 
+Hardware name: linux,dummy-virt (DT)
+pstate: 80000000 (Nzcv daif -PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+pc : 0000000000000003
+lr : 000000000040273c
+sp : 0000ffffe0b37500
+x29: 0000ffffe0b37520 x28: 0000000000412ea0 x27: 0000ffffe0b375c0
+x26: 0000000000416358 x25: 0000000000400e00 x24: 0000000000413e18
+x23: 0000000000422418 x22: 00000000004228a8 x21: 0000000000422000
+x20: 0000000000422410 x19: 00000000004141c0 x18: 0000000000416358
+x17: 0000000000000000 x16: 0000000000000000 x15: 00000000004129b3
+x14: 0000000000422418 x13: 0000000000000020 x12: 0000000000422000
+x11: 0000000000422410 x10: 00000000004130b0 x9 : 0000000000000000
+x8 : 0000000000000086 x7 : 0000000000400ec0 x6 : 0000000000000004
+x5 : 0000000000000000 x4 : 0000000000000000 x3 : 0000000000000008
+x2 : 0000000000000000 x1 : 0000ffffe0b37500 x0 : 0000000000000003
+shown: told to, 0, signals 11 4 5 7
+told not to: 11
+a second processor: 0
+init: part files: through
+init: ends
+reboot: Power down

@@ -1,0 +1,60 @@
+#!/bin/bash
+# bin/reach [OUT.tsv] | alp [OUT.tsv]: how many functions of each C unit each boot enters, from the C kernels alone. K0's, B2's and B3's are run by Arbace's
+# x86-64 machine (bin/emulate); the ten others by bin/kdvmm, which stops once at each function's entry (bin/lib/entries.py; /dev/kvm): `options`,
+# K0's kernel with K3's second command line and typed input; `b4`; `alpine`, Alpine's userspace on B4's kernel (bin/boot-alpine's disk); `calls`,
+# `line` and `oom`, bin/boot-reach's; `wide`, bin/boot-wide's; `b4c`; `input`, bin/ref-input's keyboard and mouse; `clock`, B4's program without KVM's clock and with a CMOS one.
+# Each is judged against its reference, but `alpine`, `input` and `clock`, which must halt (Alpine's lines have dates, bin/ref-input judges its own, and
+# the clock's kernel says in some boots, not in all, that a calibration failed). A few minutes. The table is ref/reach.tsv
+# unless OUT names another (bin/lib/entered.py says what is counted): which boot sees most of a unit, for bin/compare; what no boot enters is
+# the harness's (bin/run-kh). ARBACE names a checkout that has the machine; X86M an executable of it already built.
+set -euo pipefail
+repo=$(cd "$(dirname "$0")/.." && pwd)
+. "$repo/bin/lib/store.bash"
+wide() { # wide KERNEL EXECUTED: the wide program's boot (bin/boot-wide)
+  local w=$KERNEL_DEMO_WORK/wide r=$repo/ref/wide/$1
+  [ -f "$w/$1.cpio" ] || { echo "reach: no $w/$1.cpio (bin/boot-wide $1)" >&2; exit 1; }
+  python3 -IB "$repo/bin/lib/entries.py" "$KERNEL_DEMO_WORK/$1/a/out" "$2" "$r" "$(edn_str "$r.edn" cmdline)" -mem "$(edn_num "$r.edn" mem-mib)" -irq -initrd "$w/$1.cpio" -disk "$w/disk.img"
+}
+if [ "${1:-}" = alp ]; then      # Alpine's whole configuration by itself, all its units, OpenRC's boot, bin/boot-units' four and bin/boot-wide's: ref/reach-alp.tsv
+  out=${2:-$repo/ref/reach-alp.tsv} work=$repo/.tmp/reach d=$KERNEL_DEMO_WORK/alp; mkdir -p "$work"
+  python3 -IB "$repo/bin/lib/entries.py" "$d/a/out" "$work/alp.exec" "$repo/ref/boot-alp" "$(edn_str "$repo/ref/boot-alp.edn" cmdline)" \
+    -mem "$(edn_num "$repo/ref/boot-alp.edn" mem-mib)" -rtc -irq -initrd "$d/init/initramfs.cpio" -disk "$d/init/disk.img"
+  [ -f "$d/units/initramfs.cpio" ] || { echo "reach: no $d/units/initramfs.cpio (bin/boot-units)" >&2; exit 1; }
+  for n in units acpi modules more; do
+    python3 -IB "$repo/bin/lib/entries.py" "$d/a/out" "$work/$n.exec" "$repo/ref/alp/$n" "$(edn_str "$repo/ref/alp/$n.edn" cmdline)" \
+      -mem "$(edn_num "$repo/ref/alp/$n.edn" mem-mib)" $([ $n != acpi ] || echo -acpi full) -rtc -irq -initrd "$d/units/initramfs.cpio" -disk "$d/units/$(case $n in mo*) echo ext4 ;; *) echo disk ;; esac).img"
+  done
+  wide alp "$work/wide.exec"
+  python3 -IB "$repo/bin/lib/entered.py" "$out" "alp=$d/a/out=$work/alp.exec" "units=$d/a/out=$work/units.exec=alp" "acpi=$d/a/out=$work/acpi.exec=alp" "modules=$d/a/out=$work/modules.exec=alp" "more=$d/a/out=$work/more.exec=alp" "wide=$d/a/out=$work/wide.exec=alp"
+  exit
+fi
+[ $# -le 1 ] && [[ ${1:-} != -* ]] || { sed -n '2,10s/^# \{0,1\}//p' "$0" >&2; exit 2; }
+out=${1:-$repo/ref/reach.tsv}; work=$repo/.tmp/reach; mkdir -p "$work"; args=()
+for r in k0 b2 b3; do
+  "$repo/bin/emulate" $r - "$work/$r.txt" --executed "$work/$r.exec"
+  args+=("$r=$KERNEL_DEMO_WORK/$r/a/out=$work/$r.exec")
+done
+entries() { # entries NAME KERNEL REF|- CMDLINE OPTION...
+  local n=$1 k=$2; shift 2
+  python3 -IB "$repo/bin/lib/entries.py" "$KERNEL_DEMO_WORK/$k/a/out" "$work/$n.exec" "$@"
+  args+=("$n=$KERNEL_DEMO_WORK/$k/a/out=$work/$n.exec=$k")
+}
+kd_cc   # (k3.py asks for it)
+mapfile -d '' -t line < <(K3=$work python3 -IB -c 'import sys; sys.path.insert(0, sys.argv[1]); import k3; c, _, m = k3.LINES["options"]; sys.stdout.write("\0".join((c, *m)) + "\0")' "$repo/bin/lib")
+entries options k0 "$repo/ref/boot-k3-options" "${line[@]}"
+w=$KERNEL_DEMO_WORK/b4
+entries b4 b4 "$repo/ref/boot-b4" "$(edn_str "$repo/ref/boot-b4.edn" cmdline)" -irq -initrd "$w/init/initramfs.cpio" -disk "$w/init/disk.img"
+[ -f "$w/alpine/alpine.img" ] || { echo "reach: no $w/alpine/alpine.img (bin/boot-alpine)" >&2; exit 1; }
+entries alpine b4 - 'console=ttyS0 root=/dev/vda rootfstype=ext2 rw init=/sbin/init' -irq -disk "$w/alpine/alpine.img"
+for n in calls line oom; do
+  d=$KERNEL_DEMO_WORK/reach/$n
+  [ -f "$d/initramfs.cpio" ] || { echo "reach: no $d/initramfs.cpio (bin/boot-reach)" >&2; exit 1; }
+  entries $n b4 "$repo/ref/reach/$n" "$(edn_str "$repo/ref/reach/$n.edn" cmdline)" -irq -initrd "$d/initramfs.cpio" -disk "$d/disk.img"
+done
+wide b4 "$work/wide.exec"; args+=("wide=$w/a/out=$work/wide.exec=b4")
+base='console=ttyS0 rdinit=/init initramfs_async=0' d=$KERNEL_DEMO_WORK
+entries b4c b4c "$repo/ref/boot-b4c" "$(edn_str "$repo/ref/boot-b4c.edn" cmdline)" -irq -initrd "$d/b4c/init/initramfs.cpio"
+"$repo/bin/initramfs-input" > /dev/null
+entries input b3 - "$base" -irq -initrd "$d/input/init/initramfs.cpio" -ps2 "$repo/init/input.ps2"
+entries clock b4 - "$base no-kvmclock tsc_early_khz=2500000" -rtc -irq -initrd "$d/reach/line/initramfs.cpio" -disk "$d/reach/line/disk.img"
+python3 -IB "$repo/bin/lib/entered.py" "$out" "${args[@]}"

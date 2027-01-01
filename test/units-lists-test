@@ -1,0 +1,35 @@
+#!/bin/bash
+# test/units-lists-test: bin/compare's lists of units (bin/lib/units_lists.bash). A units_of.py that dies in the second of the two calls must stop it, although the first call's good line stands in the
+# log and a list of an earlier run at the second's place; so must an empty list. The control: the two calls as bin/compare had them until 2026-12-29 go on after the same death.
+# Copies of units_of.py stand below this test's own directory; nothing is linked or run.
+set -euo pipefail
+export LC_ALL=C
+top=$(cd "$(dirname "$0")/.." && pwd)
+mkdir -p "$top/.tmp"; t=$(mktemp -d "$top/.tmp/units-lists-test.XXXXXX"); trap 'rm -rf "$t"' EXIT
+mkdir -p "$t/repo/bin/lib"
+good='units_of: 2 functions of 1 units, 0 without a unit, 0 objects not found' part='units_of: 3 functions of 1 units, 1 without a unit, 0 objects not found' lost='units_of: 3 functions of 1 units, 1 without a unit, 2 objects not found: a b'
+# script SECOND: a units_of.py whose first call is good and whose second does SECOND
+script() { printf 'import sys\nimage, archive, root, out = sys.argv[1:]\ndef end(line, st=0, n=2):\n    open(out, "w").write("ffff0 a\\n" * n)\n    if line: print(line)\n    sys.exit(st)\nif image == "first": end("%s")\n%s\n' "$good" "$1" > "$t/repo/bin/lib/units_of.py"; }
+now() { bash -c 'set -euo pipefail; repo=$1; die() { echo "compare: $*" >&2; exit 2; }; . "$2"; units_of log first a r c.units; units_of log second a r own.units $3; echo on' _ "$t/repo" "$top/bin/lib/units_lists.bash" "$1"; }
+was() { bash -c 'set -euo pipefail; repo=$1 out=log; die() { echo "compare: $*" >&2; exit 2; }
+  python3 -I "$repo/bin/lib/units_of.py" first a r c.units >> "$out" || die "$(tail -n 1 "$out")"
+  python3 -I "$repo/bin/lib/units_of.py" second a r own.units >> "$out" || ! tail -n 1 "$out" | grep -qv " 0 objects not found\$" || die "not the objects"; echo on' _ "$t/repo"; }
+n=0 bad=0
+# try WANT(on|stop) HOW WORDS WHAT [SOME]: WORDS is in what it says when it stops
+try() {
+  local st=0 got=stop; n=$((n + 1)); rm -rf "$t/w"; mkdir "$t/w"; echo 'ffff0 an-earlier-run' > "$t/w/own.units"
+  (cd "$t/w" && "$2" "${5-some}") > "$t/out" 2> "$t/err" || st=$?
+  if [ $st = 0 ] && [ "$(tail -n 1 "$t/out")" = on ]; then got=on; elif [ $st != 2 ]; then got="status $st"; fi
+  if [ "$got" = "$1" ] && { [ "$1" = on ] || grep -qF -- "$3" "$t/err"; }; then echo "ok: $4: $got"; else echo "WRONG: $4: $got"; tail -n 3 "$t/err"; bad=$((bad + 1)); fi
+}
+script "end('$good')"; try on now '' 'both lists good'; try on now '' 'the same, where every function is to have a unit' ''
+script "end('$part', 1)"; try on now '' 'functions without a unit, where they are allowed'; try stop now 'not the objects' 'the same, where they are not' ''
+script "end('$lost', 1)"; try stop now 'not the objects' 'objects not found'
+script "end('$good', 0, 0)"; try stop now 'wrote no list' 'an empty list'
+script 'raise SystemExit(1)'; try stop now 'status 1 and no answer' 'the second dies without a line'
+try on was '' 'control: the calls as they were go on after that death'
+script 'open(out, "w").write("ffff0 a\n"); 1 // 0'; try stop now 'status 1 and no answer' 'the second dies with its list half written'
+script 'import os; os.kill(os.getpid(), 9)'; try stop now 'status 137 and no answer' 'the second is killed'
+cp "$top/bin/lib/units_of.py" "$t/repo/bin/lib/units_of.py"; sed -i 's/^def main(image, archive, root, out):$/&\n    if image == "first": open(out, "w").write("ffff0 a\\n"); print("'"$good"'"); return 0/' "$t/repo/bin/lib/units_of.py"
+try stop now 'status 1 and no answer' 'units_of.py itself, whose archive is not there'
+echo "units-lists-test: $((n - bad)) of $n as they must be"; [ $bad = 0 ]

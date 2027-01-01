@@ -1,0 +1,17 @@
+#!/bin/bash
+# bin/initramfs-input [DIR]: the first program of the boot with a keyboard and a mouse (plan/INPUT.md) and its archive, DIR/init and DIR/initramfs.cpio of init/input.c (default the store's
+# work/VERSION/input/init), as bin/initramfs makes B2's. The same bytes at each run and in each directory: ref/input/ records their
+# digests. Prints the two SHA-256.
+set -euo pipefail
+export LC_ALL=C
+repo=$(cd "$(dirname "$0")/.." && pwd)
+. "$repo/bin/lib/store.bash"
+dir=${1:-$KERNEL_DEMO_WORK/input/init}
+mkdir -p "$dir"
+kd_cc
+(cd "$repo/init" && "$KERNEL_DEMO_CC" -Wall -Wextra -Werror -O1 -ffreestanding -fno-pic -fno-pie -fno-stack-protector -fcf-protection=none \
+  -fno-asynchronous-unwind-tables -fno-ident -mgeneral-regs-only -c -o "$dir/init.o" input.c)
+ld -static -nostdlib --build-id=none -z noexecstack -s -o "$dir/init" "$dir/init.o"
+rm -f "$dir/init.o"
+python3 -I "$repo/init/mkcpio.py" "$dir/init" "$dir/initramfs.cpio"
+(cd "$dir" && sha256sum init initramfs.cpio)

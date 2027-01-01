@@ -1,0 +1,39 @@
+# The hardened arm64 kernel m2h read by a second judge, which shares no code with bin/lib/harden_arm.py and was run on another host, an arm64 Linux, on 2026-12-29 (plan/HARDENING.md, "A second judge"). It read the machine code of the linked kernel, function
+# by function, beside gcc's kernel; it booted nothing. The judge itself isn't in this repository. bin/judge-arm64 --records holds the rows of this file to one another and its Image to kernels.tsv's; it reads no kernel.
+# part: functions, those that sign their return address, those that store it unsigned, those with a guard, returns and calls in the last place that were judged, findings; the total is without the vDSO, which is read apart.
+# finding: what the judge said, and what the reading by hand made of it (real, or the judge too strict). unjudged: what it can't say. planted: faults put into copies of the kernel to try the judge.
+kind	of	whose	functions	signed	unsigned	guard	returns	tail	findings	text
+kernel	vmlinux	Rust	-	-	-	-	-	-	-	9966c6b1d2b5f0eb01e318a9d5677833c52e939b34773843a5a72f5e0f79d026
+kernel	Image	Rust	-	-	-	-	-	-	-	d68f2288ac498c4cc0f9cc948173ab4a18e5ee4d00ba7fab977e94c4b213e338
+part	kernel proper	Rust	46246	39614	0	9654	46437	120	4	C's commands turn the guard off in kernel/syscall and kernel/entry/common
+part	kernel proper	C	46002	39159	0	9284	66926	43	0	-
+part	kernel/pi	Rust	74	0	61	0	74	0	0	C's commands turn guard and signing off
+part	kernel/pi	C	70	0	58	0	75	0	0	-
+part	EFI stub	Rust	175	146	0	0	175	0	0	C's commands turn the guard off
+part	EFI stub	C	192	159	0	0	203	0	0	-
+part	nVHE	Rust	325	203	0	0	325	0	1	C's commands turn the guard off
+part	nVHE	C	367	246	0	0	597	0	0	-
+part	Rust's core	Rust	3	3	0	0	0	0	0	-
+part	assembler	Rust	296	0	28	0	261	134	0	no option of a compiler reaches it; its findings, 816, are let through, and gcc's kernel has the same
+part	assembler	C	296	0	28	0	261	134	0	-
+part	functions without a symbol of their own	Rust	20	15	0	1	20	0	0	-
+part	functions without a symbol of their own	C	29	26	0	1	33	0	0	-
+part	vDSO	Rust	4	1	0	0	4	0	0	C's commands turn the guard off; not in the total
+part	vDSO	C	4	1	0	0	10	0	0	-
+part	total	Rust	47139	39981	89	9655	47292	254	5	-
+part	total	C	46956	39590	86	9285	68095	177	0	-
+finding	__request_module	Rust	-	-	-	-	-	-	-	registers: real: x7 is left at the return
+finding	__request_module	Rust	-	-	-	-	-	-	-	guard: real, and small: the entry hands the address of its argument list on and has no guard; the function that it calls has one
+finding	__arm_smmu_cmdq_skip_err	Rust	-	-	-	-	-	-	-	guard: the judge too strict: a loop would write over the guard only with four words or more, and there are two (that number is inferred from the C)
+finding	__kvm_nvhe_hyp_panic	Rust	-	-	-	-	-	-	-	x0: the judge too strict: the return stands behind a call that never returns
+finding	__msi_domain_alloc_irq_at	Rust	-	-	-	-	-	-	-	x1: the judge too strict: the Rust gives back two values, and a caller reads the second
+unjudged	x16 and x17	Rust	37889	-	-	-	-	-	-	functions that call others and don't clear these two; gcc's kernel has 1. Left on purpose
+unjudged	words of no named function	Rust	19565	-	-	-	-	-	-	entry code, and the pieces that the kernel puts in place of others at its start; one word of code in 187
+unjudged	words it cannot decode	Rust	394	-	-	-	-	-	-	vector instructions
+unjudged	x0	Rust	117	-	-	-	-	-	-	functions whose result's type isn't known
+unjudged	x1	Rust	18	-	-	-	-	-	-	functions of the assembler
+unjudged	a guard	Rust	-	-	-	-	-	-	-	one that is missing where C has none either and the code shows no address of the frame handed on or indexed
+unjudged	a register	Rust	-	-	-	-	-	-	-	one that only a called function used, but for x16 and x17
+unjudged	the build	Rust	-	-	-	-	-	-	-	that each object was compiled hardened: only that its code has what it should
+unjudged	a run	Rust	-	-	-	-	-	-	-	code made while the kernel runs, and that any of it works when it runs
+planted	faults	Rust	600	-	-	-	-	-	0	of 14 kinds, in copies of this kernel; findings: those that it missed

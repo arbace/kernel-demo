@@ -1,0 +1,380 @@
+[    0.000000] Linux version 7.3.11-0-virt (kd@kd) (gcc (Alpine 15.2.0) 15.2.0, GNU ld (GNU Binutils) 2.45.1) #1-Alpine SMP PREEMPT_DYNAMIC 2026-12-23 12:06:21
+[    0.000000] Command line: virtio_mmio.device=4K@0xd0000000:5 console=ttyS0 nokaslr initramfs_async=0 kexec_load_disabled=0 lsm=landlock,lockdown,yama,loadpin,safesetid,integrity,bpf,apparmor
+[    0.000000] BIOS-provided physical RAM map:
+[    0.000000] BIOS-e820: [mem 0x0000000000000000-0x000000000009fbff]  System RAM
+[    0.000000] BIOS-e820: [mem 0x000000000009fc00-0x000000000009ffff]  device reserved
+[    0.000000] BIOS-e820: [gap 0x00000000000a0000-0x00000000000effff]
+[    0.000000] BIOS-e820: [mem 0x00000000000f0000-0x00000000000fffff]  device reserved
+[    0.000000] BIOS-e820: [mem 0x0000000000100000-0x000000003fffffff]  System RAM
+[    0.000000] NX (Execute Disable) protection: active
+[    0.000000] APIC: Static calls initialized
+[    0.000000] DMI: not present or invalid.
+[    0.000000] Hypervisor detected: KVM
+[    0.000000] last_pfn = 0x40000 max_arch_pfn = 0x400000000
+[    0.000000] kvm-clock: Using msrs 4b564d01 and 4b564d00
+[    0.000004] kvm-clock: using sched offset of 805215037 cycles
+[    0.000007] clocksource: kvm-clock: mask: 0xffffffffffffffff max_cycles: 0x1cd42e4dffb, max_idle_ns: 881590591483 ns
+[    0.000014] tsc: Detected 2445.404 MHz processor
+[    0.000123] last_pfn = 0x40000 max_arch_pfn = 0x400000000
+[    0.000544] MTRRs disabled by BIOS
+[    0.000561] x86/PAT: Configuration [0-7]: WB  WC  UC- UC  WB  WP  UC- WT  
+[    0.005322] Using GB pages for direct mapping
+[    0.005574] RAMDISK: [mem 0x3f76b000-0x3fffffff]
+[    0.005582] ACPI: Early table checksum verification disabled
+[    0.005733] ACPI BIOS Error (bug): A valid RSDP was not found (20260408/tbxfroot-222)
+[    0.005741] ACPI: Failed to initialize tables, status=0x5 (AE_NOT_FOUND)
+[    0.007226] No NUMA configuration found
+[    0.007228] Faking a node at [mem 0x0000000000000000-0x000000003fffffff]
+[    0.007234] NODE_DATA(0) allocated [mem 0x3f7669c0-0x3f76afff]
+[    0.008709] TSC deadline timer available
+[    0.008769] CPU topo: Max. logical packages:   1
+[    0.008771] CPU topo: Max. logical nodes:      1
+[    0.008772] CPU topo: Num. nodes per package:  1
+[    0.008776] CPU topo: Max. logical dies:       1
+[    0.008777] CPU topo: Max. dies per package:   1
+[    0.008783] CPU topo: Max. threads per core:   1
+[    0.008784] CPU topo: Num. cores per package:     1
+[    0.008785] CPU topo: Num. threads per package:   1
+[    0.008785] CPU topo: Allowing 1 present CPUs plus 0 hotplug CPUs
+[    0.008860] kvm-guest: APIC: eoi() replaced with kvm_guest_apic_eoi_write()
+[    0.008962] [gap 0x40000000-0xffffffff] available for PCI devices
+[    0.008965] Booting paravirtualized kernel on KVM
+[    0.008968] clocksource: refined-jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1910969940391419 ns
+[    0.015621] Zone ranges:
+[    0.015626]   DMA      [mem 0x0000000000001000-0x0000000000ffffff]
+[    0.015631]   DMA32    [mem 0x0000000001000000-0x000000003fffffff]
+[    0.015634]   Normal   empty
+[    0.015635] Movable zone start for each node
+[    0.015636] Early memory node ranges
+[    0.015637]   node   0: [mem 0x0000000000001000-0x000000000009efff]
+[    0.015639]   node   0: [mem 0x0000000000100000-0x000000003fffffff]
+[    0.015642] Initmem setup node 0 [mem 0x0000000000001000-0x000000003fffffff]
+[    0.016074] On node 0, zone DMA: 1 pages in unavailable ranges
+[    0.016182] On node 0, zone DMA: 97 pages in unavailable ranges
+[    0.239857] setup_percpu: NR_CPUS:256 nr_cpumask_bits:1 nr_cpu_ids:1 nr_node_ids:1
+[    0.289635] percpu: Embedded 62 pages/cpu s217088 r8192 d28672 u2097152
+[    0.289812] kvm-guest: PV spinlocks disabled, single CPU
+[    0.289818] Kernel command line: virtio_mmio.device=4K@0xd0000000:5 console=ttyS0 nokaslr initramfs_async=0 kexec_load_disabled=0 lsm=landlock,lockdown,yama,loadpin,safesetid,integrity,bpf,apparmor
+[    0.289910] Unknown kernel command line parameters "nokaslr", will be passed to user space.
+[    0.289938] random: crng init done
+[    0.289940] printk: log buffer data + meta data: 131072 + 557056 = 688128 bytes
+[    0.290484] Dentry cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    0.290540] Inode-cache hash table entries: 65536 (order: 7, 524288 bytes, linear)
+[    0.290656] Fallback order for Node 0: 0 
+[    0.290660] Built 1 zonelists, mobility grouping on.  Total pages: 262046
+[    0.290662] Policy zone: DMA32
+[    0.341153] mem auto-init: stack:all(zero), heap alloc:on, heap free:off
+[    0.348131] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+[    0.349079] Dynamic Preempt: lazy
+[    0.349130] rcu: Preemptible hierarchical RCU implementation.
+[    0.349132] rcu: 	RCU restricting CPUs from NR_CPUS=256 to nr_cpu_ids=1.
+[    0.349136] 	Trampoline variant of Tasks RCU enabled.
+[    0.349137] 	Tracing variant of Tasks RCU enabled.
+[    0.349139] rcu: RCU calculated value of scheduler-enlistment delay is 100 jiffies.
+[    0.349140] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=1
+[    0.349150] RCU Tasks: Setting shift to 0 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=1.
+[    0.368125] NR_IRQS: 16640, nr_irqs: 32, preallocated irqs: 16
+[    0.368939] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.368971] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1911260446275000 ns
+[    0.369134] kfence: initialized - using 2097152 bytes for 255 objects at 0x(____ptrval____)-0x(____ptrval____)
+[    0.369239] Console: colour dummy device 80x25
+[    0.369455] printk: console [ttyS0] enabled
+[    0.848330] APIC: ACPI MADT or MP tables are not detected
+[    0.855855] APIC: Switch to virtual wire mode setup with no configuration
+[    0.868810] Not enabling interrupt remapping due to skipped IO-APIC setup
+[    0.885246] clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x233fc319723, max_idle_ns: 440795258057 ns
+[    0.899918] Calibrating delay loop (skipped) preset value.. 4890.80 BogoMIPS (lpj=2445404)
+[    0.904214] x86/cpu: User Mode Instruction Prevention (UMIP) activated
+[    0.909482] Last level iTLB entries: 4KB 512, 2MB 255, 4MB 127
+[    0.910931] Last level dTLB entries: 4KB 512, 2MB 255, 4MB 127, 1GB 0
+[    0.913983] mitigations: Enabled attack vectors: user_kernel, user_user, guest_host, guest_guest, SMT mitigations: auto
+[    0.915934] Speculative Store Bypass: Mitigation: Speculative Store Bypass disabled via prctl
+[    0.917940] Transient Scheduler Attacks: Vulnerable: No microcode
+[    0.919937] Spectre V2 : Mitigation: Retpolines
+[    0.921936] Speculative Return Stack Overflow: Mitigation: Safe RET
+[    0.923936] Spectre V1 : Mitigation: usercopy/swapgs barriers and __user pointer sanitization
+[    0.925940] Spectre V2 : Spectre v2 / SpectreRSB: Filling RSB on context switch and VMEXIT
+[    0.926986] Spectre V2 : Enabling Restricted Speculation for firmware calls
+[    0.927950] Spectre V2 : mitigation: Enabling conditional Indirect Branch Prediction Barrier
+[    0.928938] active return thunk: srso_alias_return_thunk
+[    0.931079] x86/fpu: Supporting XSAVE feature 0x001: 'x87 floating point registers'
+[    0.933033] x86/fpu: Supporting XSAVE feature 0x002: 'SSE registers'
+[    0.934929] x86/fpu: Supporting XSAVE feature 0x004: 'AVX registers'
+[    0.936931] x86/fpu: xstate_offset[2]:  576, xstate_sizes[2]:  256
+[    0.938928] x86/fpu: Enabled xstate features 0x7, context size is 832 bytes, using 'compacted' format.
+[    0.971478] pid_max: default: 32768 minimum: 301
+[    0.972123] landlock: Up and running.
+[    0.973926] Yama: becoming mindful.
+[    0.977097] LSM support for eBPF active
+[    0.980141] AppArmor: AppArmor initialized
+[    0.982009] VFS: Disk quotas dquot_6.6.0
+[    0.983954] VFS: Dquot-cache hash table entries: 512 (4096 bytes)
+[    0.985949] Mount-cache hash table entries: 2048 (order: 2, 16384 bytes, linear)
+[    0.988044] Mountpoint-cache hash table entries: 2048 (order: 2, 16384 bytes, linear)
+[    0.990132] VFS: Finished mounting rootfs on nullfs
+[    0.992448] smpboot: SMP disabled
+[    0.995368] Performance Events: Fam17h+ core perfctr, AMD PMU driver.
+[    0.998927] ... version:                   0
+[    1.000929] ... bit width:                 48
+[    1.002930] ... generic counters:          6
+[    1.004930] ... generic bitmap:            000000000000003f
+[    1.006936] ... fixed-purpose counters:    0
+[    1.008931] ... fixed-purpose bitmap:      0000000000000000
+[    1.010966] ... value mask:                0000ffffffffffff
+[    1.011939] ... max period:                00007fffffffffff
+[    1.013928] ... global_ctrl mask:          000000000000003f
+[    1.015202] signal: max sigframe size: 1776
+[    1.016114] rcu: Hierarchical SRCU implementation.
+[    1.017950] rcu: 	Max phase no-delay instances is 400.
+[    1.033481] smp: Bringing up secondary CPUs ...
+[    1.034954] smp: Brought up 1 node, 1 CPU
+[    1.035949] smpboot: Total of 1 processors activated (4890.80 BogoMIPS)
+[    1.039002] Memory: 971068K/1048184K available (15547K kernel code, 2076K rwdata, 10908K rodata, 2944K init, 4604K bss, 73060K reserved, 0K cma-reserved)
+[    1.043012] devtmpfs: initialized
+[    1.045973] x86/mm: Memory block size: 128MB
+[    1.050050] posixtimers hash table entries: 512 (order: 1, 8192 bytes, linear)
+[    1.051971] futex hash table entries: 256 (16384 bytes on 1 NUMA nodes, total 16 KiB, linear).
+[    1.057178] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    1.059270] DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    1.061945] DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[    1.063006] audit: initializing netlink subsys (disabled)
+[    1.065937] audit: type=2000 audit(1798456047.340:1): state=initialized audit_enabled=0 res=1
+[    1.080910] thermal_sys: Registered thermal governor 'step_wise'
+[    1.080910] cpuidle: using governor ladder
+[    1.082962] cpuidle: using governor menu
+[    1.100910] PCI: Fatal: No config space access function found
+[    1.102345] kprobes: kprobe jump-optimization is enabled. All kprobes are optimized if possible.
+[    1.107339] HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+[    1.107927] HugeTLB: 16380 KiB vmemmap can be freed for a 1.00 GiB page
+[    1.107930] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[    1.107932] HugeTLB: 28 KiB vmemmap can be freed for a 2.00 MiB page
+[    1.121341] ACPI: Interpreter disabled.
+[    1.121481] iommu: Default domain type: Translated
+[    1.121484] iommu: DMA domain TLB invalidation policy: lazy mode
+[    1.128290] SCSI subsystem initialized
+[    1.128504] pps_core: LinuxPPS API ver. 1 registered
+[    1.128506] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    1.128513] PTP clock support registered
+[    1.135604] PCI: System does not support PCI
+[    1.142139] clocksource: Switched to clocksource kvm-clock
+[    1.142705] AppArmor: AppArmor Filesystem Enabled
+[    1.142746] pnp: PnP ACPI: disabled
+[    1.175577] NET: Registered PF_INET protocol family
+[    1.175654] IP idents hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    1.201647] tcp_listen_portaddr_hash hash table entries: 512 (order: 1, 8192 bytes, linear)
+[    1.201694] TCP established hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    1.201843] TCP bind hash table entries: 8192 (order: 6, 262144 bytes, linear)
+[    1.201868] TCP: Hash tables configured (established 8192 bind 8192)
+[    1.202040] MPTCP token hash table entries: 1024 (order: 3, 24576 bytes, linear)
+[    1.202067] UDP hash table entries: 512 (order: 3, 32768 bytes, linear)
+[    1.202133] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    1.202148] NET: Registered PF_XDP protocol family
+[    1.202158] PCI: CLS 0 bytes, default 64
+[    1.202313] Unpacking initramfs...
+[    1.409618] Freeing initrd memory: 8788K
+[    1.409703] virtio-mmio: Registering device virtio-mmio.0 at 0xd0000000-0xd0000fff, IRQ 5.
+[    1.409953] clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x233fc319723, max_idle_ns: 440795258057 ns
+[    1.459739] platform rtc_cmos: registered fallback platform RTC device
+[    1.460598] Initialise system trusted keyrings
+[    1.486496] workingset: timestamp_bits=40 (anon: 35) max_order=18 bucket_order=0 (anon: 0)
+[    1.486853] Key type asymmetric registered
+[    1.486857] Asymmetric key parser 'x509' registered
+[    1.486920] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 247)
+[    1.487076] io scheduler mq-deadline registered
+[    1.487079] io scheduler kyber registered
+[    1.487098] io scheduler bfq registered
+[    1.487325] ERST DBG: ERST support is disabled.
+[    1.585361] Serial: 8250/16550 driver, 4 ports, IRQ sharing enabled
+[    1.587663] serial8250: ttyS0 I/O:0x3f8 (irq = 4, base_baud = 115200) is a 16550A
+[    1.622967] VMware PVSCSI driver - version 1.0.7.0-k
+[    1.623232] i8042: PNP: No PS/2 controller found.
+[    1.623232] i8042: Probing ports directly.
+[    1.627745] i8042: No controller found
+[    1.637541] rtc_cmos rtc_cmos: registered as rtc0
+[    1.641332] rtc_cmos rtc_cmos: setting system clock to 2026-12-06T12:00:00 UTC (1796558400)
+[    1.641407] rtc_cmos rtc_cmos: alarms up to one day, 114 bytes nvram
+[    1.641625] gre: GRE over IPv4 demultiplexer driver
+[    1.641681] NET: Registered PF_INET6 protocol family
+[    1.653956] Segment Routing with IPv6
+[    1.654194] In-situ OAM (IOAM) with IPv6
+[    1.659901] Key type dns_resolver registered
+[    1.661428] IPI shorthand broadcast: enabled
+[    1.830028] registered taskstats version 1
+[    1.830028] Loading compiled-in X.509 certificates
+[    1.830028] Loaded X.509 cert 'alpinelinux.org: Build time autogenerated kernel key: 502e0abe12eec9946d7a17dfb12db9c37feab14a'
+[    1.890707] Demotion targets for Node 0: null
+[    1.890827] Key type .fscrypt registered
+[    1.890830] Key type fscrypt-provisioning registered
+[    1.891001] AppArmor: AppArmor sha256 policy hashing enabled
+[    1.891530] Unstable clock detected, switching default tracing clock to "global"
+[    1.891530] If you want to keep using the local clock, then add:
+[    1.891530]   "trace_clock=local"
+[    1.891530] on the kernel command line
+[    1.991376] Freeing unused decrypted memory: 2028K
+[    1.999513] Freeing unused kernel image (initmem) memory: 2944K
+[    1.999541] Write protecting the kernel read-only data: 28672k
+[    2.000120] Freeing unused kernel image (text/rodata gap) memory: 836K
+[    2.000174] Freeing unused kernel image (rodata/data gap) memory: 1380K
+[    2.000174] rodata_test: all tests were successful
+[    2.000174] Run /init as init process
+u: unpacked: bzip2 gzip lz4 lzma lzo xz zstd 
+[    2.066932] mbcache: module verification failed: signature and/or required key missing - tainting kernel
+u: mbcache in
+u: ext2 in
+[    2.318356] virtio_blk virtio0: 1/0/0 default/read/poll queues
+[    2.334272] virtio_blk virtio0: [vda] 32768 512-byte logical blocks (16.8 MB/16.0 MiB)
+u: virtio_blk in
+[    2.468387] ext2 filesystem being mounted at /new supports timestamps until 2038-01-19 (0x7fffffff)
+u: the disk is mounted
+units: net
+the loopback device: flags 0 up 0 mtu 0 no such ioctl -95
+tcp, 4: socket ok reuse 0 reuse port 0 bind 0 listen 0 socket ok no delay 0 keep alive 0 connect 0 accept ok send 1 peek 4 receive 1 back 5 receive 5 urgent 1 its state 1 half shut 0 shut 0 shut 0 shut 0
+tcp, 6: socket ok reuse 0 reuse port 0 bind 0 listen 0 socket ok no delay 0 keep alive 0 connect 0 accept ok send 1 peek 4 receive 1 back 5 receive 5 urgent 1 its state 1 half shut 0 shut 0 shut 0 shut 0
+ fast open allowed 5
+tcp, fast open: socket ok reuse 0 reuse port 0 bind 0 fast open 0 listen 0 socket ok no delay 0 keep alive 0 sent with the first packet 5 accept ok send 1 peek 4 receive 1 back 5 receive 5 urgent 1 its state 1 half shut 0 shut 0 shut 0 shut 0
+tcp, fast open again: socket ok reuse 0 reuse port 0 bind 0 fast open 0 listen 0 socket ok no delay 0 keep alive 0 sent with the first packet 5 accept ok send 1 peek 4 receive 1 back 5 receive 5 urgent 1 its state 1 half shut 0 shut 0 shut 0 shut 0
+ cookies for every connection 2
+tcp, 4, a cookie: socket ok reuse 0 reuse port 0 bind 0 listen 0 socket ok no delay 0 keep alive 0 connect 0 accept ok send 1 peek 4 receive 1 back 5 receive 5 urgent 1 its state 1 half shut 0 shut 0 shut 0 shut 0
+tcp, 6, a cookie: socket ok reuse 0 reuse port 0 bind 0 listen 0 socket ok no delay 0 keep alive 0 connect 0 accept ok send 1 peek 4 receive 1 back 5 receive 5 urgent 1 its state 1 half shut 0 shut 0 shut 0 shut 0
+mptcp, 4: socket ok reuse 0 reuse port 0 bind 0 listen 0 socket ok no delay 0 keep alive 0 connect 0 accept ok send 1 peek 4 receive 1 back 5 receive 5 urgent 1 its state 1 half shut 0 shut 0 shut 0 shut 0
+mptcp, 6: socket ok reuse 0 reuse port 0 bind 0 listen 0 socket ok no delay 0 keep alive 0 connect 0 accept ok send 1 peek 4 receive 1 back 5 receive 5 urgent 1 its state 1 half shut 0 shut 0 shut 0 shut 0
+datagrams, 4: socket ok bind 0 connect 0 6:0 7:0 8:0 9:-92 10:0 11:0 12:0 13:0 tos 0 record the route 0 time stamps 0 send 1000 receive 1000 told yes stamped yes in segments 0 send 1500 larger than a packet -90 raw ok an echo 64 received yes
+datagrams, 6: socket ok bind 0 connect 0 49:0 50:-22 51:0 52:-92 53:0 54:-22 55:-22 56:0 57:-22 time stamps 0 send 1000 receive 1000 told yes stamped yes in segments 0 send 1500 larger than a packet -90 raw ok an echo 64 received yes
+nobody there: connect -111 connect -111
+two at one port: bind 0 bind 0 send 1 one has it 1
+a descriptor sent: pair 0 send 1 receive 1 a new one yes
+units: netlink
+the loopback device: flags 0 up 0 mtu 0 no such ioctl -95
+family nlctrl: known 1 its policy yes
+family ethtool: known 1 its policy yes
+ of one: 1:1 2:-95 3:-95 4:-95 5:-95 6:1 7:-95 8:-95 9:-95 10:-95 11:1 12:-22 13:-95 14:-22 15:-95 16:-95 17:-95 18:-95 19:-95 20:-95 21:-95 22:-95 23:-95 24:-95 25:1 26:-95 27:-95 28:-95 29:-95 30:-95 31:-22 32:-22 33:1 34:1 35:0 36:-95 37:-95 38:-95 39:-95 40:-95 41:-95 42:-95 43:-95 44:-95 45:-95 46:-95 47:-95 48:0 49:-95 50:-22 51:-95 52:-95
+ of all: 1:1 2:0 3:-95 4:0 5:-95 6:1 7:0 8:-95 9:0 10:-95 11:1 12:-95 13:0 14:-95 15:0 16:-95 17:0 18:-95 19:0 20:-95 21:0 22:-95 23:0 24:-95 25:1 26:-95 27:-95 28:-95 29:0 30:-95 31:-22 32:-22 33:1 34:1 35:-95 36:0 37:-95 38:0 39:0 40:-95 41:0 42:0 43:-95 44:-95 45:0 46:0 47:-95 48:-95 49:-95 50:-95 51:0 52:-95
+family devlink: known 1 its policy yes
+ of one: 1:-22 2:-95 3:-95 4:-95 5:-22 6:-22 7:-22 8:-22 9:-22 10:-22 11:-22 12:-95 13:-95 14:-95 15:-22 16:-22 17:-95 18:-95 19:-22 20:-22 21:-95 22:-95 23:-22 24:-22 25:-95 26:-95 27:-22 28:-22 29:-22 30:-22 31:-22 32:-22 33:-22 34:-22 35:-22 36:-22 37:-22 38:-22 39:-22 40:-95 41:-95 42:-22 43:-95 44:-22 45:-22 46:-95 47:-22 48:-22 49:-95 50:-95 51:-22 52:-22 53:-22 54:-22 55:-22 56:-95 57:-22 58:-22 59:-95 60:-95 61:-22 62:-22 63:-95 64:-95 65:-22 66:-22 67:-95 68:-95 69:-22 70:-22 71:-95 72:-95 73:-22 74:-22 75:-22 76:-22 77:-22 78:-22 79:-22 80:-95 81:-95 82:-22 83:-22 84:0
+ of all: 1:0 2:-95 3:-95 4:-95 5:0 6:-95 7:-95 8:-95 9:-95 10:-95 11:0 12:-95 13:-95 14:-95 15:0 16:-95 17:-95 18:-95 19:0 20:-95 21:-95 22:-95 23:0 24:-95 25:-95 26:-95 27:-95 28:-95 29:-95 30:-95 31:-95 32:-95 33:-95 34:-95 35:-95 36:0 37:-95 38:0 39:-95 40:-95 41:-95 42:0 43:-95 44:-95 45:-95 46:-22 47:0 48:-95 49:-95 50:-95 51:0 52:0 53:-95 54:-95 55:-95 56:-22 57:-95 58:-95 59:-95 60:-95 61:0 62:-95 63:-95 64:-95 65:0 66:-95 67:-95 68:-95 69:0 70:-95 71:-95 72:-95 73:-95 74:0 75:-95 76:-95 77:-95 78:0 79:-95 80:-95 81:-95 82:0 83:-95 84:-95
+family netdev: known 1 its policy yes
+ of one: 1:-22 2:-95 3:-95 4:-95 5:-22 6:-95 7:-95 8:-95 9:-22 10:-22 11:-22 12:-95 13:-22 14:-22 15:-22 16:-22
+ of all: 1:1 2:-95 3:-95 4:-95 5:0 6:-95 7:-95 8:-95 9:0 10:2 11:0 12:0 13:-95 14:-95 15:-95 16:-95
+family handshake: known 1 its policy yes
+ of one: 1:-95 2:-22 3:-22
+ of all: 1:-95 2:-95 3:-95
+family tcp_metrics: known 1 its policy yes
+ of one: 1:-97 2:0
+ of all: 1:0 2:-95
+family mptcp_pm: known 1 its policy yes
+ of one: 1:-22 2:-22 3:-22 4:0 5:0 6:1 7:-22 8:-22 9:-22 10:-22 11:-22 12:-95
+ of all: 1:-95 2:-95 3:0 4:-95 5:-95 6:-95 7:-95 8:-95 9:-95 10:-95 11:-95 12:-95
+family net-shaper: known 1 its policy yes
+ of one: 1:-22 2:-22 3:-22 4:-22 5:-22
+ of all: 1:-22 2:-95 3:-95 4:-95 5:-22
+family SEG6: known 1 its policy yes
+ of one: 1:-524 2:-95 3:-22 4:1
+ of all: 1:-95 2:-524 3:-95 4:-95
+family IOAM6: known 1 its policy yes
+ of one: 1:-22 2:-22 3:-95 4:-22 5:-22 6:-95 7:-22
+ of all: 1:-95 2:-95 3:0 4:-95 5:-95 6:0 7:-95
+family NLBL_CALIPSO: known -2
+family none-such: known -2
+queues: pfifo 0 look 1 away 0 bfifo 0 look 1 away 0 mq -95 look 1 away -2 none-such -2 look 1 away -2
+units: int80
+numbers of 16 bits: getuid 0 getgid 0 geteuid 0 getegid 0 getresuid 0 getresgid 0 setgroups 0 getgroups 2 setgroups 0 setreuid 0 setregid 0 setresuid 0 setresgid 0 setuid 0 setgid 0 setfsuid 0 setfsgid 0
+files, 32 bits: open ok chown 0 lchown 0 fchown 0 write 5 pwrite 5 pread 5 stat64 0 size 4101 lstat64 0 fstat64 0 fstatat64 0 stat 0 statfs64 0 truncate64 0 ftruncate64 0 fallocate 0 fadvise64_64 0 readahead 0 sync_file_range 0 mmap ok fcntl64 2 getdents -20 ioctl -25 readv 5 utimensat 0
+time and signals, 32 bits: nanosleep 0 clock_gettime 0 gettimeofday 0 getitimer 0 setitimer 0 getrusage 0 times 1 sigprocmask 0 rt_sigprocmask 0 sigpending 0 getaffinity 4 setaffinity 0 sysinfo 0 ugetrlimit 0 timer_create -22 timer_delete -22 futex 0 rt_sigaction 0 handled 1
+a segment of its own: set 0 given yes get 0 none -22
+ipc and sockets, 32 bits: semget ok stat 0 remove 0 msgget ok send 0 stat 0 remove 0 shmget ok stat 0 remove 0 no such call -38 socketpair 0 sendmsg 5 recvmsg 5 setsockopt 0 getsockopt 0 keyctl 1 ptrace -3 prctl 1 none -38 none -38
+what this configuration leaves out: 134:-38 156:-38 180:-38 323:-38 211:-38
+units: files
+an event's counter: eventfd ok write 8 read 8 sum 7 again -11
+a watch: inotify ok add 1 bytes of events 224
+a watch of a mount: fanotify ok mark 0 bytes of events 24
+this process's descriptors: told yes a watch yes told yes a watch yes no more 0 entries 9 their bytes 495 entries 12 their bytes 6779 a name space yes open ok enter it 0
+a handle: name 0 bytes 8 open ok write 20000
+ranges and advice: 0:0 1:0 2:0 3:0 4:0 5:0 share blocks -95 copy 8192 same blocks -12 attributes 0 set 0 flags 0 sync a range 0 allocate -95 extended 0 read 1 list 7 remove 0
+quotas and priorities: 0:0 1:-2 2:0 3:-3 4:-3 5:-22 6:-3 7:-3 8:-3 priority 0 set 0 priority 16387 too high -22
+a mount by steps: open ok size 0 no such -22 why yes make 0 mount ok move 0 pick ok a copy ok away 0
+a file system by steps: fsopen ok a mode that is none -22 mode 0 create 0 fsmount ok mkdir 0 move_mount 0 0x858458f6 no such type -19
+a file mapped there: create ok truncate 0 map ok read 1 the byte 77 umount 0
+another scheduler: bfq 4 write 262144 sync 0 away 0 read 0 discard -95 none 5
+units: memory
+pages: mincore 0 resident 0 resident 1 resident 0 not a page's start -22 mseal 0 unmap the sealed one -1 protect it -1 unmap the next 0 unshare the memory 0
+advice: 0:0 1:0 2:0 3:0 4:0 5:-22 6:-22 7:-22 8:0 10:0 11:0 12:0 13:0 14:0 15:0 16:0 17:0 18:0 19:0 20:0 22:0 23:0 24:0 25:-22
+another's memory: read 64 write 64 none -3
+a file's pages: msync 0 async 0 none -22 advise 0 maps yes clear 1 page map 64 numa maps yes
+a file to swap to: swapon 0[    4.460300] Adding 4036k swap on /new/swap.  Priority:-1 extents:17 across:4104k 
+
+[    4.484684] zswap: loaded using pool lzo
+pages out and in, lzo: compressor 3 on 1 out 0 some are yes bytes changed 0 off 1
+pages out and in, deflate: compressor 7 on 1 out 0 some are yes bytes changed 0 off 1
+without it: out 0 bytes changed 0 swapoff 0
+units: process
+futexes: wait -110 not so -11 wake 0 requeue 0 if so 0 and set 0 mine 0 held yes again -35 let go 0 not mine -1 robust 0 no size -22 a vector -110 not so -11 wake -22 bit set -110
+interval timers: set 0 signal 14 left 0 set 0 signal 26 left 0 set 0 signal 27 left 0
+ports: ioperm 0 off 0 iopl 0 iopl 0 too high -22
+a traced child: stopped by 19 1:0 set 0 2:0 set 0 514:0 set 0 512:-22 153:-22 fp 0 fp set 0 peek 0 options 0 where it is yes its stack yes auxv yes to the call 0 stopped by 133 step 0 stopped by 5 on 0 stopped by 5 on 0 exit 5
+the security modules: list 6 mine 1 set -22
+faults sampled: open ok map ok samples 3 the registers' kind 2 a stack yes a place in the program yes unmap 0
+their callers, later: open ok map ok samples yes chains that came after yes
+faults sampled backwards, with some stack: open ok map ok the head went back yes the last one's kind 9 its stack's room 64
+mappings told: open ok map ok records 1
+the processor's counter: open ok read 8 it counted yes
+another user's space: unshare 0 uid 65534 map 6 uid 0 a mount 0
+units: keys
+keys: keyring ok key ok again ok logon ok no such type -19 read 7 described yes found yes update 0 permissions 0 owner 0 time 0 security 1 ring read 8 link 0 move 0 unlink 0 default ring 0 limit 0 limit -22 features 2
+asked for: request -126 by a program -2 assume -126 instantiate -1 reject -1 not a certificate -74 of a key -95 persistent 0 a session 1 parent's -1
+numbers to a power: size 256 made 256 last byte 4
+away: revoke 0 read -128 invalidate -128 clear 0 listed yes users yes
+units: landlock
+a ruleset: version 11 make ok a path 0 a port 0 nothing -42 no such -22 no such way -22
+inside it: no new rights 0 enter 0 read elsewhere -13 write there -13 read there ok bind -13 connect -13 signal -1 rename -18 mount -1 again 0
+and out: exit 0
+units: uring
+a ring: set up ok mapped yes buffers 0 files 0 an event 0 probe 0 no such -22
+its operations: 0:0 2:5 1:5 3:0 5:4096 4:4096 23:100 22:100 8:0 17:-95 24:0 25:0 18:1 19:0 28:1 21:0 20:1 37:0 38:0 39:0 35:0 36:0 36:0 36:0 55:0
+more of them: 41:0 43:1 30:50 33:-22 6:1 7:-2 31:0 32:1 11:-62 12:-2 14:-2 29:0 59:1 40:0 52:-22 50:0 54:0 46:-95 99:-22
+sockets by it: flags 0 up 0 mtu 0 no such ioctl -95 45:1 56:0 57:0 16:0 13:1 26:5 27:5 9:5 10:5 47:0 34:0
+a chain, and one that waits: two 2 done 2 two 2 done 2 two 2 done 2
+its end: told yes no buffers 0 no files 0 close 0 one polled by a thread ok close 0
+units: bpf
+a type: known ok
+maps, each made, written, read, walked, emptied:
+ kind 1 made ok 2:0 1:0 4:-2 3:0 told 0 in one go -2
+ kind 2 made ok 2:0 1:0 4:0 3:-22 told 0 in one go 0
+ kind 3 made ok 2:-22 1:-2 4:0 3:-2 told 0 in one go -524
+ kind 4 made ok 2:-9 1:-524 4:-2 3:-2 told 0 in one go -524
+ kind 5 made ok 2:0 1:0 4:-2 3:0 told 0 in one go -2
+ kind 6 made ok 2:0 1:0 4:0 3:-22 told 0 in one go 0
+ kind 7 made ok 2:-22 1:-2 4:-2 3:-2 told 0 in one go -524
+ kind 8 made ok 2:-9 1:-524 4:-2 3:-2 told 0 in one go -524
+ kind 9 made ok 2:0 1:0 4:-2 3:0 told 0 in one go -2
+ kind 10 made ok 2:0 1:0 4:-2 3:0 told 0 in one go -2
+ kind 11 made ok 2:0 1:0 4:-2 3:0 told 0 in one go -2
+ kind 14 made ok 2:0 1:0 4:-2 3:0 told 0 in one go -524
+ kind 15 made ok 2:-88 1:-28 4:-2 3:-22 told 0 in one go -524
+ kind 16 made ok 2:0 1:0 4:-2 3:0 told 0 in one go -524
+ kind 17 made ok 2:-88 1:-95 4:-2 3:0 told 0 in one go -524
+ kind 18 made ok 2:-88 1:-28 4:-2 3:-2 told 0 in one go -524
+ kind 20 made ok 2:-88 1:-2 4:-2 3:-2 told 0 in one go -524
+ kind 22 made ok 2:0 1:0 4:-22 3:-22 told 0 in one go -524
+ kind 23 made ok 2:0 1:0 4:-22 3:-22 told 0 in one go -524
+ kind 24 made ok 2:0 1:0 4:-524 3:0 told 0 in one go -524
+ kind 25 made ok 2:0 1:0 4:-2 3:0 told 0 in one go -524
+ kind 27 made ok 2:-524 1:-524 4:-524 3:-524 told 0 in one go -524
+ kind 28 made ok 2:0 1:0 4:-524 3:0 told 0 in one go -524
+ kind 29 made ok 2:0 1:0 4:-524 3:0 told 0 in one go -524
+ kind 30 made ok 2:0 1:0 4:-95 3:-95 told 0 in one go -524
+ kind 32 made ok 2:0 1:0 4:-524 3:0 told 0 in one go -524
+ kind 33 made ok 2:-95 1:-22 4:-95 3:-95 told 0 in one go -524
+ kind 12 made ok 2:0 1:0 4:-2 3:0 told 0 in one go -2
+ kind 13 made ok 2:0 1:0 4:-2 3:0 told 0 in one go -2
+ kind 99 made -22
+programs: returns 7 ok returns nothing set -13 said why yes reads outside -13 never ends -22 a map, a loop ok its log yes run 0 gives 20 on a socket 0 send 100 receive 20 told 0
+attached: to a group's sockets ok on 0 asked 0 off 0 to a device's packets ok on 0 off 0 express ok a link ok a trace point ok a token -22
+units: trace
+probes: one 51 its return 32 no such place -22 in a program 22 on 1 on 1 seen yes its return seen yes off 1 away 1 away 1
+events: one process 2 power 1 net 1 sock 1 napi 1 qdisc 1 irq 1 timer 1 block 1 writeback 1 syscalls 1 any process 1
+tracers: nop yes option 11 option 13 mark 7 seen yes clock 8 clock 7 filter 34 trigger 11 away 12 an instance 0 away 0 off 0
+units: kexec
+a kernel to come: load 0 there yes away 0 for a crash -99 another machine's -22
+u: the disk is away
+u: the end
+[    6.948177] reboot: Power off not available: System halted instead

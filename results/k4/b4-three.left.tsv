@@ -1,0 +1,4 @@
+;; bin/ladder batch b4-three: a unit, a function of it that is not in Rust, why (the class of c2r's refusal)
+fs__exec	copy_string_kernel	c2r-symbol
+mm__percpu	pcpu_dump_alloc_info	c2r-symbol
+mm__vmalloc	__purge_vmap_area_lazy	c2r-symbol

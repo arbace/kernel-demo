@@ -1,0 +1,9 @@
+;; bin/boot-reach's boot oom, of B4's kernel.
+{:build "ref/build-b4.edn" :transcript "oom.txt" :bzImage-sha256 "1d9abf3a45b7124ee0671ed38d9786a4e20bc176fe4b676b24eb3fbf3efac083"
+ :vmm {:source "vmm/" :build "494730ae4feca61221cd4c5a37aca596f4565f833a3cb299f8c66c1914ba8436 go1.27.1"}
+ :cmdline "console=ttyS0 rdinit=/init initramfs_async=0" :mem-mib 128
+ :irq true :initrd {:source "init/reach-oom.c" :archive-sha256 "daac5e583793f35aabfa632d540e40434f70dafeb76d1abccedbac329c9e95b9" :program-sha256 "f770336e45ba5bd3129b0cae4d3ccf95344e270df8d95a0a2d33e3f92788e168"}
+ :disk {:image-sha256 "6e08242097168dab8057feca5fb10784da1565182f0a1301f0c434cd59270665" :after "clean, by e2fsck -fn"}
+ :stop "system halted" :elapsed-ns 1376880984
+ :lines 121 :bytes 8530 :sha256 "a4f7090f945a2401a4882b59de0ccdeaed8275c0ce341a3d62519c04b948bf91"
+ :host {:cpu "AMD EPYC 7763 64-Core Processor" :kernel "7.3.11-0-virt"}}

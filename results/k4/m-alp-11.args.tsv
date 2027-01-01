@@ -1,0 +1,87 @@
+;; bin/ladder batch m-alp-11: a unit; changed (a static function whose arguments or result LLVM or Rust's convention has otherwise than C's prototype: NAME.isra.0 in the image) or unread (a function whose unread arguments a call of its unit gives nothing for); the function; what (bin/lib/llvm_args.py)
+fs__ext2__balloc	unread	__WARN_validate_printf	fmt
+fs__ext2__dir	changed	ext2_get_folio	quiet gone
+drivers__block__virtio_blk	changed	virtblk_freeze_priv	result gone
+drivers__block__virtio_blk	changed	virtblk_name_format	result gone; prefix gone; buflen gone; c2r_os0_0 gone; c2r_os0_1 gone; c2r_os2_1 gone
+drivers__block__virtio_blk	changed	virtblk_prep_rq	hctx gone; vblk gone
+fs__jbd2__transaction	unread	__WARN_validate_printf	fmt
+fs__jbd2__journal	unread	__WARN_validate_printf	fmt
+fs__ext4__extents	changed	ext4_split_convert_extents	allocated gone
+fs__ext4__extents	changed	ext4_update_inode_size	result gone
+fs__ext4__ialloc	changed	ext4_update_inode_fsync_trans	datasync gone
+fs__ext4__indirect	changed	ext4_update_inode_fsync_trans	datasync gone
+fs__ext4__inline	changed	ext4_read_inline_data	c2r_os1_8 gone; c2r_os1_9 gone
+fs__ext4__inline	changed	ext4_write_inline_data	c2r_os2_8 gone
+fs__ext4__inline	unread	__WARN_validate_printf	fmt
+fs__ext4__inode	changed	ext4_journalled_zero_new_buffers	inode gone
+fs__ext4__inode	changed	write_end_fn	inode gone
+fs__ext4__inode	unread	ext4_getattr	query_flags
+fs__ext4__inode	unread	ext4_iomap_begin	srcmap
+fs__ext4__inode	unread	ext4_write_end	iocb
+fs__ext4__mballoc	unread	__WARN_validate_printf	fmt
+fs__ext4__migrate	changed	free_ext_block	result gone
+fs__ext4__namei	changed	dx_probe	c2r_os3_0 gone; c2r_os3_1 gone
+fs__ext4__namei	unread	__WARN_validate_printf	fmt
+fs__ext4__page-io	unread	__WARN_validate_printf	fmt
+fs__ext4__readpage	changed	ext4_mpage_readpages	result gone
+fs__ext4__super	changed	_ext4_show_options	result gone
+fs__ext4__super	changed	ext4_journal_destroy	result gone
+fs__ext4__super	changed	ext4_mark_recovery_complete	es gone
+fs__ext4__xattr	changed	ext4_xattr_inode_get	c2r_os2_8 gone
+fs__ext4__xattr	changed	ext4_xattr_inode_read	c2r_os1_8 gone
+fs__ext4__xattr	unread	__WARN_validate_printf	fmt
+fs__ext4__fast_commit	changed	__track_dentry_update	update gone
+fs__ext4__fast_commit	changed	ext4_fc_add_tlv	c2r_os3_1 gone
+fs__ext4__verity	changed	pagecache_write	c2r_os1_8 gone
+drivers__md__dm-kcopyd	changed	process_jobs	result gone
+drivers__md__dm-kcopyd	unread	__WARN_validate_printf	fmt
+drivers__md__dm-stats	changed	dm_stats_create	suspend_callback gone; resume_callback gone
+drivers__md__dm-io-rewind	changed	dm_bvec_iter_rewind	result gone
+drivers__md__dm-io-rewind	unread	__WARN_validate_printf	fmt
+crypto__af_alg	changed	alg_setkey	ukey, 16 bytes, by its place
+crypto__af_alg	changed	alg_setkey_by_key_serial	optval, 16 bytes, by its place
+crypto__algif_skcipher	unread	skcipher_recvmsg	ignored
+crypto__algif_hash	unread	hash_recvmsg	flags
+crypto__algif_hash	unread	hash_sendmsg	ignored
+net__xfrm__xfrm_user	changed	copy_to_user_state	c2r_os1_1 gone
+net__xfrm__xfrm_user	changed	dump_one_state	count gone
+net__xfrm__xfrm_user	changed	xfrm_mark_get	result gone; c2r_os1_1 gone
+net__xfrm__xfrm_user	unread	dump_one_policy	count
+drivers__net__tun	changed	__ptr_ring_swap_queue	gfp gone; destroy gone
+drivers__net__tun	changed	__virtio_net_hdr_to_skb	little_endian gone
+drivers__net__tun	changed	tun_get_iff	c2r_os1_0 gone
+drivers__net__tun	changed	tun_set_iff	c2r_os2_0 gone
+drivers__net__tun	changed	tun_vnet_hdr_tnl_to_skb	flags gone
+net__bridge__br	unread	__WARN_validate_printf	fmt
+net__bridge__br_fdb	changed	fdb_delete	swdev_notify gone
+net__bridge__br_fdb	changed	fdb_notify	swdev_notify gone
+net__bridge__br_fdb	unread	__WARN_validate_printf	fmt
+net__bridge__br_forward	unread	br_dev_queue_push_xmit	net sk
+net__bridge__br_if	unread	__WARN_validate_printf	fmt
+net__bridge__br_input	unread	br_handle_frame_finish	net sk
+net__bridge__br_stp	unread	__WARN_validate_printf	fmt
+net__bridge__br_stp_bpdu	changed	br_send_bpdu	c2r_os1_1 gone
+net__bridge__br_stp_if	unread	__WARN_validate_printf	fmt
+net__bridge__br_netlink	changed	br_fill_ifinfo	getlink gone
+net__bridge__br_netlink	unread	br_changelink	tb
+net__bridge__br_arp_nd_proxy	changed	neigh_ha_snapshot	c2r_os0_0 gone; c2r_os0_1 gone
+net__bridge__br_multicast	changed	br_multicast_block	grec_type gone
+net__bridge__br_multicast	changed	br_multicast_isexc	grec_type gone
+net__bridge__br_multicast	changed	br_multicast_select_querier	c2r_os2_0 gone; c2r_os2_1 gone
+net__bridge__br_multicast	changed	br_multicast_toex	grec_type gone
+net__bridge__br_multicast	changed	br_multicast_toin	grec_type gone
+net__bridge__br_multicast	unread	__WARN_validate_printf	fmt
+net__bridge__br_mdb	changed	__br_mdb_notify	notify_switchdev gone
+net__bridge__br_mdb	changed	br_mdb_config_init	c2r_os0_0 gone; c2r_os0_1 gone
+net__bridge__br_multicast_eht	changed	__eht_del_set_entries	c2r_os1_0 gone
+net__bridge__br_multicast_eht	changed	__eht_inc_exc	c2r_os2_0 gone; c2r_os2_1 gone
+net__bridge__br_multicast_eht	changed	br_multicast_create_eht_set_entry	c2r_os2_0 gone; c2r_os2_1 gone; c2r_os3_0 gone; c2r_os3_1 gone
+net__bridge__br_multicast_eht	changed	br_multicast_eht_allow	result gone; c2r_os2_0 gone; c2r_os2_1 gone
+net__bridge__br_multicast_eht	changed	br_multicast_eht_block	c2r_os2_0 gone; c2r_os2_1 gone
+net__bridge__br_multicast_eht	changed	br_multicast_eht_exc	c2r_os2_0 gone; c2r_os2_1 gone
+net__bridge__br_vlan	unread	__WARN_validate_printf	fmt
+net__bridge__br_vlan	unread	__br_vlan_set_proto	extack
+net__bridge__br_vlan_tunnel	unread	__WARN_validate_printf	fmt
+net__bridge__br_vlan_options	unread	__WARN_validate_printf	fmt
+net__bridge__br_mst	unread	__WARN_validate_printf	fmt
+net__bridge__br_mst	unread	br_mst_set_state	extack

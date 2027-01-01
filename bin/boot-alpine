@@ -1,0 +1,39 @@
+#!/bin/bash
+# bin/boot-alpine [b4|b4c]: Alpine's own busybox and OpenRC on B4's kernel in C (plan/B4.md, B4b), or on B4c's, which has sockets (plan/B4C.md): bin/alpineimage's disk as the root, no archive, the first
+# program /sbin/init, booted by bin/kdvmm until OpenRC's shutdown has the kernel halt. It passes when the boot ends so, the script /etc/b4 of the
+# image said its lines, every service of the runlevels started and none said it failed, and the host's e2fsck finds the disk clean.
+# The transcript is the store's work/VERSION/b4/alpine/boot.txt (b4c/alpine/): it isn't recorded, since services' times and orders are not ours to fix.
+set -euo pipefail
+export LC_ALL=C
+repo=$(cd "$(dirname "$0")/.." && pwd)
+. "$repo/bin/lib/store.bash"
+which=${1:-b4}
+dir=$KERNEL_DEMO_WORK/$which/alpine img=$KERNEL_DEMO_WORK/$which/a/out/arch/x86/boot/bzImage
+[ -f "$img" ] || { echo "boot-alpine: no $img (bin/ref-$which config build)" >&2; exit 1; }
+"$repo/bin/alpineimage" "$which"
+"$repo/bin/kdvmm" -timeout 60s -mem 128 -irq -disk "$dir/alpine.img" -disk-out "$dir/after.img" \
+  -cmdline 'console=ttyS0 root=/dev/vda rootfstype=ext2 rw init=/sbin/init' "$img" > "$dir/boot.txt" 2> "$dir/boot.err" || { cat "$dir/boot.err" >&2; exit 1; }
+cat "$dir/boot.err"
+sed 's/\x1b\[[0-9;]*[a-zA-Z]//g; s/\r//g' "$dir/boot.txt" > "$dir/boot.plain"
+bad=0
+check() { if [ "$1" = 0 ]; then echo "ok: $2"; else echo "FAIL: $2"; bad=1; fi; }
+has() { grep -qE "$1" "$dir/boot.plain" && echo 0 || echo 1; }
+none() { ! grep -qE "$1" "$dir/boot.plain" && echo 0 || echo 1; }
+check "$(grep -q '^kdvmm: system halted;' "$dir/boot.err" && echo 0 || echo 1)" "the kernel halted at the shutdown's end"
+check "$(has '^b4: BusyBox v[0-9.]+, openrc \(OpenRC\) [0-9.]+$')" "busybox and OpenRC say their versions: $(sed -n 's/^b4: BusyBox/BusyBox/p' "$dir/boot.plain")"
+check "$(has '^b4: process 1 is init, the runlevel default, the root ext2$')" "process 1, the runlevel, the root"
+services="devfs dmesg mdev sysctl bootmisc hostname"
+[ "$which" = b4 ] || services+=" networking syslog klogd"
+for s in $services; do check "$(has "^ $s +\[ +started +\]")" "$s started"; done
+if [ "$which" = b4c ]; then
+  check "$(has '^b4c: lo inet 127.0.0.1/8$')" "lo has 127.0.0.1"
+  check "$(has '^b4c: lo inet6 ::1/128$')" "lo has ::1"
+  check "$(has '^b4c: IPv4: 2 packets transmitted, 2 packets received, 0% packet loss$')" "ping, IPv4"
+  check "$(has '^b4c: IPv6: 2 packets transmitted, 2 packets received, 0% packet loss$')" "ping, IPv6"
+  check "$(has '^b4c: TCP brought b4c$')" "a line over TCP, by nc"
+  check "$(has '^b4c: the log has 1 line of ours, and the kernel.s$')" "syslogd wrote logger's line and klogd's"
+fi
+check "$(none '\[ !! \]')" "no service failed"
+check "$(none 'Kernel panic|segfault|Oops|EXT2-fs.*error')" "no fault in the kernel's lines"
+check "$(e2fsck -fn "$dir/after.img" > "$dir/after.fsck" 2>&1 && echo 0 || echo 1)" "e2fsck finds the disk clean"
+exit $bad

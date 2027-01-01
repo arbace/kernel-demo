@@ -1,0 +1,2 @@
+;; bin/ladder batch alp-rcu-tree (2026-12-26 20:08 UTC), Linux 7.3.11, reference alp: a unit, what became of it, how, c2r's commit (+ the digest of what differed from it), its Rust's SHA-256
+kernel__rcu__tree	boots	582 functions in Rust, 0 in C	aff05b98132fe3185f2bcb1f5e9a8c8a6824ce8d	7edd9b79e92f37312f6f8d7ede66c52572531ff273219ca42888b7b1e7d81231

@@ -1,0 +1,38 @@
+The seventh process 1: a table of small BPF programs for the kernel's verifier. Ours, written from RFC 9669 (the instruction set), bpf(2), bpf-helpers(7) and the exported headers of the kernel; no text of its sources or its selftests.
+
+  GCC=... LD=... INC=... SEED=1 N=600 ./make.sh OUT [ID...]     no libc; OUT/init, OUT/table, OUT/programs.txt (number, part, name), OUT/seventh.cpio (../mkcpio.py); with IDs: the whole logs of these records too
+  ./judge.py A B [C...]                                        two transcripts of one table; C: further boots of A's kernel, in another layout; a row in which they differ from A is dropped
+
+A planted fault to see it work: one branch turned in a copy of the kernel's image. The upper bound of __check_mem_access never refusing shows in 54 rows of 8,811, two selects swapped in regs_refine_cond_op in 73.
+
+It runs only as process 1 of a guest: any other process says so and ends. arm64 and x86-64 (M= then). About 9,500 records with N=600.
+
+What is right is what C's kernel answers: nothing here says what to expect. A record's line: the answer; the lines and the digest of the verifier's log at level 2 (every register's range at every step; the time taken is left out,
+and an address of the kernel's in a loaded constant is a star); for a refused program the log's last words; the statistics; for one let in the digest of its rewritten form, its tag, and what it does when run: the value, the digests
+of the packet, of the context and of the maps. A program walked for more than 20,000 steps is asked for its statistics alone.
+
+  maps            made first, in process 1: 27 of them, with types of their own (lock, timer, kept pointer)
+  whole           some eighty programs by hand, meant to be right (bases.py)
+  one wrong       each of them spoiled in one place by chance: an instruction gone, moved, another constant, offset, width, register, compare, jump, operation
+  compares        an unknown number and one compare: every compare, 64 and 32 bits, seven ways to know a little before
+  operations      two numbers in ranges and one operation
+  walks           programs of many steps by chance: branches, loops, calls, spills, map values, packets, atomics (walks.py); then with one thing wrong
+  helpers         every call by its number, with arguments that may fit
+  contexts        what each type of program may read and write of its context
+  kernel functions, entries    calls of the kernel's functions by name; functions and trace points to enter by name, loaded and attached
+  types           descriptions of types, whole and spoiled
+  commands        maps by chance; lookups, updates, batches and the other commands with odd attributes
+  links           (things.py from here to the tables of functions) programs of a control group, attached, replaced, asked for; links and what is told of them; what a descriptor's file says; iterators and what they print
+  printed         maps with values of every kind of type, read as text from the kernel's file system; maps in our own memory; the kernel's own types printed by a helper, texts by a form
+  system calls    programs that may call bpf(2) themselves
+  lists and trees types of the program's own that own each other, whole and spoiled
+  relocations     the program's own pictures of the kernel's types, matched by the kernel
+  tables of functions    the kernel's tables of functions, member by member; a function in the place of another program's
+  chains          tail calls: a program that calls itself 1 to 99 times, a chain of 38, from a function, from another type of program, an index out of range or taken out
+  long            4,095 to 40,000 instructions, jumps over all of them, 2 to 257 functions
+  lines           line and function descriptions, whole and spoiled, and what the kernel gives back of them
+  blinded         whole programs, chains, long ones and walks again with bpf_jit_harden 2
+  strict          the first parts again without CAP_PERFMON and CAP_SYS_ADMIN: no address may leak, no byte be read that was not written, so what a program does is the same in any layout
+  another user    programs of a user without any right (unprivileged_bpf_disabled 0)
+
+JIT only: the configuration has CONFIG_BPF_JIT_ALWAYS_ON, no interpreter is there.

@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT OR GPL-2.0-only
+# Copyright (c) the Arbace authors
+obj-m := devs.o
+devs-y := main.o regs.o supplies.o clocks.o props.o codes.o pci.o chars.o disks.o plates.o guard.o firm.o deeper.o walls.o shapes.o nights.o
+ccflags-y := -Wno-unused -Wno-frame-larger-than -Wno-declaration-after-statement -Wno-misleading-indentation -Wno-missing-prototypes -Wno-missing-declarations
+CFLAGS_regs.o := -I$(srctree)/drivers/base/regmap
+CFLAGS_clocks.o := -I$(srctree)/drivers/dma
+CFLAGS_guard.o := -I$(srctree)/drivers/iommu
+CFLAGS_firm.o := -I$(srctree)/drivers/acpi

@@ -1,0 +1,32 @@
+#!/bin/sh
+# test/board-test: bin/board takes this checkout's records as they are, and refuses a wrong one by name (records alone, no scratch)
+set -eu
+repo=$(cd "$(dirname "$0")/.." && pwd)
+ARBACE=${ARBACE:-$(cd "$repo/../../.." && pwd)}
+mkdir -p "$repo/.tmp"; t=$(mktemp -d "$repo/.tmp/board-test.XXXXXX"); trap 'rm -rf "$t"' EXIT
+fresh() { rm -rf "$t/repo"; mkdir -p "$t/repo"; cp -R "$repo/bin" "$repo/plan" "$repo/ref" "$repo/results" "$repo/test" "$repo/was" "$t/repo/"; rm -rf "$t/repo/results/board"; }
+run() { python3 -I "$t/repo/bin/lib/board.py" --repo "$t/repo" --arbace "$ARBACE" --worktrees "$t/none" --store "$t/none" --queue "$t/none" > "$t/out" 2>&1; }
+# control NAME PATTERN: the tampered copy must be refused, for that reason, and nothing written
+control() {
+  if run; then echo "board-test: $1: not refused"; exit 1; fi
+  grep -q "$2" "$t/out" || { echo "board-test: $1: refused for another reason:"; cat "$t/out"; exit 1; }
+  [ ! -e "$t/repo/results/board" ] || { echo "board-test: $1: a board was written"; exit 1; }
+  echo "board-test: $1: refused"
+}
+fresh; run || { echo "board-test: the records as they are: refused"; cat "$t/out"; exit 1; }
+echo "board-test: the records as they are: taken"
+# two texts of one translator: no disagreement when each is another configuration's (other C), one when they are of the same configuration
+! grep -q 'printed 2 different Rust texts' "$t/repo/results/board/board.md" || { echo "board-test: the records as they are: two texts of one translator"; exit 1; }
+printf 'arch__x86__boot__startup__gdt_idt\tboots\t8 functions in Rust, 0 in C\t925b2495c7d9ddcddf00d40a57b4da05a620f705\t%064d\n' 1 >> "$t/repo/results/k4/b-one.tsv"
+rm -rf "$t/repo/results/board"; run && grep -q 'gdt_idt: c2r 925b2495c7 printed 2 different Rust texts in k0' "$t/repo/results/board/board.md" || { echo "board-test: a second text in one configuration: not told"; cat "$t/out"; exit 1; }
+echo "board-test: a second text of one translator in one configuration: told"
+fresh; printf 'lib__rbtree\tboots\t8 functions in Rust, 0 in C\t0123456789\t-\n' >> "$t/repo/results/k4/four.tsv"
+control "a boot no transcript shows" 'says lib__rbtree boots'
+fresh; sed -i 's/Linux version/Linux wersion/' "$t/repo/results/k4/four.txt"
+control "a transcript changed under its record" 'says lib__string boots'
+fresh; printf 'lib__no_such_unit\tcompiles\t1 functions in Rust, 0 in C\t0123456789\t-\n' >> "$t/repo/results/k4/four.tsv"
+control "a unit that is none" 'unknown unit or state'
+fresh; mkdir -p "$t/repo/results/kh"; printf 'lib__string\t9\t9\t1\t0\t0\t0\t0\t0\t1\t1\t1\t-\n' >> "$t/repo/results/kh/units.tsv"
+control "a harness row that does not add up" 'are not the functions'
+fresh; sed -i '/^lib__cmdline/s/same$/differs/' "$t/repo/results/compare/four.tsv"
+control "a comparison's verdict its numbers do not bear" 'one its numbers do not bear'

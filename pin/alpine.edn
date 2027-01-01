@@ -1,0 +1,30 @@
+;; The aim: a copy of Alpine's kernel as near to identical as can be. This pins what Alpine's kernel is
+;; made of: the recipe's commit in aports, its patches in the order the recipe applies them, and the resolved configuration as the package installs it
+;; in /boot. None of it is committed here: only names and digests. bin/fetch finds each by its digest, and applies the patches; :tree is the source tree
+;; they make of pin/linux.edn's archive (its regular files, and the SHA-256 of their sorted sha256sum lines), which every build here reads.
+{:package "linux-virt" :version "7.3.11-r0" :arch "x86_64"
+ :aports {:commit "b7f209a994e2100d5d28be1281808fe03608c1e7" :path "main/linux-lts"
+          :url "https://gitlab.alpinelinux.org/alpine/aports/-/archive/b7f209a994e2100d5d28be1281808fe03608c1e7/aports-b7f209a994e2100d5d28be1281808fe03608c1e7.tar.gz?path=main/linux-lts"
+          ;; made by the server at each request: a new download may differ in its bytes, so the files below are the pin
+          :fetched "2026-12-25" :sha256 "526a9e4b82f39a5174a154f45f58797cc4735f95dcb6ffabe6f554ac071f8e45"}
+ :patches [["0002-x86-Compress-vmlinux-with-zstd-19-instead-of-22.patch"
+    "9eda1a3a4123b177015c8ffe9e70c5e13fd96b8f1320e0865149522f0129f02b"]
+   ["0003-kexec-add-kexec_load_disabled-boot-option.patch"
+    "1bb8f74f286d3227ba0ed11b551f3cabbfa17ba1275b80f1feaa1b037412a12c"]
+   ["0004-objtool-respect-AWK-setting.patch"
+    "af92074637b16bcb268748b2c9c7f90e604e578e6bfeaf970e7b19bd177ff241"]
+   ["0005-powerpc-config-defang-gcc-check-for-stack-protector-.patch"
+    "90f3eaa270803919f7216646724d1a0099bcefd64c1c4604ee546e0a8f7c21f7"]
+   ["0001-x86-CPU-AMD-avoid-printing-reset-reasons-on-Xen-domU.patch"
+    "ca3a6ead247a6168fd4db8eea803715dca6f6a2451cc36356b6b2c223301fdd9"]
+   ["0006-FROMLIST-x86-tools-Scope-uapi-include-dirs-to-vdso2c.patch"
+    "f473edf0b94ce5d780be6f64e3d8168807518e5b96475fe410c29409f72c686a"]
+   ["0007-FROMLIST-resolve_btfids-preserve-tag-and-parameter-n.patch"
+    "d80031a99cbf37e54ff6a89139b3b3a3ceab76e1cd2bfe398343bdffd5444684"]
+   ["spacemit-k1-bpi-f3-usb-power.patch"
+    "b5561eaad872e17146645e78b18b5f419291b7d69e77badc006c1bf334cc48a1"]]
+ :tree {:files 96007 :sha256 "54b17d8165b68a44293d461610f4cc3467afe1d447c9a7ecc4c728ec2b57a787"}
+ :recipe {"APKBUILD" "dfec9ece265d3a47f0e5cf77f1c3c98e3c7d5ed76c14345fa09637374c6f4fef"
+          "virt.x86_64.config" "8983e2b8b35dcc07b4ce4650e5488411df258414dc3413eadb7f7bebb2071988"
+          "virt.aarch64.config" "25ba40d844c9c05f884f035d615080e91990b1de7216aa6f40194a6b6071748a"}
+ :config {:file "/boot/config-7.3.11-0-virt" :sha256 "7d347a9b588a11158e10d7bfcdd04419f9d005126480811f8f40dc54e26ff88d" :y 1724 :m 893}}

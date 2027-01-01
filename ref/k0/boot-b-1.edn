@@ -1,8 +1,8 @@
 ;; K0's boot record, tree b, boot 1 (bin/ref-k0 record): the VMM's run of the build ref/k0/build-b.edn.
 {:tree "b" :boot 1 :build "ref/k0/build-b.edn" :transcript "ref/k0/boot-b-1.txt"
- :bzImage-sha256 "7c82de263b0481d2a438832ef049fc2c2b3b9ee262b56660b63569a3df253296"
- :vmm {:source "vmm/" :build "9e1d4f933322c51b7b93623d50738deb65a955d0b59efad265f05fc0b1951359 go1.27.1"}
+ :bzImage-sha256 "4de783545681c9efa8c3f10533cc86ca9c19209e3b7984afc3a4c10ff328eec6"
+ :vmm {:source "vmm/" :build "fc59f4ad26404626a86161297880faf519ccce78a286487568251ddf8bdf6c0f go1.27.1"}
  :cmdline "console=ttyS0" :mem-mib 128
- :stop "panic end marker" :elapsed-ns 488258666 :exits {2 12350}
- :lines 129 :bytes 6345 :sha256 "e7bea6958ff494a559f759f25ee33a8f60f40e7593d699503b75256a42d2ac7b"
- :host {:cpu "AMD EPYC 7763 64-Core Processor" :kernel "7.3.7-2-virt"}}
+ :stop "panic end marker" :elapsed-ns 359295131 :exits {2 12160}
+ :lines 129 :bytes 6346 :sha256 "8b2f2e48a5d4e1a3efa982f349fcd150424920bdf33664fa919a2ae041541769"
+ :host {:cpu "AMD EPYC 7763 64-Core Processor" :kernel "7.3.11-0-virt"}}

@@ -1,0 +1,19 @@
+;; B2's build record, tree crossed (bin/ref-b2 record): the facts of one build of the pinned kernel, none of its products.
+{:tree "crossed"
+ :kernel {:pin "pin/linux.edn" :version "7.3.11" :sha256 "8113b22d40f3b971283e134e5c666b3ad7f3874d9c1e9bbc0356ca3ff6cfc65e"
+          :patches "pin/alpine.edn" :tree-sha256 "54b17d8165b68a44293d461610f4cc3467afe1d447c9a7ecc4c728ec2b57a787"}
+ :work "work/7.3.11/b2/crossed"  ;; in the store (KERNEL_DEMO_STORE)
+ :config {:fragment "plan/b2.config" :fragment-sha256 "5f9363fd7781b215a0cfc73bfe704024efd53bf95b5440391cb9c34d029945d0"
+          :changed-line "# CONFIG_BINFMT_SCRIPT is not set"
+          :options-y 520 :dotconfig-sha256 "e4b2e8ed8fcbb55d583f610b4621f593cde24c96d29d93afd0fca164cb8ab68a"}
+ :mutant nil
+ :toolchain {:gcc "gcc (Alpine 15.2.0) 15.2.0" :hostcc "gcc (Alpine 16.2.0) 16.2.0" :ld "GNU ld (GNU Binutils) 2.45.1" :make "GNU Make 4.4.1"
+             :pin "pin/toolchain.edn" :pin-sha256 "d8fb7e47e7dd8fcc9d546ef4647fa41901c718b6212d2f48a7b6560f8374cbed"}
+ :knobs {:KBUILD_BUILD_TIMESTAMP "2026-12-23" :KBUILD_BUILD_USER "kd" :KBUILD_BUILD_HOST "kd" :KBUILD_BUILD_VERSION "1"}
+ :seconds 85
+ :banner "Linux version 7.3.11 (kd@kd) (gcc (Alpine 15.2.0) 15.2.0, GNU ld (GNU Binutils) 2.45.1) #1 PREEMPT 2026-12-23"
+ :vmlinux {:bytes 8472032 :sha256 "01ee0973b366a9c97907089a4570004f97e9ad3a0e1c70e5c265d09da3c42e4a" :text 1887775 :data 1581688 :bss 344064
+           :objects 627}
+ :bzImage {:bytes 1029120 :sha256 "d721f1947b583083619809b96544dc64159087e929de0536b984cded3befbcdc"}
+ :system-map-sha256 "95a944ecaf1c9fb292e171709a2ad88e8324861abac4c6b49557c602873cc605"
+ :symbols {"_text" "ffffffff81000000" "_stext" "ffffffff81000000" "_etext" "ffffffff8119e010" "_sinittext" "ffffffff814be000" "_einittext" "ffffffff814e4997" "__start_rodata" "ffffffff81200000" "__end_rodata" "ffffffff81260000" "__end_rodata_hpage_align" "ffffffff81400000" "_sdata" "ffffffff81400000" "_edata" "ffffffff814bdb40" "__init_begin" "ffffffff814be000" "__init_end" "ffffffff81553000" "__bss_start" "ffffffff81553000" "__bss_stop" "ffffffff8158f000" "_brk_end" "ffffffff814305c0" "kvm_guest_apic_eoi_write" "ffffffff8102cd40"}}

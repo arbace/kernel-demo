@@ -1,0 +1,200 @@
+;; K4's build record (bin/ladder batch): the reference build with the units of :rust replaced by their Rust (c2r, rustc), relinked
+;; by Kbuild: the facts of the build, none of its products.
+{:tree "k4/base-180" :rust ["arch__x86__boot__startup__gdt_idt" "arch__x86__boot__startup__map_kernel" "arch__x86__kernel__e820" "arch__x86__kernel__head64" "arch__x86__kernel__setup" "drivers__base__core" "drivers__tty__serial__8250__8250_core" "drivers__tty__serial__8250__8250_port" "drivers__tty__serial__serial_core" "drivers__tty__tty_io" "fs__dcache" "fs__namei" "fs__namespace" "init__do_mounts" "init__main" "kernel__panic" "kernel__params" "kernel__printk__nbcon" "kernel__printk__printk" "kernel__printk__printk_ringbuffer" "lib__bitmap" "lib__bsearch" "lib__buildid" "lib__bust_spinlocks" "lib__cmdline" "lib__crypto__blake2s" "lib__crypto__chacha-block-generic" "lib__crypto__sha256" "lib__ctype" "lib__debug_locks" "lib__errseq" "lib__extable" "lib__find_bit" "lib__flex_proportions" "lib__hexdump" "lib__idr" "lib__kasprintf" "lib__kfifo" "lib__klist" "lib__kobject" "lib__kobject_uevent" "lib__kstrtox" "lib__llist" "lib__lockref" "lib__maple_tree" "lib__math__int_sqrt" "lib__math__reciprocal_div" "lib__once" "lib__plist" "lib__radix-tree" "lib__random32" "lib__ratelimit" "lib__rbtree" "lib__rcuref" "lib__refcount" "lib__rhashtable" "lib__siphash" "lib__sort" "lib__string" "lib__string_helpers" "lib__sys_info" "lib__timerqueue" "lib__vdso__datastore" "lib__vsprintf" "lib__xarray" "arch__x86__mm__init_64" "arch__x86__kernel__cpu__common" "arch__x86__mm__pat__set_memory" "arch__x86__kernel__apic__apic" "kernel__kthread" "arch__x86__kernel__apic__probe_64" "arch__x86__kernel__apic__vector" "arch__x86__kernel__cpu__bugs" "arch__x86__kernel__cpu__capflags" "arch__x86__kernel__cpu__cpuid_parser" "arch__x86__kernel__cpu__powerflags" "arch__x86__kernel__cpu__rdrand" "arch__x86__kernel__irqinit" "arch__x86__lib__cmdline" "arch__x86__lib__csum-partial_64" "arch__x86__lib__inat" "arch__x86__lib__misc" "arch__x86__virt__svm__cmdline" "drivers__base__cpu" "drivers__base__firmware_loader__builtin__main" "drivers__input__serio__serio" "drivers__tty__tty_baudrate" "drivers__tty__vt__consolemap_deftbl" "drivers__tty__vt__ucs" "kernel__capability" "kernel__events__ring_buffer" "kernel__irq__dummychip" "kernel__range" "kernel__static_call" "kernel__sys_ni" "kernel__time__timecounter" "kernel__time__vsyscall" "lib__base64" "lib__bcd" "lib__clz_ctz" "lib__decompress" "lib__earlycpio" "lib__iomap_copy" "lib__iomem_copy" "lib__list_sort" "lib__math__div64" "lib__math__gcd" "lib__math__int_log" "lib__math__int_pow" "lib__math__lcm" "lib__memweight" "lib__uuid" "mm__mlock" "mm__mremap" "mm__oom_kill" "arch__x86__entry__vdso__vdso64__vdso64-image" "arch__x86__events__probe" "arch__x86__kernel__apic__init" "arch__x86__kernel__cpu__aperfmperf" "arch__x86__kernel__cpu__centaur" "arch__x86__kernel__cpu__cpuid-deps" "arch__x86__kernel__cpu__cpuid_0x2_table" "arch__x86__kernel__cpu__feat_ctl" "arch__x86__kernel__cpu__hypervisor" "arch__x86__kernel__cpu__match" "arch__x86__kernel__cpu__tsx" "arch__x86__kernel__cpu__zhaoxin" "arch__x86__kernel__i8259" "arch__x86__kernel__io_delay" "arch__x86__kernel__resource" "arch__x86__kernel__stacktrace" "arch__x86__kernel__static_call" "arch__x86__kernel__trace_clock" "arch__x86__kernel__tsc_sync" "arch__x86__lib__copy_mc" "arch__x86__lib__cpu" "arch__x86__lib__csum-wrappers_64" "arch__x86__lib__delay" "arch__x86__lib__iomem" "arch__x86__lib__msr-reg-export" "arch__x86__lib__pc-conf-reg" "arch__x86__lib__usercopy" "arch__x86__mm__maccess" "drivers__base__attribute_container" "drivers__base__container" "drivers__base__driver" "drivers__base__faux" "drivers__base__firmware" "drivers__base__map" "drivers__base__transport_class" "drivers__clocksource__i8253" "drivers__input__serio__libps2" "drivers__input__vivaldi-fmap" "drivers__tty__vt__defkeymap" "drivers__video__console__dummycon" "fs__fs_dirent" "init__calibrate" "kernel__async" "kernel__irq__irqdesc" "kernel__irq__manage" "kernel__rcu__sync" "kernel__regset" "kernel__time__jiffies" "kernel__time__timeconv" "kernel__ucount" "kernel__unwind__user" "kernel__up" "lib__argv_split" "lib__dec_and_lock" "lib__devres" "lib__group_cpus" "lib__iomap" "lib__irq_regs" "lib__lwq" "lib__memcat_p" "lib__objpool" "lib__parser" "lib__seq_buf" "lib__usercopy" "lib__win_minmax"]
+ :c2r {"2e04ffe0bb00e70f418afa5a86d2a652a252c377" ["arch__x86__boot__startup__gdt_idt" "arch__x86__boot__startup__map_kernel" "arch__x86__kernel__e820" "arch__x86__kernel__head64" "arch__x86__kernel__setup" "drivers__tty__serial__8250__8250_core" "drivers__tty__serial__8250__8250_port" "init__do_mounts" "init__main" "kernel__panic" "kernel__params" "kernel__printk__nbcon" "kernel__printk__printk" "kernel__printk__printk_ringbuffer" "lib__bitmap" "lib__bsearch" "lib__buildid" "lib__bust_spinlocks" "lib__cmdline" "lib__crypto__blake2s" "lib__crypto__chacha-block-generic" "lib__crypto__sha256" "lib__ctype" "lib__debug_locks" "lib__errseq" "lib__extable" "lib__find_bit" "lib__flex_proportions" "lib__hexdump" "lib__idr" "lib__kasprintf" "lib__kfifo" "lib__klist" "lib__kobject" "lib__kobject_uevent" "lib__llist" "lib__lockref" "lib__math__int_sqrt" "lib__math__reciprocal_div" "lib__once" "lib__plist" "lib__radix-tree" "lib__random32" "lib__ratelimit" "lib__rbtree" "lib__rcuref" "lib__refcount" "lib__siphash" "lib__sort" "lib__string" "lib__string_helpers" "lib__sys_info" "lib__timerqueue" "lib__vdso__datastore" "lib__vsprintf"] "aff05b98132fe3185f2bcb1f5e9a8c8a6824ce8d" ["drivers__base__core" "drivers__tty__serial__serial_core" "drivers__tty__tty_io" "fs__dcache" "fs__namei" "fs__namespace" "lib__kstrtox" "lib__maple_tree" "lib__rhashtable" "lib__xarray" "arch__x86__mm__init_64" "arch__x86__kernel__cpu__common" "arch__x86__mm__pat__set_memory" "arch__x86__kernel__apic__apic" "kernel__kthread" "arch__x86__kernel__apic__probe_64" "arch__x86__kernel__apic__vector" "arch__x86__kernel__cpu__bugs" "arch__x86__kernel__cpu__capflags" "arch__x86__kernel__cpu__cpuid_parser" "arch__x86__kernel__cpu__powerflags" "arch__x86__kernel__cpu__rdrand" "arch__x86__kernel__irqinit" "arch__x86__lib__cmdline" "arch__x86__lib__csum-partial_64" "arch__x86__lib__inat" "arch__x86__lib__misc" "arch__x86__virt__svm__cmdline" "drivers__base__cpu" "drivers__base__firmware_loader__builtin__main" "drivers__input__serio__serio" "drivers__tty__tty_baudrate" "drivers__tty__vt__consolemap_deftbl" "drivers__tty__vt__ucs" "kernel__capability" "kernel__events__ring_buffer" "kernel__irq__dummychip" "kernel__range" "kernel__static_call" "kernel__sys_ni" "kernel__time__timecounter" "kernel__time__vsyscall" "lib__base64" "lib__bcd" "lib__clz_ctz" "lib__decompress" "lib__earlycpio" "lib__iomap_copy" "lib__iomem_copy" "lib__list_sort" "lib__math__div64" "lib__math__gcd" "lib__math__int_log" "lib__math__int_pow" "lib__math__lcm" "lib__memweight" "lib__uuid" "mm__mlock" "mm__mremap" "mm__oom_kill" "arch__x86__entry__vdso__vdso64__vdso64-image" "arch__x86__events__probe" "arch__x86__kernel__apic__init" "arch__x86__kernel__cpu__aperfmperf" "arch__x86__kernel__cpu__centaur" "arch__x86__kernel__cpu__cpuid-deps" "arch__x86__kernel__cpu__cpuid_0x2_table" "arch__x86__kernel__cpu__feat_ctl" "arch__x86__kernel__cpu__hypervisor" "arch__x86__kernel__cpu__match" "arch__x86__kernel__cpu__tsx" "arch__x86__kernel__cpu__zhaoxin" "arch__x86__kernel__i8259" "arch__x86__kernel__io_delay" "arch__x86__kernel__resource" "arch__x86__kernel__stacktrace" "arch__x86__kernel__static_call" "arch__x86__kernel__trace_clock" "arch__x86__kernel__tsc_sync" "arch__x86__lib__copy_mc" "arch__x86__lib__cpu" "arch__x86__lib__csum-wrappers_64" "arch__x86__lib__delay" "arch__x86__lib__iomem" "arch__x86__lib__msr-reg-export" "arch__x86__lib__pc-conf-reg" "arch__x86__lib__usercopy" "arch__x86__mm__maccess" "drivers__base__attribute_container" "drivers__base__container" "drivers__base__driver" "drivers__base__faux" "drivers__base__firmware" "drivers__base__map" "drivers__base__transport_class" "drivers__clocksource__i8253" "drivers__input__serio__libps2" "drivers__input__vivaldi-fmap" "drivers__tty__vt__defkeymap" "drivers__video__console__dummycon" "fs__fs_dirent" "init__calibrate" "kernel__async" "kernel__irq__irqdesc" "kernel__irq__manage" "kernel__rcu__sync" "kernel__regset" "kernel__time__jiffies" "kernel__time__timeconv" "kernel__ucount" "kernel__unwind__user" "kernel__up" "lib__argv_split" "lib__dec_and_lock" "lib__devres" "lib__group_cpus" "lib__iomap" "lib__irq_regs" "lib__lwq" "lib__memcat_p" "lib__objpool" "lib__parser" "lib__seq_buf" "lib__usercopy" "lib__win_minmax"]}  ;; Arbace's commit that printed each
+ :origin {:rustc 3921 :rustc-bytes 471888 :gcc 33 :gcc-bytes 2632 :replaced 23}  ;; the units' functions in vmlinux, by the object their bytes came from
+ :units {  ;; :gcc the shim's; :c-whole a function of the unit that is C whole; :replaced a weak one, by a strong one elsewhere
+  "arch__x86__boot__startup__gdt_idt" {:rs "70b10e369f6f3ce15cd95621ab7539f9f3b8e8b3df6afc88e3b61479b9ad34ab" :shim "a07726ec6be23f12f62451c29328972b0f830b0b1d6cff9b402787f684ab9ca9" :rustc 2 :gcc 2}
+  "arch__x86__boot__startup__map_kernel" {:rs "5a5d10628ab29d65260f228451b050d61211b38ca3cfb9049162c64e1bca5cfc" :shim "0dd2a94a3c3d6c19cfb40167b43bf7187e8ae17cf51c7ff1432c485f28849861" :rustc 1 :gcc 6}
+  "arch__x86__kernel__e820" {:rs "0e80f4fc7bce6d15483d8fde9ed47833a370dcfe8a81ddefaddc65d0865be4d6" :shim "-" :rustc 38 :gcc 0}
+  "arch__x86__kernel__head64" {:rs "5c473d7cdb08a6919884078decd7ce46f88893f585b514c2582e9dcbb51c2a55" :shim "-" :rustc 9 :gcc 0}
+  "arch__x86__kernel__setup" {:rs "6849bfe85d9d6ec19a1fb2b54657516f8f25e47bacf8c44d068a8091912db3ce" :shim "-" :rustc 16 :gcc 0}
+  "drivers__base__core" {:rs "9d0c781ffd14f9d3ff159e6219d7ef7974a6557e275ba85dc957730dae35f368" :shim "-" :rustc 183 :gcc 0}
+  "drivers__tty__serial__8250__8250_core" {:rs "6fa85e129b33f86e13c32f4f0301da02df66f64ab4f73dfd1ab20d89cf120fac" :shim "-" :rustc 45 :gcc 0}
+  "drivers__tty__serial__8250__8250_port" {:rs "fac34ccdbd713f5c31a70db827597f636e38da2c8b9307d8f09ecf840f7ea5e0" :shim "-" :rustc 138 :gcc 0}
+  "drivers__tty__serial__serial_core" {:rs "876f903ccd68982690efdfc8408d5ebb7752dd5946ea26c34525e4eb717f7379" :shim "-" :rustc 159 :gcc 0}
+  "drivers__tty__tty_io" {:rs "64b23373dec7e4266933de9bc5bf3cfb2a83cca5aab68468f36bea2065f0146a" :shim "6ec1fc29d39bb73f131145df10cc55bda05447969a709310fdd8ced7d5929975" :rustc 121 :gcc 14}
+  "fs__dcache" {:rs "6e031f59de6b0e0265bf4ffda5e8e17807bfa35168d3245328efca540b0be8f3" :shim "-" :rustc 98 :gcc 0}
+  "fs__namei" {:rs "829639e70b537f49ba38ff54c363cbdee57bd2feb3981d13c47e96870922b40c" :shim "-" :rustc 190 :gcc 0}
+  "fs__namespace" {:rs "e62d86a85cc33479231cbadaf0f703fe9c4d627c339975d6896ce666f8340510" :shim "9977ff79c8f99f708a1957e874c39e4e9374fd9336ff9d3c7eb3894b6dfc51c7" :rustc 232 :gcc 8 :c-whole ["wants_mount_setattr" "wants_mount_setattr"]}
+  "init__do_mounts" {:rs "8dc52609b17aadfea518b3fc45daf36dfb373d520a4e3c39cc5eafe689eb18d7" :shim "-" :rustc 20 :gcc 0}
+  "init__main" {:rs "2677c85cc0469ea11a9d067ef8b1e29b5ec24ddcc4cfabd9fa4ed4b218588ad8" :shim "-" :rustc 49 :gcc 0 :replaced ["arch_post_acpi_subsys_init" "free_initmem" "poking_init" "trap_init"]}
+  "kernel__panic" {:rs "0c54af7c42ae7dd611c0649f8cb701dd7ad58181392c80ea7d0fa21cfe46fffa" :shim "-" :rustc 35 :gcc 0}
+  "kernel__params" {:rs "37e9037d488c985f07326ec5b5f3e3c0339209d57d78a1271e72a2beb46eb8e6" :shim "-" :rustc 38 :gcc 0}
+  "kernel__printk__nbcon" {:rs "0d9df15f6882f5ebf011d5381bda9878b96876b1ee97d606deec83b5a84eacfa" :shim "-" :rustc 42 :gcc 0}
+  "kernel__printk__printk" {:rs "058ad9b84f7a55d7e2464371da3cbc5a922823491382d62e488feae7fadb6433" :shim "-" :rustc 99 :gcc 0}
+  "kernel__printk__printk_ringbuffer" {:rs "0c581c60a333190ab25428d2d5f36f14b82874bb0aa530dfe05f099caefb9642" :shim "-" :rustc 22 :gcc 0}
+  "lib__bitmap" {:rs "ab554a88936f80ea3b78f9bdda24066f545775e92ceb8a95c6ba1437302c702e" :shim "-" :rustc 33 :gcc 0}
+  "lib__bsearch" {:rs "b986f25a85027b1d51afea8a56facb3df391cd9d505f52f2d378ee54d7f44b43" :shim "-" :rustc 2 :gcc 0}
+  "lib__buildid" {:rs "6fd95e6c9ddae42277fc63c92d961bc3d73ea1a5e3eaa6434a9405ad1715bda1" :shim "-" :rustc 11 :gcc 0}
+  "lib__bust_spinlocks" {:rs "8683e550f11076650f78b8cd245a47d66c31491e4eac4686e23fef8da80b9696" :shim "-" :rustc 1 :gcc 0}
+  "lib__cmdline" {:rs "3d5973bafa5b2b06737c35a1b6ecc93b6041ffb0d74f687a992893bff5ba2cdc" :shim "-" :rustc 5 :gcc 0}
+  "lib__crypto__blake2s" {:rs "2e0eebc8b5a35c67e33498cf07f91ba1ced8f3b4e382a3268124ac82593c8118" :shim "-" :rustc 4 :gcc 0}
+  "lib__crypto__chacha-block-generic" {:rs "5e5f4a3bab177f2c0d6e8639be1c0ed9663aa2939e0e0785844c47d7ff265f60" :shim "-" :rustc 3 :gcc 0}
+  "lib__crypto__sha256" {:rs "5caf5e256273056b85462959002d2ea502ec137bbdf69ac441972eecaabd234c" :shim "-" :rustc 34 :gcc 0}
+  "lib__ctype" {:rs "0d7d1a0c37f2e409e1449ceaaeab135de4c789cf738293f49932df342bc5fc04" :shim "-" :rustc 0 :gcc 0}
+  "lib__debug_locks" {:rs "cb97c526aac036e8fd4938b0fd33f60f945a53022e035d34daa37127fa069fb6" :shim "-" :rustc 1 :gcc 0}
+  "lib__errseq" {:rs "6da62cfc32568eaf37da0a92caffefbc90f1553c19f00b19b8c4753ca272a83f" :shim "-" :rustc 4 :gcc 0}
+  "lib__extable" {:rs "8d52d7dd366540dbb5f9f72a9ad3483627be30b74c81b333224a8a17687e0a67" :shim "-" :rustc 5 :gcc 0}
+  "lib__find_bit" {:rs "4a5761768e2e9d27630b25f8c6dc6043a033f15a2ce2f657791ea701a1761757" :shim "-" :rustc 16 :gcc 0}
+  "lib__flex_proportions" {:rs "0e81d0ac491edb4a1667981906e2bfc2d34a5fde37300505b1a9fd57003bdeb8" :shim "-" :rustc 9 :gcc 0}
+  "lib__hexdump" {:rs "8a08fcb321420908e177a67c03fd9e3181aa3021c995a4de7f3d0536bccead58" :shim "-" :rustc 5 :gcc 0}
+  "lib__idr" {:rs "b32dd431b463156fa60a3b86ce911b514beafe15e4b77ddc0979d0068bd694bd" :shim "-" :rustc 14 :gcc 0}
+  "lib__kasprintf" {:rs "70891009378cecad83f07ecd17a3cabbfc36928a1c9b4d01bb337f38d47014da" :shim "-" :rustc 4 :gcc 0}
+  "lib__kfifo" {:rs "4a946e89b298ae279d9e54e8757fd750dda74870a93b8bba49196b054317bf39" :shim "-" :rustc 30 :gcc 0}
+  "lib__klist" {:rs "a62d71fb0b8a2e3466799c28efa16c42f39f49ae90e4fa01f9ec0b85537b626e" :shim "-" :rustc 15 :gcc 0}
+  "lib__kobject" {:rs "b41bc282d66888e63957b19a80fbc155a8534b730deb89c509c564f47a670e63" :shim "-" :rustc 36 :gcc 0}
+  "lib__kobject_uevent" {:rs "6961c43886b7bc302075e461ecbe7b26dc021964b5d9574272329419b694fc2a" :shim "-" :rustc 5 :gcc 0}
+  "lib__kstrtox" {:rs "ed87ab3c3fb30b8bac84d071bc69dcd22986494d936d58dac7d75884761f30b2" :shim "-" :rustc 28 :gcc 0}
+  "lib__llist" {:rs "5a657f538ace61fc7e038e79b45ec6f6fdf33ea9fa6b7609cd14e17b236c3245" :shim "-" :rustc 3 :gcc 0}
+  "lib__lockref" {:rs "7d12192224dba5a439c5bad71e67201aec550c9c9b359be258be26136bd97916" :shim "-" :rustc 6 :gcc 0}
+  "lib__maple_tree" {:rs "c978f31e7a7e2f011dc74f6db746119ddd95babba2d26d583f0e94ecb2e7d150" :shim "-" :rustc 94 :gcc 0}
+  "lib__math__int_sqrt" {:rs "1e0401dbb3f9741c69172f492543803375be72cab394ae5b8fb67c52abe90606" :shim "-" :rustc 1 :gcc 0}
+  "lib__math__reciprocal_div" {:rs "b078a07bd236388f6844ddd714cf66a705a7812549252e75655d500e84d548f4" :shim "-" :rustc 2 :gcc 0}
+  "lib__once" {:rs "bb3b2f3a3636eaebc948d8b872640a97fd20c74a14e319e4269731ddb4345523" :shim "-" :rustc 6 :gcc 0}
+  "lib__plist" {:rs "f28a5c19d275f7e7788b24c5d69502c3ed7a1080be307f55f9ef1fa2e9de651f" :shim "-" :rustc 3 :gcc 0}
+  "lib__radix-tree" {:rs "6de8c7100d0468f418067a96516c2273edd89d97011c80ad04d8b48fcb0dbe20" :shim "-" :rustc 35 :gcc 0}
+  "lib__random32" {:rs "983e14b0910c8208178d69f4286bb394a1d84d7837e71e18f370faeaea9ea590" :shim "-" :rustc 3 :gcc 0}
+  "lib__ratelimit" {:rs "505699e8d394bf796863d834b998773c940a28db5af36cc4832b6711964e4f59" :shim "-" :rustc 1 :gcc 0}
+  "lib__rbtree" {:rs "30229ac601f1389b099a603bc744fb21ac7e737a078353a9dd84f7af64a56e2e" :shim "-" :rustc 12 :gcc 0}
+  "lib__rcuref" {:rs "f8e4bc43316de70f24d7b35a5a9b2d34fbb5ee567159d8b6dbfef8f59aa678fe" :shim "-" :rustc 2 :gcc 0}
+  "lib__refcount" {:rs "adc0b120ee892a71ea87533efaac6dd2eeb41247a9363b4037d5bc076969d341" :shim "-" :rustc 6 :gcc 0}
+  "lib__rhashtable" {:rs "bcc6bab457c8d7c01e7addda411b6c5e5d4103023d773b2d5c4cc91122c9954e" :shim "-" :rustc 28 :gcc 0}
+  "lib__siphash" {:rs "ba7333161cebcd938fc75853ed196c12cd4052a36e1989704f1e96249daa2658" :shim "-" :rustc 12 :gcc 0}
+  "lib__sort" {:rs "95e0acdee7760425cea8b1dd347cf44539936495a5c397e35f367c8119cdf4dc" :shim "-" :rustc 7 :gcc 0}
+  "lib__string" {:rs "351c7ad8a221710e7befc5a612bacb17b22a3e5fd1fe09622d084c622abb0f40" :shim "-" :rustc 28 :gcc 0}
+  "lib__string_helpers" {:rs "987b5a900858df0cd4161333f89bf84e0c43da3ed1d353695e84244ccea62c83" :shim "-" :rustc 20 :gcc 0}
+  "lib__sys_info" {:rs "871bf9e390b55f7f23988f25706bbca9639f62c28432426d8c145568dd75f7cb" :shim "-" :rustc 2 :gcc 0}
+  "lib__timerqueue" {:rs "816888a902942dec65400c222c6a5bed7eca4ad2214048346a402022706c54f2" :shim "-" :rustc 4 :gcc 0}
+  "lib__vdso__datastore" {:rs "eb85e3771c29959faa2f76bfacf004c8d9ea23a4c36d1249c81db371f4222e7d" :shim "-" :rustc 3 :gcc 0}
+  "lib__vsprintf" {:rs "c66fcd6dddca3c934c7b10c2d1edcec7ddb2d0f0195e361a7d8be138a678fecf" :shim "-" :rustc 71 :gcc 0}
+  "lib__xarray" {:rs "e7d77a2f9811dcd03720f31886c4cb5730cd639ea89af2e44ed95dca6994176e" :shim "-" :rustc 41 :gcc 0}
+  "arch__x86__mm__init_64" {:rs "3d71ef8875cc30e322e5783e7b567f587bf2ee2e38822b45a909a15be74d9492" :shim "b20012f32da68497d69a84ff86b75ecf4fcbb621fbe05c28d70beadaaafb2864" :rustc 44 :gcc 3}
+  "arch__x86__kernel__cpu__common" {:rs "4a9d1888a54d70076f9e40c90434fdbfb2af8b41675c54fecb2878a5548ce1e1" :shim "a7efc5879837bd7241e47fb1a8b2b4734974b994e40168ff373bf9863ce2fcde" :rustc 45 :gcc 0}
+  "arch__x86__mm__pat__set_memory" {:rs "67d8a3919b47b9641c6592a98de4d53aa9a90647dac15c2b3f2c494c379b3c18" :shim "-" :rustc 84 :gcc 0}
+  "arch__x86__kernel__apic__apic" {:rs "ab18d884c3243f6bce03c827a8f1b688e7528cea58d5c2a67c74598f98dddc84" :shim "-" :rustc 76 :gcc 0}
+  "kernel__kthread" {:rs "c2820da6947cb21a643d129c7d8127e767cdbca9bf12f21c933285f16178f5be" :shim "-" :rustc 65 :gcc 0}
+  "arch__x86__kernel__apic__probe_64" {:rs "b532efb80d75b4afd2a5978026bd90efd36fd337ac5d6bb9bbef9fd40b90a2e6" :shim "-" :rustc 3 :gcc 0}
+  "arch__x86__kernel__apic__vector" {:rs "9725d728601e70b3bfd439981246fd23cc03c30caac5a4438556b21ed19ed652" :shim "-" :rustc 36 :gcc 0}
+  "arch__x86__kernel__cpu__bugs" {:rs "b5769785afa842c41355f28e6c0ca9d4697ad373629bb14775a63ac50e96ed53" :shim "-" :rustc 83 :gcc 0}
+  "arch__x86__kernel__cpu__capflags" {:rs "9b3e65ad55c8a98f9c6b5d9fa72616b48d4ee3f3de4b2080d2b28ca835062b38" :shim "-" :rustc 0 :gcc 0}
+  "arch__x86__kernel__cpu__cpuid_parser" {:rs "07a5164971ecd1c2facd02508eeb72cd31ffb08f6ea60c52942063753536952a" :shim "-" :rustc 6 :gcc 0}
+  "arch__x86__kernel__cpu__powerflags" {:rs "906274eb40a8d1060a597887f22c0cd45141a13a30bade5da392cab7311cb154" :shim "-" :rustc 0 :gcc 0}
+  "arch__x86__kernel__cpu__rdrand" {:rs "1376c486074bb5fe472954332778bc40b71fc45b7d5e1637c81b3abf7a6f3025" :shim "-" :rustc 1 :gcc 0}
+  "arch__x86__kernel__irqinit" {:rs "59e35306bebaa090bb30b002549032dae5387e65e7bc0414f03469c41960fb5a" :shim "-" :rustc 4 :gcc 0}
+  "arch__x86__lib__cmdline" {:rs "cb79c6636172af09d66e9b202fe0fd2c39724f273f70e91cf0707e0d916cfe4e" :shim "-" :rustc 2 :gcc 0}
+  "arch__x86__lib__csum-partial_64" {:rs "2ad3d8bb8306556dd531b3aa486aca64217531652a7ec98eb0dea7fb32151d2e" :shim "-" :rustc 2 :gcc 0}
+  "arch__x86__lib__inat" {:rs "e24b0a6972e93e4ab39ac8c9eb29f41315072178c41df099570fd3461e25714d" :shim "-" :rustc 6 :gcc 0}
+  "arch__x86__lib__misc" {:rs "217f7dccd5a977f84ec7e53bb6caa08c79732cec93463c5c5e47f30fbde58ea6" :shim "-" :rustc 1 :gcc 0}
+  "arch__x86__virt__svm__cmdline" {:rs "00538ea9092a2eb2b09e8f17d0750904e325e7aae01e0efa86255348a9f187fc" :shim "-" :rustc 1 :gcc 0}
+  "drivers__base__cpu" {:rs "08adf5d08d46101d880b23c0e451c7550e3b09506fb4ea279cff3c463ae75967" :shim "-" :rustc 44 :gcc 0}
+  "drivers__base__firmware_loader__builtin__main" {:rs "747430fbec7f6578280967d218faba5cb501c3f281f051809ea507653e0b4909" :shim "-" :rustc 0 :gcc 0}
+  "drivers__input__serio__serio" {:rs "cad889c40faeb9f0c001554d14e4270771bfd061f4cd8fe0e57eb462c8edaaa2" :shim "-" :rustc 77 :gcc 0}
+  "drivers__tty__tty_baudrate" {:rs "d5a87e4d3bd0f721dc6f21068ff1b7e6d37ac731bbdb2120f7933587a6a352b0" :shim "-" :rustc 4 :gcc 0}
+  "drivers__tty__vt__consolemap_deftbl" {:rs "d883ab1740ded03a133518efa654e1637f51f6123c21274b64a3964ff9bb77fb" :shim "-" :rustc 0 :gcc 0}
+  "drivers__tty__vt__ucs" {:rs "60a081429214d378ed239ed4abc3e2228edeac4e84261261e976f431e58f9458" :shim "-" :rustc 3 :gcc 0}
+  "kernel__capability" {:rs "bae87e08027757d1909fd5cb226ebb11b223ecbab35509c8f63592949b58f5ff" :shim "-" :rustc 5 :gcc 0}
+  "kernel__events__ring_buffer" {:rs "0d5c27be4ee65347c2ba727d4091e21e5fa9617a8c4c1ef48599e03269481eed" :shim "-" :rustc 22 :gcc 0}
+  "kernel__irq__dummychip" {:rs "09ca94af2d15c901227295ff96fa47c7af2fff410bd6cb10b15025a226c82788" :shim "-" :rustc 3 :gcc 0}
+  "kernel__range" {:rs "7725bef62a6160dc991aecaa721cbd0b441f94365071a87ac13354828f5b5bf5" :shim "-" :rustc 6 :gcc 0}
+  "kernel__static_call" {:rs "7f2cd28f928880f7b22cf7b3b67fe2d2a104a2aba9129a51ca404426eb4e90f9" :shim "-" :rustc 1 :gcc 0}
+  "kernel__sys_ni" {:rs "6c4917a32b9743b39ca0e1de6cdd759bff077da9f7c6802f83ff8109013262e8" :shim "-" :rustc 502 :gcc 0 :replaced ["__x64_sys_copy_file_range" "__x64_sys_execveat" "__x64_sys_gettimeofday" "__x64_sys_mincore" "__x64_sys_mlock" "__x64_sys_mlock2" "__x64_sys_mlockall" "__x64_sys_mprotect" "__x64_sys_mremap" "__x64_sys_mseal" "__x64_sys_msync" "__x64_sys_munlock" "__x64_sys_munlockall" "__x64_sys_perf_event_open" "__x64_sys_process_mrelease" "__x64_sys_remap_file_pages" "__x64_sys_stime" "__x64_sys_syslog" "__x64_sys_time"]}
+  "kernel__time__timecounter" {:rs "1daa09d06db4bc5ebfec2ea4cff1682724823d198fafbfca6e218b7ddee506a3" :shim "-" :rustc 3 :gcc 0}
+  "kernel__time__vsyscall" {:rs "80d4c20d3ba80afa0acf91f182188cae12418b9aefefb7cd822bd30d168e4095" :shim "-" :rustc 4 :gcc 0}
+  "lib__base64" {:rs "a61b377422722fab28c114ec2e5eaf6de70570e4687341e0f7e7d70a3962df0d" :shim "-" :rustc 2 :gcc 0}
+  "lib__bcd" {:rs "0bf0d80d7872c7b561d42079f6d6dbb8f1d0d43b7f7fca9a3debf0f9c8136913" :shim "-" :rustc 2 :gcc 0}
+  "lib__clz_ctz" {:rs "6edacdbdb1ca7d93de481fa4bb999e19481ce4e075ded9ab4f772a52017da981" :shim "-" :rustc 8 :gcc 0}
+  "lib__decompress" {:rs "310193bfddfe855bcc63258c336806fdac933d4d617724503c411b8b24677673" :shim "-" :rustc 1 :gcc 0}
+  "lib__earlycpio" {:rs "dba87c5fbf38762e6fa87464e0fcfe8d75911d2eec5093fb430a702cafea0830" :shim "-" :rustc 1 :gcc 0}
+  "lib__iomap_copy" {:rs "f9728d955d36c1b058f1ddf329e0a37518e8d3163da29955ab761daa4d46b9e5" :shim "-" :rustc 2 :gcc 0}
+  "lib__iomem_copy" {:rs "747430fbec7f6578280967d218faba5cb501c3f281f051809ea507653e0b4909" :shim "-" :rustc 0 :gcc 0}
+  "lib__list_sort" {:rs "5f7935d7971731ee5e41881771d3b76cdec0f3e6d80bb5d8c768926cca92afdf" :shim "-" :rustc 3 :gcc 0}
+  "lib__math__div64" {:rs "d9839dd90d6ec85a5248020ca00786137ee33572d795eec517fedffe77db6db5" :shim "-" :rustc 1 :gcc 0}
+  "lib__math__gcd" {:rs "095aa0fbdff665b1db389d604aadac848f9084d6dea4015ee0b62fb3b8a03ddf" :shim "-" :rustc 1 :gcc 0}
+  "lib__math__int_log" {:rs "c62dbe210e143cd3512b5e03df8ebaf0731e1874aabc124de01d118e477342d9" :shim "-" :rustc 2 :gcc 0}
+  "lib__math__int_pow" {:rs "572046dd64b4317c5af1a590ca920bd345c532e17c829f43af6ac74486cf5088" :shim "-" :rustc 1 :gcc 0}
+  "lib__math__lcm" {:rs "5d07026ad5bdc09543bf980543b337de99e38f55821e3a1d057dd67d945d7ba2" :shim "-" :rustc 2 :gcc 0}
+  "lib__memweight" {:rs "c8badbb0b541d84022911f59ef4a9ba62a979b15d6b6a66a5118c6d6fce5ad18" :shim "-" :rustc 1 :gcc 0}
+  "lib__uuid" {:rs "88fac0671d1127634683213a220266225c687b21930a9bad44400cd196889a52" :shim "-" :rustc 8 :gcc 0}
+  "mm__mlock" {:rs "ed9e03fbb496fa934fc2e7e6b973edd665d10f2b11eb0d3d2240a1bbd3c508bf" :shim "-" :rustc 24 :gcc 0}
+  "mm__mremap" {:rs "98289f7e63656f17980dc546de950e3cbb71663c9c5296c092e2f06e0120b02b" :shim "-" :rustc 18 :gcc 0}
+  "mm__oom_kill" {:rs "d720ef4286912ab49f8ee3a02d984c9c5e2767c7aa8e87839e0e007df2d43267" :shim "-" :rustc 22 :gcc 0}
+  "arch__x86__entry__vdso__vdso64__vdso64-image" {:rs "b47c8a04b3bd5f406ebe40a14ce630a028ec1589f5b90a761b06020cff5a319b" :shim "-" :rustc 1 :gcc 0}
+  "arch__x86__events__probe" {:rs "b0ea07d6186e60d8231c57dda2485dd6a72de2747515b9e0e9762f6092f23d8e" :shim "-" :rustc 2 :gcc 0}
+  "arch__x86__kernel__apic__init" {:rs "ca5694687f93ac11128fdddf4d3e131b9f04586da2747161531d99ded2137e32" :shim "-" :rustc 19 :gcc 0}
+  "arch__x86__kernel__cpu__aperfmperf" {:rs "0825ca7454d6a158154f12b24453c07833cb85d923cc2946f6d04eef91571668" :shim "-" :rustc 4 :gcc 0}
+  "arch__x86__kernel__cpu__centaur" {:rs "c5aa5ca3f4043198ded551ac947f29563a6ea6ab4d7b70e6c54f46550d4e04f0" :shim "-" :rustc 2 :gcc 0}
+  "arch__x86__kernel__cpu__cpuid-deps" {:rs "e5ad6e3f598f3c7db228ceada4961eb2a97332ed3aeee7f876ee4de63ec349f5" :shim "-" :rustc 6 :gcc 0}
+  "arch__x86__kernel__cpu__cpuid_0x2_table" {:rs "8f684a74b25d727a320cce5c281cb3eb3e5d72c79c28e992344430a09590cb47" :shim "-" :rustc 0 :gcc 0}
+  "arch__x86__kernel__cpu__feat_ctl" {:rs "68a163612da2c99b3767e7b66a4abc8b2b2fe0c75669a3fc70f7618f841ee638" :shim "-" :rustc 2 :gcc 0}
+  "arch__x86__kernel__cpu__hypervisor" {:rs "d25af3d35c3e362ab76f2725b0f8bf471334f56ba7e4e3158072b241dfe93cfa" :shim "-" :rustc 4 :gcc 0}
+  "arch__x86__kernel__cpu__match" {:rs "89dfbba26ecafdba8a82b9f0dc4e30cd8d08c6739821b123cf43deacff563c08" :shim "-" :rustc 2 :gcc 0}
+  "arch__x86__kernel__cpu__tsx" {:rs "b3544ccfba3ebbef2837b9e0cf4fec6bad0c18efe18c7a030cf6b08cc5bbe121" :shim "-" :rustc 5 :gcc 0}
+  "arch__x86__kernel__cpu__zhaoxin" {:rs "88f49442f5524d232b61dc05207f7b08a89db6628e52a6cc9a733dca38597852" :shim "-" :rustc 2 :gcc 0}
+  "arch__x86__kernel__i8259" {:rs "44fb655783ffa6f3dbb14f0cc232f0192581fe80087b20cd68bff363de058b93" :shim "-" :rustc 21 :gcc 0}
+  "arch__x86__kernel__io_delay" {:rs "d8ae96d9f0ef55383aa4272339490200bff72a2eb9bcda1f09a243bdb6dd2667" :shim "-" :rustc 3 :gcc 0}
+  "arch__x86__kernel__resource" {:rs "2c3b8882d937e97fcad32d71c1c3af21ccaaaa32b6e5666f9dcb995e74a94197" :shim "-" :rustc 1 :gcc 0}
+  "arch__x86__kernel__stacktrace" {:rs "1d362a16e76c63be5f89f224c3d06da5ed3a2fafc7111440aaa9568ed6616bf6" :shim "-" :rustc 6 :gcc 0}
+  "arch__x86__kernel__static_call" {:rs "b9e9bacd3ee08b163c1fa26d39bdbb7b94bcde94cc327e1a02a798658e12486d" :shim "-" :rustc 5 :gcc 0}
+  "arch__x86__kernel__trace_clock" {:rs "7592d86399bb4b400601af5b6976b6043b188fd4dabde69a03df69988ce0e1e0" :shim "-" :rustc 1 :gcc 0}
+  "arch__x86__kernel__tsc_sync" {:rs "3f3b588cff0cbb256d7f85cbe63773dcb9b34bee65fcb1e2674eae86a7007227" :shim "-" :rustc 5 :gcc 0}
+  "arch__x86__lib__copy_mc" {:rs "c305afd455adf13344edf72184d9a31fb23c1431d5d2d79ad0de1410e29a671a" :shim "-" :rustc 3 :gcc 0}
+  "arch__x86__lib__cpu" {:rs "8468743e480e1ffafe5e61ef2bf56c2849e51e0e55c177001d82ed15ecc988d0" :shim "-" :rustc 5 :gcc 0}
+  "arch__x86__lib__csum-wrappers_64" {:rs "4eaf16ffc67befce46a7a49ef6080c5b6c747731b7bc2c2c31a5675dbf64e132" :shim "-" :rustc 3 :gcc 0}
+  "arch__x86__lib__delay" {:rs "50fa92209da34a5ede43851f5a174f3801a031bb35c026fd944ed3e9c4a73c7f" :shim "-" :rustc 14 :gcc 0}
+  "arch__x86__lib__iomem" {:rs "adf117ed0613c57f387c6c7deb2d2436acd2e2f857295e69b8cb705fa5ec9772" :shim "-" :rustc 3 :gcc 0}
+  "arch__x86__lib__msr-reg-export" {:rs "b4c4cdcf4751b43e0705bcbc326227abc2debe4ac33182213b3a320182d77212" :shim "-" :rustc 0 :gcc 0}
+  "arch__x86__lib__pc-conf-reg" {:rs "c4464530bd398f455d43647e92d22eb635972053e1a365ed2a0471d1c996551d" :shim "-" :rustc 0 :gcc 0}
+  "arch__x86__lib__usercopy" {:rs "4e879ea47b5119ba51d90e17e61accb075adebbe5f19f62a53d0ac40fcde63c1" :shim "-" :rustc 1 :gcc 0}
+  "arch__x86__mm__maccess" {:rs "1194fc691e66d4609e4f4927a98c76adcf07e1f11c15db619a8cb9a9e85bf7ad" :shim "-" :rustc 1 :gcc 0}
+  "drivers__base__attribute_container" {:rs "5de19c4d1a2e30566fc919e0d38c6f709b261d78dcc600128d279ab664ff8641" :shim "-" :rustc 17 :gcc 0}
+  "drivers__base__container" {:rs "6151d4718648f6d15ac9a2c8b54fe3c356d3c533e611aaf44363e066370bec78" :shim "-" :rustc 3 :gcc 0}
+  "drivers__base__driver" {:rs "84d69c244344e64faaa2098468f93bf1e167713f78681a850b7bb96ab9d946f1" :shim "-" :rustc 9 :gcc 0}
+  "drivers__base__faux" {:rs "e70dec3fd522d04ee54c2660573c4fc7a4c7b0232fc0df4589ad48bf55fe21e9" :shim "-" :rustc 8 :gcc 0}
+  "drivers__base__firmware" {:rs "242b276f08bc8c9526111191fc843a5e23fa3709936ddcd38702bc2030210afd" :shim "-" :rustc 1 :gcc 0}
+  "drivers__base__map" {:rs "27de35b67d1ae48fd58e3f9ca1d0086641971df78b9c153e0335b230b18c2e25" :shim "-" :rustc 5 :gcc 0}
+  "drivers__base__transport_class" {:rs "a6ebea85b60871b346ec07133d93cf652c2774f3573f01d6340d683a82300710" :shim "-" :rustc 15 :gcc 0}
+  "drivers__clocksource__i8253" {:rs "2ce07df0b8ea5cd2410f1e4a4508cfc59040ef8568e45ecc46a28faedd581d8e" :shim "-" :rustc 8 :gcc 0}
+  "drivers__input__serio__libps2" {:rs "86a3f3d1b57f2dc685a939496501a28cd3c6b0ba388b94710806b37858214cf8" :shim "-" :rustc 18 :gcc 0}
+  "drivers__input__vivaldi-fmap" {:rs "62431875bc5f2766b8b3d3be548bf5764191b2dc39e5fc4751576485c8f4339f" :shim "-" :rustc 2 :gcc 0}
+  "drivers__tty__vt__defkeymap" {:rs "075bfc132814d7c6a2be78a2426b215080b902c300d442e3e3aa2dbc18174f23" :shim "-" :rustc 0 :gcc 0}
+  "drivers__video__console__dummycon" {:rs "4275882cfeadb09f09427bbda139b58dd9036526b1233615751bddf7676669d0" :shim "-" :rustc 10 :gcc 0}
+  "fs__fs_dirent" {:rs "58b04f6a07286ad6bafdc18663c89eab1453a332decccc5f1b02c637626a5525" :shim "-" :rustc 3 :gcc 0}
+  "init__calibrate" {:rs "5aae1900b7cbfbd807d32bd66a83da0a550fec9e225259ee77a4a3e90cfd892f" :shim "-" :rustc 7 :gcc 0}
+  "kernel__async" {:rs "3c46e7e89dc610f4371b865e3a978d05acbf1b4100732f07cfe0211b6b3bf028" :shim "-" :rustc 13 :gcc 0}
+  "kernel__irq__irqdesc" {:rs "014afb387b9d53c06b220f1f4163b5bd98e083c7eb2db0a6889de83cc18c54ad" :shim "-" :rustc 35 :gcc 0}
+  "kernel__irq__manage" {:rs "7324115da618f1aeae391f35d5aa3ab39ae381d1772bfa79c0e56d398e8ae9b1" :shim "-" :rustc 88 :gcc 0}
+  "kernel__rcu__sync" {:rs "fd3c2f2b86675bbff75206a54118363f87e9f266b6bc72834d1baa0d5dbb633b" :shim "-" :rustc 5 :gcc 0}
+  "kernel__regset" {:rs "72306c99d0ef77d8b005fca92fb84813fe076735c57214c763aa7884add61b83" :shim "-" :rustc 5 :gcc 0}
+  "kernel__time__jiffies" {:rs "b8139b407ff1548abf7d6f623e401ae9e024b5c2ff5fe4f897a64bf5d990f62b" :shim "-" :rustc 14 :gcc 0}
+  "kernel__time__timeconv" {:rs "484a3903e2b21edf9bd62f91dd4eae4694f00a0adf1cd826c219b897dc9e02b7" :shim "-" :rustc 1 :gcc 0}
+  "kernel__ucount" {:rs "46652c6e3913bc6936f47d04df7f6c64c9898754f56b9229f3d2699b9d4d785b" :shim "-" :rustc 14 :gcc 0}
+  "kernel__unwind__user" {:rs "b624ce5daf4bccb82ab5d4ce7dd9e655316c246f6ee9d26e8f28a05b4287c7f9" :shim "-" :rustc 1 :gcc 0}
+  "kernel__up" {:rs "e98ebf7056b53b626e7416ab8f9d04646e6f6f10e00ec0449bcf8417c2d6a091" :shim "-" :rustc 5 :gcc 0}
+  "lib__argv_split" {:rs "b77369a4c2ef6c24d679c66a34cd3cf34582c7a0eda78ab52ee657618949e686" :shim "-" :rustc 2 :gcc 0}
+  "lib__dec_and_lock" {:rs "87a9676a3cce623f9544d2babd910d78057dbbefc03e6afd19d94b68a77f1789" :shim "-" :rustc 4 :gcc 0}
+  "lib__devres" {:rs "dffcdd80451d111003f4318f2e1482894fa3d9dd59c99bef3f849228170b23e7" :shim "-" :rustc 19 :gcc 0}
+  "lib__group_cpus" {:rs "c259cec26081ac613341ebaa4b9f5c16001fb04ff4e81b48fd935020da64de6e" :shim "-" :rustc 1 :gcc 0}
+  "lib__iomap" {:rs "3567ca1f418c2d73350861cb7c4ec25bd35b3feddf515ab25b76ce315f617a82" :shim "-" :rustc 26 :gcc 0}
+  "lib__irq_regs" {:rs "d1fc468a88a42a1af90be441913876b8d223c3b30d4794a6abd71c209408ce3c" :shim "-" :rustc 0 :gcc 0}
+  "lib__lwq" {:rs "04b0804f5572d1f1d72fec827f9b118e4aa278610dd57b62c7354cd8150ebf52" :shim "-" :rustc 2 :gcc 0}
+  "lib__memcat_p" {:rs "31142e578135c59fd656650f942b8c4d1e1c147f010d61912dd90af1afb5e0d4" :shim "-" :rustc 1 :gcc 0}
+  "lib__objpool" {:rs "878fb78b61b9b854cfc73db6f5552533a5a611c3e6fd4e0ef395093983eb46e3" :shim "-" :rustc 7 :gcc 0}
+  "lib__parser" {:rs "f1cba5e4a31f600fb8aa06ec0e1467b9b8e41c36027ec3dddc6c4674c05c312d" :shim "-" :rustc 10 :gcc 0}
+  "lib__seq_buf" {:rs "b9fd47077c40f132d1cf4ab0788c2a54a0acfa0578dd21530328e5d06851fd04" :shim "-" :rustc 11 :gcc 0}
+  "lib__usercopy" {:rs "174b8b09223ee9494245705b23a9ad65a58d1f4f261d27b02aed4b510fcd2585" :shim "-" :rustc 3 :gcc 0}
+  "lib__win_minmax" {:rs "6fd57828360464b3390dbe5c8f1cadedcd171b74516d2ad525a721a358429538" :shim "-" :rustc 3 :gcc 0}}
+ :kernel {:pin "pin/linux.edn" :version "7.3.11" :sha256 "8113b22d40f3b971283e134e5c666b3ad7f3874d9c1e9bbc0356ca3ff6cfc65e"}
+ :work "base-180"  ;; a scratch outside the store
+ :reference "work/7.3.11/k0/a/out"
+ :config {:fragment "plan/k0.config" :fragment-sha256 "345090f8fe6ee89813fb7a785c6785363b776415305c7958a430ff305782706f"
+          :options-y 493 :dotconfig-sha256 "8c7ca5a38e8fb0bc1359afb2f95a966e3309a99ef38964ed254886f5595ccee0"}
+ :toolchain {:gcc "gcc (Alpine 15.2.0) 15.2.0" :ld "GNU ld (GNU Binutils) 2.45.1" :make "GNU Make 4.4.1"
+             :pin "pin/toolchain.edn" :pin-sha256 "d8fb7e47e7dd8fcc9d546ef4647fa41901c718b6212d2f48a7b6560f8374cbed"}
+ :knobs {:KBUILD_BUILD_TIMESTAMP "2026-12-23" :KBUILD_BUILD_USER "kd" :KBUILD_BUILD_HOST "kd" :KBUILD_BUILD_VERSION "1"}
+ :banner "Linux version 7.3.11 (kd@kd) (gcc (Alpine 15.2.0) 15.2.0, GNU ld (GNU Binutils) 2.45.1) #1 PREEMPT 2026-12-23"
+ :vmlinux {:bytes 8683864 :sha256 "adff4ebbd14226c9f9a2a032d54b68d8619433ed386ccc0cb03f43ffa93537ea" :text 1739972 :data 1532860 :bss 335872
+           :objects 568}
+ :bzImage {:bytes 959488 :sha256 "19711ec40fee19f79ea31ffb2b845ad5e8ce74c9e49394af542b6b4716bea262"}
+ :system-map-sha256 "ea410c1b3d731888a33b417fae0930de9462f2f9df1afa3fbbe4bbcc8b38f2c6"
+ :symbols {"_text" "ffffffff81000000" "_stext" "ffffffff81000000" "_etext" "ffffffff81179ab0" "_sinittext" "ffffffff814bd000" "_einittext" "ffffffff814e2bfd" "__start_rodata" "ffffffff81200000" "__end_rodata" "ffffffff81256000" "__end_rodata_hpage_align" "ffffffff81400000" "_sdata" "ffffffff81400000" "_edata" "ffffffff814bc280" "__init_begin" "ffffffff814bd000" "__init_end" "ffffffff81552000" "__bss_start" "ffffffff81552000" "__bss_stop" "ffffffff8158c000" "_brk_end" "ffffffff814305b8" "kvm_guest_apic_eoi_write" "ffffffff8102c140"}}

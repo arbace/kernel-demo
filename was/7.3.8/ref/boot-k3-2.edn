@@ -1,0 +1,8 @@
+;; K3's reference (bin/run-k3 ref): K0's build at K3's command line (plan/K3.md, K3-D30), boot 2.
+{:tree "a" :boot 2 :build "ref/build-k0.edn" :transcript "ref/boot-k3-2.txt"
+ :bzImage-sha256 "7c82de263b0481d2a438832ef049fc2c2b3b9ee262b56660b63569a3df253296"
+ :vmm {:source "vmm/" :build "091dfc381254d73558d05b7275e7c4a5d84aa56d908293c9a265ee93e1b0a0d4 go1.27.1"}
+ :cmdline "console=ttyS0 ignore_loglevel" :mem-mib 128
+ :stop "panic end marker" :elapsed-ns 390963155 :exits {2 12714}
+ :lines 134 :bytes 6613 :sha256 "b8110f8a24fe2f5e3d8ba3b1dbb8daf5d7ec0c505f73d2cb947706d3641bad93"
+ :host {:cpu "AMD EPYC 7763 64-Core Processor" :kernel "7.3.9-0-virt"}}

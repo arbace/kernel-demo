@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""test/guest-only-test: the programs of init/ that could change a running system can't do it on a host. Read as text, nothing of them is loaded. The module that smashes a stack
+(init/smash) does nothing before it has asked whether process 1 of the whole machine loads it, its loader nothing before it has asked for process 1, a /proc that nobody mounted and its word on the
+kernel's command line; no script hands them to anything but the archive of a guest, and none loads a module into the kernel it runs on. The program of loads (init/speed) asks first too. The small programs of init/arm64
+go on only as process 1 of a machine without a mounted /proc; the two that load modules (faults, smash) ask for their word on the kernel's command line too, and their modules do nothing unless
+that loader has written into them. The controls: the same faults planted in copies, each of which must be told. (The Lisp machine's programs are read by its own repository's test of this name.)"""
+import glob, os, re, shutil, sys, tempfile
+
+repo = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def faults(at):
+    """[what is wrong] of the programs at AT."""
+    out = []
+    v = re.sub(r'/\*.*?\*/', '', open(at + '/init/speed/speed.c', encoding='utf-8').read(), flags=re.S)
+    if not re.search(r'\nvoid begin\(u64 \*sp\)\n\{\n\tstruct \{[^\n]*;\n\ti64 s, k;\n\tif \(sys\(NR_getpid\) != 1 \|\| open\("/proc/cmdline", RDONLY, 0\) >= 0\) quit\(2\);\n', v): out.append('speed.c does not ask first whether it is process 1 of a machine without /proc')
+    return out + smashes(at) + arm64(at)
+
+
+def arm64(at):
+    """init/arm64's small programs and their modules: the question first, the word before a module is loaded, the modules idle by themselves; the longer programs ask in their first statement whether they are
+    process 1; and no other program there loads a module."""
+    out, code = [], lambda f: re.sub(r'/\*.*?\*/', '', open(at + '/init/arm64/' + f, encoding='utf-8').read(), flags=re.S)
+    if not re.search(r'\nstatic void console\(void\) \{ if \(sys\(172, 0, 0, 0, 0, 0, 0\) != 1 \|\| sys\(56, -100, \(long\)"/proc/cmdline", 0, 0, 0, 0\) >= 0\) leave\(2\); ', code('tiny.h')): out.append('arm64/tiny.h: console() does not ask first')
+    l = code('loads.h')
+    if 'word[] = "arbace.guest"; proc();' not in l or not re.search(r'if \(!word\[j\]\) return; \}\n  s\("[^\n"]*"\); end\(\); leave\(2\);\n\}', l): out.append('arm64/loads.h: guest() does not ask for its word')
+    for d in 'random', 'sleepers', 'names', 'faults', 'smash':
+        t, loads = code(d + '/init.c'), d in ('faults', 'smash'); body = t[t.index('static void go('):].split('{', 1)[1].lstrip()
+        if not body.startswith('console(); guest();' if loads else 'console();'): out.append('arm64/%s/init.c does not ask first' % d)
+        if not loads and 'loads.h' in t: out.append('arm64/%s/init.c loads modules' % d)
+    for d in 'small', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'devices', 'network', 'guest', 'protected':
+        if not re.search(r'\nvoid start\(long \*sp\) \{\n(?:  long argc = [^\n]*;\n  long me = call\(GETPID, 0, 0, 0, 0, 0\), r;\n  if \(me|  if \((?:C0|sys)\(getpid\)) != 1\) \{ s\("init: not process 1, nothing done"\); end\(\); (?:C1\(exit_group, 2|sys\(exit_group, 2|call\(EXIT_GROUP, 2[, 0]*)\); for \(;;\) ; \}\n',
+                         code(d + '/init.c').replace('__attribute__((used)) ', '')): out.append('arm64/%s/init.c does not ask first whether it is process 1' % d)
+    for f, ask in ('faults/fault.c', 'if (!ask.go) return -1;'), ('smash/smash.c', 'if (!ask.how || !ask.each) return -1;'):
+        if not re.search(r'\bint init_module\(void\) \{\s*' + re.escape(ask), code(f)): out.append('arm64/%s does not ask first' % f)
+    for f in sorted(glob.glob(at + '/init/arm64/**/*.[chS]', recursive=True)):
+        n = os.path.relpath(f, at + '/init/arm64')
+        if n != 'loads.h' and re.search(r'\bsys\((?:105|273),|\bC\d\((?:finit_module|init_module)\b', code(n)): out.append('arm64/%s loads a module' % n)
+    return out
+
+
+SCRIPTS = 'bin/*', 'bin/lib/*', 'test/*', 'init/deep/*.sh', 'Makefile'
+
+
+def smashes(at):
+    """init/smash: the module's and the loader's first statements, who else names them, and no loading of modules by a script."""
+    out, code = [], lambda f: re.sub(r'/\*.*?\*/|//[^\n]*', '', open(at + '/init/smash/' + f, encoding='utf-8').read(), flags=re.S)
+    m, i = code('main.c'), code('init.c')
+    if not re.search(r'static int __init smash_in\(void\)\n\{\n\tif \(current->pid != 1 \|\| !how\) return -EPERM;\n', m): out.append('smash/main.c does not refuse in its first statement')
+    if len(re.findall(r'\b(?:module_init|early_initcall|\w+_initcall|__initcall|init_module)\b', m)) != 1 or 'module_init(smash_in);' not in m: out.append('smash/main.c: another way in than smash_in')
+    if not re.search(r'static int guest\(void\)\n\{\n(?:\t(?:static const char|i64) [^\n]*;\n)*\tif \(sys\(NR_getpid\) != 1 \|\| open\("/proc/cmdline", RDONLY, 0\) >= 0\) return 0;\n', i): out.append('smash/init.c: guest() does not ask first')
+    if 'word[] = "smash.guest"' not in i or not re.search(r'if \(!word\[j\]\) return 1;\n\t\}\n\treturn 0;\n\}', i): out.append('smash/init.c: guest() no longer asks for its word')
+    if not re.search(r'\nvoid begin\(u64 \*sp\)\n\{\n\tif \(!guest\(\)\) quit\(2\);\n', i): out.append('smash/init.c: it does not ask guest() first')
+    for f in sorted(x for g in SCRIPTS for x in glob.glob(at + '/' + g)):
+        n = os.path.basename(f)
+        if not os.path.isfile(f) or n == 'guest-only-test': continue
+        for l in open(f, encoding='utf-8', errors='replace'):
+            l = re.sub(r'^\s*#.*|\s# .*', '', l)
+            if re.search(r'(?:^|[\s;&|(\'"/])(?:insmod|modprobe|kmod|finit_module|init_module)(?:$|[\s;\'")])', l): out.append('%s loads a module: %s' % (n, l.strip()[:120]))
+            if re.search(r'smash\.ko|init/init\b', l) and n in ('boot-smash', 'smash.py') and not any(x in l for x in SMASH_USES): out.append('%s: %s' % (n, l.strip()[:120]))
+            if re.search(r'init/smash|smash\.ko', l) and n not in ('boot-smash', 'smash.py', 'demo', 'Makefile'): out.append('%s names init/smash: %s' % (n, l.strip()[:120]))
+    return out
+
+
+# what bin/boot-smash and its judge do with the module and its loader: made, stripped, laid into the archive, their digests taken
+SMASH_USES = ('-c -o "$LADDER/init/init.o" init.c)', "ld -static -nostdlib --build-id=none -z noexecstack -s -o ", "subprocess.run(['strip', '-g', d + '/smash.ko'], check=True)", "REPO + '/init/deep/mkcpio.py', d + '/cpio', 'init=%s/init/init' % L.L, 'smash.ko=%s/smash.ko' % d]",
+              "L.sha(d + '/smash.ko')", "L.sha(L.L + '/init/init')")
+
+bad = 0
+for x in faults(repo): bad += 1; print('guest-only-test: ' + x)
+with tempfile.TemporaryDirectory(dir=os.environ.get('TMPDIR')) as t:
+    n = 0
+    for what, f, a, b in (('loads on any host', 'init/speed/speed.c', 'sys(NR_getpid) != 1 || ', ''), ('loads that set lo up first', 'init/speed/speed.c', '\ti64 s, k;\n\tif (sys(NR_getpid)', '\ti64 s, k;\n\tsys(NR_ioctl, 3, 0x8914, &q);\n\tif (sys(NR_getpid)'),
+                          ('a smash unasked', 'init/smash/main.c', 'current->pid != 1 || ', ''), ('a container\'s process 1', 'init/smash/main.c', 'current->pid != 1', 'task_pid_vnr(current) != 1'),
+                          ('something before the module asks', 'init/smash/main.c', '\tif (current->pid != 1', '\tsmash_it(40);\n\tif (current->pid != 1'), ('another way into the module', 'init/smash/main.c', 'module_init(smash_in);', 'module_init(smash_in);\nlate_initcall(smash_in);'),
+                          ('a loader that asks later', 'init/smash/init.c', '\tif (!guest()) quit(2);\n', '\tisinit = 1;\n\tif (!guest()) quit(2);\n'), ('a /proc that is there', 'init/smash/init.c', ' || open("/proc/cmdline", RDONLY, 0) >= 0', ''),
+                          ('the loader without its word', 'init/smash/init.c', 'if (!word[j]) return 1;\n\t}\n\treturn 0;', 'if (!word[j]) return 1;\n\t}\n\treturn 1;'),
+                          ('a script that loads a module', 'bin/demo', 'step_check() {', 'insmod "$t/x.ko"\nstep_check() {'), ('the judge that loads it', 'bin/lib/smash.py', "        rec[k] = ", "        subprocess.run(['insmod', d + '/smash.ko'])\n        rec[k] = "),
+                          ('the loader started here', 'bin/boot-smash', 'exec python3 -IB "$repo/bin/lib/smash.py" boot', '"$LADDER/init/init"\nexec python3 -IB "$repo/bin/lib/smash.py" boot'),
+                          ('another script that takes it', 'bin/boot-ko', 'set -euo pipefail\n', 'set -euo pipefail\ncp "$repo/init/smash/main.c" .\n'),
+                          ('arm64: process 1 not asked for', 'init/arm64/tiny.h', 'sys(172, 0, 0, 0, 0, 0, 0) != 1 || ', ''), ('arm64: a /proc that is there', 'init/arm64/tiny.h', ' || sys(56, -100, (long)"/proc/cmdline", 0, 0, 0, 0) >= 0', ''),
+                          ('arm64: a loader without its word', 'init/arm64/smash/init.c', 'console(); guest();', 'console(); proc();'), ('arm64: the word not needed', 'init/arm64/loads.h', 'end(); leave(2);', 'end();'),
+                          ('arm64: faults on their own', 'init/arm64/faults/fault.c', 'if (!ask.go) return -1; ', ''), ('arm64: a smash on its own', 'init/arm64/smash/smash.c', 'if (!ask.how || !ask.each) return -1;', ''),
+                          ('arm64: a longer program that asks nothing', 'init/arm64/sixth/init.c', 'if (C0(getpid) != 1)', 'if (0)'), ('arm64: the first that goes on', 'init/arm64/small/init.c', 'if (me != 1)', 'if (me < 1)'),
+                          ('arm64: another that loads', 'init/arm64/names/init.c', 'console(); proc();', 'console(); proc(); sys(273, 3, 0, 0, 0, 0, 0);')):
+        shutil.rmtree(t + '/c', ignore_errors=True)
+        for d in 'init', 'bin', 'test': shutil.copytree(repo + '/' + d, t + '/c/' + d, ignore=shutil.ignore_patterns('__pycache__', '*.txt', '*.tsv'))
+        shutil.copy(repo + '/Makefile', t + '/c/')
+        s = open(t + '/c/' + f).read(); assert a in s, (what, a)
+        s = s.replace(a, b, 1)
+        open(t + '/c/' + f, 'w').write(s); n += 1
+        if not faults(t + '/c'): bad += 1; print('guest-only-test: the control "%s" is not told' % what)
+print('guest-only-test: %s: read, not run: the calls stand where they belong and each file refuses first; %d planted faults told' % ('FAIL' if bad else 'ok', n)); sys.exit(bool(bad))

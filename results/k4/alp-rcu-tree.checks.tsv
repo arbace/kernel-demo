@@ -1,0 +1,2 @@
+;; bin/ladder batch alp-rcu-tree: a unit, a function, a check of a copy, and: constant (asked of a size that is a number, which C exempts), more (the Rust's object makes it, gcc's does not), fewer (the other way round); bin/lib/checks.py
+kernel__rcu__tree	rcu_nocb_setup	__fortify_panic	fewer

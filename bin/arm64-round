@@ -1,0 +1,29 @@
+#!/bin/bash
+# bin/arm64-round KERNEL-FOLDER [PART...] | --enter KERNEL-FOLDER WHAT UNITS... | --controls: an arm64 kernel (KERNEL-FOLDER/Image) booted on every machine we know, beside the C kernel's boots (plan/ARM64.md, "The round").
+#   PART        those alone, in this order: record (the ten boots of ref/arm64/boots.tsv, one after the other), programs, acpi, acpi-devices, devices, network, guest and protected (KVM), modules (38 of the C build's),
+#               modules-rust, smmu, early (before the first line), stub (EFI's messages), four (processors), panic (and SysRq's keys), random (getrandom by the vDSO), sleepers, faults, smash, own-machine (Arbace's),
+#               names (what /proc/kallsyms says of 24 names, and of those in NAMES, is what KERNEL-FOLDER/System.map says).
+#               smash: the kernel's own protections at work, by a module of ours: the stack's guard, signed return addresses, cleared registers. A kernel without them is told as wrong there, and should be.
+#               `planted`, by name alone: a kernel whose fs/pipe holds a planted overrun must be stopped by the guard while it starts.
+#               `short` is a choice of them, about two minutes: asked for by name alone. Without a PART all but it
+#   --enter     what the round of that kernel found, written into ref/arm64: its transcripts, its sizes, its units (UNITS: files with a line a unit, its path without .c and its object), a row for each part. WHAT is told in kernels.tsv
+#   --controls  the judge of it over the committed transcripts: the good ones pass, with one thing wrong each they are refused. Light: nothing is booted
+# A line a part, and under it each line that no boot of the C kernel's has as often: those are read by a person. Exit 0 all as C's; 2 lines to read; 1 a boot without its end, an alarm that C hasn't, QEMU's own failure.
+# The results: OUT (the store's work/VERSION/arm64/NAME, NAME the folder's), a directory a part, and round.json; a part done again replaces its own.
+# Inputs: the store's arm64/round, by pin/arm64-round.tsv: the C kernel, the programs' archives, the tables. The archives random, sleepers, names, faults and smash are made from init/arm64 when they are missing (CLANG, LLD: 23.1.5's
+# clang and ld.lld). C's transcripts are made once and kept there (arm64/round/c). Needs qemu-system-aarch64 with its UEFI firmware; own-machine: A64M_EXE, Arbace's arm64 machine
+# (its `bin/repr-asm a64m light` makes it), and A64M_IDREGS, the processor's ID registers (its test/asm/a64m/idregs-cortex-a53.txt).
+# AGAIN=1: boots already made of this Image are not made again, only compared anew. LAST=HHMM: no part is begun after it (UTC). BOOTS: so many at a time (6). One ticket of 9 GiB; a guest has no network of the host.
+set -euo pipefail
+repo=$(cd "$(dirname "$0")/.." && pwd)
+case ${1:-} in '' | -h | --help) sed -n '2,19s/^# \{0,1\}//p' "$0"; exit ;; esac
+[ "$1" != --controls ] || export KERNEL_DEMO_RESOLVE_ONLY=1
+. "$repo/bin/lib/store.bash"
+py=(python3 -I "$repo/bin/lib/arm64_round.py")
+if [ "$1" = --controls ]; then exec "${py[@]}" controls; fi
+if [ "$1" = --enter ]; then shift; [ $# -ge 3 ] || { sed -n 2p "$0" >&2; exit 2; }; exec "${py[@]}" enter "$@"; fi
+[ -f "$1/Image" ] || { echo "arm64-round: $1 holds no Image" >&2; exit 2; }
+export A64M_EXE=${A64M_EXE:-$ARBACE/.tmp/a64m/a64m} A64M_IDREGS=${A64M_IDREGS:-$ARBACE/test/asm/a64m/idregs-cortex-a53.txt}
+heavy=${KERNEL_DEMO_HEAVY-$ARBACE/bin/heavy-lock} first=${KERNEL_DEMO_FIRST:-}   # KERNEL_DEMO_FIRST: a script that waits until a larger job has begun
+if [ -n "$heavy" ] && [ -x "$heavy" ]; then [ -z "$first" ] || bash "$first"; HEAVY_MEM_GIB=${HEAVY_MEM_GIB:-9} exec "$heavy" "${py[@]}" round "$@"; fi
+exec "${py[@]}" round "$@"

@@ -1,0 +1,111 @@
+;; bin/lib/data.py --unread: what a row of results/k4/*.data.tsv may be, 2026-12-29. A unit (* any), the kind, the variable (* any), the reading. The kinds without a line for all units are `differs`, `not ours`, `section` and `ours alone`: each such row needs one of its own.
+;; "The text's object": rustc's of the same text without LLVM's passes. "Kept": gcc's object of the unit with -fno-toplevel-reorder, where the statics stay that no code reads any more.
+*	string	*	__func__ and its like: the same bytes stand in the Rust's object, without that name (naming takes c2r's names of strings away)
+*	switch	*	CSWTCH: a table that gcc makes of a switch; no variable of the C's
+*	literal	*	a value that the C writes without a name: the Rust's object has its bytes and pointers under a name of c2r's or none
+*	our literal	*	the same from the other side: c2r's name for it, and gcc's object has the value
+*	longer	*	gcc's value, then zeros up to the alignment: a type of the Rust is as long as its alignment asks, a variable of gcc's isn't
+*	no size	*	a structure without a member (a lock's class key) has no bytes in C and one here, so that it has an address of its own
+*	text	*	LLVM took the variable apart, made it one bit of memory or put it into the code; in the text's object it is gcc's, byte for byte
+*	part	*	a further part of a variable that LLVM took apart, whose whole is gcc's in the text's object
+arch__x86__events__amd__core	ours alone	amd_pmu	gcc put it into the code; the same in gcc's object with such statics kept
+arch__x86__events__intel__core	ours alone	core_pmu	gcc put it into the code; the same in gcc's object with such statics kept
+arch__x86__events__intel__core	ours alone	intel_pmu	gcc put it into the code; the same in gcc's object with such statics kept
+arch__x86__events__intel__knc	ours alone	knc_pmu	gcc put it into the code; the same in gcc's object with such statics kept
+arch__x86__events__intel__p4	ours alone	p4_pmu	gcc put it into the code; the same in gcc's object with such statics kept
+arch__x86__events__intel__p6	ours alone	p6_pmu	gcc put it into the code; the same in gcc's object with such statics kept
+arch__x86__events__zhaoxin__core	ours alone	zhaoxin_pmu	gcc put it into the code; the same in gcc's object with such statics kept
+arch__x86__kernel__alternative	ours alone	cfi_debug	gcc put it into the code; the same in gcc's object with such statics kept
+arch__x86__kernel__apic__apic	ours alone	apic_calibrate_pmtmr	gcc put it into the code; the same in gcc's object with such statics kept
+arch__x86__kernel__umip	ours alone	umip_insns	gcc put it into the code; the same in gcc's object with such statics kept
+arch__x86__kernel__x86_init	ours alone	of_cmos_match	gcc put it into the code; the same in gcc's object with such statics kept
+arch__x86__mm__amdtopology	ours alone	nodeids	gcc put it into the code; the same in gcc's object with such statics kept
+arch__x86__mm__init	ours alone	pgt_buf_start	gcc put it into the code; the same in gcc's object with such statics kept
+arch__x86__xen__enlighten_pv	ours alone	xen_info	gcc put it into the code; the same in gcc's object with such statics kept
+arch__x86__xen__enlighten_pv	ours alone	xen_machine_ops	gcc put it into the code; the same in gcc's object with such statics kept
+arch__x86__xen__smp_pv	ours alone	xen_smp_ops	gcc put it into the code; the same in gcc's object with such statics kept
+block__blk-crypto-fallback	ours alone	blk_crypto_fallback_ll_ops	gcc put it into the code; the same in gcc's object with such statics kept
+crypto__kdf_sp800108	ours alone	kdf_ctr_hmac_sha256_tv_template	gcc put it into the code; the same in gcc's object with such statics kept
+drivers__ata__libata-scsi	ours alone	hdr	gcc put it into the code; the same in gcc's object with such statics kept
+drivers__ata__libata-scsi	ours alone	sat_blk_desc	gcc put it into the code; the same in gcc's object with such statics kept
+drivers__ata__libata-scsi	ours alone	versions	gcc put it into the code; the same in gcc's object with such statics kept
+drivers__ata__libata-scsi	ours alone	versions_zbc	gcc put it into the code; the same in gcc's object with such statics kept
+drivers__base__regmap__regcache	ours alone	cache_types	gcc put it into the code; the same in gcc's object with such statics kept
+drivers__net__xen-netfront	ours alone	xennet_stats	gcc put it into the code; the same in gcc's object with such statics kept
+drivers__nvmem__core	ours alone	bin_attr_nvmem_eeprom_compat	gcc put it into the code; the same in gcc's object with such statics kept
+drivers__pci__probe	ours alone	agp_speeds	gcc put it into the code; the same in gcc's object with such statics kept
+drivers__ptp__ptp_vclock	ours alone	ptp_vclock_cc	gcc put it into the code; the same in gcc's object with such statics kept
+drivers__ptp__ptp_vclock	ours alone	ptp_vclock_info	gcc put it into the code; the same in gcc's object with such statics kept
+drivers__tty__serial__8250__8250_mxpcie	ours alone	mxpcie8250_rs485_supported	gcc put it into the code; the same in gcc's object with such statics kept
+drivers__tty__serial__8250__8250_pci	ours alone	pci_fintek_rs485_supported	gcc put it into the code; the same in gcc's object with such statics kept
+drivers__tty__serial__serial_core	ours alone	sysrq_toggle_seq	gcc put it into the code; the same in gcc's object with such statics kept
+fs__dcache	ours alone	__dentry_cache	gcc put it into the code; the same in gcc's object with such statics kept
+fs__file_table	ours alone	__bfilp_cache	gcc put it into the code; the same in gcc's object with such statics kept
+fs__file_table	ours alone	__filp_cache	gcc put it into the code; the same in gcc's object with such statics kept
+fs__namei	ours alone	__names_cache	gcc put it into the code; the same in gcc's object with such statics kept
+fs__nfs_common__common	ours alone	nfs4_errtbl	gcc put it into the code; the same in gcc's object with such statics kept
+ipc__msgutil	ours alone	msg_buckets	gcc put it into the code; the same in gcc's object with such statics kept
+kernel__bpf__hashtab	ours alone	rhtab_params	gcc put it into the code; the same in gcc's object with such statics kept
+kernel__futex__core	ours alone	__futex_queues	gcc put it into the code; the same in gcc's object with such statics kept
+kernel__kprobes	ours alone	kprobe_instance	gcc put it into the code; the same in gcc's object with such statics kept
+kernel__printk__printk	ours alone	trunc_msg	gcc put it into the code; the same in gcc's object with such statics kept
+kernel__trace__trace_nop	ours alone	ctx_trace	gcc put it into the code; the same in gcc's object with such statics kept
+lib__crypto__blake2s	ours alone	blake2s_sigma	gcc put it into the code; the same in gcc's object with such statics kept
+lib__crypto__md5	ours alone	md5_iv	gcc put it into the code; the same in gcc's object with such statics kept
+lib__crypto__sha1	ours alone	sha1_iv	gcc put it into the code; the same in gcc's object with such statics kept
+lib__zstd__decompress__zstd_decompress	ours alone	ZSTD_defaultCMem	gcc put it into the code; the same in gcc's object with such statics kept
+lib__zstd__decompress__zstd_decompress	ours alone	repStartValue	gcc put it into the code; the same in gcc's object with such statics kept
+mm__mempool	ours alone	fail_mempool_alloc	gcc put it into the code; the same in gcc's object with such statics kept
+mm__mempool	ours alone	fail_mempool_alloc_bulk	gcc put it into the code; the same in gcc's object with such statics kept
+mm__slab_common	ours alone	kmem_buckets_cache	gcc put it into the code; the same in gcc's object with such statics kept
+mm__util	ours alone	user_buckets	gcc put it into the code; the same in gcc's object with such statics kept
+net__core__skbuff	ours alone	skbuff_cache_size	gcc put it into the code; the same in gcc's object with such statics kept
+net__ipv4__ip_fragment	ours alone	ip4_rhash_params	gcc put it into the code; the same in gcc's object with such statics kept
+net__ipv4__ipconfig	ours alone	ic_bootp_cookie	gcc put it into the code; the same in gcc's object with such statics kept
+net__ipv4__ipconfig	ours alone	ic_req_params	gcc put it into the code; the same in gcc's object with such statics kept
+net__ipv4__tcp_output	ours alone	synack_ecn_bytes	gcc put it into the code; the same in gcc's object with such statics kept
+net__ipv6__reassembly	ours alone	ip6_rhash_params	gcc put it into the code; the same in gcc's object with such statics kept
+net__sched__act_api	ours alone	__msg	gcc put it into the code; the same in gcc's object with such statics kept
+security__apparmor__mount	ours alone	mnt_info_table	gcc put it into the code; the same in gcc's object with such statics kept
+arch-arm64-kvm-emulate-nested	ours alone	__already_done	gcc has none here; all zeros, as in the C
+arch-arm64-mm-pgd	ours alone	pgd_cache	gcc has none here; all zeros, as in the C
+arch-arm64-net-bpf-jit-comp	ours alone	__already_done	gcc has none here; all zeros, as in the C
+block-blk-crypto-fallback	ours alone	blk_crypto_fallback_ll_ops	gcc has none here; the same as x86-64's, which is gcc's
+block-kyber-iosched	ours alone	kyber_latency_targets	gcc has none here; read beside the C: the same values
+crypto-kdf-sp800108	ours alone	kdf_ctr_hmac_sha256_tv_template	gcc has none here; the same as x86-64's, which is gcc's
+drivers-base-regmap-regcache	ours alone	cache_types	gcc has none here; the same as x86-64's, which is gcc's
+drivers-firmware-qcom-qcom-scm	ours alone	minidump_dest_map	gcc has none here; read beside the C: the same values
+drivers-irqchip-irq-gic-v3	ours alone	cpus_have_security_disabled	gcc has none here; all zeros, as in the C
+drivers-nvmem-core	ours alone	bin_attr_nvmem_eeprom_compat	gcc has none here; the same as x86-64's, which is gcc's
+drivers-pci-probe	ours alone	agp_speeds	gcc has none here; the same as x86-64's, which is gcc's
+drivers-pmdomain-core	ours alone	status_lookup	gcc has none here; read beside the C: the same values
+drivers-thermal-thermal-sysfs	ours alone	thermal_zone_attribute_groups	gcc has none here; read beside the C: the same values
+drivers-tty-serial-8250-8250-mxpcie	ours alone	mxpcie8250_rs485_supported	gcc has none here; the same as x86-64's, which is gcc's
+drivers-tty-serial-8250-8250-pci	ours alone	pci_fintek_rs485_supported	gcc has none here; the same as x86-64's, which is gcc's
+drivers-tty-serial-amba-pl011	ours alone	pl011_rs485_supported	gcc has none here; read beside the C: the same values
+fs-dcache	ours alone	__dentry_cache	gcc has none here; the same as x86-64's, which is gcc's
+fs-file-table	ours alone	__bfilp_cache	gcc has none here; the same as x86-64's, which is gcc's
+fs-file-table	ours alone	__filp_cache	gcc has none here; the same as x86-64's, which is gcc's
+fs-namei	ours alone	__names_cache	gcc has none here; the same as x86-64's, which is gcc's
+fs-nfs-common-common	ours alone	nfs4_errtbl	gcc has none here; the same as x86-64's, which is gcc's
+ipc-msgutil	ours alone	msg_buckets	gcc has none here; the same as x86-64's, which is gcc's
+kernel-bpf-cfg	ours alone	__already_done	gcc has none here; all zeros, as in the C
+kernel-bpf-hashtab	ours alone	rhtab_params	gcc has none here; the same as x86-64's, which is gcc's
+kernel-bpf-verifier	ours alone	__already_done	gcc has none here; all zeros, as in the C
+kernel-trace-trace-nop	ours alone	ctx_trace	gcc has none here; the same as x86-64's, which is gcc's
+lib-crypto-blake2s	ours alone	blake2s_sigma	gcc has none here; the same as x86-64's, which is gcc's
+lib-crypto-md5	ours alone	md5_iv	gcc has none here; the same as x86-64's, which is gcc's
+lib-zstd-compress-zstd-compress	ours alone	repStartValue	gcc has none here; read beside the C: the same values
+lib-zstd-compress-zstd-fast	ours alone	dummy	gcc has none here; read beside the C: the same values
+mm-mempool	ours alone	fail_mempool_alloc	gcc has none here; the same as x86-64's, which is gcc's
+mm-mempool	ours alone	fail_mempool_alloc_bulk	gcc has none here; the same as x86-64's, which is gcc's
+mm-slab-common	ours alone	kmem_buckets_cache	gcc has none here; the same as x86-64's, which is gcc's
+mm-util	ours alone	user_buckets	gcc has none here; the same as x86-64's, which is gcc's
+net-core-skbuff	ours alone	skbuff_cache_size	gcc has none here; the same as x86-64's, which is gcc's
+net-ipv4-ip-fragment	ours alone	ip4_rhash_params	gcc has none here; the same as x86-64's, which is gcc's
+net-ipv4-tcp-output	ours alone	__UNIQUE_ID_ddebug	gcc has none here; a debugging line of reset_xmit_timer's more: a copy of tcp_output that gcc hasn't
+net-ipv4-tcp-output	ours alone	synack_ecn_bytes	gcc has none here; the same as x86-64's, which is gcc's
+net-ipv6-reassembly	ours alone	ip6_rhash_params	gcc has none here; the same as x86-64's, which is gcc's
+security-apparmor-mount	ours alone	mnt_info_table	gcc has none here; the same as x86-64's, which is gcc's
+drivers-char-random	differs	compiletime_seed	numbers by chance: gcc's plugin latent_entropy draws them anew at each compile, and the text has those of another
+mm-page-alloc	differs	latent_entropy	numbers by chance: gcc's plugin latent_entropy draws them anew at each compile, and the text has those of another

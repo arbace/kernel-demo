@@ -1,0 +1,2 @@
+;; bin/ladder batch alp-sched-core: a unit, a function of it that is not in Rust, why (the class of c2r's refusal)
+kernel__sched__core	dup_user_cpus_ptr	c2r-symbol

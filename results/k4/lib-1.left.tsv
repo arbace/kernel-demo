@@ -1,0 +1,6 @@
+;; bin/ladder batch lib-1: a unit, a function of it that is not in Rust, why (the class of c2r's refusal)
+lib__rhashtable	__rht_ptr	c2r-symbol
+lib__rhashtable	rht_assign_locked	c2r-symbol
+lib__rhashtable	rhashtable_lookup_one	c2r-symbol
+lib__xarray	xas_expand	c2r-symbol
+lib__xarray	xas_create	c2r-symbol

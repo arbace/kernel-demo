@@ -1,0 +1,2 @@
+;; bin/ladder batch lib-1a: a unit, a function of it that is not in Rust, why (the class of c2r's refusal)
+lib__kasprintf	kvasprintf	c2r-frame

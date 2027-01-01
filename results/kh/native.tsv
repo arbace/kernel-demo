@@ -1,0 +1,29 @@
+;; The third voice (bin/run-kh native): gcc's object of a unit against Arbace's native back end's. A unit, its own functions called, those held,
+;; void (no input on which gcc's object ended), differing, absent from a side, without a type; the basic blocks of the reference's object and those run, of
+;; the object with an entry to its statics and those run, of the native object and those run; the calls compared; the unit's variables compared, and gcc's the
+;; native object lacks by name or size; the functions the Rust holds, of its own, on the same number of cases and the same seed (results/kh/units.tsv;
+;; '-': no such row); the cases a function and the seed; Arbace's commit and its register allocator's mode; the object's SHA-256
+;; unit	functions	held	void	differ	absent	untyped	C blocks	run	open	run	native blocks	run	calls	variables	not	the Rust	cases	seed	Arbace	object
+lib__bitmap	34	34	0	0	0	0	188	187	188	188	270	257	153030	0	0	34 of 34	1500	1	201073653f body	a2827525a39f1bcf75a6d85ec5f797284f7e99d82dbf1185d468b2ab1c202e27
+lib__cmdline	6	6	0	0	0	0	91	89	92	80	168	159	34506	0	0	6 of 6	1500	1	201073653f body	62e7ace19f41fe6368d10127efa917540edac8dbc2e372fa78845c31f61ab0cf
+lib__crypto__chacha-block-generic	3	3	0	0	0	0	8	8	8	8	25	19	3162	0	0	3 of 3	1500	1	665f242f10 body	0cc0d6c40e2cf588bef7733fdc880bd1a11ecbf414078950ad349059b1bdd50f
+lib__debug_locks	1	1	0	0	0	0	5	5	5	0	18	17	5813	2	0	1 of 1	1500	1	e2701e600c body	c4ec8c86fc11d2e730dd1ae4eacbed552f8bf2924825d9f1ac34c20705fc49a6
+lib__errseq	4	4	0	0	0	0	19	16	19	0	52	48	22493	0	0	4 of 4	1500	1	665f242f10 body	282382f2771c57aad85506d6339bd39cbee342b7bcf854e25af30ff8c6e3c903
+lib__find_bit	16	16	0	0	0	0	112	112	112	0	206	201	62988	0	0	16 of 16	1000	1	201073653f body	798a794fc3004e1659ca1efe14153e27f6f3772e93ad0b96bece128b6fd7df23
+lib__hexdump	5	5	0	0	0	0	66	66	66	0	143	138	29137	2	0	5 of 5	1500	1	201073653f body	c65002f48dace7451fbc7e38d0aa45c10c6a2e6e79a2b201f676e6f878d86ffb
+lib__kstrtox	28	28	0	0	0	0	165	164	165	153	295	287	193241	0	0	28 of 28	1500	1	201073653f body	59163c23289b860d1563332d0ffb7df589bc6e9e02fbbf4c059fcbb7bf877d00
+lib__list_sort	3	1	2	0	0	0	34	34	35	34	34	34	2955	0	0	1 of 3	1000	1	201073653f body	09f4557742b86d8b334c07e6266826065ea872f2d8ae31208c37c60afe7050ab
+lib__llist	3	3	0	0	0	0	15	12	15	0	39	17	14109	0	0	3 of 3	1500	1	201073653f body	9e1a4329e0d48eae8399802b10049e056f8760098c0c2e4677240d0d991d0b59
+lib__lockref	6	6	0	0	0	0	20	16	20	0	43	42	36322	0	0	6 of 6	1500	1	665f242f10 body	73f010390de5e76f464c38042d2e3bd5f5ee86ab8ce6c7837e98366aec3d4bb1
+lib__math__gcd	2	2	0	0	0	0	24	10	24	11	42	23	5951	1	0	2 of 2	1500	1	2917ec784a body	327d6f7a2c7043215f376f0e43f78fd200abb3c120d5e7c5e07f758d81e3dd71
+lib__math__int_sqrt	1	1	0	0	0	0	6	6	6	0	9	9	3597	0	0	1 of 1	1500	1	665f242f10 body	76966f1920ebfc4274668e9de641613b7981033aea54dc95ff8b90dd27ff532e
+lib__math__reciprocal_div	2	2	0	0	0	0	6	6	6	0	36	32	7204	0	0	2 of 2	1500	1	665f242f10 body	44d42d76209dec06d3f2e4c1ef44992b65879f389110600174e22412c83349ba
+lib__plist	3	3	0	0	0	0	37	29	37	0	98	87	2717	0	0	3 of 3	300	1	665f242f10 body	88d6442b5a9f7b9d3cc09ffa3c695fba8d214bb0cd47c6cd044cd953564a5f08
+lib__ratelimit	1	1	0	0	0	0	20	19	20	0	144	130	6905	0	0	1 of 1	1500	1	201073653f body	d79fdda20e62c7fa039558d9fd244fe9820fa052dfb0f322952ee85c2791a220
+lib__rbtree	20	19	1	0	0	0	209	104	273	126	394	193	113950	0	0	-	1500	1	201073653f body	c5f5f4d3b6eb83ddb6f5eefb8edac4e81b6945181dccc1bb7051d2f5b47b58d2
+lib__rcuref	2	2	0	0	0	0	13	12	13	0	39	38	12525	0	0	2 of 2	1500	1	e2701e600c body	5d5a4cce4b9916b3f66920d5298de1c58ea4c2ce7ca4149f83e6370e9bf50de1
+lib__refcount	6	6	0	0	0	0	33	23	33	0	151	106	36742	0	0	6 of 6	1500	1	201073653f body	824b689b50315b909e8b56437129898cae573f240a64933fdead8046bdda6590
+lib__siphash	12	12	0	0	0	0	22	22	22	0	25	25	74258	0	0	12 of 12	1500	1	665f242f10 body	35e83875d6efff46aaf69e55cd47e693f224a5e3d0e98c7a22abb472dbf9b36a
+lib__sort	12	12	0	0	0	0	46	38	51	46	78	57	43447	0	0	12 of 12	1500	1	201073653f body	738941ac3c9c1b15f886a268204412f5c668aaceec9c3374e071213d7fd3b27f
+lib__string	29	29	0	0	0	0	189	188	181	174	233	233	177792	0	0	29 of 29	1500	1	201073653f body	32c145be556abd9706b48d397129a386f9d9001cd75612b8d089dbb438a07d66
+lib__timerqueue	6	6	0	0	0	0	29	29	31	31	46	46	34698	0	0	6 of 6	1500	1	e2701e600c body	f0989bf34cf3682956e19e80079ce826b0d75819652945d180f4462908c2e919

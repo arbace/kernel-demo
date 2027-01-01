@@ -1,0 +1,20 @@
+#!/bin/bash
+# bin/boot-batch NAME [--out DIR] [BOOT...] | --controls NAME | --record NAME: a kernel with units in Rust, a batch of bin/ladder's, judged by the widest boots its reference has:
+# alp's by bin/boot-units' four (units, acpi, modules, more), B4's by bin/boot-reach's four (calls, line, oom, remount), either's by bin/boot-wide's (wide); a BOOT names one or some of them. Every boot has
+# the archive, the disk, the command line and the machine of its record in ref/ and must print the C kernel's lines, byte for byte or in the judge's
+# classes, the image's sizes held to the batch's own build record; the disk must be clean after it. The machine stops once at the entry of each function in Rust, so the
+# same boot counts them: DIR/entered.tsv, a line for each function of the batch's units, with a column for the ladder's own boot and one for each of these
+# (.: that boot was not run yet); a later call with another BOOT adds its column, as long as the image is the same.
+#   --controls NAME   the judge and the count can say no: on the transcripts of DIR a changed value and a lost line are each refused, and so is the
+#                     C kernel's build record for this image
+#   --record NAME     when all of the reference's boots of DIR pass once more: RESULTS/boots/NAME, their transcripts and records and entered.tsv
+# The batch is LADDER/rungs/NAME (bzImage, vmlinux) and RESULTS/build-NAME.edn, RESULTS/NAME.entered.tsv; LADDER is bin/ladder's scratch (default
+# the store's work/VERSION/k4), RESULTS its records (default this repository's results/k4). DIR: LADDER/boots/NAME.
+# Needs /dev/kvm, the host's e2fsprogs, and the archives that bin/boot-units, bin/boot-reach and bin/boot-wide leave in the store; a boot takes half a minute, under 2 GiB.
+set -euo pipefail
+export LC_ALL=C
+repo=$(cd "$(dirname "$0")/.." && pwd)
+. "$repo/bin/lib/store.bash"
+case ${1:-} in '' | -h | --help) sed -n '2,13s/^# \{0,1\}//p' "$0"; exit ;; esac
+export LADDER=${LADDER:-$KERNEL_DEMO_WORK/k4} RESULTS=${RESULTS:-$repo/results/k4}
+exec python3 -IB "$repo/bin/lib/boot_batch.py" "$@"

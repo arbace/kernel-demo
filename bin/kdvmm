@@ -1,25 +1,51 @@
 #!/bin/bash
-# bin/kdvmm [--build] [KDVMM-ARGS... bzImage]: the reference VMM (vmm/, KDS4 (c)), built when its sources changed, then run.
+# bin/kdvmm [--build | --forms | --forms-dir] [KDVMM-ARGS... bzImage]: the reference VMM (vmm/, KDS4 (c)), built when its sources changed, then run.
 # Built by TamaGo's go1.27.1 (KERNEL_DEMO_GO, bin/lib/store.bash; never the host's go) with CGO_ENABLED=0, -trimpath and no
-# build ID, into the store's vmm/kdvmm, kept by the digest of vmm/'s files and the toolchain's version (vmm/kdvmm.key).
+# build ID, into the store's vmm-bin/kdvmm-KEY, KEY the digest of vmm/'s files and the toolchain's version.
 # --build: build only and print the executable's path and SHA-256. Otherwise runs it with the arguments (vmm/main.go's header:
 # -mem MiB, -cmdline S, -timeout D, then the bzImage): the transcript on stdout, its one-line report on stderr. Needs /dev/kvm.
+# --forms: the same program from the same files, but run by Arbace's interpreter of Go forms (its doc/go/GOI-SPEC.md): nothing is compiled and no
+# program of Go's runs. The files are read into forms once a change (Arbace's bin/repr-go, about a minute; it reads the types of what they import in Go's
+# source tree, beside KERNEL_DEMO_GO's bin/) and kept as the store's vmm-forms/KEY; ARBACE_EXE runs them (default: Arbace's stage 0). Never a default: 3 s more
+# at each start, 1.28 times the time of a small kernel's boot, 1.14 GB of memory. No record is made with it: --build names Go's executable.
+# --forms-dir: made if need be, and only their directory said.
 set -euo pipefail
 repo=$(cd "$(dirname "$0")/.." && pwd)
 . "$repo/bin/lib/store.bash"
+if [ "${1:-}" = --forms ] || [ "${1:-}" = --forms-dir ]; then
+  how=$1; shift
+  goroot=$(dirname "$(dirname "$KERNEL_DEMO_GO")") arb=${ARBACE_EXE:-$ARBACE/target/seed/amd64/arbace}
+  [ -x "$arb" ] || { echo "kdvmm --forms: no Arbace at $arb (ARBACE_EXE)" >&2; exit 1; }
+  files=(); for f in "$repo"/vmm/*.go; do case $f in *_test.go) ;; *) files+=("${f##*/}") ;; esac; done
+  key=$( (cd "$repo/vmm" && sha256sum go.mod "${files[@]}") | sha256sum | cut -c1-16)
+  forms=$KERNEL_DEMO_STORE/vmm-forms/$key
+  if [ ! -d "$forms" ]; then
+    [ -f "$goroot/VERSION" ] || { echo "kdvmm --forms: no Go source tree at $goroot (KERNEL_DEMO_GO)" >&2; exit 1; }
+    echo "kdvmm: vmm/ is read into forms, about a minute, once" >&2
+    t=$KERNEL_DEMO_STORE/vmm-forms/.$key.$$; mkdir -p "$t"; trap 'rm -rf "$t"' EXIT
+    (cd "$repo/vmm" && ARBACE_GOROOT=$goroot ARBACE_HOST_EXE=$arb "$ARBACE/bin/repr-go" read --reader native --goos linux --goarch amd64 --out "$t/forms" .) > "$t/log" 2>&1 \
+      && [ -s "$t/forms/go/kdvmm.ae" ] || { tail -5 "$t/log" >&2; echo "kdvmm --forms: vmm/ could not be read into forms" >&2; exit 1; }
+    # (another start may have made them meanwhile: then its are the same)
+    mv -T "$t/forms" "$forms" 2>/dev/null || [ -s "$forms/go/kdvmm.ae" ]
+    rm -rf "$t"; trap - EXIT
+  fi
+  [ "$how" = --forms ] || { echo "$forms"; exit 0; }
+  exec env -u ARBACE_PATH "$arb" -m arbace.go.run "$forms" go.kdvmm "$@"
+fi
 [ -x "$KERNEL_DEMO_GO" ] || { echo "kdvmm: no Go toolchain at $KERNEL_DEMO_GO (KERNEL_DEMO_GO, ARBACE_GOROOT)" >&2; exit 1; }
 out=$KERNEL_DEMO_STORE/vmm-bin
 mkdir -p "$out"
 gov=$("$KERNEL_DEMO_GO" env GOVERSION)
-key=$( (cd "$repo/vmm" && sha256sum go.mod main.go; echo "$gov") | sha256sum | cut -d' ' -f1)
-if [ ! -x "$out/kdvmm" ] || [ "$(cat "$out/kdvmm.key" 2>/dev/null)" != "$key" ]; then
-  rm -f "$out/kdvmm" "$out/kdvmm.key"
+key=$( (cd "$repo/vmm" && sha256sum go.mod *.go; echo "$gov") | sha256sum | cut -d' ' -f1)
+# one executable a key: checkouts at different vmm/ share the store without rebuilding each other's
+exe=$out/kdvmm-${key:0:16}
+if [ ! -x "$exe" ]; then
   (cd "$repo/vmm" && CGO_ENABLED=0 GOOS=linux GOARCH=amd64 GOFLAGS= GOCACHE=$KERNEL_DEMO_STORE/gocache GOTOOLCHAIN=local \
-    "$KERNEL_DEMO_GO" build -trimpath -ldflags=-buildid= -o "$out/kdvmm.new" .) >&2
-  mv "$out/kdvmm.new" "$out/kdvmm"; echo "$key" > "$out/kdvmm.key"
+    "$KERNEL_DEMO_GO" build -trimpath -ldflags=-buildid= -o "$exe.$$" .) >&2
+  mv "$exe.$$" "$exe"
 fi
 if [ "${1:-}" = --build ]; then
-  echo "$out/kdvmm $(sha256sum "$out/kdvmm" | cut -d' ' -f1) $gov"
+  echo "$exe $(sha256sum "$exe" | cut -d' ' -f1) $gov"
   exit 0
 fi
-exec "$out/kdvmm" "$@"
+exec "$exe" "$@"

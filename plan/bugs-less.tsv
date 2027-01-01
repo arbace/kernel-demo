@@ -1,0 +1,77 @@
+;; bin/lib/bugs.py: lines of the C with a BUG() or a WARN() that gcc's object has and the Rust's has not, each read in the text, 2026-12-28 (alp-9's 2,229 units). A unit, file:line, the kind, the reading.
+;; promise: LLVM takes the access before it for a proof of the pointer's alignment, C with the kernel's options does not: THE CHECK IS LOST. constant, range, symbol, bound: it can't fail, or
+;; the Rust stops before it. size: a run-time size check, FORTIFY_SOURCE's, whose reading is plan/checks-less.tsv's.
+;; 2026-12-30: in alp-11 the six "promise" rows of the kernel itself are there again, in the same functions and as many as in gcc's objects; dm-io's, a module's, is still lost.
+drivers__md__dm-io	drivers/md/dm-io.c:99	promise	module (not in alp-9, by the finder): the structure, of alignment 64, was written through before
+fs__dcache	include/linux/list_bl.h:120	promise	___d_drop, __d_lookup_unhash: __hlist_bl_del reads next and pprev through the node before it asks
+fs__dcache	include/linux/rculist_bl.h:20	promise	__d_rehash: hlist_bl_add_head_rcu writes next and pprev through the node before it asks
+lib__scatterlist	include/linux/scatterlist.h:137	promise	extract_iter_to_sg, one copy of five: the folio was read before (its size or its kind)
+mm__page_reporting	include/linux/scatterlist.h:137	promise	page_reporting_process: the page was read before in page_reporting_cycle; struct page has the alignment 16
+mm__zsmalloc	include/linux/scatterlist.h:137	promise	zs_obj_read_sg_begin, two copies of three: the page descriptor was read before
+mm__zswap	include/linux/scatterlist.h:137	promise	zswap_store, the only copy there: the page is reckoned from the folio, which was read before
+lib__assoc_array	lib/assoc_array.c:1680	bound	the Rust stops one step earlier, by its own bound of the array
+arch__x86__xen__mmu_pv	arch/x86/xen/mmu_pv.c:2328	constant	both callers hand over equal products
+block__blk-crypto	block/blk-crypto.c:88	constant	the table of modes
+block__blk-crypto	block/blk-crypto.c:90	constant	the table of modes
+block__blk-crypto	block/blk-crypto.c:92	constant	the table of modes
+block__kyber-iosched	block/kyber-iosched.c:371	constant	the tables of depths and batches
+block__kyber-iosched	block/kyber-iosched.c:372	constant	the tables of depths and batches
+drivers__cpufreq__amd-pstate	drivers/cpufreq/amd-pstate.c:1616	constant	the table of visibility functions, which nobody writes; one of them always says yes
+fs__verity__hash_algs	fs/verity/hash_algs.c:172	constant	the table of algorithms, const in the C and not mut in the Rust
+fs__verity__hash_algs	fs/verity/hash_algs.c:174	constant	the table of algorithms, const in the C and not mut in the Rust
+fs__verity__hash_algs	fs/verity/hash_algs.c:181	constant	the table of algorithms, const in the C and not mut in the Rust
+fs__verity__hash_algs	fs/verity/hash_algs.c:182	constant	the table of algorithms, const in the C and not mut in the Rust
+fs__verity__hash_algs	fs/verity/hash_algs.c:185	constant	the table of algorithms, const in the C and not mut in the Rust
+io_uring__opdef	io_uring/opdef.c:877	constant	the tables of operations
+io_uring__opdef	io_uring/opdef.c:879	constant	the tables of operations
+io_uring__opdef	io_uring/opdef.c:880	constant	the tables of operations
+net__netfilter__nfnetlink	net/netfilter/nfnetlink.c:806	constant	the table of groups
+arch__x86__kernel__alternative	arch/x86/include/asm/text-patching.h:97	range	the opcode and its size go together at the calls
+arch__x86__net__bpf_jit_comp	arch/x86/net/bpf_jit_comp.c:2605	range	the callee fails for an unknown operation only, and is asked for BPF_CMPXCHG
+arch__x86__xen__multicalls	arch/x86/xen/multicalls.c:277	range	the sum was tested before it was stored
+block__badblocks	block/badblocks.c:783	range	the caller asked before
+block__bio	block/bio.c:465	range	the caller asked for an empty list before
+drivers__base__power__wakeup	drivers/base/power/wakeup.c:189	range	the caller asked for NULL before
+drivers__char__random	drivers/char/random.c:311	range	the caller has the same check
+drivers__net__xen-netfront	include/net/netmem.h:165	range	skb_frag_page asked the same before
+fs__quota__quota	include/linux/quota.h:114	range	the type was bounded in the system call
+kernel__bpf__btf	include/linux/bpf.h:455	range	the types come from the table in the function, and its size was asked before
+kernel__bpf__syscall	kernel/bpf/syscall.c:1537	range	the types were told apart before
+kernel__events__core	kernel/events/core.c:15505	range	the loop's five scopes each have a mask, a variable's address
+kernel__rcu__tree	kernel/rcu/tree.c:3850	range	the flush answers yes always when it is handed no callback
+kernel__rcu__tree	kernel/rcu/tree_nocb.h:539	range	the flush answers yes always when it is handed no callback
+kernel__seccomp	kernel/seccomp.c:389	range	the caller fills the architecture in, one of two
+kernel__signal	kernel/signal.c:861	range	both callers asked for PT_SEIZED before
+kernel__trace__ring_buffer	kernel/trace/ring_buffer.c:7793	range	the caller asked for more than one before
+net__core__filter	net/core/filter.c:10901	range	the sizes are those of an instruction
+net__ipv4__tcp	include/net/netmem.h:165	range	skb_frag_page and can_map_frag asked the same before
+arch__x86__coco__sev__vc-handle	arch/x86/coco/sev/vc-handle.c:607	size	read in plan/checks-less.tsv
+arch__x86__kernel__head64	arch/x86/include/asm/bootparam_utils.h:83	size	read in plan/checks-less.tsv
+crypto__cts	crypto/cts.c:208	size	read in plan/checks-less.tsv
+drivers__iommu__iommufd__main	include/linux/uaccess.h:400	size	the unit's line in plan/checks-less.tsv: the size of the command's buffer, which c2r can't tell
+drivers__misc__mei__client	drivers/misc/mei/client.c:1732	size	read in plan/checks-less.tsv
+drivers__xen__xenbus__xenbus_comms	drivers/xen/xenbus/xenbus_comms.c:135	size	read in plan/checks-less.tsv
+kernel__irq__affinity	include/linux/bitmap.h:269	size	read in plan/checks-less.tsv
+kernel__latencytop	kernel/latencytop.c:236	size	read in plan/checks-less.tsv
+lib__maple_tree	lib/maple_tree.c:1977	size	read in plan/checks-less.tsv
+net__core__skbuff	net/core/skbuff.c:6338	size	read in plan/checks-less.tsv
+net__ipv4__ip_tunnel_core	net/ipv4/ip_tunnel_core.c:530	size	read in plan/checks-less.tsv
+net__xfrm__xfrm_policy	net/xfrm/xfrm_policy.c:2897	size	read in plan/checks-less.tsv
+arch__x86__xen__suspend_pv	arch/x86/xen/suspend_pv.c:41	symbol	the address of a variable is asked for NULL
+net__xfrm__xfrm_policy	net/xfrm/xfrm_policy.c:2438	size	read in plan/checks-less.tsv (alp-10)
+arch__arm64__kvm__sys_regs	arch/arm64/kvm/sys_regs.h:192	range	arm64: a row of the table and the one before it are never the same
+drivers__clocksource__arm_arch_timer	drivers/clocksource/arm_arch_timer.c:700	range	arm64: the unit's own variable, never written with another than the values asked for
+drivers__clocksource__arm_arch_timer	drivers/clocksource/arm_arch_timer.c:1046	range	arm64: the same
+kernel__bpf__inode	kernel/bpf/inode.c:86	range	arm64: the types were told apart before
+kernel__rcu__tree	kernel/rcu/tree_nocb.h:432	range	arm64: the callee fails for a callback only, and is handed none
+mm__vma	mm/vma.c:2473	range	arm64: the same bit was asked just before
+net__core__dev	net/core/dev.c:9439	range	arm64: the function before says no to every other type
+net-ethtool-plca	net/ethtool/plca.c:48	constant	plca_update_sint, by its six callers: the type of each number asked for is a constant of the policy table, NLA_U8 or NLA_U32
+arch-arm64-kvm-nested	arch/arm64/kvm/nested.c:1032	range	its three callers have asked for valid before
+arch-arm64-kernel-fpsimd	arch/arm64/kernel/fpsimd.c:152	bound	vec_set_vector_length, by vec_vl_inherit_flag: another type than the two stops the Rust before, by its own bound of thread.vl_onexec; the callers hand over the two alone
+io-uring-kbuf	io_uring/kbuf.c:453	range	io_remove_buffers_legacy: both callers have asked for the same bit before
+drivers-gpio-gpiolib	drivers/gpio/gpiolib.c:444	range	gpiochip_get_direction: its three callers have asked for the callback before
+lib-maple-tree	include/linux/maple_tree.h:800	constant	mas_store_gfp, by __mas_set_range: mas_nomem says yes only behind mas_reset, so the state isn't active
+arch-arm64-kvm-emulate-nested	include/linux/xarray.h:60	constant	xa_mk_value, by its three callers: no value of the two tables has the bit 63, and one that comes out of the xarray was shifted right
+fs-ext4-mballoc	fs/ext4/mballoc.c:4302	range	ext4_mb_mark_bb: what is taken off is the smaller of the length and another number, so the rest is never below 0
+fs-fuse-dev-uring	fs/fuse/dev_uring.c:670	constant	ring_header_type_offset, by copy_header_to_ring and copy_header_from_ring: their five callers hand over one of the three types

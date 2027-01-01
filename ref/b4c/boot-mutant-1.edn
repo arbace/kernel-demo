@@ -1,0 +1,11 @@
+;; B4C's boot record, tree mutant, boot 1 (bin/ref-b4c record): the VMM's run of the build ref/b4c/build-mutant.edn.
+{:tree "mutant" :boot 1 :build "ref/b4c/build-mutant.edn" :transcript "ref/b4c/boot-mutant-1.txt"
+ :bzImage-sha256 "c45f49756868f5ca9b448226215096ed894dfd91e53df01e58cbbffcaa801e43"
+ :vmm {:source "vmm/" :build "a82e670d94161b39d888a0052e12f4c084189135a05acdac2119284834c8b324 go1.27.1"}
+ :cmdline "console=ttyS0 rdinit=/init initramfs_async=0" :mem-mib 128
+ :irq true :initrd {:source "init/" :source-sha256 "05384dac1fdffffd433ca6d1e81f24b4dc09a966c4b51247fa2c59460db3ea3d"
+          :archive-sha256 "7c081a6d0824f9674be77f1a7dd6e9500de09b17007a86ea681243bbf125bea0"
+          :program-sha256 "0759b8cd7fb3a1237e736749020b39a11bfd4368971f70413622e1c6557b109c"}
+ :stop "system halted" :elapsed-ns 3242190328 :exits {2 24374}
+ :lines 189 :bytes 13524 :sha256 "494a1c334be54a2d6fddad96ec3048ef241b3d59ab0e77268cee05919b21ed45"
+ :host {:cpu "AMD EPYC 7763 64-Core Processor" :kernel "7.3.11-0-virt"}}

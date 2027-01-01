@@ -1,0 +1,20 @@
+;; ALP's build record, tree crossed (bin/ref-alp record): the facts of one build of the pinned kernel, none of its products.
+{:tree "crossed"
+ :kernel {:pin "pin/linux.edn" :version "7.3.11" :sha256 "8113b22d40f3b971283e134e5c666b3ad7f3874d9c1e9bbc0356ca3ff6cfc65e"
+          :patches "pin/alpine.edn" :tree-sha256 "54b17d8165b68a44293d461610f4cc3467afe1d447c9a7ecc4c728ec2b57a787"}
+ :work "work/7.3.11/alp/crossed"  ;; in the store (KERNEL_DEMO_STORE)
+ :config {:fragment "plan/alp.config" :fragment-sha256 "99fe8a8776a1918ef5a05030b47f4fa10dca46120789291c1d24f2117b4df824"
+          :changed-line "# CONFIG_VIRTIO_MMIO_CMDLINE_DEVICES is not set"
+          :options-y 1722 :dotconfig-sha256 "90f94c41435e39dfa465c510f38df263bd894680b5fccd79fc39e2883d26fe8b"}
+ :mutant nil
+ :toolchain {:gcc "gcc (Alpine 15.2.0) 15.2.0" :hostcc "gcc (Alpine 16.2.0) 16.2.0" :ld "GNU ld (GNU Binutils) 2.45.1" :make "GNU Make 4.4.1"
+             :pin "pin/toolchain.edn" :pin-sha256 "d8fb7e47e7dd8fcc9d546ef4647fa41901c718b6212d2f48a7b6560f8374cbed"
+             :pin-alp "pin/toolchain-alp.edn" :pin-alp-sha256 "fc4c2cde8dda9bf637242524e30d8162a8a5a3a00cc39ab8ca95efa2836e2ae1" :pahole "v1.32"}
+ :knobs {:KBUILD_BUILD_TIMESTAMP "2026-12-23 12:06:21" :KBUILD_BUILD_USER "kd" :KBUILD_BUILD_HOST "kd" :KBUILD_BUILD_VERSION "1-Alpine"}
+ :seconds 156
+ :banner "Linux version 7.3.11-0-virt (kd@kd) (gcc (Alpine 15.2.0) 15.2.0, GNU ld (GNU Binutils) 2.45.1) #1-Alpine SMP PREEMPT_DYNAMIC 2026-12-23 12:06:21"
+ :vmlinux {:bytes 347886000 :sha256 "7a5bcf0b642e82782f047dea6094ad18bd110b2d07308ee00b446df7a511bf14" :text 28892151 :data 11299254 :bss 3617908
+           :objects 2284}
+ :bzImage {:bytes 13169152 :sha256 "cf880ae20695c4cb5c4f012093a1018b6545d7ae98350c954356db1b0f0ca6ff"}
+ :system-map-sha256 "b829b939aba3931a35c5d4d1bbac7e68ca52cf3958bb5ccaa0aff337d2802720"
+ :symbols {"_text" "ffffffff81000000" "_stext" "ffffffff81000000" "_etext" "ffffffff81f11ba8" "_sinittext" "ffffffff83246000" "_einittext" "ffffffff832cad7f" "__start_rodata" "ffffffff82000000" "__end_rodata" "ffffffff82a8b000" "__end_rodata_hpage_align" "ffffffff82c00000" "_sdata" "ffffffff82c00000" "_edata" "ffffffff82e1d7c0" "__init_begin" "ffffffff83246000" "__init_end" "ffffffff834f9000" "__bss_start" "ffffffff834f9000" "__bss_stop" "ffffffff83800000" "_brk_end" "ffffffff82c42ba0" "kvm_guest_apic_eoi_write" "ffffffff812e4cb0"}}

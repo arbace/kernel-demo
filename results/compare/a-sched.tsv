@@ -1,0 +1,35 @@
+# run: {"arbace": "1ff86c3f827d864f41bb8fce1ca577f476997170", "build": "results/k3/build-a-sched.edn", "build_is_of_this_image": true, "bytes": 5646727, "c_vmlinux": "e2113e39985639c7953fab92316138e775ac22a69f559d9a92e3e7642d56a9cb", "calls": 76957, "cmdline": "console=ttyS0", "date": "2026-12-27T03:15Z", "differences": 0, "filled": ".data 256", "functions": 393, "order_differences": 0, "order_same": 777068, "reference": "k0", "rust_held_to_build": true, "version": "7.3.11", "vmlinux": "17f7258d99e9ccd03a7710dbefdf54d0b979b63d7ddbd82098b9d5aeffc6ac66"}
+unit	rust_sha256	functions	shared	rust	entered	calls	bytes	differences	left_out	verdict
+arch__x86__boot__startup__gdt_idt	70b10e369f6f3ce15cd95621ab7539f9f3b8e8b3df6afc88e3b61479b9ad34ab	2	0	2	1	1	0	0	0	same
+arch__x86__boot__startup__map_kernel	5a5d10628ab29d65260f228451b050d61211b38ca3cfb9049162c64e1bca5cfc	1	0	1	0	0	0	0	0	not compared
+arch__x86__kernel__e820	0e80f4fc7bce6d15483d8fde9ed47833a370dcfe8a81ddefaddc65d0865be4d6	26	0	27	16	8120	9966	0	0	same
+arch__x86__kernel__head64	5c473d7cdb08a6919884078decd7ce46f88893f585b514c2582e9dcbb51c2a55	6	0	8	6	8	16424	0	1	same
+arch__x86__kernel__setup	6849bfe85d9d6ec19a1fb2b54657516f8f25e47bacf8c44d068a8091912db3ce	7	137	7	6	6	454	0	2	same
+drivers__base__core	9d0c781ffd14f9d3ff159e6219d7ef7974a6557e275ba85dc957730dae35f368	140	66	153	29	6738	965115	0	0	same
+drivers__tty__serial__8250__8250_core	6fa85e129b33f86e13c32f4f0301da02df66f64ab4f73dfd1ab20d89cf120fac	23	87	25	11	145	1660	0	2	same
+drivers__tty__serial__8250__8250_port	fac34ccdbd713f5c31a70db827597f636e38da2c8b9307d8f09ecf840f7ea5e0	78	121	99	21	22053	27945	0	2	same
+drivers__tty__serial__serial_core	876f903ccd68982690efdfc8408d5ebb7752dd5946ea26c34525e4eb717f7379	68	163	87	15	4788	53350	0	1	same
+drivers__tty__tty_io	64b23373dec7e4266933de9bc5bf3cfb2a83cca5aab68468f36bea2065f0146a	72	160	74	15	1186	3165953	0	4	same
+fs__dcache	6e031f59de6b0e0265bf4ffda5e8e17807bfa35168d3245328efca540b0be8f3	73	121	90	18	124	6324	0	2	same
+fs__namei	829639e70b537f49ba38ff54c363cbdee57bd2feb3981d13c47e96870922b40c	104	230	143	17	71	37466	0	3	same
+fs__namespace	e62d86a85cc33479231cbadaf0f703fe9c4d627c339975d6896ce666f8340510	87	309	146	14	99	112606	0	1	same
+init__do_mounts	8dc52609b17aadfea518b3fc45daf36dfb373d520a4e3c39cc5eafe689eb18d7	14	233	15	4	4	438	0	0	same
+init__main	2677c85cc0469ea11a9d067ef8b1e29b5ec24ddcc4cfabd9fa4ed4b218588ad8	28	250	24	7	127	242423	0	6	same
+kernel__panic	0c54af7c42ae7dd611c0649f8cb701dd7ad58181392c80ea7d0fa21cfe46fffa	27	117	23	5	969	547	0	0	same
+kernel__params	37e9037d488c985f07326ec5b5f3e3c0339209d57d78a1271e72a2beb46eb8e6	36	85	29	3	886	47	0	0	same
+kernel__printk__nbcon	0d9df15f6882f5ebf011d5381bda9878b96876b1ee97d606deec83b5a84eacfa	28	97	33	11	13933	67684	0	2	same
+kernel__printk__printk	058ad9b84f7a55d7e2464371da3cbc5a922823491382d62e488feae7fadb6433	72	257	84	24	963	54253	0	4	same
+kernel__printk__printk_ringbuffer	0c581c60a333190ab25428d2d5f36f14b82874bb0aa530dfe05f099caefb9642	12	32	23	8	743	47343	0	0	same
+kernel__sched__build_policy	f0a2cf91dd296fa51003e2ec565fc39b610b01a098202f5054edb1a3eed87c47	173	287	199	26	873	29053	0	0	same
+kernel__sched__build_utility	138610f7809863b3975ca09dac2b02f7e4550f17454031af56088366640b3ed8	155	371	123	31	1083	184419	0	40	same
+kernel__sched__core	f236430d1e4f45dc837441c44bae0bbd7e19aee6d9d8e9dacf3ab73e42a741a6	113	474	96	40	1053	439785	0	17	same
+kernel__sched__fair	0f28f3a34f3518e8f1f33f07e27882ff920b9ab286f17839a39dac26c5d24cb7	58	337	90	25	1083	63305	0	0	same
+kernel__workqueue	bc3bcdad25b1f20b90e3ff3f33fea74b29d95d03d00a21d253a6efc2530b0dec	75	240	137	14	70	110453	0	1	same
+lib__bitmap	ab554a88936f80ea3b78f9bdda24066f545775e92ceb8a95c6ba1437302c702e	33	41	32	3	242	1528	0	0	same
+lib__cmdline	3d5973bafa5b2b06737c35a1b6ecc93b6041ffb0d74f687a992893bff5ba2cdc	5	1	5	2	15	170	0	0	same
+lib__ctype	0d7d1a0c37f2e409e1449ceaaeab135de4c789cf738293f49932df342bc5fc04	0	0	0	0	0	0	0	0	no function
+lib__hexdump	8a08fcb321420908e177a67c03fd9e3181aa3021c995a4de7f3d0536bccead58	5	4	4	0	0	0	0	0	not entered
+lib__kstrtox	ed87ab3c3fb30b8bac84d071bc69dcd22986494d936d58dac7d75884761f30b2	26	7	28	2	2	8	0	0	same
+lib__sort	95e0acdee7760425cea8b1dd347cf44539936495a5c397e35f367c8119cdf4dc	4	4	5	1	7	176	0	1	same
+lib__string	351c7ad8a221710e7befc5a612bacb17b22a3e5fd1fe09622d084c622abb0f40	28	5	25	10	10370	775	0	23	same
+lib__vsprintf	c66fcd6dddca3c934c7b10c2d1edcec7ddb2d0f0195e361a7d8be138a678fecf	16	197	74	8	1195	7057	0	0	same

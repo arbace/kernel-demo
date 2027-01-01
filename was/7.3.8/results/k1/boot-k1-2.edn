@@ -1,0 +1,8 @@
+;; K1's boot record, boot 2 (bin/run-k1 record): the VMM's run of the build results/k1/build-k1.edn.
+{:tree "k1" :boot 2 :build "results/k1/build-k1.edn" :transcript "results/k1/boot-k1-2.txt"
+ :bzImage-sha256 "7c82de263b0481d2a438832ef049fc2c2b3b9ee262b56660b63569a3df253296"
+ :vmm {:source "vmm/" :build "9e1d4f933322c51b7b93623d50738deb65a955d0b59efad265f05fc0b1951359 go1.27.1"}
+ :cmdline "console=ttyS0" :mem-mib 128
+ :stop "panic end marker" :elapsed-ns 507395084 :exits {2 12350}
+ :lines 129 :bytes 6345 :sha256 "e81c1295afcec01efa3fa521a9a146a228d498de4da5cb85d0d31f7457c01577"
+ :host {:cpu "AMD EPYC 7763 64-Core Processor" :kernel "7.3.8-0-virt"}}

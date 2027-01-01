@@ -1,0 +1,23 @@
+;; bin/ladder batch b4-21: a unit, a name gcc's object of it asks the kernel for and its Rust does not, the cause (plan/names-known.tsv)
+arch__x86__entry__syscall_64	__SCK__WARN_trap	only in .discard.addressable, left by a header's inline function that nothing here calls; no call of it in gcc's object (read there)
+drivers__tty__serial__8250__8250_port	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__tty__serial__8250__8250_port	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__tty__tty_io	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__tty__tty_io	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__tty__tty_io	strcpy	a sprintf of a plain string, which gcc makes a strcpy and LLVM leaves as it is: one in each of the same two functions (read in both objects)
+fs__binfmt_elf	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+fs__binfmt_elf	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+fs__eventpoll	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+fs__eventpoll	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+fs__pipe	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+fs__pipe	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+init__initramfs	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+init__initramfs	__kmalloc_large_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+init__initramfs	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+init__initramfs	memcmp	three comparisons of six bytes, an archive header's magic, made in place by LLVM in the same function (read in both objects)
+init__main	memcmp	twelve bytes compared in place by LLVM, in get_boot_config_from_initrd, which gcc inlines in start_kernel (read in both objects)
+kernel__futex__core	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+kernel__futex__core	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+fs__exec	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+fs__exec	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+mm__vmalloc	seq_write	a string whose length gcc knows for constant (__builtin_constant_p) and c2r does not: as many calls of the one as of the other two (read in mm/slub, 4, and kernel/sched/core, 1)

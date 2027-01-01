@@ -1,0 +1,18 @@
+# one instruction of one object of native-5 changed, in a function that both runs enter; drawn from the seed 7; bin/compare's method (NATIVE) and Arbace's machine's log, 2026-12-27
+no	unit	function	kind	comparison	log	differences_order	differences_judged	through
+01	drivers/input/input	input_register_handler	another number	not found	the log is the same	0	27	a member of a frame, written again before anything reads it
+02	arch/x86/mm/pgtable	pgd_alloc	a store to the next field	found	the log is the same	0	30	pgd_alloc leaves no pointer in the page's record
+03	drivers/tty/tty_baudrate	tty_termios_input_baud_rate	a read of the next field	found	the log is the same	0	31	its result
+04	kernel/sched/core	_task_rq_lock	a condition turned round	not run	the log is the same	0	27	the way is not taken
+05	drivers/tty/serial/serial_core	uart_get_ioinfos	another number	not found	the log is the same	0	27	the text's first byte, printed over before anything reads it
+06	kernel/time/clockevents	clockevents_program_event	a store to the next field	found	the log differs in 39 lines	0	35	what clockevents_program_event leaves
+07	arch/x86/kernel/cpu/common	cpu_detect_cache_sizes	a read of the next field	found	the log is the same	0	36	through cacheinfo_cpu_online, which leaves what was read wrong
+08	kernel/sched/core	dequeue_task	a condition turned round	found	the log is the same	89	4107	the order: dequeue_task_fair is not called
+09	fs/fcntl	fcntl_init	another number	found	the log is the same	0	29	its result
+10	fs/ramfs/inode	ramfs_init_fs_context	a store to the next field	found	the log differs in 106 lines	3	42	the order: another text goes to _printk
+11	kernel/sched/fair	avg_vruntime	a read of the next field	found	the log is the same	67	3190	the order, and the tree of what runs next
+12	kernel/sched/build_utility	prepare_to_wait_event	a condition turned round	found	the log is the same	1	45	__schedule does not return: a wait that never ends
+13	fs/dcache	d_instantiate	another number	found	the log differs in 52 lines	1	18	d_instantiate does not return
+14	fs/char_dev	__register_chrdev	a store to the next field	found	the log is the same	0	32	__register_chrdev leaves no pointer
+15	drivers/base/platform	platform_match	a read of the next field	not run	the log is the same	0	27	the way is not taken
+16	fs/namespace	__mnt_is_readonly	a condition turned round	found	the log differs in 2 lines	4	1038	its result

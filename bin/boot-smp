@@ -1,0 +1,37 @@
+#!/bin/bash
+# bin/boot-smp STEP..: Alpine's x86-64 kernel on two processors and on four, with init/smp as process 1: races on purpose, each with one right answer (plan/SMP.md).
+#   program DIR                 DIR/smp.cpio: the program and its module. CLANG and LLD, the pinned ones; the module is built against C's kernel of the store
+#   run KERNEL DIR N NAME..     one start each on N processors: KERNEL is c or a kernel's file; DIR/N-NAME.txt. QEMU's emulation, each processor a thread of the host's. CPIO=the program (or another process 1); MORE=words for the kernel; ACCEL="-accel kvm -cpu host,kvm=off": the host's own processors, for times alone; LIMIT=400 seconds, and a start that has not ended by then leaves DIR/N-NAME.where, the registers of each processor five times over
+#   judge OURS C C..            bin/lib/judge_smp.py: OURS against several starts of C's kernel; --learn C C.. and --strength C C.. say how much such a set holds
+#   keep NAME DIR               DIR's transcripts into ref/smp: c1, c2.. into c/, NAME-1.. into NAME/; FAULTS=DIR2: DIR2/N-plain, N-tlb.. (kernels with a fault planted and the one without) into planted/, and ref/smp/smp.edn, their digests. KERNELS="NAME=FILE ..", CPIO
+#   --records                   every record of ref/smp judged again. Light; reads ref/ alone
+#   --controls                  the judge's own
+set -uo pipefail
+repo=$(cd "$(dirname "$0")/.." && pwd); J="$repo/bin/lib/judge_smp.py" R=$repo/ref/smp
+case ${1:-} in
+ program) . "$repo/bin/lib/store.bash" && kd_cc || exit 1; export KS=${KS:-$KERNEL_DEMO_TREE} KB=${KB:-$KERNEL_DEMO_WORK/alp/a/out}; exec bash "$repo/init/smp/make.sh" "${2:?a directory}" ;;
+ judge) shift; exec python3 -I "$J" "$@" ;;
+ --controls) exec python3 -I "$J" --controls ;;
+ --records)
+  [ -s "$R/smp.edn" ] || { echo "boot-smp: no record in ref/smp"; exit 1; }
+  (cd "$R" && sed -n 's/^ *"\([^" ]*\.txt\)" "\([0-9a-f]\{64\}\)".*/\2  \1/p' smp.edn | sha256sum -c --quiet) || { echo "boot-smp: a transcript is not the one recorded"; exit 1; }
+  bad=0 n=0 good=0; for f in "$R"/*/*.txt; do k=$(basename "$(dirname "$f")"); [ "$k" != c ] && [ "$k" != planted ] || continue; b=${f##*/}; c=("$R"/c/"${b%%-*}"-*.txt); n=$((n + 1)); [ ${#c[@]} -ge 3 ] || { echo "$k/$b: fewer than three starts of C"; bad=1; continue; }; said=$(python3 -I "$J" "$f" "${c[@]}") && good=$((good + 1)) || bad=1; echo "$k/$b: ${said##*$'\n'}"; done
+  for s in 2 4; do said=$(python3 -I "$J" --learn "$R"/c/$s-*.txt | grep 'against the others'); [ -n "$said" ] && ! grep -qv ': 0 told$' <<< "$said" && echo "c, $s processors: $(wc -l <<< "$said") starts of C, each the same when held against the others" || { echo "c, $s processors: C's own starts differ: $said"; bad=1; }; done
+  for f in "$R"/planted/[2-9]-*.txt; do [ -e "$f" ] || continue; b=${f##*/}; c=("$R"/c/"${b%%-*}"-*.txt); said=$(python3 -I "$J" --from-init "$f" "${c[@]}"); st=$?; echo "planted/$b: ${said##*$'\n'}"; case $b in *-plain.txt) [ $st = 0 ] ;; *) [ $st = 1 ] ;; esac || { echo "boot-smp: $b should be $(case $b in *-plain.txt) echo "the same" ;; *) echo refused ;; esac)"; bad=1; }; done
+  [ $n -gt 0 ] || { echo "boot-smp: nothing of ours recorded"; bad=1; }; echo "boot-smp: $good of $n starts of ours the same as C; $([ $bad = 0 ] && echo "the planted faults refused, C the same as itself" || echo "NOT all as it should be")"; exit $bad ;;
+ keep)
+  n=$2 d=$3; mkdir -p "$R/c" "$R/$n"; for f in "$d"/*-c[0-9]*.txt; do cp "$f" "$R/c/"; done; for f in "$d"/*-"$n"-[0-9]*.txt; do cp "$f" "$R/$n/"; done; h() { sha256sum "$1" | cut -d' ' -f1; }
+  [ -z "${FAULTS:-}" ] || { mkdir -p "$R/planted"; cp "$FAULTS"/*-*.txt "$R/planted/"; }
+  { echo ";; bin/boot-smp keep: what made the transcripts of ref/smp, and their digests (SHA-256)"; echo "{:initramfs \"$(h "$CPIO")\""; echo " :kernels {"; for k in ${KERNELS:?NAME=FILE..}; do echo "  \"${k%%=*}\" \"$(h "${k#*=}")\""; done; echo " }"; echo " :transcripts {"; (cd "$R" && for f in */*.txt; do echo "  \"$f\" \"$(h "$f")\""; done); echo " }}"; } > "$R/smp.edn"; exit ;;
+ run) ;;
+ *) sed -n '2,9s/^# \{0,1\}//p' "$0"; exit 2 ;;
+esac
+. "$repo/bin/lib/store.bash"; : "${QEMU:?a qemu-system-x86_64}" "${CPIO:?made by bin/boot-smp program}"
+k=$2 d=$3 n=$4; shift 4; mkdir -p "$d" || exit 1; [ "$k" != c ] || k=$KERNEL_DEMO_WORK/alp/a/out/arch/x86/boot/bzImage; bad=0
+for name in "$@"; do o=$d/$n-$name t=$(date +%s)
+  rm -f "$o".mon.*; mkfifo "$o.mon.in" "$o.mon.out"; cat "$o.mon.out" > "$o.where" & c=$!      # (QEMU's monitor by two pipes: nothing listens)
+  (sleep "${LIMIT:-400}" & s=$!; trap 'kill $s' TERM; wait $s && for i in 1 2 3 4 5; do echo "info registers -a"; sleep 1; done; echo quit) > "$o.mon.in" & q=$!
+  timeout -k 5 $((${LIMIT:-400} + 20)) "$QEMU" -M q35 ${ACCEL:--accel tcg,thread=multi -cpu max} -smp "$n" -seed 7 -rtc base=2026-12-28T12:00:00,clock=vm -m 1G -nodefaults -nographic -no-reboot -chardev pipe,id=mo,path="$o.mon" -mon mo -serial stdio -kernel "$k" -initrd "$CPIO" -append "console=ttyS0 earlyprintk=serial nokaslr rdinit=/init panic=-1 printk.time=0 initramfs_async=0 lsm=landlock,lockdown,yama,loadpin,safesetid,integrity,apparmor ${MORE:-}" < /dev/null > "$o.raw" 2> "$o.err"; r=$?; kill $q 2>/dev/null; wait $q $c 2>/dev/null; rm -f "$o".mon.*
+  tr -d '\r' < "$o.raw" > "$o.txt"; rm -f "$o.raw"; e=$(grep -a -c '^init: ends' "$o.txt"); if [ "$e" = 1 ]; then rm -f "$o.where"; else bad=1; fi
+  echo "$n-$name rc $r, $(($(date +%s) - t)) s, $(wc -l < "$o.txt") lines, $(grep -a -c '^init: part .*: through' "$o.txt") through, $(grep -a -c '^init: part .*\(NOT THROUGH\|BADLY\)' "$o.txt") not, $(grep -a -c 'cut here\|WARNING:\|BUG:\|Oops\|panic - ' "$o.txt") alarms, ended $e"
+done; exit $bad

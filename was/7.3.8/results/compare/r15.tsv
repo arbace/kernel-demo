@@ -1,0 +1,25 @@
+# run: {"arbace": "0912d10a61bb42a2eacb109c25a58535edbe4fd5", "build": "was/7.3.8/results/k3/build-r15.edn", "build_is_of_this_image": true, "bytes": 514098, "c_vmlinux": "62309c947371c1ccd21fa3ada3f0a8555b1e7425ee2692afae7cf8ad6539145f", "calls": 64569, "cmdline": "console=ttyS0", "date": "2026-12-26T01:54Z", "differences": 0, "functions": 163, "order_differences": 0, "order_same": 791283, "reference": "k0", "rust_held_to_build": false, "version": "7.3.8", "vmlinux": "01ff7321231113b0fcbf16e4e0c956f923778809f6d7f3a82c77c149070dcdef"}
+unit	rust_sha256	functions	shared	rust	entered	calls	bytes	differences	left_out	verdict
+arch__x86__boot__startup__gdt_idt	43e8a74ec12d63c8f7dfaf7a570bcf7e708d2baddcf49e0ee98c39eef6566ac8	2	0	2	1	1	0	0	0	same
+arch__x86__boot__startup__map_kernel	d79dcf38f4de7f4be2f739ac432906c1aa9de1c916bff6f72df0ef1332e5df47	1	0	1	0	0	0	0	0	not entered
+arch__x86__kernel__e820	5948d6eee2076dd2fa5525e9d63a9afe4b237f1db9efe6211aeff306c434d2c8	26	0	29	16	8120	9966	0	0	same
+arch__x86__kernel__head64	a17996deca84ef02b0014da11de026532581d758352950ccce2794ccfadc7553	6	0	8	6	8	16424	0	1	same
+arch__x86__kernel__setup	acda6fc981580c41afff117b7b4ca1bbc1fdc216ed9a2fb985477ffee17d9686	6	136	6	5	5	454	0	1	same
+drivers__tty__serial__8250__8250_core	1c7ae9e61eed9856d8e574651598734c1439e26bfa636bef8ce3b8042163c678	23	57	24	11	145	1660	0	2	same
+drivers__tty__serial__8250__8250_port	4559f6f62081dbe84fd9eac1b27c9796ee277aa4afa78695e7df464adb5e7ba2	79	108	100	21	22049	28566	0	2	same
+drivers__tty__serial__serial_core	ca60836826c4438e179155ae9a7af47540dcaba541d1e70f66ccbd2bb62a1f90	69	145	89	15	4787	54010	0	1	same
+init__do_mounts	8f674abb91d4da844a176042f79d49d27fd53a46cf4dd686466cadecfc4a92cc	14	81	15	4	4	438	0	0	same
+init__main	4aeb07d7ecbb54644a20d23ba068d54a8f7905a89d4ce3661412d3d8d05c4b0b	28	232	23	7	126	222942	0	14	same
+kernel__panic	362d372cfdf572d8a6a3b21959b481dfb943122f2140703238577070abb06d4f	27	110	23	5	969	547	0	0	same
+kernel__params	9dc0c480eb2a2c5158f3daa551eeae27805dc99af41be8d257a9ce5f8141c738	36	81	29	3	886	47	0	0	same
+kernel__printk__nbcon	6584a042e1cafccc148d9de6d7cfa092beeaea5a8dfa4243c3a7624b3e2f5b4b	28	82	34	11	13931	67763	0	2	same
+kernel__printk__printk	e9643a984bb99b57d55d36f4d157d35e690a9b8d10e90c86f02e04a1e145b936	71	237	82	24	963	54338	0	4	same
+kernel__printk__printk_ringbuffer	8fad6c18beba92bd7a227b1a6463a26e0d1e31b88187b89b6a5fac1ba7be9961	12	29	23	8	743	47342	0	0	same
+lib__bitmap	493a13d806a493430cab5da11b50625ce85e73477534c384e14bf30ee61db4a5	33	36	32	3	238	1496	0	0	same
+lib__cmdline	3333cd787f1e7809fd7170c89c97922a21d5dfb96f6a01c6d2b383a60a66e478	5	1	5	2	15	170	0	0	same
+lib__ctype	3a92759a7dd9341721c4d9b013d7a65eae152f8d0371b79b5d8f37e8854444f3	0	0	0	0	0	0	0	0	no function
+lib__hexdump	e1048ad2e89c88914f2a59e0ddb74963ea48b77b88990bda4dff47fc8e011110	5	2	4	0	0	0	0	0	not entered
+lib__kstrtox	e97402bfe8f30ec5635c0b4a558e63d9cfbbb8889b4a335af6b0634b3372a29d	26	7	28	2	2	8	0	0	same
+lib__sort	4c85a10bb8fcbd7b10c12d66492fc82bf904e0604c954572c0c6b1564546a313	4	3	3	1	7	177	0	0	same
+lib__string	994e7fbf492ca094822977f9bcc60895c19617818bbdd0ed278a5d61e70a1e55	28	0	25	10	10377	743	0	26	same
+lib__vsprintf	d6720f1f3df524bd15869e685983dff70fbca427ae4a188a48c08bb7b1be50b5	16	187	74	8	1193	7007	0	0	same

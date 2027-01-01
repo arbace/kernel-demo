@@ -1,0 +1,66 @@
+;; bin/ladder batch x-three: what gcc gives the C of a unit against attacks and rustc has no option for: a unit, a function of it that is Rust, what it lacks
+fs__mbcache	mb_cache_entry_wait_unused	stack protector
+fs__mbcache	init_module	stack protector, a function that is not in Rust
+fs__mbcache	all 105	registers zeroed at a return
+fs__ext2__balloc	ext2_free_blocks	stack protector
+fs__ext2__balloc	ext2_try_to_allocate_with_rsv	stack protector
+fs__ext2__balloc	ext2_new_blocks	stack protector, a function that is not in Rust
+fs__ext2__balloc	all 83	registers zeroed at a return
+fs__ext2__dir	ext2_empty_dir	stack protector
+fs__ext2__dir	ext2_inode_by_name	stack protector
+fs__ext2__dir	ext2_readdir	stack protector
+fs__ext2__dir	ext2_add_link	stack protector, a function that is not in Rust
+fs__ext2__dir	all 104	registers zeroed at a return
+fs__ext2__file	all 51	registers zeroed at a return
+fs__ext2__ialloc	ext2_free_inode	stack protector
+fs__ext2__ialloc	ext2_new_inode	stack protector
+fs__ext2__ialloc	all 43	registers zeroed at a return
+fs__ext2__inode	__ext2_truncate_blocks	stack protector
+fs__ext2__inode	ext2_get_block	stack protector
+fs__ext2__inode	ext2_get_blocks	stack protector
+fs__ext2__inode	ext2_get_inode	stack protector
+fs__ext2__inode	ext2_iget	stack protector
+fs__ext2__inode	ext2_iomap_next	stack protector
+fs__ext2__inode	ext2_sync_inode_metadata	stack protector
+fs__ext2__inode	ext2_write_inode	stack protector
+fs__ext2__inode	all 137	registers zeroed at a return
+fs__ext2__ioctl	all 16	registers zeroed at a return
+fs__ext2__namei	ext2_get_parent	stack protector
+fs__ext2__namei	ext2_lookup	stack protector
+fs__ext2__namei	ext2_rename	stack protector
+fs__ext2__namei	ext2_unlink	stack protector
+fs__ext2__namei	all 46	registers zeroed at a return
+fs__ext2__super	ext2_error	stack protector
+fs__ext2__super	ext2_msg	stack protector
+fs__ext2__super	ext2_msg_fc	stack protector
+fs__ext2__super	ext2_parse_param	stack protector
+fs__ext2__super	ext2_quota_read	stack protector
+fs__ext2__super	ext2_quota_write	stack protector
+fs__ext2__super	init_module	stack protector, a function that is not in Rust
+fs__ext2__super	all 136	registers zeroed at a return
+fs__ext2__symlink	all 0	registers zeroed at a return
+fs__ext2__trace	perf_trace_ext2_dio_class	stack protector
+fs__ext2__trace	perf_trace_ext2_dio_write_endio	stack protector
+fs__ext2__trace	trace_event_raw_event_ext2_dio_class	stack protector
+fs__ext2__trace	trace_event_raw_event_ext2_dio_write_endio	stack protector
+fs__ext2__trace	all 38	registers zeroed at a return
+fs__ext2__xattr	ext2_xattr_set2	stack protector
+fs__ext2__xattr	all 83	registers zeroed at a return
+fs__ext2__xattr_user	all 4	registers zeroed at a return
+fs__ext2__xattr_trusted	all 3	registers zeroed at a return
+fs__ext2__acl	ext2_init_acl	stack protector
+fs__ext2__acl	ext2_set_acl	stack protector
+fs__ext2__acl	all 26	registers zeroed at a return
+fs__ext2__xattr_security	all 4	registers zeroed at a return
+drivers__block__virtio_blk	cache_type_store	stack protector
+drivers__block__virtio_blk	init_vq	stack protector
+drivers__block__virtio_blk	virtblk_add_req	stack protector
+drivers__block__virtio_blk	virtblk_done	stack protector
+drivers__block__virtio_blk	virtblk_get_cache_mode	stack protector
+drivers__block__virtio_blk	virtblk_getgeo	stack protector
+drivers__block__virtio_blk	virtblk_poll	stack protector
+drivers__block__virtio_blk	virtblk_prep_rq	stack protector
+drivers__block__virtio_blk	virtblk_probe	stack protector
+drivers__block__virtio_blk	virtblk_update_capacity	stack protector
+drivers__block__virtio_blk	virtio_queue_rqs	stack protector
+drivers__block__virtio_blk	all 132	registers zeroed at a return

@@ -1,0 +1,1347 @@
+# Which functions of the Rust units ran at least their first instruction, in the boots that units.tsv names: the emulator lists each block of code that it translates (-d in_asm), held against the table of symbols.
+# No proof that a function is right. not_because: for a function that none of `all` entered, what would have to be there. Sorted by the functions' names with a look at their callers, not proved one by one; `not looked into` stands beside a path that ran, most of it perhaps the compiler's copy at the only caller.
+kernel	unit	function	second	all	max	not_because
+six	arch/arm64/kernel/entry-common.c	el0_bkpt32	no	-	-	-
+six	arch/arm64/kernel/entry-common.c	el0_breakpt	no	-	-	-
+six	arch/arm64/kernel/entry-common.c	el0_sme_acc	no	-	-	-
+six	arch/arm64/kernel/entry-common.c	el0_softstp	yes	-	-	-
+six	arch/arm64/kernel/entry-common.c	el0_sve_acc	no	-	-	-
+six	arch/arm64/kernel/entry-common.c	el0_watchpt	no	-	-	-
+six	arch/arm64/kernel/entry-common.c	el1_breakpt	no	-	-	-
+six	arch/arm64/kernel/entry-common.c	el1_softstp	no	-	-	-
+six	arch/arm64/kernel/entry-common.c	el1_watchpt	no	-	-	-
+six	arch/arm64/kernel/entry-common.c	el0_interrupt	no	-	-	-
+six	arch/arm64/kernel/entry-common.c	el1_interrupt	yes	-	-	-
+six	arch/arm64/kernel/entry-common.c	el0_fpsimd_acc	no	-	-	-
+six	arch/arm64/kernel/entry-common.c	el0_fpsimd_exc	no	-	-	-
+six	arch/arm64/kernel/entry-common.c	el0_svc_compat	no	-	-	-
+six	arch/arm64/kernel/entry-common.c	__panic_unhandled	no	-	-	-
+six	arch/arm64/kernel/entry-common.c	arm64_exit_el1_dbg	no	-	-	-
+six	arch/arm64/kernel/entry-common.c	arm64_enter_el1_dbg	no	-	-	-
+six	arch/arm64/kernel/entry-common.c	debug_exception_exit	no	-	-	-
+six	arch/arm64/kernel/entry-common.c	debug_exception_enter	no	-	-	-
+six	arch/arm64/kernel/entry-common.c	__el0_fiq_handler_common	no	-	-	-
+six	arch/arm64/kernel/entry-common.c	__el0_irq_handler_common	no	-	-	-
+six	arch/arm64/kernel/entry-common.c	arm64_exit_to_kernel_mode	yes	-	-	-
+six	arch/arm64/kernel/entry-common.c	__el0_error_handler_common	no	-	-	-
+six	arch/arm64/kernel/entry-common.c	__arm64_exit_to_kernel_mode	yes	-	-	-
+six	arch/arm64/kernel/entry-common.c	arm64_enter_from_kernel_mode	yes	-	-	-
+six	arch/arm64/kernel/entry-common.c	arm64_exit_to_kernel_mode_preempt	yes	-	-	-
+six	arch/arm64/kernel/entry-common.c	el0_da	yes	-	-	-
+six	arch/arm64/kernel/entry-common.c	el0_ia	yes	-	-	-
+six	arch/arm64/kernel/entry-common.c	el0_pc	yes	-	-	-
+six	arch/arm64/kernel/entry-common.c	el0_sp	no	-	-	-
+six	arch/arm64/kernel/entry-common.c	el1_pc	no	-	-	-
+six	arch/arm64/kernel/entry-common.c	el0_bti	no	-	-	-
+six	arch/arm64/kernel/entry-common.c	el0_gcs	no	-	-	-
+six	arch/arm64/kernel/entry-common.c	el0_inv	no	-	-	-
+six	arch/arm64/kernel/entry-common.c	el0_svc	yes	-	-	-
+six	arch/arm64/kernel/entry-common.c	el0_sys	no	-	-	-
+six	arch/arm64/kernel/entry-common.c	el1_bti	no	-	-	-
+six	arch/arm64/kernel/entry-common.c	el1_gcs	no	-	-	-
+six	arch/arm64/kernel/entry-common.c	el0_cp15	no	-	-	-
+six	arch/arm64/kernel/entry-common.c	el0_fpac	no	-	-	-
+six	arch/arm64/kernel/entry-common.c	el0_mops	no	-	-	-
+six	arch/arm64/kernel/entry-common.c	el1_fpac	no	-	-	-
+six	arch/arm64/kernel/entry-common.c	el1_mops	no	-	-	-
+six	arch/arm64/kernel/entry-common.c	el0_brk64	yes	-	-	-
+six	arch/arm64/kernel/entry-common.c	el0_undef	yes	-	-	-
+six	arch/arm64/kernel/entry-common.c	el1_abort	yes	-	-	-
+six	arch/arm64/kernel/entry-common.c	el1_brk64	no	-	-	-
+six	arch/arm64/kernel/entry-common.c	el1_undef	no	-	-	-
+six	arch/arm64/kernel/entry-common.c	c2r_rt::null_call	no	-	-	-
+six	arch/arm64/kernel/entry-common.c	__sdei_handler	no	-	-	-
+six	arch/arm64/kernel/entry-common.c	asm_exit_to_user_mode	yes	-	-	-
+six	arch/arm64/kernel/entry-common.c	el0t_32_error_handler	no	-	-	-
+six	arch/arm64/kernel/entry-common.c	el0t_32_fiq_handler	no	-	-	-
+six	arch/arm64/kernel/entry-common.c	el0t_32_irq_handler	no	-	-	-
+six	arch/arm64/kernel/entry-common.c	el0t_32_sync_handler	no	-	-	-
+six	arch/arm64/kernel/entry-common.c	el0t_64_error_handler	no	-	-	-
+six	arch/arm64/kernel/entry-common.c	el0t_64_fiq_handler	no	-	-	-
+six	arch/arm64/kernel/entry-common.c	el0t_64_irq_handler	no	-	-	-
+six	arch/arm64/kernel/entry-common.c	el0t_64_sync_handler	yes	-	-	-
+six	arch/arm64/kernel/entry-common.c	el1h_64_error_handler	no	-	-	-
+six	arch/arm64/kernel/entry-common.c	el1h_64_fiq_handler	no	-	-	-
+six	arch/arm64/kernel/entry-common.c	el1h_64_irq_handler	yes	-	-	-
+six	arch/arm64/kernel/entry-common.c	el1h_64_sync_handler	yes	-	-	-
+six	arch/arm64/kernel/entry-common.c	el1t_64_error_handler	no	-	-	-
+six	arch/arm64/kernel/entry-common.c	el1t_64_fiq_handler	no	-	-	-
+six	arch/arm64/kernel/entry-common.c	el1t_64_irq_handler	no	-	-	-
+six	arch/arm64/kernel/entry-common.c	el1t_64_sync_handler	no	-	-	-
+six	arch/arm64/kernel/entry-common.c	handle_bad_stack	no	-	-	-
+six	kernel/entry/common.c	resume_user_mode_work	yes	-	-	-
+six	kernel/entry/common.c	arch_do_signal_or_restart.c2r_weak	no	-	-	-
+six	kernel/entry/common.c	dynamic_irqentry_exit_cond_resched	yes	-	-	-
+six	kernel/entry/common.c	exit_to_user_mode_loop	yes	-	-	-
+six	kernel/entry/common.c	irqentry_enter	no	-	-	-
+six	kernel/entry/common.c	irqentry_exit	no	-	-	-
+six	kernel/entry/common.c	irqentry_nmi_enter	no	-	-	-
+six	kernel/entry/common.c	irqentry_nmi_exit	no	-	-	-
+six	kernel/entry/common.c	raw_irqentry_exit_cond_resched	no	-	-	-
+six	kernel/signal.c	sigsuspend	yes	-	-	-
+six	kernel/signal.c	ptrace_stop	yes	-	-	-
+six	kernel/signal.c	do_sigaltstack	yes	-	-	-
+six	kernel/signal.c	do_signal_stop	yes	-	-	-
+six	kernel/signal.c	kill_pgrp_info	no	-	-	-
+six	kernel/signal.c	prepare_signal	yes	-	-	-
+six	kernel/signal.c	__sigqueue_free	yes	-	-	-
+six	kernel/signal.c	complete_signal	yes	-	-	-
+six	kernel/signal.c	do_freezer_trap	no	-	-	-
+six	kernel/signal.c	do_sigtimedwait	yes	-	-	-
+six	kernel/signal.c	sig_get_ucounts	yes	-	-	-
+six	kernel/signal.c	__dequeue_signal	yes	-	-	-
+six	kernel/signal.c	do_send_specific	yes	-	-	-
+six	kernel/signal.c	posixtimer_putref	no	-	-	-
+six	kernel/signal.c	kill_pid_info_type	yes	-	-	-
+six	kernel/signal.c	ptrace_trap_notify	no	-	-	-
+six	kernel/signal.c	flush_sigqueue_mask	yes	-	-	-
+six	kernel/signal.c	init_signal_sysctls	yes	-	-	-
+six	kernel/signal.c	__send_signal_locked	yes	-	-	-
+six	kernel/signal.c	do_pidfd_send_signal	yes	-	-	-
+six	kernel/signal.c	trace_signal_deliver	yes	-	-	-
+six	kernel/signal.c	check_kill_permission	yes	-	-	-
+six	kernel/signal.c	do_compat_sigaltstack	no	-	-	-
+six	kernel/signal.c	posixtimer_sig_ignore	no	-	-	-
+six	kernel/signal.c	trace_signal_generate	yes	-	-	-
+six	kernel/signal.c	force_sig_info_to_task	yes	-	-	-
+six	kernel/signal.c	posixtimer_sig_unignore	no	-	-	-
+six	kernel/signal.c	retarget_shared_pending	no	-	-	-
+six	kernel/signal.c	do_notify_parent_cldstop	yes	-	-	-
+six	kernel/signal.c	perf_trace_signal_deliver	no	-	-	-
+six	kernel/signal.c	setup_print_fatal_signals	no	-	-	-
+six	kernel/signal.c	__bpf_trace_signal_deliver	no	-	-	-
+six	kernel/signal.c	__copy_siginfo_from_user32	no	-	-	-
+six	kernel/signal.c	perf_trace_signal_generate	no	-	-	-
+six	kernel/signal.c	posixtimer_sigqueue_getref	no	-	-	-
+six	kernel/signal.c	__bpf_trace_signal_generate	no	-	-	-
+six	kernel/signal.c	post_copy_siginfo_from_user	yes	-	-	-
+six	kernel/signal.c	post_copy_siginfo_from_user32	no	-	-	-
+six	kernel/signal.c	trace_raw_output_signal_deliver	no	-	-	-
+six	kernel/signal.c	trace_raw_output_signal_generate	no	-	-	-
+six	kernel/signal.c	trace_event_raw_event_signal_deliver	no	-	-	-
+six	kernel/signal.c	trace_event_raw_event_signal_generate	no	-	-	-
+six	kernel/signal.c	c2r_rt::null_call	no	-	-	-
+six	kernel/signal.c	__arm64_compat_sys_rt_sigaction	no	-	-	-
+six	kernel/signal.c	__arm64_compat_sys_rt_sigpending	no	-	-	-
+six	kernel/signal.c	__arm64_compat_sys_rt_sigprocmask	no	-	-	-
+six	kernel/signal.c	__arm64_compat_sys_rt_sigqueueinfo	no	-	-	-
+six	kernel/signal.c	__arm64_compat_sys_rt_sigsuspend	no	-	-	-
+six	kernel/signal.c	__arm64_compat_sys_rt_sigtimedwait_time32	no	-	-	-
+six	kernel/signal.c	__arm64_compat_sys_rt_sigtimedwait_time64	no	-	-	-
+six	kernel/signal.c	__arm64_compat_sys_rt_tgsigqueueinfo	no	-	-	-
+six	kernel/signal.c	__arm64_compat_sys_sigaction	no	-	-	-
+six	kernel/signal.c	__arm64_compat_sys_sigaltstack	no	-	-	-
+six	kernel/signal.c	__arm64_compat_sys_sigpending	no	-	-	-
+six	kernel/signal.c	__arm64_sys_kill	yes	-	-	-
+six	kernel/signal.c	__arm64_sys_pause	no	-	-	-
+six	kernel/signal.c	__arm64_sys_pidfd_send_signal	yes	-	-	-
+six	kernel/signal.c	__arm64_sys_restart_syscall	yes	-	-	-
+six	kernel/signal.c	__arm64_sys_rt_sigaction	yes	-	-	-
+six	kernel/signal.c	__arm64_sys_rt_sigpending	yes	-	-	-
+six	kernel/signal.c	__arm64_sys_rt_sigprocmask	yes	-	-	-
+six	kernel/signal.c	__arm64_sys_rt_sigqueueinfo	yes	-	-	-
+six	kernel/signal.c	__arm64_sys_rt_sigsuspend	yes	-	-	-
+six	kernel/signal.c	__arm64_sys_rt_sigtimedwait	yes	-	-	-
+six	kernel/signal.c	__arm64_sys_rt_sigtimedwait_time32	no	-	-	-
+six	kernel/signal.c	__arm64_sys_rt_tgsigqueueinfo	yes	-	-	-
+six	kernel/signal.c	__arm64_sys_sigaltstack	yes	-	-	-
+six	kernel/signal.c	__arm64_sys_sigpending	no	-	-	-
+six	kernel/signal.c	__arm64_sys_sigprocmask	no	-	-	-
+six	kernel/signal.c	__arm64_sys_sigsuspend	no	-	-	-
+six	kernel/signal.c	__arm64_sys_tgkill	yes	-	-	-
+six	kernel/signal.c	__arm64_sys_tkill	no	-	-	-
+six	kernel/signal.c	__compat_save_altstack	no	-	-	-
+six	kernel/signal.c	__copy_siginfo_to_user32	no	-	-	-
+six	kernel/signal.c	__kill_pgrp_info	no	-	-	-
+six	kernel/signal.c	__probestub_signal_deliver	no	-	-	-
+six	kernel/signal.c	__probestub_signal_generate	no	-	-	-
+six	kernel/signal.c	__save_altstack	yes	-	-	-
+six	kernel/signal.c	__set_current_blocked	yes	-	-	-
+six	kernel/signal.c	__traceiter_signal_deliver	no	-	-	-
+six	kernel/signal.c	__traceiter_signal_generate	no	-	-	-
+six	kernel/signal.c	arch_vma_name.c2r_weak	no	-	-	-
+six	kernel/signal.c	calculate_sigpending	yes	-	-	-
+six	kernel/signal.c	compat_restore_altstack	no	-	-	-
+six	kernel/signal.c	copy_siginfo_from_user	no	-	-	-
+six	kernel/signal.c	copy_siginfo_from_user32	no	-	-	-
+six	kernel/signal.c	copy_siginfo_to_external32	no	-	-	-
+six	kernel/signal.c	copy_siginfo_to_user	yes	-	-	-
+six	kernel/signal.c	dequeue_signal	yes	-	-	-
+six	kernel/signal.c	do_no_restart_syscall	no	-	-	-
+six	kernel/signal.c	do_notify_parent	yes	-	-	-
+six	kernel/signal.c	do_notify_pidfd	yes	-	-	-
+six	kernel/signal.c	do_send_sig_info	yes	-	-	-
+six	kernel/signal.c	do_sigaction	yes	-	-	-
+six	kernel/signal.c	exit_signals	yes	-	-	-
+six	kernel/signal.c	flush_itimer_signals	yes	-	-	-
+six	kernel/signal.c	flush_signal_handlers	yes	-	-	-
+six	kernel/signal.c	flush_signals	yes	-	-	-
+six	kernel/signal.c	flush_sigqueue	yes	-	-	-
+six	kernel/signal.c	force_exit_sig	no	-	-	-
+six	kernel/signal.c	force_fatal_sig	no	-	-	-
+six	kernel/signal.c	force_sig	no	-	-	-
+six	kernel/signal.c	force_sig_bnderr	no	-	-	-
+six	kernel/signal.c	force_sig_fault	yes	-	-	-
+six	kernel/signal.c	force_sig_fault_to_task	no	-	-	-
+six	kernel/signal.c	force_sig_fault_trapno	no	-	-	-
+six	kernel/signal.c	force_sig_info	no	-	-	-
+six	kernel/signal.c	force_sig_mceerr	no	-	-	-
+six	kernel/signal.c	force_sig_pkuerr	no	-	-	-
+six	kernel/signal.c	force_sig_ptrace_errno_trap	no	-	-	-
+six	kernel/signal.c	force_sig_seccomp	no	-	-	-
+six	kernel/signal.c	force_sigsegv	no	-	-	-
+six	kernel/signal.c	get_signal	yes	-	-	-
+six	kernel/signal.c	group_send_sig_info	no	-	-	-
+six	kernel/signal.c	ignore_signals	yes	-	-	-
+six	kernel/signal.c	kernel_sigaction	yes	-	-	-
+six	kernel/signal.c	kill_cad_pid	no	-	-	-
+six	kernel/signal.c	kill_pgrp	no	-	-	-
+six	kernel/signal.c	kill_pid	no	-	-	-
+six	kernel/signal.c	kill_pid_info	yes	-	-	-
+six	kernel/signal.c	kill_pid_usb_asyncio	no	-	-	-
+six	kernel/signal.c	lock_task_sighand	yes	-	-	-
+six	kernel/signal.c	next_signal	no	-	-	-
+six	kernel/signal.c	posixtimer_init_sigqueue	no	-	-	-
+six	kernel/signal.c	posixtimer_send_sigqueue	no	-	-	-
+six	kernel/signal.c	ptrace_notify	yes	-	-	-
+six	kernel/signal.c	recalc_sigpending	yes	-	-	-
+six	kernel/signal.c	restore_altstack	yes	-	-	-
+six	kernel/signal.c	send_sig	no	-	-	-
+six	kernel/signal.c	send_sig_fault	no	-	-	-
+six	kernel/signal.c	send_sig_fault_trapno	no	-	-	-
+six	kernel/signal.c	send_sig_info	no	-	-	-
+six	kernel/signal.c	send_sig_mceerr	no	-	-	-
+six	kernel/signal.c	send_sig_perf	no	-	-	-
+six	kernel/signal.c	send_signal_locked	yes	-	-	-
+six	kernel/signal.c	set_compat_user_sigmask	no	-	-	-
+six	kernel/signal.c	set_current_blocked	yes	-	-	-
+six	kernel/signal.c	set_user_sigmask	yes	-	-	-
+six	kernel/signal.c	sigaction_compat_abi.c2r_weak	yes	-	-	-
+six	kernel/signal.c	siginfo_layout	yes	-	-	-
+six	kernel/signal.c	signal_setup_done	yes	-	-	-
+six	kernel/signal.c	signal_wake_up_state	yes	-	-	-
+six	kernel/signal.c	signals_init	yes	-	-	-
+six	kernel/signal.c	sigprocmask	no	-	-	-
+six	kernel/signal.c	task_clear_jobctl_pending	yes	-	-	-
+six	kernel/signal.c	task_clear_jobctl_trapping	yes	-	-	-
+six	kernel/signal.c	task_join_group_stop	yes	-	-	-
+six	kernel/signal.c	task_set_jobctl_pending	yes	-	-	-
+six	kernel/signal.c	unhandled_signal	no	-	-	-
+six	kernel/signal.c	zap_other_threads	yes	-	-	-
+six	kernel/futex/core.c	futex_init	yes	-	-	-
+six	kernel/futex/core.c	futex_mpol	no	-	-	-
+six	kernel/futex/core.c	__futex_hash	yes	-	-	-
+six	kernel/futex/core.c	futex_ref_rcu	no	-	-	-
+six	kernel/futex/core.c	__futex_pivot_hash	yes	-	-	-
+six	kernel/futex/core.c	handle_futex_death	yes	-	-	-
+six	kernel/futex/core.c	futex_private_hash_get	yes	-	-	-
+six	kernel/futex/core.c	__futex_queue	yes	-	-	-
+six	kernel/futex/core.c	__futex_unqueue	yes	-	-	-
+six	kernel/futex/core.c	c2r_rs_a9fbf2f3_futex_hash_allocate	yes	-	-	-
+six	kernel/futex/core.c	fault_in_user_writeable	no	-	-	-
+six	kernel/futex/core.c	futex_exec_done	yes	-	-	-
+six	kernel/futex/core.c	futex_exit_exec_release	yes	-	-	-
+six	kernel/futex/core.c	futex_exit_recursive	no	-	-	-
+six	kernel/futex/core.c	futex_hash	yes	-	-	-
+six	kernel/futex/core.c	futex_hash_free	yes	-	-	-
+six	kernel/futex/core.c	futex_hash_prctl	no	-	-	-
+six	kernel/futex/core.c	futex_mm_init	yes	-	-	-
+six	kernel/futex/core.c	futex_private_hash	yes	-	-	-
+six	kernel/futex/core.c	futex_private_hash_put	yes	-	-	-
+six	kernel/futex/core.c	futex_q_lock	yes	-	-	-
+six	kernel/futex/core.c	futex_q_lockptr_lock	yes	-	-	-
+six	kernel/futex/core.c	futex_q_unlock	yes	-	-	-
+six	kernel/futex/core.c	futex_robust_list_clear_pending	no	-	-	-
+six	kernel/futex/core.c	futex_setup_timer	yes	-	-	-
+six	kernel/futex/core.c	futex_top_waiter	yes	-	-	-
+six	kernel/futex/core.c	futex_unqueue	yes	-	-	-
+six	kernel/futex/core.c	futex_unqueue_pi	yes	-	-	-
+six	kernel/futex/core.c	get_futex_key	yes	-	-	-
+six	kernel/futex/core.c	wait_for_owner_exiting	no	-	-	-
+six	fs/eventpoll.c	ep_done_scan	yes	-	-	-
+six	fs/eventpoll.c	do_epoll_wait	yes	-	-	-
+six	fs/eventpoll.c	ep_remove_epi	yes	-	-	-
+six	fs/eventpoll.c	list_add_tail	yes	-	-	-
+six	fs/eventpoll.c	ep_show_fdinfo	no	-	-	-
+six	fs/eventpoll.c	eventpoll_init	yes	-	-	-
+six	fs/eventpoll.c	do_epoll_create	yes	-	-	-
+six	fs/eventpoll.c	ep_busy_loop_end	no	-	-	-
+six	fs/eventpoll.c	ep_clear_and_put	yes	-	-	-
+six	fs/eventpoll.c	ep_poll_callback	yes	-	-	-
+six	fs/eventpoll.c	ep_eventpoll_poll	no	-	-	-
+six	fs/eventpoll.c	ep_eventpoll_ioctl	no	-	-	-
+six	fs/eventpoll.c	ep_loop_check_proc	yes	-	-	-
+six	fs/eventpoll.c	ep_try_send_events	yes	-	-	-
+six	fs/eventpoll.c	__ep_eventpoll_poll	yes	-	-	-
+six	fs/eventpoll.c	ep_eventpoll_release	yes	-	-	-
+six	fs/eventpoll.c	ep_ptable_queue_proc	yes	-	-	-
+six	fs/eventpoll.c	clear_tfile_check_list	yes	-	-	-
+six	fs/eventpoll.c	reverse_path_check_proc	yes	-	-	-
+six	fs/eventpoll.c	ep_destroy_wakeup_source	no	-	-	-
+six	fs/eventpoll.c	ep_get_upwards_depth_proc	yes	-	-	-
+six	fs/eventpoll.c	ep_autoremove_wake_function	yes	-	-	-
+six	fs/eventpoll.c	ep_insert	yes	-	-	-
+six	fs/eventpoll.c	ep_modify	yes	-	-	-
+six	fs/eventpoll.c	ep_remove	yes	-	-	-
+six	fs/eventpoll.c	__arm64_compat_sys_epoll_pwait	no	-	-	-
+six	fs/eventpoll.c	__arm64_compat_sys_epoll_pwait2	no	-	-	-
+six	fs/eventpoll.c	__arm64_sys_epoll_create	no	-	-	-
+six	fs/eventpoll.c	__arm64_sys_epoll_create1	yes	-	-	-
+six	fs/eventpoll.c	__arm64_sys_epoll_ctl	yes	-	-	-
+six	fs/eventpoll.c	__arm64_sys_epoll_pwait	yes	-	-	-
+six	fs/eventpoll.c	__arm64_sys_epoll_pwait2	yes	-	-	-
+six	fs/eventpoll.c	__arm64_sys_epoll_wait	no	-	-	-
+six	fs/eventpoll.c	do_epoll_ctl	yes	-	-	-
+six	fs/eventpoll.c	do_epoll_ctl_file	yes	-	-	-
+six	fs/eventpoll.c	epoll_sendevents	no	-	-	-
+six	fs/eventpoll.c	eventpoll_release_file	yes	-	-	-
+six	fs/eventpoll.c	get_epoll_tfile_raw_ptr	no	-	-	-
+six	fs/eventpoll.c	is_file_epoll	no	-	-	-
+six	security/apparmor/af_unix.c	match_to_local	no	-	-	-
+six	security/apparmor/af_unix.c	unix_peer_perm	yes	-	-	-
+six	security/apparmor/af_unix.c	aa_get_newest_label	no	-	-	-
+six	security/apparmor/af_unix.c	aa_unix_label_sk_perm	yes	-	-	-
+six	security/apparmor/af_unix.c	aa_sunaddr	no	-	-	-
+six	security/apparmor/af_unix.c	aa_unix_accept_perm	yes	-	-	-
+six	security/apparmor/af_unix.c	aa_unix_bind_perm	yes	-	-	-
+six	security/apparmor/af_unix.c	aa_unix_create_perm	no	-	-	-
+six	security/apparmor/af_unix.c	aa_unix_file_perm	no	-	-	-
+six	security/apparmor/af_unix.c	aa_unix_listen_perm	yes	-	-	-
+six	security/apparmor/af_unix.c	aa_unix_opt_perm	yes	-	-	-
+six	security/apparmor/af_unix.c	aa_unix_peer_perm	yes	-	-	-
+six	security/apparmor/af_unix.c	aa_unix_sock_perm	yes	-	-	-
+twentytwo	arch/arm64/mm/fault.c	do_bad_area	no	yes	yes	-
+twentytwo	arch/arm64/mm/fault.c	vma_end_read	yes	yes	yes	-
+twentytwo	arch/arm64/mm/fault.c	do_page_fault	yes	yes	yes	-
+twentytwo	arch/arm64/mm/fault.c	set_thread_esr	yes	yes	yes	-
+twentytwo	arch/arm64/mm/fault.c	fault_from_pkey	yes	yes	yes	-
+twentytwo	arch/arm64/mm/fault.c	die_kernel_fault	no	no	no	a fault of the kernel or the machine
+twentytwo	arch/arm64/mm/fault.c	mem_abort_decode	no	no	no	a fault of the kernel or the machine
+twentytwo	arch/arm64/mm/fault.c	mmap_read_unlock	yes	yes	yes	-
+twentytwo	arch/arm64/mm/fault.c	__do_kernel_fault	yes	yes	yes	-
+twentytwo	arch/arm64/mm/fault.c	do_alignment_fault	no	yes	yes	-
+twentytwo	arch/arm64/mm/fault.c	do_tag_check_fault	no	no	yes	a later processor
+twentytwo	arch/arm64/mm/fault.c	do_translation_fault	yes	yes	yes	-
+twentytwo	arch/arm64/mm/fault.c	fault_signal_pending	yes	yes	yes	-
+twentytwo	arch/arm64/mm/fault.c	vale1	yes	yes	yes	-
+twentytwo	arch/arm64/mm/fault.c	do_bad	no	no	no	not looked into
+twentytwo	arch/arm64/mm/fault.c	do_sea	no	no	no	a fault of the kernel or the machine
+twentytwo	arch/arm64/mm/fault.c	rvale1	no	no	no	a fault of the kernel or the machine
+twentytwo	arch/arm64/mm/fault.c	show_pte	no	no	no	a fault of the kernel or the machine
+twentytwo	arch/arm64/mm/fault.c	__ptep_set_access_flags_anysz	yes	yes	yes	-
+twentytwo	arch/arm64/mm/fault.c	do_mem_abort	yes	yes	yes	-
+twentytwo	arch/arm64/mm/fault.c	do_sp_pc_abort	yes	yes	yes	-
+twentytwo	arch/arm64/mm/fault.c	tag_clear_highpages	no	yes	yes	-
+twentytwo	arch/arm64/mm/fault.c	vma_alloc_zeroed_movable_folio	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/traps.c	__check_al	no	yes	yes	-
+twentytwo	arch/arm64/kernel/traps.c	__check_cc	no	no	no	a 32-bit program
+twentytwo	arch/arm64/kernel/traps.c	__check_cs	no	no	no	a 32-bit program
+twentytwo	arch/arm64/kernel/traps.c	__check_eq	no	no	no	a 32-bit program
+twentytwo	arch/arm64/kernel/traps.c	__check_ge	no	no	no	a 32-bit program
+twentytwo	arch/arm64/kernel/traps.c	__check_gt	no	no	no	a 32-bit program
+twentytwo	arch/arm64/kernel/traps.c	__check_hi	no	no	no	a 32-bit program
+twentytwo	arch/arm64/kernel/traps.c	__check_le	no	no	no	a 32-bit program
+twentytwo	arch/arm64/kernel/traps.c	__check_ls	no	no	no	a 32-bit program
+twentytwo	arch/arm64/kernel/traps.c	__check_lt	no	no	no	a 32-bit program
+twentytwo	arch/arm64/kernel/traps.c	__check_mi	no	no	no	a 32-bit program
+twentytwo	arch/arm64/kernel/traps.c	__check_ne	no	no	no	a 32-bit program
+twentytwo	arch/arm64/kernel/traps.c	__check_pl	no	no	no	a 32-bit program
+twentytwo	arch/arm64/kernel/traps.c	__check_vc	no	no	no	a 32-bit program
+twentytwo	arch/arm64/kernel/traps.c	__check_vs	no	no	no	a 32-bit program
+twentytwo	arch/arm64/kernel/traps.c	mrs_handler	no	no	no	not looked into
+twentytwo	arch/arm64/kernel/traps.c	wfi_handler	no	yes	yes	-
+twentytwo	arch/arm64/kernel/traps.c	ctr_read_handler	no	no	no	another machine
+twentytwo	arch/arm64/kernel/traps.c	arm64_show_signal	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/traps.c	cntfrq_read_handler	no	yes	yes	-
+twentytwo	arch/arm64/kernel/traps.c	cntvct_read_handler	no	yes	yes	-
+twentytwo	arch/arm64/kernel/traps.c	arm64_mops_reset_regs	no	no	yes	a later processor
+twentytwo	arch/arm64/kernel/traps.c	user_cache_maint_handler	no	no	no	another machine
+twentytwo	arch/arm64/kernel/traps.c	compat_cntfrq_read_handler	no	no	no	a 32-bit program
+twentytwo	arch/arm64/kernel/traps.c	compat_cntvct_read_handler	no	no	no	a 32-bit program
+twentytwo	arch/arm64/kernel/traps.c	c2r_rt::null_call	no	no	no	the compiler's copy
+twentytwo	arch/arm64/kernel/traps.c	arm64_force_sig_fault	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/traps.c	arm64_force_sig_fault_pkey	no	no	no	a later processor
+twentytwo	arch/arm64/kernel/traps.c	arm64_force_sig_mceerr	no	no	no	a fault of the kernel or the machine
+twentytwo	arch/arm64/kernel/traps.c	arm64_force_sig_ptrace_errno_trap	no	yes	yes	-
+twentytwo	arch/arm64/kernel/traps.c	arm64_is_fatal_ras_serror	no	no	no	a fault of the kernel or the machine
+twentytwo	arch/arm64/kernel/traps.c	arm64_notify_die	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/traps.c	arm64_notify_segfault	no	no	no	not looked into
+twentytwo	arch/arm64/kernel/traps.c	arm64_serror_panic	no	no	no	a fault of the kernel or the machine
+twentytwo	arch/arm64/kernel/traps.c	arm64_skip_faulting_instruction	no	yes	yes	-
+twentytwo	arch/arm64/kernel/traps.c	bad_el0_sync	no	yes	yes	-
+twentytwo	arch/arm64/kernel/traps.c	bug_brk_handler	no	no	no	a fault of the kernel or the machine
+twentytwo	arch/arm64/kernel/traps.c	die	no	no	no	a fault of the kernel or the machine
+twentytwo	arch/arm64/kernel/traps.c	do_el0_bti	no	no	yes	a later processor
+twentytwo	arch/arm64/kernel/traps.c	do_el0_cp15	no	yes	yes	-
+twentytwo	arch/arm64/kernel/traps.c	do_el0_fpac	no	no	yes	a later processor
+twentytwo	arch/arm64/kernel/traps.c	do_el0_gcs	no	no	yes	a later processor
+twentytwo	arch/arm64/kernel/traps.c	do_el0_mops	no	no	yes	a later processor
+twentytwo	arch/arm64/kernel/traps.c	do_el0_sys	no	yes	yes	-
+twentytwo	arch/arm64/kernel/traps.c	do_el0_undef	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/traps.c	do_el1_bti	no	no	no	a later processor
+twentytwo	arch/arm64/kernel/traps.c	do_el1_fpac	no	no	no	a later processor
+twentytwo	arch/arm64/kernel/traps.c	do_el1_gcs	no	no	no	a later processor
+twentytwo	arch/arm64/kernel/traps.c	do_el1_mops	no	no	no	a later processor
+twentytwo	arch/arm64/kernel/traps.c	do_el1_undef	no	no	no	a fault of the kernel or the machine
+twentytwo	arch/arm64/kernel/traps.c	do_serror	no	no	no	a fault of the kernel or the machine
+twentytwo	arch/arm64/kernel/traps.c	dump_kernel_instr	no	no	no	a fault of the kernel or the machine
+twentytwo	arch/arm64/kernel/traps.c	esr_get_class_string	no	no	no	a fault of the kernel or the machine
+twentytwo	arch/arm64/kernel/traps.c	force_signal_inject	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/traps.c	is_valid_bugaddr	no	no	no	a fault of the kernel or the machine
+twentytwo	arch/arm64/kernel/traps.c	panic_bad_stack	no	no	no	a fault of the kernel or the machine
+twentytwo	arch/arm64/kernel/traps.c	reserved_fault_brk_handler	no	no	no	a fault of the kernel or the machine
+twentytwo	arch/arm64/kernel/process.c	get_wchan_cb	no	yes	yes	-
+twentytwo	arch/arm64/kernel/process.c	do_set_tsc_mode	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/process.c	tagged_addr_init	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/process.c	__get_wchan	no	yes	yes	-
+twentytwo	arch/arm64/kernel/process.c	__show_regs	no	yes	yes	-
+twentytwo	arch/arm64/kernel/process.c	__switch_to	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/process.c	arch_align_stack	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/process.c	arch_cpu_idle_dead	no	yes	yes	-
+twentytwo	arch/arm64/kernel/process.c	arch_dup_task_struct	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/process.c	arch_elf_adjust_prot	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/process.c	arch_release_task_struct	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/process.c	arch_setup_new_exec	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/process.c	compat_elf_check_arch	no	yes	yes	-
+twentytwo	arch/arm64/kernel/process.c	copy_thread	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/process.c	exit_thread	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/process.c	flush_thread	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/process.c	gcs_preserve_current_state	no	no	no	a later processor
+twentytwo	arch/arm64/kernel/process.c	get_tagged_addr_ctrl	no	yes	yes	-
+twentytwo	arch/arm64/kernel/process.c	get_tsc_mode	no	yes	yes	-
+twentytwo	arch/arm64/kernel/process.c	machine_halt	no	no	no	suspend, resume, power off
+twentytwo	arch/arm64/kernel/process.c	machine_power_off	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/process.c	machine_restart	no	no	no	suspend, resume, power off
+twentytwo	arch/arm64/kernel/process.c	machine_shutdown	no	no	no	suspend, resume, power off
+twentytwo	arch/arm64/kernel/process.c	set_tagged_addr_ctrl	no	yes	yes	-
+twentytwo	arch/arm64/kernel/process.c	set_tsc_mode	no	yes	yes	-
+twentytwo	arch/arm64/kernel/process.c	show_regs	no	yes	yes	-
+twentytwo	arch/arm64/kernel/process.c	tls_preserve_current_state	no	yes	yes	-
+twentytwo	arch/arm64/kernel/process.c	update_sctlr_el1	no	no	yes	a fault of the kernel or the machine
+twentytwo	arch/arm64/kernel/ptrace.c	fpr_active	no	yes	yes	-
+twentytwo	arch/arm64/kernel/ptrace.c	hw_break_get	no	yes	yes	-
+twentytwo	arch/arm64/kernel/ptrace.c	hw_break_set	no	yes	yes	-
+twentytwo	arch/arm64/kernel/ptrace.c	pac_mask_get	no	yes	yes	-
+twentytwo	arch/arm64/kernel/ptrace.c	compat_gpr_get	no	yes	yes	-
+twentytwo	arch/arm64/kernel/ptrace.c	compat_gpr_set	no	yes	yes	-
+twentytwo	arch/arm64/kernel/ptrace.c	compat_tls_get	no	no	no	a 32-bit program
+twentytwo	arch/arm64/kernel/ptrace.c	compat_tls_set	no	no	no	a 32-bit program
+twentytwo	arch/arm64/kernel/ptrace.c	compat_vfp_get	no	yes	yes	-
+twentytwo	arch/arm64/kernel/ptrace.c	compat_vfp_set	no	yes	yes	-
+twentytwo	arch/arm64/kernel/ptrace.c	sve_get_common	no	no	yes	a later processor
+twentytwo	arch/arm64/kernel/ptrace.c	sve_set_common	no	no	yes	a later processor
+twentytwo	arch/arm64/kernel/ptrace.c	system_call_get	no	yes	yes	-
+twentytwo	arch/arm64/kernel/ptrace.c	system_call_set	no	yes	yes	-
+twentytwo	arch/arm64/kernel/ptrace.c	user_regset_copyin	no	no	yes	not looked into
+twentytwo	arch/arm64/kernel/ptrace.c	perf_trace_sys_exit	no	yes	yes	-
+twentytwo	arch/arm64/kernel/ptrace.c	ptrace_hbp_set_ctrl	no	yes	yes	-
+twentytwo	arch/arm64/kernel/ptrace.c	ptrace_hbptriggered	no	yes	yes	-
+twentytwo	arch/arm64/kernel/ptrace.c	__bpf_trace_sys_exit	no	yes	yes	-
+twentytwo	arch/arm64/kernel/ptrace.c	pac_address_keys_get	no	yes	yes	-
+twentytwo	arch/arm64/kernel/ptrace.c	pac_address_keys_set	no	yes	yes	-
+twentytwo	arch/arm64/kernel/ptrace.c	pac_enabled_keys_get	no	yes	yes	-
+twentytwo	arch/arm64/kernel/ptrace.c	pac_enabled_keys_set	no	yes	yes	-
+twentytwo	arch/arm64/kernel/ptrace.c	pac_generic_keys_get	no	yes	yes	-
+twentytwo	arch/arm64/kernel/ptrace.c	pac_generic_keys_set	no	yes	yes	-
+twentytwo	arch/arm64/kernel/ptrace.c	perf_trace_sys_enter	no	yes	yes	-
+twentytwo	arch/arm64/kernel/ptrace.c	tagged_addr_ctrl_get	no	yes	yes	-
+twentytwo	arch/arm64/kernel/ptrace.c	tagged_addr_ctrl_set	no	yes	yes	-
+twentytwo	arch/arm64/kernel/ptrace.c	__bpf_trace_sys_enter	no	yes	yes	-
+twentytwo	arch/arm64/kernel/ptrace.c	trace_init_flags_sys_exit	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/ptrace.c	trace_raw_output_sys_exit	no	yes	yes	-
+twentytwo	arch/arm64/kernel/ptrace.c	c2r_ra_perf_trace_sys_exit	no	yes	yes	-
+twentytwo	arch/arm64/kernel/ptrace.c	trace_init_flags_sys_enter	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/ptrace.c	trace_raw_output_sys_enter	no	yes	yes	-
+twentytwo	arch/arm64/kernel/ptrace.c	c2r_ra_perf_trace_sys_enter	no	yes	yes	-
+twentytwo	arch/arm64/kernel/ptrace.c	trace_event_raw_event_sys_exit	no	yes	yes	-
+twentytwo	arch/arm64/kernel/ptrace.c	trace_event_raw_event_sys_enter	no	yes	yes	-
+twentytwo	arch/arm64/kernel/ptrace.c	za_get	no	yes	yes	-
+twentytwo	arch/arm64/kernel/ptrace.c	za_set	no	yes	yes	-
+twentytwo	arch/arm64/kernel/ptrace.c	zt_get	no	yes	yes	-
+twentytwo	arch/arm64/kernel/ptrace.c	zt_set	no	yes	yes	-
+twentytwo	arch/arm64/kernel/ptrace.c	fpr_get	no	yes	yes	-
+twentytwo	arch/arm64/kernel/ptrace.c	fpr_set	no	yes	yes	-
+twentytwo	arch/arm64/kernel/ptrace.c	gcs_get	no	yes	yes	-
+twentytwo	arch/arm64/kernel/ptrace.c	gcs_set	no	yes	yes	-
+twentytwo	arch/arm64/kernel/ptrace.c	gpr_get	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/ptrace.c	gpr_set	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/ptrace.c	poe_get	no	yes	yes	-
+twentytwo	arch/arm64/kernel/ptrace.c	poe_set	no	yes	yes	-
+twentytwo	arch/arm64/kernel/ptrace.c	sve_get	no	yes	yes	-
+twentytwo	arch/arm64/kernel/ptrace.c	sve_set	no	yes	yes	-
+twentytwo	arch/arm64/kernel/ptrace.c	tls_get	no	yes	yes	-
+twentytwo	arch/arm64/kernel/ptrace.c	tls_set	no	yes	yes	-
+twentytwo	arch/arm64/kernel/ptrace.c	fpmr_get	no	yes	yes	-
+twentytwo	arch/arm64/kernel/ptrace.c	fpmr_set	no	yes	yes	-
+twentytwo	arch/arm64/kernel/ptrace.c	ssve_get	no	yes	yes	-
+twentytwo	arch/arm64/kernel/ptrace.c	ssve_set	no	no	yes	a later processor
+twentytwo	arch/arm64/kernel/ptrace.c	__fpr_set	no	no	yes	not looked into
+twentytwo	arch/arm64/kernel/ptrace.c	c2r_rt::null_call	no	no	no	the compiler's copy
+twentytwo	arch/arm64/kernel/ptrace.c	__probestub_sys_enter	no	no	no	another tracer
+twentytwo	arch/arm64/kernel/ptrace.c	__probestub_sys_exit	no	no	no	another tracer
+twentytwo	arch/arm64/kernel/ptrace.c	__traceiter_sys_enter	no	no	no	not looked into
+twentytwo	arch/arm64/kernel/ptrace.c	__traceiter_sys_exit	no	no	no	not looked into
+twentytwo	arch/arm64/kernel/ptrace.c	arch_ptrace	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/ptrace.c	compat_arch_ptrace	no	yes	yes	-
+twentytwo	arch/arm64/kernel/ptrace.c	flush_ptrace_hw_breakpoint	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/ptrace.c	ptrace_disable	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/ptrace.c	ptrace_hw_copy_thread	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/ptrace.c	regs_get_kernel_stack_nth	no	no	no	a fault of the kernel or the machine
+twentytwo	arch/arm64/kernel/ptrace.c	regs_query_register_offset	no	no	no	a fault of the kernel or the machine
+twentytwo	arch/arm64/kernel/ptrace.c	syscall_trace_enter	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/ptrace.c	syscall_trace_exit	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/ptrace.c	task_user_regset_view	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/ptrace.c	valid_user_regs	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/syscall.c	el0_svc_common	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/syscall.c	c2r_rt::null_call	no	no	no	the compiler's copy
+twentytwo	arch/arm64/kernel/syscall.c	c2r_rs_cedffd77___invoke_syscall	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/syscall.c	c2r_rs_cedffd77_do_ni_syscall	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/syscall.c	do_el0_svc	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/syscall.c	do_el0_svc_compat	no	yes	yes	-
+twentytwo	arch/arm64/kernel/smp.c	ipi_handler	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/smp.c	smp_cpu_setup	no	yes	yes	-
+twentytwo	arch/arm64/kernel/smp.c	arm64_send_ipi	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/smp.c	hyp_mode_check	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/smp.c	smp_cross_call	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/smp.c	arm64_backtrace_ipi	no	yes	yes	-
+twentytwo	arch/arm64/kernel/smp.c	of_parse_and_init_cpus	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/smp.c	acpi_parse_and_init_cpus	no	no	no	another machine
+twentytwo	arch/arm64/kernel/smp.c	acpi_map_gic_cpu_interface	no	no	no	another machine
+twentytwo	arch/arm64/kernel/smp.c	c2r_ra_arch_send_wakeup_ipi	no	no	no	the compiler's copy
+twentytwo	arch/arm64/kernel/smp.c	acpi_parse_gic_cpu_interface	no	no	no	another machine
+twentytwo	arch/arm64/kernel/smp.c	ipi_setup	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/smp.c	c2r_rt::null_call	no	no	no	the compiler's copy
+twentytwo	arch/arm64/kernel/smp.c	__cpu_disable	no	yes	yes	-
+twentytwo	arch/arm64/kernel/smp.c	__cpu_up	no	yes	yes	-
+twentytwo	arch/arm64/kernel/smp.c	acpi_cpu_get_madt_gicc	no	no	no	another machine
+twentytwo	arch/arm64/kernel/smp.c	arch_cpuhp_cleanup_dead_cpu	no	yes	yes	-
+twentytwo	arch/arm64/kernel/smp.c	arch_irq_work_raise	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/smp.c	arch_register_cpu	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/smp.c	arch_send_call_function_ipi_mask	no	no	no	not looked into
+twentytwo	arch/arm64/kernel/smp.c	arch_send_call_function_single_ipi	no	yes	yes	-
+twentytwo	arch/arm64/kernel/smp.c	arch_send_wakeup_ipi	no	no	no	nobody on this machine
+twentytwo	arch/arm64/kernel/smp.c	arch_show_interrupts	no	yes	yes	-
+twentytwo	arch/arm64/kernel/smp.c	arch_smp_send_reschedule	no	yes	yes	-
+twentytwo	arch/arm64/kernel/smp.c	arch_trigger_cpumask_backtrace	no	yes	yes	-
+twentytwo	arch/arm64/kernel/smp.c	arch_unregister_cpu	no	no	no	nobody on this machine
+twentytwo	arch/arm64/kernel/smp.c	arm64_nmi_cpu_stop	no	yes	yes	-
+twentytwo	arch/arm64/kernel/smp.c	cpu_die	no	yes	yes	-
+twentytwo	arch/arm64/kernel/smp.c	cpu_die_early	no	no	no	a fault of the kernel or the machine
+twentytwo	arch/arm64/kernel/smp.c	cpus_are_stuck_in_kernel	no	no	no	a fault of the kernel or the machine
+twentytwo	arch/arm64/kernel/smp.c	crash_smp_send_stop	no	no	no	a fault of the kernel or the machine
+twentytwo	arch/arm64/kernel/smp.c	panic_smp_self_stop	no	no	no	a fault of the kernel or the machine
+twentytwo	arch/arm64/kernel/smp.c	secondary_start_kernel	no	yes	yes	-
+twentytwo	arch/arm64/kernel/smp.c	set_smp_ipi_range_percpu	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/smp.c	smp_cpus_done	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/smp.c	smp_crash_stop_failed	no	no	no	a fault of the kernel or the machine
+twentytwo	arch/arm64/kernel/smp.c	smp_init_cpus	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/smp.c	smp_prepare_boot_cpu	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/smp.c	smp_prepare_cpus	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/smp.c	smp_send_stop	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/smp.c	tick_broadcast	no	no	no	nobody on this machine
+twentytwo	drivers/irqchip/irq-gic.c	gic_eoi_irq	yes	yes	yes	-
+twentytwo	drivers/irqchip/irq-gic.c	gic_cpu_init	yes	yes	yes	-
+twentytwo	drivers/irqchip/irq-gic.c	gic_mask_irq	no	yes	yes	-
+twentytwo	drivers/irqchip/irq-gic.c	gic_notifier	no	no	no	suspend, resume, power off
+twentytwo	drivers/irqchip/irq-gic.c	gic_of_setup	yes	yes	yes	-
+twentytwo	drivers/irqchip/irq-gic.c	gic_set_type	yes	yes	yes	-
+twentytwo	drivers/irqchip/irq-gic.c	gic_smp_init	yes	yes	yes	-
+twentytwo	drivers/irqchip/irq-gic.c	gic_teardown	no	no	no	suspend, resume, power off
+twentytwo	drivers/irqchip/irq-gic.c	gic_retrigger	no	no	no	another part of the kernel
+twentytwo	drivers/irqchip/irq-gic.c	gic_handle_irq	yes	yes	yes	-
+twentytwo	drivers/irqchip/irq-gic.c	gic_init_bases	yes	yes	yes	-
+twentytwo	drivers/irqchip/irq-gic.c	gic_unmask_irq	yes	yes	yes	-
+twentytwo	drivers/irqchip/irq-gic.c	acpi_dummy_func	no	no	no	another machine
+twentytwo	drivers/irqchip/irq-gic.c	gic_get_cpumask	yes	yes	yes	-
+twentytwo	drivers/irqchip/irq-gic.c	__gic_init_bases	yes	yes	yes	-
+twentytwo	drivers/irqchip/irq-gic.c	gic_set_affinity	yes	yes	yes	-
+twentytwo	drivers/irqchip/irq-gic.c	gic_starting_cpu	no	yes	yes	-
+twentytwo	drivers/irqchip/irq-gic.c	gic_v2_acpi_init	no	no	no	another machine
+twentytwo	drivers/irqchip/irq-gic.c	gic_check_eoimode	yes	yes	yes	-
+twentytwo	drivers/irqchip/irq-gic.c	gic_ipi_send_mask	yes	yes	yes	-
+twentytwo	drivers/irqchip/irq-gic.c	gic_validate_dist	no	no	no	another machine
+twentytwo	drivers/irqchip/irq-gic.c	gic_irq_print_chip	no	yes	yes	-
+twentytwo	drivers/irqchip/irq-gic.c	gic_eoimode1_eoi_irq	no	no	no	another machine
+twentytwo	drivers/irqchip/irq-gic.c	gic_irq_domain_alloc	yes	yes	yes	-
+twentytwo	drivers/irqchip/irq-gic.c	gic_enable_rmw_access	no	no	no	another machine
+twentytwo	drivers/irqchip/irq-gic.c	gic_eoimode1_mask_irq	no	no	no	another machine
+twentytwo	drivers/irqchip/irq-gic.c	gic_of_setup_kvm_info	yes	yes	yes	-
+twentytwo	drivers/irqchip/irq-gic.c	gicv2_force_probe_cfg	no	no	no	another machine
+twentytwo	drivers/irqchip/irq-gic.c	gic_handle_cascade_irq	no	no	no	another machine
+twentytwo	drivers/irqchip/irq-gic.c	gic_acpi_parse_madt_cpu	no	no	no	another machine
+twentytwo	drivers/irqchip/irq-gic.c	gic_acpi_setup_kvm_info	no	no	no	another machine
+twentytwo	drivers/irqchip/irq-gic.c	gic_irq_domain_translate	yes	yes	yes	-
+twentytwo	drivers/irqchip/irq-gic.c	gic_v2_get_gsi_domain_id	no	no	no	another part of the kernel
+twentytwo	drivers/irqchip/irq-gic.c	gic_irq_get_irqchip_state	no	no	no	another part of the kernel
+twentytwo	drivers/irqchip/irq-gic.c	gic_irq_set_irqchip_state	no	no	no	another part of the kernel
+twentytwo	drivers/irqchip/irq-gic.c	gic_irq_set_vcpu_affinity	no	no	no	another machine
+twentytwo	drivers/irqchip/irq-gic.c	c2r_rt::null_call	no	no	no	the compiler's copy
+twentytwo	drivers/irqchip/irq-gic.c	gic_cascade_irq	no	no	no	another machine
+twentytwo	drivers/irqchip/irq-gic.c	gic_cpu_if_down	no	no	no	suspend, resume, power off
+twentytwo	drivers/irqchip/irq-gic.c	gic_cpu_restore	no	no	no	suspend, resume, power off
+twentytwo	drivers/irqchip/irq-gic.c	gic_cpu_save	no	no	no	suspend, resume, power off
+twentytwo	drivers/irqchip/irq-gic.c	gic_dist_restore	no	no	no	suspend, resume, power off
+twentytwo	drivers/irqchip/irq-gic.c	gic_dist_save	no	no	no	suspend, resume, power off
+twentytwo	drivers/irqchip/irq-gic.c	gic_of_init	yes	yes	yes	-
+twentytwo	drivers/irqchip/irq-gic.c	gic_of_init_child	no	no	no	another machine
+twentytwo	drivers/clocksource/arm_arch_timer.c	arch_counter_read	yes	yes	yes	-
+twentytwo	drivers/clocksource/arm_arch_timer.c	arch_timer_banner	yes	yes	yes	-
+twentytwo	drivers/clocksource/arm_arch_timer.c	early_evtstrm_cfg	no	no	no	another machine
+twentytwo	drivers/clocksource/arm_arch_timer.c	arch_timer_register	yes	yes	yes	-
+twentytwo	drivers/clocksource/arm_arch_timer.c	arch_counter_read_cc	yes	yes	yes	-
+twentytwo	drivers/clocksource/arm_arch_timer.c	arch_timer_acpi_init	no	no	no	another machine
+twentytwo	drivers/clocksource/arm_arch_timer.c	arch_timer_dying_cpu	no	yes	yes	-
+twentytwo	drivers/clocksource/arm_arch_timer.c	arch_counter_register	yes	yes	yes	-
+twentytwo	drivers/clocksource/arm_arch_timer.c	arch_timer_select_ppi	yes	yes	yes	-
+twentytwo	drivers/clocksource/arm_arch_timer.c	has_broken_el2_vtimer	no	no	no	another machine
+twentytwo	drivers/clocksource/arm_arch_timer.c	arch_counter_get_cntpct	no	no	no	another machine
+twentytwo	drivers/clocksource/arm_arch_timer.c	arch_counter_get_cntvct	yes	yes	yes	-
+twentytwo	drivers/clocksource/arm_arch_timer.c	arch_timer_handler_phys	no	no	no	another machine
+twentytwo	drivers/clocksource/arm_arch_timer.c	arch_timer_handler_virt	yes	yes	yes	-
+twentytwo	drivers/clocksource/arm_arch_timer.c	arch_timer_starting_cpu	yes	yes	yes	-
+twentytwo	drivers/clocksource/arm_arch_timer.c	arch_timer_cpu_pm_notify	no	no	no	suspend, resume, power off
+twentytwo	drivers/clocksource/arm_arch_timer.c	arch_timer_shutdown_phys	no	no	no	another machine
+twentytwo	drivers/clocksource/arm_arch_timer.c	arch_timer_shutdown_virt	yes	yes	yes	-
+twentytwo	drivers/clocksource/arm_arch_timer.c	arch_timer_read_cntpct_el0	no	no	no	another machine
+twentytwo	drivers/clocksource/arm_arch_timer.c	arch_timer_read_cntvct_el0	no	no	no	another machine
+twentytwo	drivers/clocksource/arm_arch_timer.c	arch_timer_evtstrm_register	yes	yes	yes	-
+twentytwo	drivers/clocksource/arm_arch_timer.c	erratum_set_next_event_phys	no	no	no	another machine
+twentytwo	drivers/clocksource/arm_arch_timer.c	erratum_set_next_event_virt	no	no	no	another machine
+twentytwo	drivers/clocksource/arm_arch_timer.c	fsl_a008585_read_cntpct_el0	no	no	no	another machine
+twentytwo	drivers/clocksource/arm_arch_timer.c	fsl_a008585_read_cntvct_el0	no	no	no	another machine
+twentytwo	drivers/clocksource/arm_arch_timer.c	arch_timer_evtstrm_dying_cpu	no	yes	yes	-
+twentytwo	drivers/clocksource/arm_arch_timer.c	arch_timer_of_configure_rate	yes	yes	yes	-
+twentytwo	drivers/clocksource/arm_arch_timer.c	arm64_858921_read_cntpct_el0	no	no	no	another machine
+twentytwo	drivers/clocksource/arm_arch_timer.c	arm64_858921_read_cntvct_el0	no	no	no	another machine
+twentytwo	drivers/clocksource/arm_arch_timer.c	raw_counter_get_cntpct_stable	no	no	no	another machine
+twentytwo	drivers/clocksource/arm_arch_timer.c	raw_counter_get_cntvct_stable	no	no	no	another machine
+twentytwo	drivers/clocksource/arm_arch_timer.c	arch_counter_get_cntpct_stable	no	no	no	another machine
+twentytwo	drivers/clocksource/arm_arch_timer.c	arch_counter_get_cntvct_stable	no	no	no	another machine
+twentytwo	drivers/clocksource/arm_arch_timer.c	arch_timer_set_next_event_phys	no	no	no	another machine
+twentytwo	drivers/clocksource/arm_arch_timer.c	arch_timer_set_next_event_virt	yes	yes	yes	-
+twentytwo	drivers/clocksource/arm_arch_timer.c	hisi_161010101_read_cntpct_el0	no	no	no	another machine
+twentytwo	drivers/clocksource/arm_arch_timer.c	hisi_161010101_read_cntvct_el0	no	no	no	another machine
+twentytwo	drivers/clocksource/arm_arch_timer.c	arch_timer_check_ool_workaround	yes	yes	yes	-
+twentytwo	drivers/clocksource/arm_arch_timer.c	arch_timer_evtstrm_starting_cpu	yes	yes	yes	-
+twentytwo	drivers/clocksource/arm_arch_timer.c	c2r_rt::null_call	no	no	no	the compiler's copy
+twentytwo	drivers/clocksource/arm_arch_timer.c	arch_timer_evtstrm_available	no	yes	yes	-
+twentytwo	drivers/clocksource/arm_arch_timer.c	arch_timer_get_kvm_info	no	no	no	another machine
+twentytwo	drivers/clocksource/arm_arch_timer.c	arch_timer_get_rate	yes	yes	yes	-
+twentytwo	drivers/clocksource/arm_arch_timer.c	c2r_rs_a68cf26e_arch_timer_of_init	yes	yes	yes	-
+twentytwo	drivers/clocksource/arm_arch_timer.c	kvm_arch_ptp_get_crosststamp	no	no	no	another machine
+twentytwo	kernel/futex/core.c	futex_init	yes	yes	yes	-
+twentytwo	kernel/futex/core.c	futex_mpol	no	yes	yes	-
+twentytwo	kernel/futex/core.c	__futex_hash	yes	yes	yes	-
+twentytwo	kernel/futex/core.c	futex_ref_rcu	no	no	no	not looked into
+twentytwo	kernel/futex/core.c	__futex_pivot_hash	yes	yes	yes	-
+twentytwo	kernel/futex/core.c	handle_futex_death	yes	yes	yes	-
+twentytwo	kernel/futex/core.c	futex_hash_allocate	yes	yes	yes	-
+twentytwo	kernel/futex/core.c	futex_private_hash_get	yes	yes	yes	-
+twentytwo	kernel/futex/core.c	__futex_queue	yes	yes	yes	-
+twentytwo	kernel/futex/core.c	__futex_unqueue	yes	yes	yes	-
+twentytwo	kernel/futex/core.c	fault_in_user_writeable	no	yes	yes	-
+twentytwo	kernel/futex/core.c	futex_exec_done	yes	yes	yes	-
+twentytwo	kernel/futex/core.c	futex_exit_exec_release	yes	yes	yes	-
+twentytwo	kernel/futex/core.c	futex_exit_recursive	no	no	no	a race of two threads
+twentytwo	kernel/futex/core.c	futex_hash	yes	yes	yes	-
+twentytwo	kernel/futex/core.c	futex_hash_allocate_default	yes	yes	yes	-
+twentytwo	kernel/futex/core.c	futex_hash_free	yes	yes	yes	-
+twentytwo	kernel/futex/core.c	futex_hash_prctl	no	yes	yes	-
+twentytwo	kernel/futex/core.c	futex_mm_init	yes	yes	yes	-
+twentytwo	kernel/futex/core.c	futex_private_hash	yes	yes	yes	-
+twentytwo	kernel/futex/core.c	futex_private_hash_put	yes	yes	yes	-
+twentytwo	kernel/futex/core.c	futex_q_lock	yes	yes	yes	-
+twentytwo	kernel/futex/core.c	futex_q_lockptr_lock	yes	yes	yes	-
+twentytwo	kernel/futex/core.c	futex_q_unlock	yes	yes	yes	-
+twentytwo	kernel/futex/core.c	futex_robust_list_clear_pending	no	no	no	not looked into
+twentytwo	kernel/futex/core.c	futex_setup_timer	yes	yes	yes	-
+twentytwo	kernel/futex/core.c	futex_top_waiter	yes	yes	yes	-
+twentytwo	kernel/futex/core.c	futex_unqueue	yes	yes	yes	-
+twentytwo	kernel/futex/core.c	futex_unqueue_pi	yes	yes	yes	-
+twentytwo	kernel/futex/core.c	get_futex_key	yes	yes	yes	-
+twentytwo	kernel/futex/core.c	wait_for_owner_exiting	no	no	no	a race of two threads
+twentytwo	arch/arm64/kernel/entry-common.c	el0_bkpt32	no	yes	yes	-
+twentytwo	arch/arm64/kernel/entry-common.c	el0_breakpt	no	yes	yes	-
+twentytwo	arch/arm64/kernel/entry-common.c	el0_sme_acc	no	no	yes	a later processor
+twentytwo	arch/arm64/kernel/entry-common.c	el0_softstp	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/entry-common.c	el0_sve_acc	no	no	yes	a later processor
+twentytwo	arch/arm64/kernel/entry-common.c	el0_watchpt	no	yes	yes	-
+twentytwo	arch/arm64/kernel/entry-common.c	el1_breakpt	no	no	no	a fault of the kernel or the machine
+twentytwo	arch/arm64/kernel/entry-common.c	el1_softstp	no	no	no	a fault of the kernel or the machine
+twentytwo	arch/arm64/kernel/entry-common.c	el1_watchpt	no	no	no	a fault of the kernel or the machine
+twentytwo	arch/arm64/kernel/entry-common.c	el0_interrupt	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/entry-common.c	el1_interrupt	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/entry-common.c	el0_fpsimd_acc	no	no	no	not looked into
+twentytwo	arch/arm64/kernel/entry-common.c	el0_fpsimd_exc	no	no	no	not looked into
+twentytwo	arch/arm64/kernel/entry-common.c	el0_svc_compat	no	yes	yes	-
+twentytwo	arch/arm64/kernel/entry-common.c	__panic_unhandled	no	no	no	a fault of the kernel or the machine
+twentytwo	arch/arm64/kernel/entry-common.c	arm64_exit_el1_dbg	no	no	no	a fault of the kernel or the machine
+twentytwo	arch/arm64/kernel/entry-common.c	arm64_enter_el1_dbg	no	no	no	a fault of the kernel or the machine
+twentytwo	arch/arm64/kernel/entry-common.c	debug_exception_exit	no	no	no	a fault of the kernel or the machine
+twentytwo	arch/arm64/kernel/entry-common.c	debug_exception_enter	no	no	no	a fault of the kernel or the machine
+twentytwo	arch/arm64/kernel/entry-common.c	__el0_fiq_handler_common	no	no	no	a fault of the kernel or the machine
+twentytwo	arch/arm64/kernel/entry-common.c	__el0_irq_handler_common	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/entry-common.c	arm64_exit_to_kernel_mode	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/entry-common.c	__el0_error_handler_common	no	no	no	a fault of the kernel or the machine
+twentytwo	arch/arm64/kernel/entry-common.c	__arm64_exit_to_kernel_mode	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/entry-common.c	arm64_enter_from_kernel_mode	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/entry-common.c	arm64_exit_to_kernel_mode_preempt	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/entry-common.c	el0_da	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/entry-common.c	el0_ia	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/entry-common.c	el0_pc	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/entry-common.c	el0_sp	no	no	no	not looked into
+twentytwo	arch/arm64/kernel/entry-common.c	el1_pc	no	no	no	a fault of the kernel or the machine
+twentytwo	arch/arm64/kernel/entry-common.c	el0_bti	no	no	yes	a later processor
+twentytwo	arch/arm64/kernel/entry-common.c	el0_gcs	no	no	yes	a later processor
+twentytwo	arch/arm64/kernel/entry-common.c	el0_inv	no	yes	yes	-
+twentytwo	arch/arm64/kernel/entry-common.c	el0_svc	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/entry-common.c	el0_sys	no	yes	yes	-
+twentytwo	arch/arm64/kernel/entry-common.c	el1_bti	no	no	no	a later processor
+twentytwo	arch/arm64/kernel/entry-common.c	el1_gcs	no	no	no	a later processor
+twentytwo	arch/arm64/kernel/entry-common.c	el0_cp15	no	yes	yes	-
+twentytwo	arch/arm64/kernel/entry-common.c	el0_fpac	no	no	yes	a later processor
+twentytwo	arch/arm64/kernel/entry-common.c	el0_mops	no	no	yes	a later processor
+twentytwo	arch/arm64/kernel/entry-common.c	el1_fpac	no	no	no	a later processor
+twentytwo	arch/arm64/kernel/entry-common.c	el1_mops	no	no	no	a later processor
+twentytwo	arch/arm64/kernel/entry-common.c	el0_brk64	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/entry-common.c	el0_undef	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/entry-common.c	el1_abort	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/entry-common.c	el1_brk64	no	no	no	a fault of the kernel or the machine
+twentytwo	arch/arm64/kernel/entry-common.c	el1_undef	no	no	no	a fault of the kernel or the machine
+twentytwo	arch/arm64/kernel/entry-common.c	c2r_rt::null_call	no	no	no	the compiler's copy
+twentytwo	arch/arm64/kernel/entry-common.c	__sdei_handler	no	no	no	a fault of the kernel or the machine
+twentytwo	arch/arm64/kernel/entry-common.c	asm_exit_to_user_mode	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/entry-common.c	el0t_32_error_handler	no	no	no	a 32-bit program
+twentytwo	arch/arm64/kernel/entry-common.c	el0t_32_fiq_handler	no	no	no	a 32-bit program
+twentytwo	arch/arm64/kernel/entry-common.c	el0t_32_irq_handler	no	no	no	a 32-bit program
+twentytwo	arch/arm64/kernel/entry-common.c	el0t_32_sync_handler	no	yes	yes	-
+twentytwo	arch/arm64/kernel/entry-common.c	el0t_64_error_handler	no	no	no	a fault of the kernel or the machine
+twentytwo	arch/arm64/kernel/entry-common.c	el0t_64_fiq_handler	no	no	no	a fault of the kernel or the machine
+twentytwo	arch/arm64/kernel/entry-common.c	el0t_64_irq_handler	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/entry-common.c	el0t_64_sync_handler	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/entry-common.c	el1h_64_error_handler	no	no	no	a fault of the kernel or the machine
+twentytwo	arch/arm64/kernel/entry-common.c	el1h_64_fiq_handler	no	no	no	a fault of the kernel or the machine
+twentytwo	arch/arm64/kernel/entry-common.c	el1h_64_irq_handler	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/entry-common.c	el1h_64_sync_handler	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/entry-common.c	el1t_64_error_handler	no	no	no	a fault of the kernel or the machine
+twentytwo	arch/arm64/kernel/entry-common.c	el1t_64_fiq_handler	no	no	no	a fault of the kernel or the machine
+twentytwo	arch/arm64/kernel/entry-common.c	el1t_64_irq_handler	no	no	no	a fault of the kernel or the machine
+twentytwo	arch/arm64/kernel/entry-common.c	el1t_64_sync_handler	no	no	no	a fault of the kernel or the machine
+twentytwo	arch/arm64/kernel/entry-common.c	handle_bad_stack	no	no	no	a fault of the kernel or the machine
+twentytwo	kernel/entry/common.c	resume_user_mode_work	yes	yes	yes	-
+twentytwo	kernel/entry/common.c	arch_do_signal_or_restart.c2r_weak	no	no	no	the compiler's copy
+twentytwo	kernel/entry/common.c	dynamic_irqentry_exit_cond_resched	yes	yes	yes	-
+twentytwo	kernel/entry/common.c	exit_to_user_mode_loop	yes	yes	yes	-
+twentytwo	kernel/entry/common.c	irqentry_enter	no	no	no	nobody on this machine
+twentytwo	kernel/entry/common.c	irqentry_exit	no	no	no	nobody on this machine
+twentytwo	kernel/entry/common.c	irqentry_nmi_enter	no	no	no	a fault of the kernel or the machine
+twentytwo	kernel/entry/common.c	irqentry_nmi_exit	no	no	no	a fault of the kernel or the machine
+twentytwo	kernel/entry/common.c	raw_irqentry_exit_cond_resched	no	no	no	nobody on this machine
+twentytwo	kernel/signal.c	sigsuspend	yes	yes	yes	-
+twentytwo	kernel/signal.c	ptrace_stop	yes	yes	yes	-
+twentytwo	kernel/signal.c	do_sigaltstack	yes	yes	yes	-
+twentytwo	kernel/signal.c	do_signal_stop	yes	yes	yes	-
+twentytwo	kernel/signal.c	kill_pgrp_info	no	yes	yes	-
+twentytwo	kernel/signal.c	prepare_signal	yes	yes	yes	-
+twentytwo	kernel/signal.c	__sigqueue_free	yes	yes	yes	-
+twentytwo	kernel/signal.c	complete_signal	yes	yes	yes	-
+twentytwo	kernel/signal.c	do_freezer_trap	no	yes	yes	-
+twentytwo	kernel/signal.c	do_sigtimedwait	yes	yes	yes	-
+twentytwo	kernel/signal.c	sig_get_ucounts	yes	yes	yes	-
+twentytwo	kernel/signal.c	__dequeue_signal	yes	yes	yes	-
+twentytwo	kernel/signal.c	do_send_specific	yes	yes	yes	-
+twentytwo	kernel/signal.c	posixtimer_putref	no	no	no	not looked into
+twentytwo	kernel/signal.c	kill_pid_info_type	yes	yes	yes	-
+twentytwo	kernel/signal.c	ptrace_trap_notify	no	yes	yes	-
+twentytwo	kernel/signal.c	flush_sigqueue_mask	yes	yes	yes	-
+twentytwo	kernel/signal.c	init_signal_sysctls	yes	yes	yes	-
+twentytwo	kernel/signal.c	__send_signal_locked	yes	yes	yes	-
+twentytwo	kernel/signal.c	do_pidfd_send_signal	yes	yes	yes	-
+twentytwo	kernel/signal.c	trace_signal_deliver	yes	yes	yes	-
+twentytwo	kernel/signal.c	check_kill_permission	yes	yes	yes	-
+twentytwo	kernel/signal.c	do_compat_sigaltstack	no	yes	yes	-
+twentytwo	kernel/signal.c	posixtimer_sig_ignore	no	yes	yes	-
+twentytwo	kernel/signal.c	trace_signal_generate	yes	yes	yes	-
+twentytwo	kernel/signal.c	force_sig_info_to_task	yes	yes	yes	-
+twentytwo	kernel/signal.c	posixtimer_sig_unignore	no	yes	yes	-
+twentytwo	kernel/signal.c	retarget_shared_pending	no	no	no	a race of two threads
+twentytwo	kernel/signal.c	do_notify_parent_cldstop	yes	yes	yes	-
+twentytwo	kernel/signal.c	perf_trace_signal_deliver	no	yes	yes	-
+twentytwo	kernel/signal.c	setup_print_fatal_signals	no	no	no	another part of the kernel
+twentytwo	kernel/signal.c	__bpf_trace_signal_deliver	no	yes	yes	-
+twentytwo	kernel/signal.c	__copy_siginfo_from_user32	no	no	no	a 32-bit program
+twentytwo	kernel/signal.c	perf_trace_signal_generate	no	yes	yes	-
+twentytwo	kernel/signal.c	posixtimer_sigqueue_getref	no	no	no	not looked into
+twentytwo	kernel/signal.c	__bpf_trace_signal_generate	no	yes	yes	-
+twentytwo	kernel/signal.c	post_copy_siginfo_from_user	yes	yes	yes	-
+twentytwo	kernel/signal.c	post_copy_siginfo_from_user32	no	no	no	a 32-bit program
+twentytwo	kernel/signal.c	trace_raw_output_signal_deliver	no	yes	yes	-
+twentytwo	kernel/signal.c	trace_raw_output_signal_generate	no	yes	yes	-
+twentytwo	kernel/signal.c	trace_event_raw_event_signal_deliver	no	yes	yes	-
+twentytwo	kernel/signal.c	trace_event_raw_event_signal_generate	no	yes	yes	-
+twentytwo	kernel/signal.c	c2r_rt::null_call	no	no	no	the compiler's copy
+twentytwo	kernel/signal.c	__arm64_compat_sys_rt_sigaction	no	yes	yes	-
+twentytwo	kernel/signal.c	__arm64_compat_sys_rt_sigpending	no	no	no	a 32-bit program
+twentytwo	kernel/signal.c	__arm64_compat_sys_rt_sigprocmask	no	no	no	a 32-bit program
+twentytwo	kernel/signal.c	__arm64_compat_sys_rt_sigqueueinfo	no	no	no	a 32-bit program
+twentytwo	kernel/signal.c	__arm64_compat_sys_rt_sigsuspend	no	no	no	a 32-bit program
+twentytwo	kernel/signal.c	__arm64_compat_sys_rt_sigtimedwait_time32	no	no	no	a 32-bit program
+twentytwo	kernel/signal.c	__arm64_compat_sys_rt_sigtimedwait_time64	no	no	no	a 32-bit program
+twentytwo	kernel/signal.c	__arm64_compat_sys_rt_tgsigqueueinfo	no	no	no	a 32-bit program
+twentytwo	kernel/signal.c	__arm64_compat_sys_sigaction	no	no	no	a 32-bit program
+twentytwo	kernel/signal.c	__arm64_compat_sys_sigaltstack	no	yes	yes	-
+twentytwo	kernel/signal.c	__arm64_compat_sys_sigpending	no	no	no	a 32-bit program
+twentytwo	kernel/signal.c	__arm64_sys_kill	yes	yes	yes	-
+twentytwo	kernel/signal.c	__arm64_sys_pause	no	no	no	a 32-bit program
+twentytwo	kernel/signal.c	__arm64_sys_pidfd_send_signal	yes	yes	yes	-
+twentytwo	kernel/signal.c	__arm64_sys_restart_syscall	yes	yes	yes	-
+twentytwo	kernel/signal.c	__arm64_sys_rt_sigaction	yes	yes	yes	-
+twentytwo	kernel/signal.c	__arm64_sys_rt_sigpending	yes	yes	yes	-
+twentytwo	kernel/signal.c	__arm64_sys_rt_sigprocmask	yes	yes	yes	-
+twentytwo	kernel/signal.c	__arm64_sys_rt_sigqueueinfo	yes	yes	yes	-
+twentytwo	kernel/signal.c	__arm64_sys_rt_sigsuspend	yes	yes	yes	-
+twentytwo	kernel/signal.c	__arm64_sys_rt_sigtimedwait	yes	yes	yes	-
+twentytwo	kernel/signal.c	__arm64_sys_rt_sigtimedwait_time32	no	no	no	a 32-bit program
+twentytwo	kernel/signal.c	__arm64_sys_rt_tgsigqueueinfo	yes	yes	yes	-
+twentytwo	kernel/signal.c	__arm64_sys_sigaltstack	yes	yes	yes	-
+twentytwo	kernel/signal.c	__arm64_sys_sigpending	no	no	no	a 32-bit program
+twentytwo	kernel/signal.c	__arm64_sys_sigprocmask	no	no	no	a 32-bit program
+twentytwo	kernel/signal.c	__arm64_sys_sigsuspend	no	no	no	a 32-bit program
+twentytwo	kernel/signal.c	__arm64_sys_tgkill	yes	yes	yes	-
+twentytwo	kernel/signal.c	__arm64_sys_tkill	no	yes	yes	-
+twentytwo	kernel/signal.c	__compat_save_altstack	no	yes	yes	-
+twentytwo	kernel/signal.c	__copy_siginfo_to_user32	no	yes	yes	-
+twentytwo	kernel/signal.c	__kill_pgrp_info	no	no	no	not looked into
+twentytwo	kernel/signal.c	__probestub_signal_deliver	no	no	no	another tracer
+twentytwo	kernel/signal.c	__probestub_signal_generate	no	no	no	another tracer
+twentytwo	kernel/signal.c	__save_altstack	yes	yes	yes	-
+twentytwo	kernel/signal.c	__set_current_blocked	yes	yes	yes	-
+twentytwo	kernel/signal.c	__traceiter_signal_deliver	no	no	no	not looked into
+twentytwo	kernel/signal.c	__traceiter_signal_generate	no	no	no	not looked into
+twentytwo	kernel/signal.c	arch_vma_name.c2r_weak	no	yes	yes	-
+twentytwo	kernel/signal.c	calculate_sigpending	yes	yes	yes	-
+twentytwo	kernel/signal.c	compat_restore_altstack	no	yes	yes	-
+twentytwo	kernel/signal.c	copy_siginfo_from_user	no	no	no	another part of the kernel
+twentytwo	kernel/signal.c	copy_siginfo_from_user32	no	no	no	a 32-bit program
+twentytwo	kernel/signal.c	copy_siginfo_to_external32	no	yes	yes	-
+twentytwo	kernel/signal.c	copy_siginfo_to_user	yes	yes	yes	-
+twentytwo	kernel/signal.c	dequeue_signal	yes	yes	yes	-
+twentytwo	kernel/signal.c	do_no_restart_syscall	no	yes	yes	-
+twentytwo	kernel/signal.c	do_notify_parent	yes	yes	yes	-
+twentytwo	kernel/signal.c	do_notify_pidfd	yes	yes	yes	-
+twentytwo	kernel/signal.c	do_send_sig_info	yes	yes	yes	-
+twentytwo	kernel/signal.c	do_sigaction	yes	yes	yes	-
+twentytwo	kernel/signal.c	exit_signals	yes	yes	yes	-
+twentytwo	kernel/signal.c	flush_itimer_signals	yes	yes	yes	-
+twentytwo	kernel/signal.c	flush_signal_handlers	yes	yes	yes	-
+twentytwo	kernel/signal.c	flush_signals	yes	yes	yes	-
+twentytwo	kernel/signal.c	flush_sigqueue	yes	yes	yes	-
+twentytwo	kernel/signal.c	force_exit_sig	no	no	no	not looked into
+twentytwo	kernel/signal.c	force_fatal_sig	no	no	no	not looked into
+twentytwo	kernel/signal.c	force_sig	no	yes	yes	-
+twentytwo	kernel/signal.c	force_sig_bnderr	no	no	no	a later processor
+twentytwo	kernel/signal.c	force_sig_fault	yes	yes	yes	-
+twentytwo	kernel/signal.c	force_sig_fault_to_task	no	no	no	not looked into
+twentytwo	kernel/signal.c	force_sig_fault_trapno	no	no	no	not looked into
+twentytwo	kernel/signal.c	force_sig_info	no	yes	yes	-
+twentytwo	kernel/signal.c	force_sig_mceerr	no	no	no	a fault of the kernel or the machine
+twentytwo	kernel/signal.c	force_sig_pkuerr	no	no	no	a later processor
+twentytwo	kernel/signal.c	force_sig_ptrace_errno_trap	no	yes	yes	-
+twentytwo	kernel/signal.c	force_sig_seccomp	no	yes	yes	-
+twentytwo	kernel/signal.c	force_sigsegv	no	no	no	not looked into
+twentytwo	kernel/signal.c	get_signal	yes	yes	yes	-
+twentytwo	kernel/signal.c	group_send_sig_info	no	no	no	another part of the kernel
+twentytwo	kernel/signal.c	ignore_signals	yes	yes	yes	-
+twentytwo	kernel/signal.c	kernel_sigaction	yes	yes	yes	-
+twentytwo	kernel/signal.c	kill_cad_pid	no	no	no	another part of the kernel
+twentytwo	kernel/signal.c	kill_pgrp	no	yes	yes	-
+twentytwo	kernel/signal.c	kill_pid	no	no	no	another part of the kernel
+twentytwo	kernel/signal.c	kill_pid_info	yes	yes	yes	-
+twentytwo	kernel/signal.c	kill_pid_usb_asyncio	no	no	no	another part of the kernel
+twentytwo	kernel/signal.c	lock_task_sighand	yes	yes	yes	-
+twentytwo	kernel/signal.c	next_signal	no	no	no	another part of the kernel
+twentytwo	kernel/signal.c	posixtimer_init_sigqueue	no	yes	yes	-
+twentytwo	kernel/signal.c	posixtimer_send_sigqueue	no	yes	yes	-
+twentytwo	kernel/signal.c	ptrace_notify	yes	yes	yes	-
+twentytwo	kernel/signal.c	recalc_sigpending	yes	yes	yes	-
+twentytwo	kernel/signal.c	restore_altstack	yes	yes	yes	-
+twentytwo	kernel/signal.c	send_sig	no	yes	yes	-
+twentytwo	kernel/signal.c	send_sig_fault	no	no	no	another part of the kernel
+twentytwo	kernel/signal.c	send_sig_fault_trapno	no	no	no	another part of the kernel
+twentytwo	kernel/signal.c	send_sig_info	no	no	no	another part of the kernel
+twentytwo	kernel/signal.c	send_sig_mceerr	no	no	no	a fault of the kernel or the machine
+twentytwo	kernel/signal.c	send_sig_perf	no	no	no	reachable, not aimed at
+twentytwo	kernel/signal.c	send_signal_locked	yes	yes	yes	-
+twentytwo	kernel/signal.c	set_compat_user_sigmask	no	no	no	a 32-bit program
+twentytwo	kernel/signal.c	set_current_blocked	yes	yes	yes	-
+twentytwo	kernel/signal.c	set_user_sigmask	yes	yes	yes	-
+twentytwo	kernel/signal.c	sigaction_compat_abi.c2r_weak	yes	yes	yes	-
+twentytwo	kernel/signal.c	siginfo_layout	yes	yes	yes	-
+twentytwo	kernel/signal.c	signal_setup_done	yes	yes	yes	-
+twentytwo	kernel/signal.c	signal_wake_up_state	yes	yes	yes	-
+twentytwo	kernel/signal.c	signals_init	yes	yes	yes	-
+twentytwo	kernel/signal.c	sigprocmask	no	no	no	another part of the kernel
+twentytwo	kernel/signal.c	task_clear_jobctl_pending	yes	yes	yes	-
+twentytwo	kernel/signal.c	task_clear_jobctl_trapping	yes	yes	yes	-
+twentytwo	kernel/signal.c	task_join_group_stop	yes	yes	yes	-
+twentytwo	kernel/signal.c	task_set_jobctl_pending	yes	yes	yes	-
+twentytwo	kernel/signal.c	unhandled_signal	no	yes	yes	-
+twentytwo	kernel/signal.c	zap_other_threads	yes	yes	yes	-
+twentytwo	fs/eventpoll.c	ep_done_scan	yes	yes	yes	-
+twentytwo	fs/eventpoll.c	do_epoll_wait	yes	yes	yes	-
+twentytwo	fs/eventpoll.c	ep_remove_epi	yes	yes	yes	-
+twentytwo	fs/eventpoll.c	list_add_tail	yes	yes	yes	-
+twentytwo	fs/eventpoll.c	ep_show_fdinfo	no	yes	yes	-
+twentytwo	fs/eventpoll.c	eventpoll_init	yes	yes	yes	-
+twentytwo	fs/eventpoll.c	do_epoll_create	yes	yes	yes	-
+twentytwo	fs/eventpoll.c	ep_busy_loop_end	no	no	no	reachable, not aimed at
+twentytwo	fs/eventpoll.c	ep_clear_and_put	yes	yes	yes	-
+twentytwo	fs/eventpoll.c	ep_poll_callback	yes	yes	yes	-
+twentytwo	fs/eventpoll.c	ep_eventpoll_poll	no	yes	yes	-
+twentytwo	fs/eventpoll.c	ep_eventpoll_ioctl	no	yes	yes	-
+twentytwo	fs/eventpoll.c	ep_loop_check_proc	yes	yes	yes	-
+twentytwo	fs/eventpoll.c	ep_try_send_events	yes	yes	yes	-
+twentytwo	fs/eventpoll.c	__ep_eventpoll_poll	yes	yes	yes	-
+twentytwo	fs/eventpoll.c	ep_eventpoll_release	yes	yes	yes	-
+twentytwo	fs/eventpoll.c	ep_ptable_queue_proc	yes	yes	yes	-
+twentytwo	fs/eventpoll.c	clear_tfile_check_list	yes	yes	yes	-
+twentytwo	fs/eventpoll.c	reverse_path_check_proc	yes	yes	yes	-
+twentytwo	fs/eventpoll.c	ep_destroy_wakeup_source	no	no	no	reachable, not aimed at
+twentytwo	fs/eventpoll.c	ep_get_upwards_depth_proc	yes	yes	yes	-
+twentytwo	fs/eventpoll.c	ep_autoremove_wake_function	yes	yes	yes	-
+twentytwo	fs/eventpoll.c	ep_insert	yes	yes	yes	-
+twentytwo	fs/eventpoll.c	ep_modify	yes	yes	yes	-
+twentytwo	fs/eventpoll.c	ep_remove	yes	yes	yes	-
+twentytwo	fs/eventpoll.c	__arm64_compat_sys_epoll_pwait	no	no	no	a 32-bit program
+twentytwo	fs/eventpoll.c	__arm64_compat_sys_epoll_pwait2	no	no	no	a 32-bit program
+twentytwo	fs/eventpoll.c	__arm64_sys_epoll_create	no	no	no	a 32-bit program
+twentytwo	fs/eventpoll.c	__arm64_sys_epoll_create1	yes	yes	yes	-
+twentytwo	fs/eventpoll.c	__arm64_sys_epoll_ctl	yes	yes	yes	-
+twentytwo	fs/eventpoll.c	__arm64_sys_epoll_pwait	yes	yes	yes	-
+twentytwo	fs/eventpoll.c	__arm64_sys_epoll_pwait2	yes	yes	yes	-
+twentytwo	fs/eventpoll.c	__arm64_sys_epoll_wait	no	no	no	a 32-bit program
+twentytwo	fs/eventpoll.c	do_epoll_ctl	yes	yes	yes	-
+twentytwo	fs/eventpoll.c	do_epoll_ctl_file	yes	yes	yes	-
+twentytwo	fs/eventpoll.c	epoll_sendevents	no	no	no	reachable, not aimed at
+twentytwo	fs/eventpoll.c	eventpoll_release_file	yes	yes	yes	-
+twentytwo	fs/eventpoll.c	get_epoll_tfile_raw_ptr	no	no	no	reachable, not aimed at
+twentytwo	fs/eventpoll.c	is_file_epoll	no	no	no	reachable, not aimed at
+twentytwo	security/apparmor/af_unix.c	match_to_local	no	no	no	AppArmor's rules
+twentytwo	security/apparmor/af_unix.c	unix_peer_perm	yes	yes	yes	-
+twentytwo	security/apparmor/af_unix.c	aa_get_newest_label	no	no	no	AppArmor's rules
+twentytwo	security/apparmor/af_unix.c	aa_unix_label_sk_perm	yes	yes	yes	-
+twentytwo	security/apparmor/af_unix.c	aa_sunaddr	no	no	no	AppArmor's rules
+twentytwo	security/apparmor/af_unix.c	aa_unix_accept_perm	yes	yes	yes	-
+twentytwo	security/apparmor/af_unix.c	aa_unix_bind_perm	yes	yes	yes	-
+twentytwo	security/apparmor/af_unix.c	aa_unix_create_perm	no	no	no	AppArmor's rules
+twentytwo	security/apparmor/af_unix.c	aa_unix_file_perm	no	no	no	AppArmor's rules
+twentytwo	security/apparmor/af_unix.c	aa_unix_listen_perm	yes	yes	yes	-
+twentytwo	security/apparmor/af_unix.c	aa_unix_opt_perm	yes	yes	yes	-
+twentytwo	security/apparmor/af_unix.c	aa_unix_peer_perm	yes	yes	yes	-
+twentytwo	security/apparmor/af_unix.c	aa_unix_sock_perm	yes	yes	yes	-
+twentytwo	kernel/futex/pi.c	put_task_struct	no	yes	yes	-
+twentytwo	kernel/futex/pi.c	attach_to_pi_owner	yes	yes	yes	-
+twentytwo	kernel/futex/pi.c	__attach_to_pi_owner	no	yes	yes	-
+twentytwo	kernel/futex/pi.c	fixup_pi_state_owner	no	yes	yes	-
+twentytwo	kernel/futex/pi.c	pi_state_update_owner	yes	yes	yes	-
+twentytwo	kernel/futex/pi.c	futex_cmpxchg_value_locked	yes	yes	yes	-
+twentytwo	kernel/futex/pi.c	fixup_pi_owner	yes	yes	yes	-
+twentytwo	kernel/futex/pi.c	futex_lock_pi	yes	yes	yes	-
+twentytwo	kernel/futex/pi.c	futex_lock_pi_atomic	yes	yes	yes	-
+twentytwo	kernel/futex/pi.c	futex_unlock_pi	yes	yes	yes	-
+twentytwo	kernel/futex/pi.c	get_pi_state	yes	yes	yes	-
+twentytwo	kernel/futex/pi.c	put_pi_state	yes	yes	yes	-
+twentytwo	kernel/futex/pi.c	refill_pi_state_cache	yes	yes	yes	-
+twentytwo	kernel/futex/requeue.c	requeue_pi_wake_futex	no	yes	yes	-
+twentytwo	kernel/futex/requeue.c	futex_requeue_pi_prepare	yes	yes	yes	-
+twentytwo	kernel/futex/requeue.c	futex_requeue_pi_complete	no	no	no	not looked into
+twentytwo	kernel/futex/requeue.c	c2r_rt::null_call	no	no	no	the compiler's copy
+twentytwo	kernel/futex/requeue.c	futex_requeue	yes	yes	yes	-
+twentytwo	kernel/futex/requeue.c	futex_wait_requeue_pi	yes	yes	yes	-
+twentytwo	kernel/futex/waitwake.c	futex_wait_restart	no	yes	yes	-
+twentytwo	kernel/futex/waitwake.c	c2r_rt::null_call	no	no	no	the compiler's copy
+twentytwo	kernel/futex/waitwake.c	__futex_wait	yes	yes	yes	-
+twentytwo	kernel/futex/waitwake.c	__futex_wake_mark	no	no	no	not looked into
+twentytwo	kernel/futex/waitwake.c	futex_do_wait	yes	yes	yes	-
+twentytwo	kernel/futex/waitwake.c	futex_unqueue_multiple	no	no	no	not looked into
+twentytwo	kernel/futex/waitwake.c	futex_wait	yes	yes	yes	-
+twentytwo	kernel/futex/waitwake.c	futex_wait_multiple	yes	yes	yes	-
+twentytwo	kernel/futex/waitwake.c	futex_wait_multiple_setup	yes	yes	yes	-
+twentytwo	kernel/futex/waitwake.c	futex_wait_setup	yes	yes	yes	-
+twentytwo	kernel/futex/waitwake.c	futex_wake	yes	yes	yes	-
+twentytwo	kernel/futex/waitwake.c	futex_wake_mark	yes	yes	yes	-
+twentytwo	kernel/futex/waitwake.c	futex_wake_op	yes	yes	yes	-
+twentytwo	kernel/softirq.c	run_ktimerd	no	no	no	a tasklet
+twentytwo	kernel/softirq.c	ktimerd_setup	no	no	no	a tasklet
+twentytwo	kernel/softirq.c	run_ksoftirqd	yes	yes	yes	-
+twentytwo	kernel/softirq.c	__irq_exit_rcu	yes	yes	yes	-
+twentytwo	kernel/softirq.c	tasklet_action	yes	yes	yes	-
+twentytwo	kernel/softirq.c	handle_softirqs	yes	yes	yes	-
+twentytwo	kernel/softirq.c	spawn_ksoftirqd	yes	yes	yes	-
+twentytwo	kernel/softirq.c	takeover_tasklets	no	yes	yes	-
+twentytwo	kernel/softirq.c	tasklet_hi_action	no	yes	yes	-
+twentytwo	kernel/softirq.c	ktimerd_should_run	no	no	no	a tasklet
+twentytwo	kernel/softirq.c	perf_trace_softirq	no	yes	yes	-
+twentytwo	kernel/softirq.c	perf_trace_tasklet	no	no	no	a tasklet
+twentytwo	kernel/softirq.c	trace_tasklet_exit	yes	yes	yes	-
+twentytwo	kernel/softirq.c	__bpf_trace_softirq	no	yes	yes	-
+twentytwo	kernel/softirq.c	__bpf_trace_tasklet	no	no	no	a tasklet
+twentytwo	kernel/softirq.c	trace_softirq_raise	yes	yes	yes	-
+twentytwo	kernel/softirq.c	trace_tasklet_entry	yes	yes	yes	-
+twentytwo	kernel/softirq.c	ksoftirqd_should_run	yes	yes	yes	-
+twentytwo	kernel/softirq.c	tasklet_action_common	yes	yes	yes	-
+twentytwo	kernel/softirq.c	trace_raw_output_softirq	no	yes	yes	-
+twentytwo	kernel/softirq.c	trace_raw_output_tasklet	no	no	no	a tasklet
+twentytwo	kernel/softirq.c	c2r_ra_perf_trace_softirq	no	yes	yes	-
+twentytwo	kernel/softirq.c	c2r_ra_perf_trace_tasklet	no	no	no	the compiler's copy
+twentytwo	kernel/softirq.c	perf_trace_irq_handler_exit	no	yes	yes	-
+twentytwo	kernel/softirq.c	__bpf_trace_irq_handler_exit	no	yes	yes	-
+twentytwo	kernel/softirq.c	perf_trace_irq_handler_entry	no	yes	yes	-
+twentytwo	kernel/softirq.c	__bpf_trace_irq_handler_entry	no	yes	yes	-
+twentytwo	kernel/softirq.c	trace_event_raw_event_softirq	no	yes	yes	-
+twentytwo	kernel/softirq.c	trace_event_raw_event_tasklet	no	no	no	a tasklet
+twentytwo	kernel/softirq.c	trace_raw_output_irq_handler_exit	no	yes	yes	-
+twentytwo	kernel/softirq.c	c2r_ra_perf_trace_irq_handler_exit	no	yes	yes	-
+twentytwo	kernel/softirq.c	trace_raw_output_irq_handler_entry	no	yes	yes	-
+twentytwo	kernel/softirq.c	c2r_ra_perf_trace_irq_handler_entry	no	yes	yes	-
+twentytwo	kernel/softirq.c	trace_event_raw_event_irq_handler_exit	no	yes	yes	-
+twentytwo	kernel/softirq.c	trace_event_raw_event_irq_handler_entry	no	yes	yes	-
+twentytwo	kernel/softirq.c	c2r_rt::null_call	no	no	no	the compiler's copy
+twentytwo	kernel/softirq.c	__do_softirq	yes	yes	yes	-
+twentytwo	kernel/softirq.c	__local_bh_enable_ip	yes	yes	yes	-
+twentytwo	kernel/softirq.c	__probestub_irq_handler_entry	no	no	no	another tracer
+twentytwo	kernel/softirq.c	__probestub_irq_handler_exit	no	no	no	another tracer
+twentytwo	kernel/softirq.c	__probestub_softirq_entry	no	no	no	another tracer
+twentytwo	kernel/softirq.c	__probestub_softirq_exit	no	no	no	another tracer
+twentytwo	kernel/softirq.c	__probestub_softirq_raise	no	no	no	another tracer
+twentytwo	kernel/softirq.c	__probestub_tasklet_entry	no	no	no	another tracer
+twentytwo	kernel/softirq.c	__probestub_tasklet_exit	no	no	no	another tracer
+twentytwo	kernel/softirq.c	__raise_softirq_irqoff	yes	yes	yes	-
+twentytwo	kernel/softirq.c	__tasklet_hi_schedule	no	no	no	a tasklet
+twentytwo	kernel/softirq.c	__tasklet_schedule	yes	yes	yes	-
+twentytwo	kernel/softirq.c	__traceiter_irq_handler_entry	no	yes	yes	-
+twentytwo	kernel/softirq.c	__traceiter_irq_handler_exit	no	yes	yes	-
+twentytwo	kernel/softirq.c	__traceiter_softirq_entry	no	no	no	not looked into
+twentytwo	kernel/softirq.c	__traceiter_softirq_exit	no	no	no	another part of the kernel
+twentytwo	kernel/softirq.c	__traceiter_softirq_raise	no	no	no	not looked into
+twentytwo	kernel/softirq.c	__traceiter_tasklet_entry	no	no	no	a tasklet
+twentytwo	kernel/softirq.c	__traceiter_tasklet_exit	no	no	no	a tasklet
+twentytwo	kernel/softirq.c	_local_bh_enable	no	no	no	another part of the kernel
+twentytwo	kernel/softirq.c	_local_interrupt_enable	no	no	no	another part of the kernel
+twentytwo	kernel/softirq.c	_local_interrupt_save_state	no	no	no	another part of the kernel
+twentytwo	kernel/softirq.c	arch_dynirq_lower_bound.c2r_weak	yes	yes	yes	-
+twentytwo	kernel/softirq.c	arch_early_irq_init.c2r_weak	yes	yes	yes	-
+twentytwo	kernel/softirq.c	arch_probe_nr_irqs.c2r_weak	yes	yes	yes	-
+twentytwo	kernel/softirq.c	do_softirq	no	yes	yes	-
+twentytwo	kernel/softirq.c	early_irq_init.c2r_weak	no	no	no	the compiler's copy
+twentytwo	kernel/softirq.c	irq_enter	no	no	no	another part of the kernel
+twentytwo	kernel/softirq.c	irq_enter_rcu	yes	yes	yes	-
+twentytwo	kernel/softirq.c	irq_exit	no	no	no	another part of the kernel
+twentytwo	kernel/softirq.c	irq_exit_rcu	yes	yes	yes	-
+twentytwo	kernel/softirq.c	open_softirq	yes	yes	yes	-
+twentytwo	kernel/softirq.c	raise_ktimers_thread	no	no	no	a tasklet
+twentytwo	kernel/softirq.c	raise_softirq	yes	yes	yes	-
+twentytwo	kernel/softirq.c	raise_softirq_irqoff	no	yes	yes	-
+twentytwo	kernel/softirq.c	softirq_init	yes	yes	yes	-
+twentytwo	kernel/softirq.c	tasklet_init	no	no	no	a tasklet
+twentytwo	kernel/softirq.c	tasklet_kill	no	no	no	a tasklet
+twentytwo	kernel/softirq.c	tasklet_setup	no	no	no	a tasklet
+twentytwo	kernel/softirq.c	tasklet_unlock	no	no	no	a tasklet
+twentytwo	kernel/softirq.c	tasklet_unlock_spin_wait	no	no	no	a tasklet
+twentytwo	kernel/softirq.c	tasklet_unlock_wait	no	no	no	a tasklet
+twentytwo	kernel/time/hrtimer.c	do_nanosleep	yes	yes	yes	-
+twentytwo	kernel/time/hrtimer.c	hrtimer_wakeup	yes	yes	yes	-
+twentytwo	kernel/time/hrtimer.c	remove_hrtimer	yes	yes	yes	-
+twentytwo	kernel/time/hrtimer.c	clock_was_set_work	no	no	no	not looked into
+twentytwo	kernel/time/hrtimer.c	setup_hrtimer_hres	no	no	no	nobody on this machine
+twentytwo	kernel/time/hrtimer.c	hrtimer_hres_workfn	yes	yes	yes	-
+twentytwo	kernel/time/hrtimer.c	hrtimer_rearm_event	yes	yes	yes	-
+twentytwo	kernel/time/hrtimer.c	hrtimer_run_softirq	no	no	no	another part of the kernel
+twentytwo	kernel/time/hrtimer.c	trace_hrtimer_setup	yes	yes	yes	-
+twentytwo	kernel/time/hrtimer.c	trace_hrtimer_start	yes	yes	yes	-
+twentytwo	kernel/time/hrtimer.c	__hrtimer_run_queues	yes	yes	yes	-
+twentytwo	kernel/time/hrtimer.c	retrigger_next_event	yes	yes	yes	-
+twentytwo	kernel/time/hrtimer.c	__hrtimer_cb_get_time	yes	yes	yes	-
+twentytwo	kernel/time/hrtimer.c	hrtimer_dummy_timeout	no	no	no	another part of the kernel
+twentytwo	kernel/time/hrtimer.c	hrtimer_force_reprogram	yes	yes	yes	-
+twentytwo	kernel/time/hrtimer.c	hrtimer_check_user_timer	yes	yes	yes	-
+twentytwo	kernel/time/hrtimer.c	hrtimer_nanosleep_restart	yes	yes	yes	-
+twentytwo	kernel/time/hrtimer.c	hrtimer_start_range_ns_common	yes	yes	yes	-
+twentytwo	kernel/time/hrtimer.c	c2r_rt::null_call	no	no	no	the compiler's copy
+twentytwo	kernel/time/hrtimer.c	__arm64_sys_nanosleep	yes	yes	yes	-
+twentytwo	kernel/time/hrtimer.c	__arm64_sys_nanosleep_time32	no	no	no	a 32-bit program
+twentytwo	kernel/time/hrtimer.c	__hrtimer_get_remaining	no	yes	yes	-
+twentytwo	kernel/time/hrtimer.c	clock_was_set	yes	yes	yes	-
+twentytwo	kernel/time/hrtimer.c	clock_was_set_delayed	no	no	no	suspend, resume, power off
+twentytwo	kernel/time/hrtimer.c	hrtimer_active	no	yes	yes	-
+twentytwo	kernel/time/hrtimer.c	hrtimer_cancel	yes	yes	yes	-
+twentytwo	kernel/time/hrtimer.c	hrtimer_cb_get_time	yes	yes	yes	-
+twentytwo	kernel/time/hrtimer.c	hrtimer_forward	yes	yes	yes	-
+twentytwo	kernel/time/hrtimer.c	hrtimer_get_next_event	yes	yes	yes	-
+twentytwo	kernel/time/hrtimer.c	hrtimer_interrupt	yes	yes	yes	-
+twentytwo	kernel/time/hrtimer.c	hrtimer_nanosleep	no	yes	yes	-
+twentytwo	kernel/time/hrtimer.c	hrtimer_next_event_without	no	no	no	not looked into
+twentytwo	kernel/time/hrtimer.c	hrtimer_run_queues	yes	yes	yes	-
+twentytwo	kernel/time/hrtimer.c	hrtimer_setup	yes	yes	yes	-
+twentytwo	kernel/time/hrtimer.c	hrtimer_setup_on_stack	no	yes	yes	-
+twentytwo	kernel/time/hrtimer.c	hrtimer_setup_sleeper_on_stack	yes	yes	yes	-
+twentytwo	kernel/time/hrtimer.c	hrtimer_sleeper_start_expires	yes	yes	yes	-
+twentytwo	kernel/time/hrtimer.c	hrtimer_start_range_ns	yes	yes	yes	-
+twentytwo	kernel/time/hrtimer.c	hrtimer_start_range_ns_user	yes	yes	yes	-
+twentytwo	kernel/time/hrtimer.c	hrtimer_try_to_cancel	yes	yes	yes	-
+twentytwo	kernel/time/hrtimer.c	hrtimer_update_function	no	no	no	another part of the kernel
+twentytwo	kernel/time/hrtimer.c	hrtimers_cpu_dying	no	yes	yes	-
+twentytwo	kernel/time/hrtimer.c	hrtimers_cpu_starting	no	yes	yes	-
+twentytwo	kernel/time/hrtimer.c	hrtimers_init	yes	yes	yes	-
+twentytwo	kernel/time/hrtimer.c	hrtimers_prepare_cpu	no	yes	yes	-
+twentytwo	kernel/time/hrtimer.c	hrtimers_resume_local	no	no	no	suspend, resume, power off
+twentytwo	kernel/time/hrtimer.c	ktime_add_safe	yes	yes	yes	-
+twentytwo	kernel/time/hrtimer.c	nanosleep_copyout	no	no	no	a 32-bit program
+twentytwo	kernel/time/timer.c	__mod_timer	yes	yes	yes	-
+twentytwo	kernel/time/timer.c	detach_timer	yes	yes	yes	-
+twentytwo	kernel/time/timer.c	call_timer_fn	yes	yes	yes	-
+twentytwo	kernel/time/timer.c	enqueue_timer	yes	yes	yes	-
+twentytwo	kernel/time/timer.c	__timer_delete	yes	yes	yes	-
+twentytwo	kernel/time/timer.c	init_timer_cpu	yes	yes	yes	-
+twentytwo	kernel/time/timer.c	init_timer_cpus	yes	yes	yes	-
+twentytwo	kernel/time/timer.c	__run_timer_base	yes	yes	yes	-
+twentytwo	kernel/time/timer.c	calc_wheel_index	yes	yes	yes	-
+twentytwo	kernel/time/timer.c	run_timer_softirq	yes	yes	yes	-
+twentytwo	kernel/time/timer.c	timer_sysctl_init	yes	yes	yes	-
+twentytwo	kernel/time/timer.c	timer_update_keys	yes	yes	yes	-
+twentytwo	kernel/time/timer.c	perf_trace_tick_stop	no	yes	yes	-
+twentytwo	kernel/time/timer.c	__bpf_trace_tick_stop	no	yes	yes	-
+twentytwo	kernel/time/timer.c	trace_timer_base_idle	yes	yes	yes	-
+twentytwo	kernel/time/timer.c	perf_trace_timer_class	no	yes	yes	-
+twentytwo	kernel/time/timer.c	perf_trace_timer_start	no	yes	yes	-
+twentytwo	kernel/time/timer.c	__bpf_trace_timer_class	no	yes	yes	-
+twentytwo	kernel/time/timer.c	__bpf_trace_timer_start	no	yes	yes	-
+twentytwo	kernel/time/timer.c	__try_to_del_timer_sync	yes	yes	yes	-
+twentytwo	kernel/time/timer.c	perf_trace_itimer_state	no	yes	yes	-
+twentytwo	kernel/time/timer.c	timer_migration_handler	no	yes	yes	-
+twentytwo	kernel/time/timer.c	__bpf_trace_itimer_state	no	yes	yes	-
+twentytwo	kernel/time/timer.c	perf_trace_hrtimer_class	no	yes	yes	-
+twentytwo	kernel/time/timer.c	perf_trace_hrtimer_rearm	no	yes	yes	-
+twentytwo	kernel/time/timer.c	perf_trace_hrtimer_setup	no	yes	yes	-
+twentytwo	kernel/time/timer.c	perf_trace_hrtimer_start	no	yes	yes	-
+twentytwo	kernel/time/timer.c	perf_trace_itimer_expire	no	yes	yes	-
+twentytwo	kernel/time/timer.c	timer_recalc_next_expiry	yes	yes	yes	-
+twentytwo	kernel/time/timer.c	__bpf_trace_hrtimer_class	no	yes	yes	-
+twentytwo	kernel/time/timer.c	__bpf_trace_hrtimer_rearm	no	yes	yes	-
+twentytwo	kernel/time/timer.c	__bpf_trace_hrtimer_setup	no	yes	yes	-
+twentytwo	kernel/time/timer.c	__bpf_trace_hrtimer_start	no	yes	yes	-
+twentytwo	kernel/time/timer.c	__bpf_trace_itimer_expire	no	yes	yes	-
+twentytwo	kernel/time/timer.c	__get_next_timer_interrupt	yes	yes	yes	-
+twentytwo	kernel/time/timer.c	fetch_next_timer_interrupt	yes	yes	yes	-
+twentytwo	kernel/time/timer.c	perf_trace_timer_base_idle	no	yes	yes	-
+twentytwo	kernel/time/timer.c	trace_raw_output_tick_stop	no	yes	yes	-
+twentytwo	kernel/time/timer.c	__bpf_trace_timer_base_idle	no	yes	yes	-
+twentytwo	kernel/time/timer.c	c2r_ra_perf_trace_tick_stop	no	yes	yes	-
+twentytwo	kernel/time/timer.c	trace_raw_output_timer_class	no	yes	yes	-
+twentytwo	kernel/time/timer.c	trace_raw_output_timer_start	no	yes	yes	-
+twentytwo	kernel/time/timer.c	c2r_ra_perf_trace_timer_class	no	yes	yes	-
+twentytwo	kernel/time/timer.c	c2r_ra_perf_trace_timer_start	no	yes	yes	-
+twentytwo	kernel/time/timer.c	perf_trace_timer_expire_entry	no	yes	yes	-
+twentytwo	kernel/time/timer.c	trace_raw_output_itimer_state	no	yes	yes	-
+twentytwo	kernel/time/timer.c	__bpf_trace_timer_expire_entry	no	yes	yes	-
+twentytwo	kernel/time/timer.c	c2r_ra_perf_trace_itimer_state	no	yes	yes	-
+twentytwo	kernel/time/timer.c	trace_raw_output_hrtimer_class	no	yes	yes	-
+twentytwo	kernel/time/timer.c	trace_raw_output_hrtimer_rearm	no	yes	yes	-
+twentytwo	kernel/time/timer.c	trace_raw_output_hrtimer_setup	no	yes	yes	-
+twentytwo	kernel/time/timer.c	trace_raw_output_hrtimer_start	no	yes	yes	-
+twentytwo	kernel/time/timer.c	trace_raw_output_itimer_expire	no	yes	yes	-
+twentytwo	kernel/time/timer.c	c2r_ra_perf_trace_hrtimer_class	no	yes	yes	-
+twentytwo	kernel/time/timer.c	c2r_ra_perf_trace_hrtimer_rearm	no	yes	yes	-
+twentytwo	kernel/time/timer.c	c2r_ra_perf_trace_hrtimer_setup	no	yes	yes	-
+twentytwo	kernel/time/timer.c	c2r_ra_perf_trace_hrtimer_start	no	yes	yes	-
+twentytwo	kernel/time/timer.c	c2r_ra_perf_trace_itimer_expire	no	yes	yes	-
+twentytwo	kernel/time/timer.c	perf_trace_hrtimer_expire_entry	no	yes	yes	-
+twentytwo	kernel/time/timer.c	trace_event_raw_event_tick_stop	no	yes	yes	-
+twentytwo	kernel/time/timer.c	__bpf_trace_hrtimer_expire_entry	no	yes	yes	-
+twentytwo	kernel/time/timer.c	trace_raw_output_timer_base_idle	no	yes	yes	-
+twentytwo	kernel/time/timer.c	c2r_ra_perf_trace_timer_base_idle	no	yes	yes	-
+twentytwo	kernel/time/timer.c	trace_event_raw_event_timer_class	no	yes	yes	-
+twentytwo	kernel/time/timer.c	trace_event_raw_event_timer_start	no	yes	yes	-
+twentytwo	kernel/time/timer.c	trace_event_raw_event_itimer_state	no	yes	yes	-
+twentytwo	kernel/time/timer.c	trace_event_raw_event_hrtimer_class	no	yes	yes	-
+twentytwo	kernel/time/timer.c	trace_event_raw_event_hrtimer_rearm	no	yes	yes	-
+twentytwo	kernel/time/timer.c	trace_event_raw_event_hrtimer_setup	no	yes	yes	-
+twentytwo	kernel/time/timer.c	trace_event_raw_event_hrtimer_start	no	yes	yes	-
+twentytwo	kernel/time/timer.c	trace_event_raw_event_itimer_expire	no	yes	yes	-
+twentytwo	kernel/time/timer.c	trace_raw_output_timer_expire_entry	no	yes	yes	-
+twentytwo	kernel/time/timer.c	c2r_ra_perf_trace_timer_expire_entry	no	yes	yes	-
+twentytwo	kernel/time/timer.c	trace_event_raw_event_timer_base_idle	no	yes	yes	-
+twentytwo	kernel/time/timer.c	trace_raw_output_hrtimer_expire_entry	no	yes	yes	-
+twentytwo	kernel/time/timer.c	c2r_ra_perf_trace_hrtimer_expire_entry	no	yes	yes	-
+twentytwo	kernel/time/timer.c	trace_event_raw_event_timer_expire_entry	no	yes	yes	-
+twentytwo	kernel/time/timer.c	trace_event_raw_event_hrtimer_expire_entry	no	yes	yes	-
+twentytwo	kernel/time/timer.c	c2r_rt::null_call	no	no	no	the compiler's copy
+twentytwo	kernel/time/timer.c	__probestub_hrtimer_cancel	no	no	no	another tracer
+twentytwo	kernel/time/timer.c	__probestub_hrtimer_expire_entry	no	no	no	another tracer
+twentytwo	kernel/time/timer.c	__probestub_hrtimer_expire_exit	no	no	no	another tracer
+twentytwo	kernel/time/timer.c	__probestub_hrtimer_rearm	no	no	no	another tracer
+twentytwo	kernel/time/timer.c	__probestub_hrtimer_setup	no	no	no	another tracer
+twentytwo	kernel/time/timer.c	__probestub_hrtimer_start	no	no	no	another tracer
+twentytwo	kernel/time/timer.c	__probestub_hrtimer_start_expired	no	no	no	another tracer
+twentytwo	kernel/time/timer.c	__probestub_itimer_expire	no	no	no	another tracer
+twentytwo	kernel/time/timer.c	__probestub_itimer_state	no	no	no	another tracer
+twentytwo	kernel/time/timer.c	__probestub_tick_stop	no	no	no	another tracer
+twentytwo	kernel/time/timer.c	__probestub_timer_base_idle	no	no	no	another tracer
+twentytwo	kernel/time/timer.c	__probestub_timer_cancel	no	no	no	another tracer
+twentytwo	kernel/time/timer.c	__probestub_timer_expire_entry	no	no	no	another tracer
+twentytwo	kernel/time/timer.c	__probestub_timer_expire_exit	no	no	no	another tracer
+twentytwo	kernel/time/timer.c	__probestub_timer_init	no	no	no	another tracer
+twentytwo	kernel/time/timer.c	__probestub_timer_start	no	no	no	another tracer
+twentytwo	kernel/time/timer.c	__round_jiffies_relative	no	no	no	another part of the kernel
+twentytwo	kernel/time/timer.c	__round_jiffies_up_relative	no	no	no	another part of the kernel
+twentytwo	kernel/time/timer.c	__traceiter_hrtimer_cancel	no	yes	yes	-
+twentytwo	kernel/time/timer.c	__traceiter_hrtimer_expire_entry	no	yes	yes	-
+twentytwo	kernel/time/timer.c	__traceiter_hrtimer_expire_exit	no	yes	yes	-
+twentytwo	kernel/time/timer.c	__traceiter_hrtimer_rearm	no	yes	yes	-
+twentytwo	kernel/time/timer.c	__traceiter_hrtimer_setup	no	yes	yes	-
+twentytwo	kernel/time/timer.c	__traceiter_hrtimer_start	no	yes	yes	-
+twentytwo	kernel/time/timer.c	__traceiter_hrtimer_start_expired	no	no	no	not looked into
+twentytwo	kernel/time/timer.c	__traceiter_itimer_expire	no	yes	yes	-
+twentytwo	kernel/time/timer.c	__traceiter_itimer_state	no	yes	yes	-
+twentytwo	kernel/time/timer.c	__traceiter_tick_stop	no	yes	yes	-
+twentytwo	kernel/time/timer.c	__traceiter_timer_base_idle	no	no	no	not looked into
+twentytwo	kernel/time/timer.c	__traceiter_timer_cancel	no	no	no	not looked into
+twentytwo	kernel/time/timer.c	__traceiter_timer_expire_entry	no	no	no	not looked into
+twentytwo	kernel/time/timer.c	__traceiter_timer_expire_exit	no	no	no	not looked into
+twentytwo	kernel/time/timer.c	__traceiter_timer_init	no	no	no	not looked into
+twentytwo	kernel/time/timer.c	__traceiter_timer_start	no	no	no	not looked into
+twentytwo	kernel/time/timer.c	add_timer	yes	yes	yes	-
+twentytwo	kernel/time/timer.c	add_timer_global	yes	yes	yes	-
+twentytwo	kernel/time/timer.c	add_timer_local	no	no	no	another part of the kernel
+twentytwo	kernel/time/timer.c	add_timer_on	yes	yes	yes	-
+twentytwo	kernel/time/timer.c	fetch_next_timer_interrupt_remote	no	yes	yes	-
+twentytwo	kernel/time/timer.c	get_next_timer_interrupt	yes	yes	yes	-
+twentytwo	kernel/time/timer.c	mod_timer	yes	yes	yes	-
+twentytwo	kernel/time/timer.c	mod_timer_pending	no	no	no	another part of the kernel
+twentytwo	kernel/time/timer.c	round_jiffies	no	no	no	another part of the kernel
+twentytwo	kernel/time/timer.c	round_jiffies_relative	yes	yes	yes	-
+twentytwo	kernel/time/timer.c	round_jiffies_up	yes	yes	yes	-
+twentytwo	kernel/time/timer.c	round_jiffies_up_relative	no	no	no	another part of the kernel
+twentytwo	kernel/time/timer.c	timer_base_is_idle	no	yes	yes	-
+twentytwo	kernel/time/timer.c	timer_base_try_to_set_idle	yes	yes	yes	-
+twentytwo	kernel/time/timer.c	timer_clear_idle	yes	yes	yes	-
+twentytwo	kernel/time/timer.c	timer_delete	yes	yes	yes	-
+twentytwo	kernel/time/timer.c	timer_delete_sync	yes	yes	yes	-
+twentytwo	kernel/time/timer.c	timer_delete_sync_try	no	no	no	another part of the kernel
+twentytwo	kernel/time/timer.c	timer_expire_remote	no	yes	yes	-
+twentytwo	kernel/time/timer.c	timer_init_key	yes	yes	yes	-
+twentytwo	kernel/time/timer.c	timer_lock_remote_bases	no	yes	yes	-
+twentytwo	kernel/time/timer.c	timer_reduce	no	yes	yes	-
+twentytwo	kernel/time/timer.c	timer_shutdown	no	no	no	another part of the kernel
+twentytwo	kernel/time/timer.c	timer_shutdown_sync	no	yes	yes	-
+twentytwo	kernel/time/timer.c	timer_unlock_remote_bases	no	yes	yes	-
+twentytwo	kernel/time/timer.c	timers_dead_cpu	no	yes	yes	-
+twentytwo	kernel/time/timer.c	timers_init	yes	yes	yes	-
+twentytwo	kernel/time/timer.c	timers_prepare_cpu	no	yes	yes	-
+twentytwo	kernel/time/timer.c	timers_update_nohz	yes	yes	yes	-
+twentytwo	kernel/time/timer.c	update_process_times	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/debug-monitors.c	mdscr_read	no	no	no	a fault of the kernel or the machine
+twentytwo	arch/arm64/kernel/debug-monitors.c	mdscr_write	no	no	no	a fault of the kernel or the machine
+twentytwo	arch/arm64/kernel/debug-monitors.c	clear_os_lock	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/debug-monitors.c	call_el1_break_hook	no	no	no	a fault of the kernel or the machine
+twentytwo	arch/arm64/kernel/debug-monitors.c	debug_monitors_init	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/debug-monitors.c	early_debug_disable	no	no	no	a fault of the kernel or the machine
+twentytwo	arch/arm64/kernel/debug-monitors.c	set_user_regs_spsr_ss	no	no	no	not looked into
+twentytwo	arch/arm64/kernel/debug-monitors.c	clear_user_regs_spsr_ss	no	no	no	not looked into
+twentytwo	arch/arm64/kernel/debug-monitors.c	create_debug_debugfs_entry	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/debug-monitors.c	debug_monitors_arch	no	yes	yes	-
+twentytwo	arch/arm64/kernel/debug-monitors.c	disable_debug_monitors	no	yes	yes	-
+twentytwo	arch/arm64/kernel/debug-monitors.c	do_bkpt32	no	yes	yes	-
+twentytwo	arch/arm64/kernel/debug-monitors.c	do_el0_brk64	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/debug-monitors.c	do_el0_softstep	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/debug-monitors.c	do_el1_brk64	no	no	no	a fault of the kernel or the machine
+twentytwo	arch/arm64/kernel/debug-monitors.c	do_el1_softstep	no	no	no	a fault of the kernel or the machine
+twentytwo	arch/arm64/kernel/debug-monitors.c	enable_debug_monitors	no	yes	yes	-
+twentytwo	arch/arm64/kernel/debug-monitors.c	kernel_active_single_step	no	no	no	a fault of the kernel or the machine
+twentytwo	arch/arm64/kernel/debug-monitors.c	kernel_disable_single_step	no	no	no	a fault of the kernel or the machine
+twentytwo	arch/arm64/kernel/debug-monitors.c	kernel_enable_single_step	no	no	no	a fault of the kernel or the machine
+twentytwo	arch/arm64/kernel/debug-monitors.c	kernel_fastforward_single_step	no	no	no	a fault of the kernel or the machine
+twentytwo	arch/arm64/kernel/debug-monitors.c	kernel_rewind_single_step	no	no	no	a fault of the kernel or the machine
+twentytwo	arch/arm64/kernel/debug-monitors.c	try_handle_aarch32_break	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/debug-monitors.c	user_disable_single_step	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/debug-monitors.c	user_enable_single_step	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/debug-monitors.c	user_fastforward_single_step	no	yes	yes	-
+twentytwo	arch/arm64/kernel/debug-monitors.c	user_regs_reset_single_step	yes	yes	yes	-
+twentytwo	arch/arm64/kernel/debug-monitors.c	user_rewind_single_step	yes	yes	yes	-
+twentytwo	net/unix/af_unix.c	unix_close	yes	yes	yes	-
+twentytwo	net/unix/af_unix.c	unix_ioctl	yes	yes	yes	-
+twentytwo	net/unix/af_unix.c	unix_wfree	yes	yes	yes	-
+twentytwo	net/unix/af_unix.c	scm_destroy	yes	yes	yes	-
+twentytwo	net/unix/af_unix.c	unix_accept	yes	yes	yes	-
+twentytwo	net/unix/af_unix.c	unix_create	yes	yes	yes	-
+twentytwo	net/unix/af_unix.c	unix_listen	yes	yes	yes	-
+twentytwo	net/unix/af_unix.c	af_unix_init	yes	yes	yes	-
+twentytwo	net/unix/af_unix.c	refcount_inc	yes	yes	yes	-
+twentytwo	net/unix/af_unix.c	scm_stat_add	no	yes	yes	-
+twentytwo	net/unix/af_unix.c	unix_create1	yes	yes	yes	-
+twentytwo	net/unix/af_unix.c	unix_getname	yes	yes	yes	-
+twentytwo	net/unix/af_unix.c	unix_release	yes	yes	yes	-
+twentytwo	net/unix/af_unix.c	copy_peercred	yes	yes	yes	-
+twentytwo	net/unix/af_unix.c	unix_autobind	no	yes	yes	-
+twentytwo	net/unix/af_unix.c	unix_net_exit	no	yes	yes	-
+twentytwo	net/unix/af_unix.c	unix_net_init	yes	yes	yes	-
+twentytwo	net/unix/af_unix.c	unix_read_skb	no	yes	yes	-
+twentytwo	net/unix/af_unix.c	unix_seq_next	no	yes	yes	-
+twentytwo	net/unix/af_unix.c	unix_seq_show	no	yes	yes	-
+twentytwo	net/unix/af_unix.c	unix_seq_stop	no	yes	yes	-
+twentytwo	net/unix/af_unix.c	unix_shutdown	yes	yes	yes	-
+twentytwo	net/unix/af_unix.c	unix_seq_start	no	yes	yes	-
+twentytwo	net/unix/af_unix.c	unix_dgram_poll	no	yes	yes	-
+twentytwo	net/unix/af_unix.c	unix_find_other	yes	yes	yes	-
+twentytwo	net/unix/af_unix.c	unix_orphan_scm	no	yes	yes	-
+twentytwo	net/unix/af_unix.c	unix_scm_to_skb	yes	yes	yes	-
+twentytwo	net/unix/af_unix.c	unix_setsockopt	yes	yes	yes	-
+twentytwo	net/unix/af_unix.c	unix_socketpair	yes	yes	yes	-
+twentytwo	net/unix/af_unix.c	unix_show_fdinfo	no	yes	yes	-
+twentytwo	net/unix/af_unix.c	unix_write_space	yes	yes	yes	-
+twentytwo	net/unix/af_unix.c	bpf_iter_register	yes	yes	yes	-
+twentytwo	net/unix/af_unix.c	unix_compat_ioctl	no	no	no	a 32-bit program
+twentytwo	net/unix/af_unix.c	unix_release_sock	yes	yes	yes	-
+twentytwo	net/unix/af_unix.c	bpf_iter_fini_unix	no	no	no	bpf's iterator
+twentytwo	net/unix/af_unix.c	bpf_iter_init_unix	no	no	no	bpf's iterator
+twentytwo	net/unix/af_unix.c	unix_dgram_connect	no	yes	yes	-
+twentytwo	net/unix/af_unix.c	unix_dgram_recvmsg	yes	yes	yes	-
+twentytwo	net/unix/af_unix.c	unix_dgram_sendmsg	yes	yes	yes	-
+twentytwo	net/unix/af_unix.c	unix_wait_for_peer	no	yes	yes	-
+twentytwo	net/unix/af_unix.c	bpf_iter_unix_batch	no	no	no	bpf's iterator
+twentytwo	net/unix/af_unix.c	unix_stream_connect	yes	yes	yes	-
+twentytwo	net/unix/af_unix.c	unix_stream_recvmsg	yes	yes	yes	-
+twentytwo	net/unix/af_unix.c	unix_stream_sendmsg	yes	yes	yes	-
+twentytwo	net/unix/af_unix.c	__unix_set_addr_hash	yes	yes	yes	-
+twentytwo	net/unix/af_unix.c	unix_maybe_add_creds	yes	yes	yes	-
+twentytwo	net/unix/af_unix.c	unix_sock_destructor	yes	yes	yes	-
+twentytwo	net/unix/af_unix.c	unix_stream_read_skb	no	yes	yes	-
+twentytwo	net/unix/af_unix.c	bpf_iter_unix_seq_next	no	no	no	bpf's iterator
+twentytwo	net/unix/af_unix.c	unix_insert_bsd_socket	yes	yes	yes	-
+twentytwo	net/unix/af_unix.c	unix_seqpacket_recvmsg	yes	yes	yes	-
+twentytwo	net/unix/af_unix.c	unix_seqpacket_sendmsg	yes	yes	yes	-
+twentytwo	net/unix/af_unix.c	unix_stream_read_actor	yes	yes	yes	-
+twentytwo	net/unix/af_unix.c	unix_table_double_lock	yes	yes	yes	-
+twentytwo	net/unix/af_unix.c	bpf_iter_unix_seq_start	no	no	no	bpf's iterator
+twentytwo	net/unix/af_unix.c	unix_dgram_disconnected	yes	yes	yes	-
+twentytwo	net/unix/af_unix.c	unix_dgram_peer_wake_me	no	yes	yes	-
+twentytwo	net/unix/af_unix.c	unix_stream_splice_read	no	yes	yes	-
+twentytwo	net/unix/af_unix.c	unix_stream_read_generic	yes	yes	yes	-
+twentytwo	net/unix/af_unix.c	unix_stream_splice_actor	no	yes	yes	-
+twentytwo	net/unix/af_unix.c	unix_table_double_unlock	yes	yes	yes	-
+twentytwo	net/unix/af_unix.c	unix_bpf_bypass_getsockopt	no	no	no	another part of the kernel
+twentytwo	net/unix/af_unix.c	unix_dgram_peer_wake_relay	no	yes	yes	-
+twentytwo	net/unix/af_unix.c	bpf_iter_unix_realloc_batch	no	no	no	bpf's iterator
+twentytwo	net/unix/af_unix.c	bpf_iter_unix_get_func_proto	no	no	no	bpf's iterator
+twentytwo	net/unix/af_unix.c	sock_put	yes	yes	yes	-
+twentytwo	net/unix/af_unix.c	queue_oob	no	yes	yes	-
+twentytwo	net/unix/af_unix.c	unix_bind	yes	yes	yes	-
+twentytwo	net/unix/af_unix.c	unix_poll	no	yes	yes	-
+twentytwo	net/unix/af_unix.c	c2r_rt::null_call	no	no	no	the compiler's copy
+twentytwo	net/unix/af_unix.c	__unix_dgram_recvmsg	yes	yes	yes	-
+twentytwo	net/unix/af_unix.c	__unix_stream_recvmsg	no	no	no	not looked into
+twentytwo	net/unix/af_unix.c	bpf_iter_unix	no	no	no	bpf's iterator
+twentytwo	net/unix/af_unix.c	c2r_rs_9577e639_bpf_iter_unix_put_batch	no	no	no	the compiler's copy
+twentytwo	net/unix/af_unix.c	unix_inq_len	no	no	no	another part of the kernel
+twentytwo	net/unix/af_unix.c	unix_outq_len	no	no	no	another part of the kernel
+twentytwo	net/unix/af_unix.c	unix_peer_get	no	no	no	another part of the kernel

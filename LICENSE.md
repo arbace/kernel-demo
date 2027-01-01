@@ -8,25 +8,54 @@ ghidra-demo (text below).
 
 ## What this repository does not include
 
-- **Linux** (https://www.kernel.org/, Linux 7.3.8, `linux-7.3.8.tar.xz`, SHA-256
-  `92e118f37ec9971bb20f91144cc5907fac4af7899f60109681ce2462e0e22eec`), the demo's subject, under the GNU General Public
+- **Linux** (https://www.kernel.org/, Linux 7.3.11, `linux-7.3.11.tar.xz`, SHA-256
+  `8113b22d40f3b971283e134e5c666b3ad7f3874d9c1e9bbc0356ca3ff6cfc65e`), the demo's subject, under the GNU General Public
   License version 2 (with the Linux syscall note; the tree's `COPYING` and `LICENSES/`). It is fetched by its pin
   (`pin/linux.edn`, `bin/fetch`) into the store, and is never committed, forked or edited: no kernel source, no kernel build
   product (`.config`, objects, `vmlinux`, `System.map`, `bzImage`) and no translation of the kernel (Arbace's forms, printed C
   or Rust) is in this repository, now or later. The seeded mutant's change (`bin/ref-k0`'s `controls`) is made in the store's
-  copy and is described here by its one-line `sed` expression only.
+  copy and is named here by its place alone: line, digest, column.
 - **The host's build toolchain** (`pin/toolchain.edn`): Alpine's packages (gcc, binutils, flex, bison, elfutils-dev and
   the rest), installed on the host, each under its own license. Nothing of them is in this repository.
 - **TamaGo's Go** (https://github.com/usbarmory/tamago-go, go1.27.1, as Arbace pins it), which builds the reference VMM, and
   **Arbace**, which reads and translates the kernel. Each is a checkout of its own, under its own license.
+
+## What here is the kernel's, and what is ours
+
+**No file of this repository is a copy or a translation of a file of Linux.** Every program, script and page was written for the demo and is under the EPL 1.0, as said above. Three groups stand near the kernel:
+
+- **What the kernel printed** (`ref/`, `results/`, `was/`): transcripts of its console. The words in them are Linux's own (GPL-2.0), and in part those of Alpine's OpenRC and busybox, of a virtual machine's firmware, and of our programs. They are quoted as evidence, byte for byte. We claim nothing in them.
+- **What is compiled into a kernel or loaded into one:** `rust/rt.rs` with `rust/rt.lds`, the few functions that every Rust unit is linked with; `init/oops-unit.c`, a unit with planted faults. They are our own writing, against the
+  kernel's interfaces: `rt.rs` writes a table's entry in the form that the kernel's `BUG()` gives it.
+  **A kernel or a module built with them is a work under the GPL, version 2.** The EPL 1.0 and the GPL are not held to be compatible, so do not pass on such a build under these terms. This repository holds none.
+  **The two modules of the demo's own that only guests load, every file of `init/deep/inner/` (`Kbuild`, `inner.h`, `main.c`, `text.c`, `bits.c`, `codes.c`, `trees.c`, `memory.c`, `files.c`, `kern.c`, `lines.c`, `disk.c`) and of `init/devs/inner/`
+  (`Kbuild`, `inner.h`, `keys.h`, `ids.py`, `keys.py`, `main.c`, `regs.c`, `supplies.c`, `clocks.c`, `props.c`, `codes.c`, `pci.c`, `chars.c`, `disks.c`, `plates.c`, `guard.c`, `deeper.c`, `firm.c`, `nights.c`, `shapes.c`, `walls.c`, `tables.h`), are not under the EPL but, at your choice, under the MIT license or the GPL, version 2 only (`MIT OR GPL-2.0-only`), Copyright (c) the Arbace authors, as each of them says at its head** (the texts: at this page's end).
+  **The same holds for the module of `init/smp/inner/` (`Kbuild`, `races.c`), in which processors race on purpose.**
+  **The same holds for the module of `init/smash/` (`Makefile`, `main.c`, `look.S`, `unit.c`, `told.h`)**, in which a stack is smashed on purpose. These files don't say it at their heads, only `main.c` names both licenses (`MODULE_LICENSE`): their digests stand in `results/smash/smash.edn`, and a new line would change them. The program that loads the module, `init/smash/init.c`, is under the EPL.
+  **It holds too for `init/arm64/module.h`, `init/arm64/faults/fault.c` and `init/arm64/smash/smash.c`**, from which small modules for arm64 are made: five that meet a fault on purpose, and one that looks at the kernel's protections. Only a guest loads them.
+  **`init/arm64/protected/init.c`**, a program for a guest, is under the MIT license alone, as it says at its head.
+- **What restates an interface:** the first programs (`init/`) and the harness (`harness/`) write down numbers, names and the layout of structures as they must be to speak to the kernel. The options in `plan/*.config` and the names of files, functions and symbols in the tables are facts about it.
+- **What must look like the kernel's own selftests:** a critical section that begins anew (rseq) is fixed by its interface, instruction for instruction: its table of 32 bytes, the check of the processor, the signature before the way out. `bump` in
+  `init/smp/more.c` and `section` in `init/deep/sigs.c` are written for the demo, and are alike in shape to the macros of Linux's `tools/testing/selftests/rseq/rseq-x86.h`, which is under the LGPL 2.1 or, at your choice, the MIT license.
 
 ## What the records describe
 
 - `ref/boot-k0.txt` and the transcripts under `ref/k0/` are the serial console's output of the pinned kernel booting in the
   demo's VMM: the kernel's own boot messages, a few kilobytes each, recorded as the judge's evidence. They are the kernel's
   output, not its source; they are kept byte for byte (CR LF line ends included) because the judge compares them so.
+- `ref/boot-b2.txt` and the transcripts under `ref/b2/` are the same of a kernel that runs the demo's own first program (`init/`):
+  the kernel's messages, the program's lines, and a few short files of /proc that it prints. `ref/build-b2.edn` and
+  `ref/b2/build-*.edn` are as the next line says.
+- `ref/boot-b3.txt`, `ref/boot-b4.txt` and what lies under `ref/b3/` and `ref/b4/` are the same of the kernels of `plan/B3.md` and `plan/B4.md`. The
+  image of `bin/alpineimage` holds Alpine's packages (busybox and others, under licenses of their own): it is made in the store and
+  no part of it is in this repository.
+- `ref/arm64/`: the transcripts are the same of the arm64 kernels of `plan/ARM64.md` in an emulator, with the lines of the programs of `init/arm64/`, which are the demo's own; the tables hold digests, counts and
+  names of functions. Neither the images nor the units' Rust are in this repository.
 - `ref/build-k0.edn` and the `ref/k0/build-*.edn` records hold digests, sizes, the kernel's version string and the values of
   sixteen symbols of each build's `System.map`: facts about the build, not its products.
+
+- `ref/boot-b4c.txt`, `ref/boot-alp.txt`, `ref/alp/`, `ref/wide/`, `ref/input/`, `ref/q35/` and the transcripts under `results/` and `was/7.3.8/` are the same of the other references, of kernels with Rust in them and of the kernel version used before. `results/user/` holds what the Lisp machine's sessions said on kernels with units in Rust.
+- The tables (`*.tsv`) and the other records (`*.edn`) hold digests, sizes, counts, addresses and names.
 
 ## The demo: Eclipse Public License 1.0
 
@@ -119,3 +148,17 @@ All Recipient's rights under this Agreement shall terminate if it fails to compl
 Everyone is permitted to copy and distribute copies of this Agreement, but in order to avoid inconsistency the Agreement is copyrighted and may only be modified in the following manner. The Agreement Steward reserves the right to publish new versions (including revisions) of this Agreement from time to time. No one other than the Agreement Steward has the right to modify this Agreement. The Eclipse Foundation is the initial Agreement Steward. The Eclipse Foundation may assign the responsibility to serve as the Agreement Steward to a suitable separate entity. Each new version of the Agreement will be given a distinguishing version number. The Program (including Contributions) may always be distributed subject to the version of the Agreement under which it was received. In addition, after a new version of the Agreement is published, Contributor may elect to distribute the Program (including its Contributions) under the new version. Except as expressly stated in Sections 2(a) and 2(b) above, Recipient receives no rights or licenses to the intellectual property of any Contributor under this Agreement, whether expressly, by implication, estoppel or otherwise. All rights in the Program not expressly granted under this Agreement are reserved.
 
 This Agreement is governed by the laws of the State of New York and the intellectual property laws of the United States of America. No party to this Agreement will bring a legal action under this Agreement more than one year after the cause of action arose. Each party waives its rights to a jury trial in any resulting litigation.
+
+## The modules, `init/deep/inner/`, `init/devs/inner/`, `init/smp/inner/`, `init/smash/` without `init.c`, and of `init/arm64/` `module.h`, `faults/fault.c` and `smash/smash.c`: MIT or GPL-2.0-only
+
+(`init/arm64/protected/init.c`: the MIT license below, without the choice.)
+
+Copyright (c) the Arbace authors
+
+At your choice, under the GNU General Public License, version 2 only (its text: https://www.gnu.org/licenses/old-licenses/gpl-2.0.txt, and `COPYING` with `LICENSES/preferred/GPL-2.0` in the kernel's tree that `bin/fetch` brings), or under the MIT license:
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

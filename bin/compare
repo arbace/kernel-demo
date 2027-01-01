@@ -1,0 +1,181 @@
+#!/bin/bash
+# bin/compare REF VMLINUX OUT.txt RUST... [-- X86M-OPTION...]: a kernel with units in Rust against the C kernel, both run by Arbace's x86-64
+# machine (bin/repr-asm x86m compare; Arbace's doc/asm/KERNEL-EMU-SURVEY.md): the functions each enters and the bytes it sends, in order, and
+# for each function of the units what it was given, what it returned and what it stored. With an Arbace before a467cc83b6 control instructions (invlpg, writes to CR3, lidt, ...), the interrupt flag and the order of the stores are not seen (plan/COMPARE.md). REF is k0, b2, b3, b4, b4c or alp; VMLINUX the kernel with
+# Rust; RUST the units' Rust, files or directories of them, whose functions' types say what to compare (bin/lib/signatures.py). OUT.txt is
+# the whole answer; the last lines are the verdict. Status 0: the same; 1: the first differences are named by function; 2: not compared.
+# What depends on an image's size (pages freed, sizes printed) would differ, so the C kernel is linked again from the reference's own objects
+# with each section filled up to VMLINUX's size (OUT.c), its tables of options and parameters in VMLINUX's order (bin/lib/table_order.py),
+# its list of symbols, where it has one, of VMLINUX's names.
+# bin/compare --control REF: that link without filling is the reference, section by section. The reference's build is read,
+# never written.
+# OUT.tsv is the record, a line a unit with the digest of its Rust (bin/lib/compare_record.py); results/compare/ keeps those of named kernels.
+# BUILD=FILE names the build record of VMLINUX: Rust that is not what it was built from is then refused; its batch's NAME.args.tsv beside it says which arguments the Rust doesn't read: they are told, not compared. REF 7.3.8/k0 is the reference of the version before (was/7.3.8).
+# TREE=DIR[:DIR...] is the tree VMLINUX was built in, or what its build wrote over the trees behind it: where a section is smaller than the C kernel's, VMLINUX is linked
+# again, too, filled up to that (OUT.rust), after its link without filling was found to be VMLINUX. Without it such a difference is only told.
+# NATIVE=ARCHIVE: VMLINUX's C was compiled by Arbace's own compiler, which makes no function part of another; ARCHIVE is the vmlinux.a it was linked from. The two
+# runs are then held together by their trees of calls (Arbace's x86m compare --units): plan/COMPARE.md, "Arbace's own compiler against gcc". It needs TREE.
+# UNITS=DIR: the same for a kernel of units in Rust, where LLVM and gcc make different functions part of others. DIR is a tree with the objects VMLINUX was linked from at their
+# places (bin/ladder laid NAME DIR). UNITS=C,OWN: the two lists of units themselves, a line ADDRESS UNIT a function (bin/lib/units_of.py), of OUT.c and OUT.rust.
+# SIZES=FILE, the text of a crate of the kernel's headers: how much of a caller's frame a pointer to a structure leads to (bin/lib/signatures.py).
+# PARTS=DIR, such a tree: the runs are held one for one as without it, and a function that is part of its caller in one of the two is to be of a unit that its caller is of, too;
+# if it isn't, that is a difference. Without it so many are only told ("folded").
+# plan/compare-told.tsv names what isn't held one for one in a reference's kernels: variables that each kernel fills by its own layout, functions that are inline at some places only.
+# Status 0: the same; 1: not; 2: not compared; 3: the same, but something is only told and stands not in that table (how = told); 4: the two were lost on the way, no record.
+# ARBACE names a checkout that has the machine; X86M an executable of it already built.
+set -euo pipefail
+repo=$(cd "$(dirname "$0")/.." && pwd)
+. "$repo/bin/lib/store.bash"
+usage() { sed -n '2,25s/^# \{0,1\}//p' "$0" >&2; exit 2; }
+die() { echo "compare: $*" >&2; exit 2; }
+size() { readelf -SW "$1" | sed 's/\[ */[/' | awk -v s="$2" '$2 == s {print $6}'; }
+# behind FILLED OTHER HEAD TAIL: tables that can't be filled up stand between the section HEAD and the end of TAIL, and what is behind them begins at a page.
+# HEAD of FILLED counts as filled up to OTHER's (with NATIVE, HEAD of each as filled up to the longer): the bytes by which a section there must be filled up, too, for as many pages as OTHER has; 0, none; -1, it has more.
+behind() {
+  local f a b s z l=()
+  readelf -SW "$1" | sed 's/\[ */[/' | awk -v t="$4" '$2 == t {n = 1} END {exit n}' && { echo 0; return; }      # (.orc_lookup: a kernel without the unwinder's tables)
+  for f in "$1" "$2"; do
+    read -r a b s z < <(readelf -SW "$f" | sed 's/\[ */[/' | awk -v h="$3" -v t="$4" '$2 == h {a = $4; s = $6} $2 == t {e = $4 " " $6} END {print a, s, e}' | { read -r a b c d; echo "$((16#$a)) $((16#$b)) $((16#$c + 16#$d)) $((16#$d))"; })
+    l+=("$b" $((s - a - b)) $((a % 4096)) "$z")
+  done
+  # .orc_lookup has a number for every 256 bytes of .text, which is filled up in the same link: it grows with that
+  if [ "$4" = .orc_lookup ] && [ "${l[3]}" -lt "${l[7]}" ]; then l[1]=$((l[1] + l[7] - l[3])); fi
+  a=$(((l[0] > l[4] ? l[0] : l[4]) + l[1] + l[2])) b=$(((${NATIVE:+l[0] > l[4] ? l[0] :} l[4]) + l[5] + l[6]))
+  if [ $(((a + 4095) / 4096)) -lt $(((b + 4095) / 4096)) ]; then echo $((b - a)); elif [ $(((a + 4095) / 4096)) -gt $(((b + 4095) / 4096)) ]; then echo -1; else echo 0; fi
+}
+between=$'.rodata .notes .rodata a\n.data .orc_lookup .data aw\n.init.data .exit.text .exit.text ax'
+fills=$'.text ax\n.rodata a\n.data aw\n.init.text ax\n.altinstr_aux ax\n.init.data aw'
+last=.rodata # the section of an object that is put behind all of .rodata
+if [ -n "${NATIVE:-}" ]; then
+  [ -f "$NATIVE" ] && [ -n "${TREE:-}" ] || die "NATIVE is the archive VMLINUX was linked from, and TREE its tree"
+  fills+=$'\n.bss aw' last=.rodata.zz # some are read as whole pages, and stand behind the objects' own .rodata
+  between=${between/#.rodata .notes .rodata/.rodata .notes .notes} # what is put into .rodata can vanish in the room before a page
+fi
+# pad SECTION FLAGS N: assembly that fills it up
+pad() { local k=@progbits; [ "$1" != .bss ] || k=@nobits; [ "$1" != .notes ] || k=@note; printf '.section %s,"%s",%s\n.skip %d\n' "${1/#.rodata/$last}" "$2" "$k" "$3"; }
+. "$repo/bin/lib/relink.bash"
+. "$repo/bin/lib/units_lists.bash"
+# relink TREE VMLINUX|- OUT: TREE's vmlinux linked again, filled up to VMLINUX's sizes
+relink() {
+  local t=$1 v=$2 o=$3 s f a b n from=$1/vmlinux want= pad=()
+  if [ "$v" != - ]; then
+    export KD_SYMS=$v
+    if grep -q '^CONFIG_KALLSYMS=y' "$t/.config"; then kd_link "$t" "$o.0" || exit 2; from=$o.0; fi # VMLINUX's table is of another size
+    : > "$o.s"
+    while read -r s f; do
+      a=$((16#$(size "$from" "$s"))); b=$((16#$(size "$v" "$s")))
+      if [ $a -gt $b ]; then echo "compare: $s is larger in the C kernel, $a bytes to $b: what depends on it (sizes printed, the unwinder's table) differs"; elif [ $b -gt $a ]; then pad "$s" "$f" $((b - a)) >> "$o.s"; fi
+    done <<< "$fills"
+    while read -r a b s f; do
+      n=$(behind "$from" "$v" "$a" "$b")
+      if [ "$n" = -1 ]; then echo "compare: $a to $b takes more pages in the C kernel: what stands behind stands elsewhere"; elif [ "$n" != 0 ]; then pad "$s" "$f" "$n" >> "$o.s"; fi
+    done <<< "$between"
+    if [ -s "$o.s" ]; then as -o "$o.o" "$o.s"; pad=("$o.o"); want=$(($(awk '/\.rodata/ {r = 1; next} r {n += $2; r = 0} END {print n + 0}' "$o.s") + 16#$(size "$from" .rodata))); fi
+  fi
+  kd_link "$t" "$o" ${pad[@]+"${pad[@]}"} || exit 2
+  # the kernel's own list of its symbols is in .rodata, packed by what the names have in common: filled up, the kernel can have a shorter one than the link that the filling was
+  # reckoned from; and a part of .rodata that begins at a page (the vdso's data) takes up what is filled in before it. So .rodata can end a page before VMLINUX's. What is
+  # missing is filled up, too, once, behind that part
+  if [ -n "$want" ] && n=$((want - 16#$(size "$o" .rodata))) && [ $n -gt 0 ]; then
+    pad .data..ro_after_init aw $n >> "$o.s"; as -o "$o.o" "$o.s"; kd_link "$t" "$o" "$o.o" || exit 2
+    echo "compare: .rodata of the C kernel is filled up by $n bytes more: its list of symbols came out shorter in the filled one, or a page's room took the filling up"
+  fi
+  rm -f "$o.s" "$o.o" "$o.0"
+}
+# same A B WHAT: counts the sections (n) and names those that differ (bad)
+same() {
+  local s f
+  while read -r s; do
+    for f in "$1" "$2"; do objcopy -O binary --only-section="$s" "$f" "$2.part"; sha256sum < "$2.part"; done | uniq | wc -l > "$2.n"
+    n=$((n + 1)); [ "$(cat "$2.n")" = 1 ] || { echo "compare: $3: $s differs"; bad=1; }
+  done < <(readelf -SW "$1" | sed 's/\[ */[/' | awk '$3 == "PROGBITS" && $8 ~ /A/ && $6 !~ /^0+$/ {print $2}')
+  rm -f "$2.part" "$2.n"
+}
+if [ "${1:-}" = --control ]; then
+  [ $# = 2 ] || usage
+  t=$KERNEL_DEMO_WORK/$2/a/out; work=$(mktemp -d "$TMPDIR/compare.XXXXXX"); n=0; bad=0
+  relink "$t" - "$work/vmlinux"
+  same "$t/vmlinux" "$work/vmlinux" "--control $2"
+  rm -rf "${work:?}"
+  echo "compare: --control $2: $n sections of the reference, $([ $bad = 0 ] && echo all the same || echo NOT the same) when linked again"
+  exit $bad
+fi
+[ $# -ge 4 ] || usage
+ref=$1 image=$2 out=$3; shift 3
+rust=(); while [ $# -gt 0 ] && [ "$1" != -- ]; do rust+=("$1"); shift; done; [ $# = 0 ] || shift
+rec=$repo/ref/boot-$ref.edn version=$KERNEL_DEMO_VERSION tree=$KERNEL_DEMO_WORK/$ref/a/out
+case $ref in 7.3.8/k0) version=7.3.8 rec=$repo/was/7.3.8/ref/boot-k0.edn tree=$KERNEL_DEMO_STORE/ref/out ;; esac
+[ -f "$rec" ] || die "no reference $ref"
+[[ $out == *.txt ]] || die "OUT ends in .txt"
+mkdir -p "$(dirname "$out")"; out=$(cd "$(dirname "$out")" && pwd)/${out##*/}; base=${out%.txt}
+[ -f "$tree/vmlinux.a" ] || die "no build of $ref (bin/ref-k0)"
+unread=""; case ${BUILD:-} in */build-*.edn) unread=${BUILD##*/build-}; unread=${BUILD%/*}/${unread%.edn}.args.tsv; [ -f "$unread" ] || unread="" ;; esac
+UNREAD=$unread python3 -I "$repo/bin/lib/signatures.py" "${rust[@]}" > "$base.sig" 2> "$base.sig.err" || die "$(tail -n 1 "$base.sig.err")"
+run=$image filled=""; : > "$out"
+unread=$(sed -n 's/^unread: \([0-9]* arguments of [0-9]* functions\):.*/\1/p' "$base.sig.err")
+[ -z "$unread" ] || echo "compare: $unread are not compared: the Rust doesn't read them, and LLVM's callers leave them unset ($base.sig.err names them)" >> "$out"
+if [ -n "${TREE:-}" ]; then
+  : > "$base.s"
+  while read -r s f; do
+    a=$((16#$(size "$tree/vmlinux" "$s"))); b=$((16#$(size "$image" "$s")))
+    [ $a -le $b ] || { pad "$s" "$f" $((a - b)) >> "$base.s"; echo "compare: $s of VMLINUX is filled up by $((a - b)) bytes to the C kernel's"; filled+="${filled:+, }$s $((a - b))"; }
+  done <<< "$fills" >> "$out"
+  while read -r a b s f; do
+    n=$(behind "$image" "$tree/vmlinux" "$a" "$b"); [ "$n" -gt 0 ] || continue
+    pad "$s" "$f" "$n" >> "$base.s"; echo "compare: $s of VMLINUX is filled up by $n bytes more, to as many pages as the C kernel's"; filled+="${filled:+, }$s $n"
+  done <<< "$between" >> "$out"
+  if [ -s "$base.s" ]; then
+    IFS=: read -ra dirs <<< "$TREE"; rm -rf "${base:?}.tree"; python3 -I "$repo/bin/lib/laid_over.py" "$base.tree" "${dirs[@]}"
+    n=0 bad=0; kd_link "$base.tree" "$base.rust" || exit 2
+    same "$image" "$base.rust" "VMLINUX linked again" >> "$out"; [ $bad = 0 ] || { grep '^compare: ' "$out" >&2; die "TREE is not what VMLINUX was linked from"; }
+    as -o "$base.o" "$base.s"; kd_link "$base.tree" "$base.rust" "$base.o" || exit 2
+    run=$base.rust; rm -rf "${base:?}.tree" "$base.o"
+  fi
+  rm -f "$base.s"
+fi
+relink "$tree" "$run" "$base.c" >> "$out"
+python3 -I "$repo/bin/lib/table_order.py" "$base.c" "$run" >> "$out" || { tail -n 1 "$out" >&2; die "the tables of options or parameters are not the same"; }
+opts=(--cmdline "$(edn_str "$rec" cmdline)" --mem "$(edn_num "$rec" mem-mib)" --tsc-khz 2445404 --judge "$base.sig" --first 5)
+[ "$(edn_str "$rec" stop)" != "panic end marker" ] || opts+=(--until "---[ end Kernel panic")
+# an interrupt mixes the clock, its number and the address that it came at into a pool of 32 bytes (drivers/char/random.c), and an address is each image's own:
+# both keep the C kernel's there; what stands behind them, the count and the timer, is compared
+hold=""; ! grep -q ':irq true' "$rec" || { opts+=(--irq); hold=$(for f in "$base.c" "$run"; do nm "$f" | awk '$3 == "irq_randomness"'; done | wc -l); if [ "$hold" = 2 ]; then hold=irq_randomness:32; opts+=(--hold "$hold"); else hold=""; fi; }
+! grep -q ':rtc true' "$rec" || opts+=(--rtc)
+! grep -q ':disk {' "$rec" || opts+=(--disk "$KERNEL_DEMO_WORK/$ref/init/disk.img") # each kernel writes to a copy of its own
+# Alpine's own configuration: the processor without what Arbace's has no meaning for; 75 million calls a boot, 1.8 GB each in $TMPDIR
+[ "$ref" != alp ] || opts+=(--cpuid "$ARBACE/test/asm/x86m/cpuid-epyc-7763-sse.txt" --together --spill "$TMPDIR")
+[ -z "$(edn_str "$rec" archive-sha256)" ] || opts+=(--initrd "$KERNEL_DEMO_WORK/$ref/init/initramfs.cpio")
+if [ -n "${X86M:-}" ]; then tool=("$X86M" compare --cpuid "$ARBACE/test/asm/x86m/cpuid-epyc-7763.txt"); else tool=("$ARBACE/bin/repr-asm" x86m compare); fi
+if [ -n "${NATIVE:-}" ]; then
+  units_of "$out" "$base.c" "$tree/vmlinux.a" "$tree" "$base.c.units"
+  units_of "$out" "$run" "$NATIVE" "$(dirname "$NATIVE")" "$base.own.units"
+  opts+=(--units "$base.c.units,$base.own.units" --ways "$(grep -v '^#' "$repo/plan/compare-ways.tsv" | cut -f1 | paste -sd,)" --walks apply_alternatives --together --spill "$TMPDIR")
+fi
+lists() { # DIR: the units of both images' functions, OUT.c.units and OUT.own.units
+  units_of "$out" "$base.c" "$tree/vmlinux.a" "$tree" "$base.c.units"
+  units_of "$out" "$run" "$tree/vmlinux.a" "$1" "$base.own.units" some
+}
+if [ -d "${PARTS:-}" ] && [ -z "${NATIVE:-}${UNITS:-}" ]; then lists "$PARTS"; opts+=(--path --units "$base.c.units,$base.own.units" --ways "$(grep -v "^#" "$repo/plan/compare-ways.tsv" | cut -f1 | paste -sd,),memcmp,strlen"); fi # (the last two: a compiler knows what they do, and does it where it stands)
+if [ -d "${UNITS:-}" ]; then # (a function without a unit, Rust's own library's, is told: the machine holds its calls one for one)
+  lists "$UNITS"
+  UNITS=$base.c.units,$base.own.units
+fi
+if [ -n "${UNITS:-}" ]; then # (the thunks that a call by a register and a return go through have no unit, and a function that is part of its caller needs none)
+  thunks=$(for f in "$base.c" "$run"; do nm "$f" | awk '$3 ~ /^__(pi___)?x86_(indirect_(call_|jump_)?thunk|return_thunk)|^(__pi_)?(srso|retbleed)_.*(thunk|safe_ret)/ {print $3}'; done | sort -u | paste -sd,)
+  opts+=(--units "$UNITS" --ways "$(grep -v '^#' "$repo/plan/compare-ways.tsv" | cut -f1 | paste -sd,)" --walks apply_alternatives --together --spill "$TMPDIR")
+fi
+thunks=${thunks:-} limit="" was=""; for a in "$@"; do [ "$was" != --limit ] || limit=$a; [ "$was" != --hold ] || hold=$a; was=$a; done # so many instructions of each boot, told in the record
+told() { awk -F '\t' -v r="${ref#*/}" -v k="$1" '$1 == r && $2 == k {print $3}' "$repo/plan/compare-told.tsv" | paste -sd,; }
+apiece=$(told apiece) inline=$(told inline)
+[ -z "$apiece" ] || opts+=(--apiece "$apiece")
+# what the comparison only tells: what the table has is known, anything else ends it with status 3
+awk -F '\t' -v r="${ref#*/}" '$1 == r && $2 == "told" {print $3 "|" $4}' "$repo/plan/compare-told.tsv" > "$base.known"; opts+=(--known "$base.known")
+[ -z "$thunks$inline" ] || opts+=(--ignore "$thunks${thunks:+${inline:+,}}$inline")
+rm -f "$base.tsv"
+st=0; "${tool[@]}" "${opts[@]}" "$@" "$base.c" "$run" >> "$out" 2> "$base.err" || st=$?
+grep -E '^(compare: |table_order: |the images|the same: |[0-9]+ differences, |difference 1, |after difference|judged: |not judged|told alone: |known, and not|written elsewhere than |of the judge.s calls, |NOT compared to the end|difference 1: |[A-Za-z_0-9]+, call )' "$out" | cut -c1-600 || true
+tail -n 1 "$base.sig.err" | cut -c1-200
+[ $st = 2 ] || [ $st = 4 ] || python3 -I "$repo/bin/lib/compare_record.py" "$base.sig" "$out" "$tree/vmlinux" "$image" "$base.tsv" reference="${ref#*/}" version="$version" \
+  cmdline="$(edn_str "$rec" cmdline)" arbace="$(git -C "$ARBACE" rev-parse HEAD)" date="$(date -u +%Y-%m-%dT%H:%MZ)" build="${BUILD:-}" ${filled:+filled="$filled"} ${unread:+unread="$unread"} ${limit:+limit="$limit"} ${hold:+held="$hold"} ${apiece:+apiece="$apiece"} ${inline:+inline="$inline"} ${NATIVE:+native="$(sha256sum < "$NATIVE" | cut -c1-64)"} || st=2
+case $st in 0) echo "compare: the same" ;; 1) echo "compare: NOT the same ($out)" ;; 3) echo "compare: the same, but something is only told that plan/compare-told.tsv doesn't have ($out)" ;; 4) echo "compare: NOT compared to the end: the two were lost, and what follows was not judged ($out)" ;; *) tail -n 3 "$base.err" >&2; echo "compare: not compared, status $st" >&2; st=2 ;; esac
+exit $st

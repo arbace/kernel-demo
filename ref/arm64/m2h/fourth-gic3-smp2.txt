@@ -1,0 +1,707 @@
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x414fd0c1]
+[    0.000000] Linux version 7.3.11-0-virt (reference@localhost) (cc (Alpine 15.2.0) 15.2.0, GNU ld (GNU Binutils) 2.45.1) #1-Alpine SMP PREEMPT_DYNAMIC 2026-12-23 12:06:21
+[    0.000000] random: crng init done
+[    0.000000] Machine model: linux,dummy-virt
+[    0.000000] efi: UEFI not found.
+[    0.000000] earlycon: pl11 MMIO:0x0000000009000000 (options '')
+[    0.000000] printk: legacy bootconsole [pl11] enabled
+[    0.000000] OF: reserved mem: Reserved memory: No reserved-memory node in the DT
+[    0.000000] NUMA: Faking a node at [mem 0x0000000040000000-0x000000007fffffff]
+[    0.000000] NODE_DATA(0) allocated [mem 0x7fbefdc0-0x7fbf22ff]
+[    0.000000] psci: probing for conduit method from DT.
+[    0.000000] psci: PSCIv1.1 detected in firmware.
+[    0.000000] psci: Using standard PSCI v0.2 function IDs
+[    0.000000] psci: Trusted OS migration not required
+[    0.000000] psci: SMC Calling Convention v1.0
+[    0.000000] Zone ranges:
+[    0.000000]   DMA      [mem 0x0000000040000000-0x000000007fffffff]
+[    0.000000]   DMA32    empty
+[    0.000000]   Normal   empty
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000040000000-0x000000007fffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000040000000-0x000000007fffffff]
+[    0.000000] percpu: Embedded 36 pages/cpu s106752 r8192 d32512 u147456
+[    0.000000] Detected PIPT I-cache on CPU0
+[    0.000000] CPU features: detected: GICv3 CPU interface
+[    0.000000] CPU features: detected: Spectre-v4
+[    0.000000] CPU features: detected: Spectre-BHB
+[    0.000000] CPU features: detected: Broken broadcast TLBI completion
+[    0.000000] CPU features: detected: SSBS not fully self-synchronizing
+[    0.000000] alternatives: applying boot alternatives
+[    0.000000] Kernel command line: console=ttyAMA0 earlycon rdinit=/init panic=-1 nokaslr printk.time=0 lsm=landlock,lockdown,yama,loadpin,safesetid,integrity,apparmor 
+Unknown kernel command line parameters "nokaslr", will be passed to user space.
+printk: log buffer data + meta data: 131072 + 557056 = 688128 bytes
+Dentry cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+Inode-cache hash table entries: 65536 (order: 7, 524288 bytes, linear)
+software IO TLB: SWIOTLB bounce buffer size adjusted to 1MB
+software IO TLB: area num 2.
+software IO TLB: mapped [mem 0x000000007e900000-0x000000007ea00000] (1MB)
+Fallback order for Node 0: 0 
+Built 1 zonelists, mobility grouping on.  Total pages: 262144
+Policy zone: DMA
+mem auto-init: stack:all(zero), heap alloc:on, heap free:off
+SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=2, Nodes=1
+Dynamic Preempt: lazy
+rcu: Preemptible hierarchical RCU implementation.
+rcu: 	RCU restricting CPUs from NR_CPUS=4096 to nr_cpu_ids=2.
+	Trampoline variant of Tasks RCU enabled.
+	Tracing variant of Tasks RCU enabled.
+rcu: RCU calculated value of scheduler-enlistment delay is 100 jiffies.
+rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=2
+RCU Tasks: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+GICv3: 256 SPIs implemented
+GICv3: 0 Extended SPIs implemented
+Root IRQ handler: gic_handle_irq
+GICv3: GICv3 features: 16 PPIs
+GICv3: GICD_CTLR.DS=1, SCR_EL3.FIQ=0
+GICv3: CPU0: found redistributor 0 region 0:0x00000000080a0000
+ITS [mem 0x08080000-0x0809ffff]
+ITS@0x0000000008080000: allocated 8192 Devices @42920000 (indirect, esz 8, psz 64K, shr 1)
+ITS@0x0000000008080000: allocated 8192 Interrupt Collections @42930000 (flat, esz 8, psz 64K, shr 1)
+GICv3: using LPI property table @0x0000000042940000
+GICv3: CPU0: using allocated LPI pending table @0x0000000042950000
+rcu: srcu_init: Setting srcu_struct sizes based on contention.
+clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1911260446275000 ns
+arch_timer: cp15 timer running at 62.50MHz (virt).
+clocksource: arch_sys_counter: mask: 0x1ffffffffffffff max_cycles: 0x1cd42e208c, max_idle_ns: 881590405314 ns
+sched_clock: 57 bits at 63MHz, resolution 16ns, wraps every 4398046511096ns
+kfence: initialized - using 2097152 bytes for 255 objects at 0x(____ptrval____)-0x(____ptrval____)
+Console: colour dummy device 80x25
+Calibrating delay loop (skipped), value calculated using timer frequency.. 125.00 BogoMIPS (lpj=62500)
+pid_max: default: 32768 minimum: 301
+landlock: Up and running.
+Yama: becoming mindful.
+AppArmor: AppArmor initialized
+VFS: Disk quotas dquot_6.6.0
+VFS: Dquot-cache hash table entries: 512 (4096 bytes)
+Mount-cache hash table entries: 2048 (order: 2, 16384 bytes, linear)
+Mountpoint-cache hash table entries: 2048 (order: 2, 16384 bytes, linear)
+VFS: Finished mounting rootfs on nullfs
+rcu: Hierarchical SRCU implementation.
+rcu: 	Max phase no-delay instances is 400.
+Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+EFI services will not be available.
+smp: Bringing up secondary CPUs ...
+Detected PIPT I-cache on CPU1
+GICv3: CPU1: found redistributor 1 region 0:0x00000000080c0000
+GICv3: CPU1: using allocated LPI pending table @0x0000000042960000
+CPU1: Booted secondary processor 0x0000000001 [0x414fd0c1]
+smp: Brought up 1 node, 2 CPUs
+SMP: Total of 2 processors activated.
+CPU: All CPU(s) started at EL1
+CPU features: detected: 32-bit EL0 Support
+CPU features: detected: Data cache clean to the PoU not required for I/D coherence
+CPU features: detected: Common not Private translations
+CPU features: detected: CRC32 instructions
+CPU features: detected: RCpc load-acquire (LDAPR)
+CPU features: detected: LSE atomic instructions
+CPU features: detected: Privileged Access Never
+CPU features: detected: RAS Extension Support
+CPU features: detected: XNX
+CPU features: detected: Speculative Store Bypassing Safe (SSBS)
+alternatives: applying system-wide alternatives
+CPU features: detected: Hardware dirty bit management on CPU0-1
+Memory: 982420K/1048576K available (13632K kernel code, 2134K rwdata, 9300K rodata, 1920K init, 9264K bss, 61540K reserved, 0K cma-reserved)
+devtmpfs: initialized
+posixtimers hash table entries: 1024 (order: 2, 16384 bytes, linear)
+futex hash table entries: 512 (32768 bytes on 1 NUMA nodes, total 32 KiB, linear).
+23616 pages in range for non-PLT usage
+515136 pages in range for PLT usage
+DMI: not present or invalid.
+NET: Registered PF_NETLINK/PF_ROUTE protocol family
+DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+audit: initializing netlink subsys (disabled)
+audit: type=2000 audit(0.262:1): state=initialized audit_enabled=0 res=1
+thermal_sys: Registered thermal governor 'step_wise'
+cpuidle: using governor ladder
+cpuidle: using governor menu
+hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+ASID allocator initialised with 65536 entries
+Serial: AMBA PL011 UART driver
+9000000.pl011: ttyAMA0 MMIO:0x0000000009000000 (irq = 13, base_baud = 0) is a PL011 rev1
+printk: console [ttyAMA0] enabled
+printk: console [ttyAMA0] enabled
+printk: legacy bootconsole [pl11] disabled
+printk: legacy bootconsole [pl11] disabled
+HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+HugeTLB: 0 KiB vmemmap can be freed for a 1.00 GiB page
+HugeTLB: registered 32.0 MiB page size, pre-allocated 0 pages
+HugeTLB: 0 KiB vmemmap can be freed for a 32.0 MiB page
+HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+HugeTLB: 0 KiB vmemmap can be freed for a 2.00 MiB page
+HugeTLB: registered 64.0 KiB page size, pre-allocated 0 pages
+HugeTLB: 0 KiB vmemmap can be freed for a 64.0 KiB page
+ACPI: Interpreter disabled.
+iommu: Default domain type: Translated
+iommu: DMA domain TLB invalidation policy: lazy mode
+clocksource: Switched to clocksource arch_sys_counter
+AppArmor: AppArmor Filesystem Enabled
+pnp: PnP ACPI: disabled
+NET: Registered PF_INET protocol family
+IP idents hash table entries: 16384 (order: 5, 131072 bytes, linear)
+tcp_listen_portaddr_hash hash table entries: 512 (order: 1, 8192 bytes, linear)
+TCP established hash table entries: 8192 (order: 4, 65536 bytes, linear)
+TCP bind hash table entries: 8192 (order: 6, 262144 bytes, linear)
+TCP: Hash tables configured (established 8192 bind 8192)
+MPTCP token hash table entries: 1024 (order: 3, 24576 bytes, linear)
+UDP hash table entries: 512 (order: 3, 32768 bytes, linear)
+NET: Registered PF_UNIX/PF_LOCAL protocol family
+NET: Registered PF_XDP protocol family
+PCI: CLS 0 bytes, default 64
+kvm [1]: HYP mode not available
+Unpacking initramfs...
+Initialise system trusted keyrings
+workingset: timestamp_bits=44 (anon: 39) max_order=18 bucket_order=0 (anon: 0)
+Freeing initrd memory: 124K
+Key type asymmetric registered
+Asymmetric key parser 'x509' registered
+Block layer SCSI generic (bsg) driver version 0.4 loaded (major 248)
+io scheduler mq-deadline registered
+io scheduler kyber registered
+io scheduler bfq registered
+pci-host-generic 4010000000.pcie: host bridge /pcie@10000000 ranges:
+pci-host-generic 4010000000.pcie:       IO 0x003eff0000..0x003effffff -> 0x0000000000
+pci-host-generic 4010000000.pcie:      MEM 0x0010000000..0x003efeffff -> 0x0010000000
+pci-host-generic 4010000000.pcie:      MEM 0x8000000000..0xffffffffff -> 0x8000000000
+pci-host-generic 4010000000.pcie: Memory resource size exceeds max for 32 bits
+pci-host-generic 4010000000.pcie: ECAM at [mem 0x4010000000-0x401fffffff] for [bus 00-ff]
+pci-host-generic 4010000000.pcie: PCI host bridge to bus 0000:00
+pci_bus 0000:00: root bus resource [bus 00-ff]
+pci_bus 0000:00: root bus resource [io  0x0000-0xffff]
+pci_bus 0000:00: root bus resource [mem 0x10000000-0x3efeffff]
+pci_bus 0000:00: root bus resource [mem 0x8000000000-0xffffffffff]
+pci 0000:00:00.0: [1b36:0008] type 00 class 0x060000 conventional PCI endpoint
+pci_bus 0000:00: resource 4 [io  0x0000-0xffff]
+pci_bus 0000:00: resource 5 [mem 0x10000000-0x3efeffff]
+pci_bus 0000:00: resource 6 [mem 0x8000000000-0xffffffffff]
+Serial: 8250/16550 driver, 4 ports, IRQ sharing enabled
+rtc-pl031 9010000.pl031: registered as rtc0
+rtc-pl031 9010000.pl031: setting system clock to 2026-12-23T12:00:01 UTC (1798027201)
+NET: Registered PF_INET6 protocol family
+Segment Routing with IPv6
+In-situ OAM (IOAM) with IPv6
+registered taskstats version 1
+Loading compiled-in X.509 certificates
+Loaded X.509 cert 'alpinelinux.org: Build time autogenerated kernel key: 27d7549d291f60cd9ef83a9241854835f4af586f'
+Demotion targets for Node 0: null
+Key type .fscrypt registered
+Key type fscrypt-provisioning registered
+AppArmor: AppArmor sha256 policy hashing enabled
+clk: Disabling unused clocks
+PM: genpd: Disabling unused power domains
+Freeing unused kernel memory: 1920K
+Run /init as init process
+init: begins, process 1
+init: /proc, /sys: 0 0
+init: part timers
+5 ms: result, not too early, not much too late: 0 1 1
+none at all; too many nanoseconds, less than none, an address that isn't: 0 -22 -22 -14
+the clock real: resolution, goes on; asleep: result, fair; to a moment: result, fair; to one that has been: 0 1 0 1 1 0 1 1 0
+the clock monotonic: resolution, goes on; asleep: result, fair; to a moment: result, fair; to one that has been: 0 1 0 1 1 0 1 1 0
+the clock since the start: resolution, goes on; asleep: result, fair; to a moment: result, fair; to one that has been: 0 1 0 1 1 0 1 1 0
+the clock atomic: resolution, goes on; asleep: result, fair; to a moment: result, fair; to one that has been: 0 1 0 1 1 0 1 1 0
+the clock the process's own: resolution, goes on; asleep: result, fair; to a moment: result, fair; to one that has been: 0 1 0 1 1 0 1 1 0
+the clock the thread's own: resolution, goes on; asleep: result, fair; to a moment: result, fair; to one that has been: 0 1 -95 -95 -95
+the clock raw: resolution, goes on; asleep: result, fair; to a moment: result, fair; to one that has been: 0 1 -95 -95 -95
+the clock real, coarse: resolution, goes on; asleep: result, fair; to a moment: result, fair; to one that has been: 0 1 -95 -95 -95
+the clock monotonic, coarse: resolution, goes on; asleep: result, fair; to a moment: result, fair; to one that has been: 0 1 -95 -95 -95
+the clock real, waking: resolution, goes on; asleep: result, fair; to a moment: result, fair; to one that has been: 0 1 0 1 1 0 1 1 0
+the clock since the start, waking: resolution, goes on; asleep: result, fair; to a moment: result, fair; to one that has been: 0 1 0 1 1 0 1 1 0
+the clock one long gone: resolution, goes on; asleep: result, fair; to a moment: result, fair; to one that has been: -22 1 -22 -22 -22
+the clock auxiliary: resolution, goes on; asleep: result, fair; to a moment: result, fair; to one that has been: -22 1 -22 -22 -22
+the clock none such: resolution, goes on; asleep: result, fair; to a moment: result, fair; to one that has been: -22 1 -22 -22 -22
+broken off by a signal: result, some left, less than all: -4 1 1
+the same to a moment: nothing said of the rest: -4 1
+a sleep with a stop in it (42): ended itself, 42
+refused: a clock, a flag, no timer, a time, an address: -22 -22 -22 -22 -14
+  a flag of its setting, a short read: -22 -22
+read before it is set: -11
+once in 10 ms: set, something left, no more than that; read too early: 0 1 1 -11
+  waited for: files, state, read, times, fair: 1 1 8 1 1 1
+  once more: -11
+  nothing left: 0 0
+every 5 ms, read as they come: set, fair: 0 1 1
+  left alone for 42 ms: at least eight at once: 1 1
+  put off: result, what it was: every, left: 0 1 1
+to a moment that has been: 0 8 1
+  every 10 ms since 105 ms: eleven times at least: 0 8 1 1
+times put in by hand: 0 8 9
+  a request that isn't: -25
+the real clock set 100 s on: two timers set, the clock; the one that asked, the other: result, times: 0 0 0 -125 8 1
+  set back: 0
+  a clock that can't be set, a wrong time: -22 -22
+what the kernel tells of it: 1 1
+refused: a clock, a signal, a way, a thread of another, no such timer: set, asked, away: -22 -22 -22 -22 -22 -22 -22
+a signal in 10 ms: made, set, came, once, its value, its code, fair: 0 0 1 1 77 -2 1 1
+one that names no signal, to a moment: SIGALRM came, its value its number: 1 1
+to one thread alone: made, over, taken by that one: 0 1 1
+every 2 ms while nobody listens for 41: signal, the count of the missed at least nineteen, fair: 10 1 1
+  asked: result, every, left: 0 1 1
+taken away with its signal under way: result, the signal: 0 -11
+put off with its signal under way: the signal: -11
+one that tells nobody: made, goes on: 0 1
+after 10 ms of the process's work: made, came, fair: 0 1 1 1
+after 10 ms of the thread's work: made, came, fair: 0 1 1 1
+setitimer, the real clock's: set, came twice, not too early, told: 0 1 1 0 1
+  the program's own: set, came twice, not too early, told: 0 1 1 0 1
+  with the kernel's for it: set, came twice, not too early, told: 0 1 1 0 1
+an alarm in 100 s, another in its place: what the first had left, rounded up: 0 100
+  none, a wrong kind, a wrong time: 200 -22 -22
+six set out of order, as they came: 0 1 2 3 4 5
+six for one moment, in the order set: 0 1 2 3 4 5
+timers that may move to a busy processor: told, as it was, off, on, neither: 2 1 1 1 -22
+init: part timers: through
+init: part many
+many: allowed, made: 0 3000
+set; come too early; of a third each: left, taken back, moved; in all: 3000 0 1000 0 1000 2000
+by signal, two clocks: made, set, taken away, came, the sum of their numbers: 1500 1500 300 1200 900000
+64 that wait by the coarse clock: ready, over; some served, served or out of time as asked; too early, much too late, otherwise: 128 64 1 64 0 0 0
+init: part many: through
+init: part futexes
+a value that isn't, an odd address, none, no such operation, a clock it has not: -11 -22 -14 -38 -38
+a wrong time, no bits to wait for, to wake: -22 -22 -22
+20 ms: result, fair: -110 1 1
+to a moment, by either clock: -110 -110
+a wait with a stop in it (42): ended itself, 42
+four with a bit each; the first and the third called: woken, over: 2 2
+  the others by a plain call: 2 2
+five; moving: with another value: -11
+  one woken, two moved: 3 2
+  the last two in the old way: 2 0 2
+  all over: 5
+  less than none: -22 -22
+a change and two calls, set 5, was 3: woken, the word: 2 5
+a change and two calls, add 5, was not 3: woken, the word: 1 8
+a change and two calls, or 4, was below 4: woken, the word: 2 7
+a change and two calls, and not 1, was at most 3: woken, the word: 2 2
+a change and two calls, xor 1, was above 2: woken, the word: 2 2
+a change and two calls, add 1 << 4, was at least 3: woken, the word: 2 19
+a change and two calls, no such change: woken, the word: -38 3
+a change and two calls, no such question: woken, the word: -38 0
+many at once: 128 till a moment, 129, none, a flag, a size, a clock: -110 -22 -22 -22 -22 -22
+  one of them changed already: -11
+  the one called, by its place: 77 1 1
+by the newer calls: one woken and one moved, the last, the moved: 2 1 1
+  over, their results: 3
+  a flag, no bits, a value that isn't: -22 -22 -11
+init: part futexes: through
+init: part inherit
+a lock taken, its owner by the word, taken again, tried again, given back, again: 0 1 -35 -35 0 -1
+one whose owner never was: taken, tried: -3 -3
+  whose owner is a process that knows nothing of it: -1
+  at an odd address, nowhere: -22 -14 -14
+another's: tried, given back, waited for till a moment by either clock: -11 -1 -110 -110
+  over, he saw one waiting: 1 10
+three of priorities 10 30 20 wait: the owner's now: -31
+  over; in the order: 4 30 20 10
+a chain of four, before: 20
+  one of priority 40 at its end: the four's: -41 -41 -41 -41
+  one of 60 for a while: -61
+  he gives up: over, result, the last's again: 1 -110 -41
+  all over, their results, his priority again: 5 0 0 0 0
+a ring of two: -35
+  over: 1 0
+an owner dies, then his heir: over; taken, told of the death, his now (11): 3 11 11
+  a lock whose last owner is dead: -3
+an owner with a list of what he holds dies alone: over, the word says so, it can be had: 1 1 1 0
+a list of a wrong size: -22
+init: part inherit: through
+init: part requeues
+refused: to itself, a value that isn't, two woken, moved to itself, another value, less than none: -22 -11 -22 -22 -11 -22
+  nobody there: 0
+five; called in a wrong way, moved to another lock: -22 -22
+  the lock free: one has it, two moved: 3
+  three had it: 1
+  the lock mine: the last two moved: 2
+  none before I gave it back; over; had it: 1 5 5
+  their results: 1 1 1 1 1
+till a moment, never moved: 1 -110
+  moved, the lock not given back: 1 1 -110
+a signal while it waits: over, result: 0 0
+  over then: 1 0
+a plain waiter moved to a lock: -22
+one that wants a lock moved plainly: -22
+  over: 1 1
+init: part requeues: through
+init: part pairs
+a pair, a stream: made, its kind: 0 1
+  empty: -11
+  sent: 3 6 0 1
+  waiting to be read, not yet read by the other, ready: 10 2304 5
+  peeked: 10 "onesecond3"
+  peeking from the second byte on: 0 1
+  so: 9 "nesecond3"
+  and on: -11
+  no more: 0
+  two bytes: 2 "on"
+  two, told how long it was: 2 "es"
+  next: 6 "econd3"
+  next: -11
+  next: -11
+  urgent, sent, more after it: 3 2
+  read: 2 "ab"
+  at the mark: before, now: 0 1
+  the urgent: 1 "!", urgent
+  the rest: 2 "cd"
+  filled without waiting: ended by, some went, writable now: -11 1 0
+  all of it read, writable again, one too long: 1 1 0
+  the writer's half shut: twice, writing, reading: 0 0 -32
+  what was left: 4 "left"
+  then: 0
+  the other way: 3 3 8197 -22
+  the other gone: state, its error, read, write: 8221 104 0 -32
+a pair, datagrams: made, its kind: 0 2
+  empty: -11
+  sent: 3 6 0 1
+  waiting to be read, not yet read by the other, ready: 3 3072 5
+  peeked: 3 "one"
+  peeking from the second byte on: 0 1
+  so: 2 "ne"
+  and on: 6 "second"
+  no more: 0
+  two bytes: 2 "on", cut
+  two, told how long it was: 6 "se....", cut
+  next: 0
+  next: 1 "3"
+  next: -11
+  urgent, sent, more after it: -95 2
+  read: 2 "cd"
+  at the mark: before, now: -95 -95
+  the urgent: -95
+  the rest: -11
+  filled without waiting: ended by, some went, writable now: -11 1 0
+  all of it read, writable again, one too long: 1 1 1
+  the writer's half shut: twice, writing, reading: 0 0 -32
+  what was left: 4 "left"
+  then: -11
+  the other way: 3 3 4 -22
+  the other gone: state, its error, read, write: 4 0 -11 -111
+a pair, packets in order: made, its kind: 0 5
+  empty: -11
+  sent: 3 6 0 1
+  waiting to be read, not yet read by the other, ready: 10 3072 5
+  peeked: 3 "one"
+  peeking from the second byte on: 0 1
+  so: 2 "ne"
+  and on: 6 "second"
+  no more: 0
+  two bytes: 2 "on", cut
+  two, told how long it was: 6 "se....", cut
+  next: 0
+  next: 1 "3"
+  next: -11
+  urgent, sent, more after it: -95 2
+  read: 2 "cd"
+  at the mark: before, now: -95 -95
+  the urgent: -95
+  the rest: -11
+  filled without waiting: ended by, some went, writable now: -11 1 0
+  all of it read, writable again, one too long: 1 1 1
+  the writer's half shut: twice, writing, reading: 0 0 -32
+  what was left: 4 "left"
+  then: 0
+  the other way: 3 3 8197 -22
+  the other gone: state, its error, read, write: 8221 104 0 -32
+no such kind, no such protocol, another family: -94 -93 -95
+eight bytes and no fewer, sent in two parts: 8 "abcdefgh"
+  as many as there are: 3 "abc"
+  the rest: 5 "defgh"
+at least four before it is ready: 0 1 1
+20 ms at most: result, fair: -11 1 1
+  the same for a writer: -11
+  one that waits until there is room: 4096 1 1
+moved from a pipe and into it: 9 9
+  read: 9 "by a pipe"
+init: part pairs: through
+init: part named
+a stream, a name of a file
+  nobody there, taken, twice, by another: -2 0 -98 -98
+  its name told: length, the same: 15 1
+  not listening yet; listens: -111 0 1 0
+  connected, twice, ready; written to before it is taken: 0 -106 1 5
+  taken, read: 5 "early"
+  the other's name, mine to him: 1 0 2
+  who he is: result, me: 0 1 0 0
+  as a descriptor, his groups: 1 0
+  another kind to it: -91
+  closed: connecting: -111
+  the file taken away, and connecting: 0 -2
+a stream, a name apart from files
+  nobody there, taken, twice, by another: -111 0 -22 -98
+  its name told: length, the same: 8 1
+  not listening yet; listens: -111 0 1 0
+  connected, twice, ready; written to before it is taken: 0 -106 1 5
+  taken, read: 5 "early"
+  the other's name, mine to him: 1 0 2
+  who he is: result, me: 0 1 0 0
+  as a descriptor, his groups: 1 0
+  another kind to it: -111
+  closed: connecting: -111
+datagrams, a name of a file
+  nobody there, taken, twice, by another: -2 0 -98 -98
+  its name told: length, the same: 15 1
+  connected, sent, sent by name: 0 2 5
+  come: 2 "to"
+  its sender has a name of length: 0
+  a name by the kernel: 0 0 8 1
+  now its sender's length, an answer: 8 4
+  come: 4 "back"
+  one that talks to another only: taken from a third: 0 -1
+  to none any more: 0 -107
+  closed: connecting: -111
+  the file taken away, and connecting: 0 -2
+datagrams, a name apart from files
+  nobody there, taken, twice, by another: -111 0 -22 -98
+  its name told: length, the same: 8 1
+  connected, sent, sent by name: 0 2 5
+  come: 2 "to"
+  its sender has a name of length: 0
+  a name by the kernel: 0 0 8 1
+  now its sender's length, an answer: 8 4
+  come: 4 "back"
+  one that talks to another only: taken from a third: 0 -1
+  to none any more: 0 -107
+  closed: connecting: -111
+packets in order, a name of a file
+  nobody there, taken, twice, by another: -2 0 -98 -98
+  its name told: length, the same: 15 1
+  not listening yet; listens: -111 0 1 0
+  connected, twice, ready; written to before it is taken: 0 -106 1 5
+  taken, read: 5 "early"
+  the other's name, mine to him: 1 0 2
+  who he is: result, me: 0 1 0 0
+  as a descriptor, his groups: 1 0
+  another kind to it: -91
+  closed: connecting: -111
+  the file taken away, and connecting: 0 -2
+packets in order, a name apart from files
+  nobody there, taken, twice, by another: -111 0 -22 -98
+  its name told: length, the same: 8 1
+  not listening yet; listens: -111 0 1 0
+  connected, twice, ready; written to before it is taken: 0 -106 1 5
+  taken, read: 5 "early"
+  the other's name, mine to him: 1 0 2
+  who he is: result, me: 0 1 0 0
+  as a descriptor, his groups: 1 0
+  another kind to it: -111
+  closed: connecting: -111
+a queue for none, three without waiting: 0 -11 -11
+  one that waits for a place: taken, over, result: 1 1 0
+  one that waits for a caller: 0 1 1
+  the server gone with one in the queue: 0 -104 8213
+wrong names: too short, too long, another family, no such directory, a file that isn't one: -22 -22 -22 -2 -111
+  accept, listen, send without one: -22 -22 -107 -22
+in the kernel's list: read, by name: 1 1
+  closed: 0
+init: part named: through
+init: part passing
+descriptors by a stream
+  two sent; the pipe has an end yet: 1 -11
+  peeked: read, its length, another copy: 1 24 1
+  taken: read, length, level, kind: 1 24 1 1
+  through it: 7 "through"
+  all closed: the pipe's end: 1
+  room for one of three: read, its rest cut, length: 1 1 20
+  no room: 1 1
+  the pipe's end: 1
+  one that isn't, too many, a record too short, none: -9 -22 -22 -22
+  253 at once: 1
+  come: read, length: 1 1028
+  a stream stops at them: 7 "beforef"
+  and: 5 "after"
+  and: -11
+  who: asked for: 1
+  a child tells its own number and another's (42): ended itself, 42
+  told: read, kind, length, him, 1: 2 2 28 1 0
+  told: read, kind, length, him, 1: 3 2 28 0 1
+  unasked: kind, me: 2 1
+  as a descriptor too: 0
+  kind, one: 4 1
+  descriptors not wanted: 0 -1
+  one within itself, a ring of seven: sent: 9
+  the pipe has an end yet: -11
+  the ring held by one hand: -11
+  let go: the pipe's end, so all are gone: 1
+descriptors by datagrams
+  two sent; the pipe has an end yet: 1 -11
+  peeked: read, its length, another copy: 1 24 1
+  taken: read, length, level, kind: 1 24 1 1
+  through it: 7 "through"
+  all closed: the pipe's end: 1
+  room for one of three: read, its rest cut, length: 1 1 20
+  no room: 1 1
+  the pipe's end: 1
+  one that isn't, too many, a record too short, none: -9 -22 -22 -22
+  253 at once: 1
+  come: read, length: 1 1028
+  who: asked for: 1
+  a child tells its own number and another's (42): ended itself, 42
+  told: read, kind, length, him, 1: 2 2 28 1 0
+  told: read, kind, length, him, 1: 3 2 28 0 1
+  unasked: kind, me: 2 1
+  as a descriptor too: 0
+  kind, one: 4 1
+  descriptors not wanted: 0 -1
+  one within itself, a ring of seven: sent: 9
+  the pipe has an end yet: -11
+  the ring held by one hand: -11
+  let go: the pipe's end, so all are gone: 1
+descriptors by packets in order
+  two sent; the pipe has an end yet: 1 -11
+  peeked: read, its length, another copy: 1 24 1
+  taken: read, length, level, kind: 1 24 1 1
+  through it: 7 "through"
+  all closed: the pipe's end: 1
+  room for one of three: read, its rest cut, length: 1 1 20
+  no room: 1 1
+  the pipe's end: 1
+  one that isn't, too many, a record too short, none: -9 -22 -22 -22
+  253 at once: 1
+  come: read, length: 1 1028
+  who: asked for: 1
+  a child tells its own number and another's (42): ended itself, 42
+  told: read, kind, length, him, 1: 2 2 28 1 0
+  told: read, kind, length, him, 1: 3 2 28 0 1
+  unasked: kind, me: 2 1
+  as a descriptor too: 0
+  kind, one: 4 1
+  descriptors not wanted: 0 -1
+  one within itself, a ring of seven: sent: 9
+  the pipe has an end yet: -11
+  the ring held by one hand: -11
+  let go: the pipe's end, so all are gone: 1
+a server within its own caller: connected, sent, gone: 0 1 1
+sockets left in the kernel's list: 0
+init: part passing: through
+init: part full
+a receiver that is full: bound, connected, ended by, how many went, room now: 0 0 -11 11 0
+  one that watches for room: waits, over, one file, room: 1 1 1 1
+  one that waits to send: waits, over, sent: 1 1 6
+  the receiver gone while one watches: over, sending now: 1 -111
+what the kernel tells of a socket: descriptors under way: 1
+the same name in a network of its own, which ends with him (42): ended itself, 42
+init: part full: through
+init: part mapped
+a program for sockets in a map: 1
+a stream: a map, its program, a socket into it: 1 0 0
+  sent: 4 5
+  waits, by its number: 1 1
+  come: 9 "seentwice"
+  and: -11
+  no more: -11
+  out of it again: 0 5
+  come: 5 "plain"
+datagrams: a map, its program, a socket into it: 1 0 0
+  sent: 4 5
+  waits, by its number: 1 1
+  come: 9 "seentwice"
+  and: -11
+  no more: -11
+  out of it again: 0 5
+  come: 5 "plain"
+packets in order: a map, its program, a socket into it: 1 0 -95
+  sent: 4 5
+  waits, by its number: 1 1
+  come: 4 "seen"
+  and: 5 "twice"
+  no more: -11
+  out of it again: -22 5
+  come: 5 "plain"
+init: part mapped: through
+init: part processors
+processors, bytes of the mask: 2 8
+on the first alone: asked, there, node: 0 0 0
+refused: on none, on one that isn't: -22 -22
+barriers of all threads: asked before told, told, now: -1 0 0
+of all processors; of the instructions: 0 0 0
+interrupts: read, the clock's line, lines between processors: 1 1 8
+a thread on the second: made, there: 1 1 1
+  a barrier with both running: 0
+  a page made read only, taken away, with both running: 0 0
+the second taken away: result, left: 1 1
+on it: -22
+and back: result, on it, there: 1 0 1
+a timer set on the second by one that left it: set, read, once, fair: 0 8 1 1
+the second taken away under a timer and four sleepers: result; the timer, once, fair; over and fair (44): 1 8 1 1 44
+  and back: 1
+two that wake each other a hundred thousand times: over, the word at last: 2 0
+softirqs of timers, of the scheduler, of RCU: there; timers' go on: 1 1 1 1
+to itself by the loopback: up, bound, sent, come, softirqs of it at least as many as one in a hundred: 0 0 5000 5000 1
+what a sleeper waits in: told, by name: 1 1
+the call it is in: 101
+its stack: told, asleep in a call: 1 1
+told to speak of faults: 1 1
+  a fault: ended by signal 11
+  no instruction: ended by signal 4
+  no place for one: ended by signal 7
+sysrq: Show backtrace of all active CPUs
+every processor asked where it is: 1
+in the log: faults, states of a program: 3 3
+init: part processors: through
+init: part traces
+the place of trace points: 0
+three calls and a signal, in the kernel's text: in, out, sent, taken: 3 3 1 1
+the same counted, with the counting's own calls: 11 11 1 1
+a map: 1
+programs at the four places: 4
+getppid counted by the first: at least three; none after it is gone: 1 1
+a signal by the last two: 2
+signals taken in all: 4
+init: part traces: through
+init: part marks
+  timer/timer_init: in the text, counted, by a program: 1 1 1
+  timer/timer_start: in the text, counted, by a program: 1 1 1
+  timer/timer_expire_entry: in the text, counted, by a program: 1 1 1
+  timer/timer_expire_exit: in the text, counted, by a program: 1 1 1
+  timer/timer_cancel: in the text, counted, by a program: 1 1 1
+  timer/timer_base_idle: in the text, counted, by a program: 1 1 1
+  timer/hrtimer_setup: in the text, counted, by a program: 1 1 1
+  timer/hrtimer_start: in the text, counted, by a program: 1 1 1
+  timer/hrtimer_expire_entry: in the text, counted, by a program: 1 1 1
+  timer/hrtimer_expire_exit: in the text, counted, by a program: 1 1 1
+  timer/hrtimer_cancel: in the text, counted, by a program: 1 1 1
+  timer/hrtimer_rearm: in the text, counted, by a program: 1 1 1
+  timer/hrtimer_start_expired: in the text, counted, by a program: 0 0 0
+  timer/itimer_state: in the text, counted, by a program: 1 1 1
+  timer/itimer_expire: in the text, counted, by a program: 1 1 1
+  timer/tick_stop: in the text, counted, by a program: 1 1 1
+  irq/irq_handler_entry: in the text, counted, by a program: 1 1 1
+  irq/irq_handler_exit: in the text, counted, by a program: 1 1 1
+  irq/softirq_entry: in the text, counted, by a program: 1 1 1
+  irq/softirq_exit: in the text, counted, by a program: 1 1 1
+  irq/softirq_raise: in the text, counted, by a program: 1 1 1
+  irq/tasklet_entry: in the text, counted, by a program: 0 0 0
+  irq/tasklet_exit: in the text, counted, by a program: 0 0 0
+init: part marks: through
+init: part rest
+a timer's signal: made, set, came: 0 0 1
+ignored, then heard again: 0 1
+away: 0 0
+silent then: 0
+tkill: result, came; to none: 0 1 -22
+a terminal: made, unlocked, its interrupt written: 1 0 1
+  its process: ended by signal 2
+one followed without a stop, its signal: stopped by 19
+  handed to it, stopped: stopped by 19, event 128
+listened to: 0 0
+  told that it goes on: stopped by 5, event 128
+  the signal itself: stopped by 18
+  its end: ended by signal 9
+a group made cold: into it, asked, it is: 1 1 1
+  warm again: 1, ended as a group: ended by signal 9
+a watcher watched: into, into, found, its word: 0 0 1 8
+  the outer one looked at from outside: 1 1
+what the kernel tells of it: one watched: 1
+how long it may look by itself: set, asked, 100, 8: 0 0 100 8
+  no such request: -22
+futexes with a node; by the memory's rule; no such size: 0 0 -22
+a table of futexes of one's own: slots asked, set, asked: 0 0 16
+init: part rest: through
+init: part beyond
+none of them here
+init: part beyond: through
+init: the kernel's complaints of itself in its log's end: 0
+init: ends
+reboot: Power down

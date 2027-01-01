@@ -1,0 +1,3 @@
+;; the wipes of dead memory (bin/run-kh wipes): a unit, a function, whether its object has the clearing store; c2r, SHA-256 of the Rust
+lib__crypto__blake2s	blake2s_final	wiped	2583a6a8e2	f27abb8ea5ba1502b07be92881c8460e7e7aea1c9f21afcab188f9bbe0a86b69
+lib__crypto__chacha-block-generic	chacha_zeroize_state	wiped	2583a6a8e2	69e3dce0f28e6b81829883a71c350037db6b9e067ca30fdfb9cd591067e873eb

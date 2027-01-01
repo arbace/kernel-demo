@@ -1,0 +1,176 @@
+;; bin/ladder batch b-one: a unit, a name gcc's object of it asks the kernel for and its Rust does not, the cause (plan/names-known.tsv)
+arch__x86__events__amd__core	strcpy	a sprintf of a plain string, which gcc makes a strcpy and LLVM leaves as it is: every one, in the same five functions (read in both objects)
+arch__x86__events__amd__ibs	strcpy	a sprintf of a plain string, which gcc makes a strcpy and LLVM leaves as it is, in the same functions, 3 and 14 (read in both objects)
+arch__x86__events__core	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+arch__x86__events__core	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+arch__x86__events__core	strcpy	a sprintf of a plain string, which gcc makes a strcpy and LLVM leaves as it is: five of the eight calls in the same function (read in both objects)
+arch__x86__events__intel__core	__kmalloc_large_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+arch__x86__events__intel__core	strcpy	a sprintf of a plain string, which gcc makes a strcpy and LLVM leaves as it is: every one, in the same eighteen functions; the two of umask2_show are one, its string chosen before (read in both objects)
+arch__x86__events__intel__knc	strcpy	a sprintf of a plain string, which gcc makes a strcpy and LLVM leaves as it is: every one, in the same five and three functions (read in both objects)
+arch__x86__events__intel__p4	strcpy	a sprintf of a plain string, which gcc makes a strcpy and LLVM leaves as it is: every one, in the same five and three functions (read in both objects)
+arch__x86__events__intel__p6	strcpy	a sprintf of a plain string, which gcc makes a strcpy and LLVM leaves as it is: every one, in the same functions, 6 and 1 (read in both objects)
+arch__x86__events__intel__pt	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+arch__x86__events__intel__pt	strcpy	a sprintf of a plain string, which gcc makes a strcpy and LLVM leaves as it is, in the same functions, 3 and 14 (read in both objects)
+arch__x86__events__msr	strcpy	a sprintf of a plain string, which gcc makes a strcpy and LLVM leaves as it is: every one, in the same functions, 6 and 1 (read in both objects)
+arch__x86__events__zhaoxin__core	strcpy	a sprintf of a plain string, which gcc makes a strcpy and LLVM leaves as it is: every one, in the same five functions (read in both objects)
+arch__x86__kernel__apic__io_apic	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+arch__x86__kernel__apic__io_apic	memcmp	eight bytes compared in place by LLVM, in the same function (read in both objects)
+arch__x86__kernel__apic__x2apic_cluster	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+arch__x86__kernel__cpu__microcode__amd	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+arch__x86__kernel__cpu__microcode__amd	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+arch__x86__kernel__cpu__mshyperv	memcmp	twelve and four bytes compared in place by LLVM, in the same function (read in both objects)
+arch__x86__kernel__cpu__vmware	memcmp	twelve bytes compared in place by LLVM (read in both objects by the lists of batch B, not a second time)
+arch__x86__kernel__hpet	__cpuhp_remove_state	a branch behind a static that is only ever 0 in K0, which LLVM drops and gcc keeps (read in both objects by the third list of batch B, not a second time)
+arch__x86__kernel__hpet	__cpuhp_setup_state	a branch behind a static that is only ever 0 in K0, which LLVM drops and gcc keeps (read in both objects by the third list of batch B, not a second time)
+arch__x86__kernel__kvm	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+arch__x86__kernel__kvm	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+arch__x86__kernel__mpparse	memcmp	twelve and four bytes compared in place by LLVM, in the same function (read in both objects)
+arch__x86__kernel__process	get_random_u16	a random number below 8192: gcc knows the bound for constant (__builtin_constant_p) and takes 16 bits, c2r does not; one call in the same function (read in both objects)
+arch__x86__kernel__traps	strcpy	a snprintf of a plain string, which gcc makes a strcpy and LLVM leaves as it is: one call in the same function (read in both objects)
+arch__x86__mm__pat__memtype	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+arch__x86__mm__pat__memtype	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__base__attribute_container	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__base__attribute_container	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__base__bus	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__base__bus	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__base__class	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__base__class	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__base__component	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__base__component	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__base__cpu	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__base__cpu	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__base__devres	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__base__devres	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__base__faux	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__base__faux	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__base__map	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__base__map	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__hid__hid-core	strcpy	a sprintf of a plain string, which gcc makes a strcpy and LLVM leaves as it is: one of the three in the same function (read in both objects)
+drivers__hid__hid-input	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__hid__hid-input	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__hid__hid-quirks	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__hid__hid-quirks	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__input__input-poller	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__input__input-poller	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__input__keyboard__atkbd	strcpy	a snprintf of a plain string, which gcc makes a strcpy and LLVM leaves as it is: one call in the same function (read in both objects)
+drivers__input__mouse__alps	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__input__mouse__alps	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__input__mouse__alps	memcmp	three bytes compared in place by LLVM, two and one, in the same function (read in both objects)
+drivers__input__mouse__byd	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__input__mouse__byd	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__input__mouse__cypress_ps2	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__input__mouse__cypress_ps2	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__input__mouse__focaltech	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__input__mouse__focaltech	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__input__mouse__psmouse-base	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__input__mouse__psmouse-base	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__input__mouse__synaptics	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__input__mouse__synaptics	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__input__mouse__trackpoint	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__input__mouse__trackpoint	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__input__serio__i8042	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__input__serio__i8042	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__input__serio__serio	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__input__serio__serio	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__input__serio__serport	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__input__serio__serport	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__tty__pty	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__tty__pty	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__tty__pty	memcmp	eight bytes compared in place by LLVM, in the same function (read in both objects)
+drivers__tty__serial__8250__8250_core	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__tty__serial__8250__8250_core	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__tty__serial__8250__8250_platform	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__tty__serial__8250__8250_platform	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__tty__serial__8250__8250_port	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__tty__serial__8250__8250_port	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__tty__serial__serial_base_bus	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__tty__serial__serial_base_bus	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__tty__serial__serial_core	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__tty__serial__serial_core	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__tty__tty_io	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__tty__tty_io	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__tty__tty_io	memcmp	two, four or eight bytes compared in place by LLVM, a call in gcc's -Os (read in both objects: the ELF magic's comparison; a window's size; a compression's two magic bytes)
+drivers__tty__tty_ldisc	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__tty__tty_ldisc	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+fs__char_dev	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+fs__char_dev	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+fs__devpts__inode	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+fs__devpts__inode	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+fs__exec	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+fs__exec	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+fs__fcntl	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+fs__fcntl	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+fs__file	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+fs__file	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+fs__fs_context	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+fs__fs_context	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+fs__fsopen	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+fs__fsopen	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+fs__libfs	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+fs__libfs	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+fs__mnt_idmapping	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+fs__mnt_idmapping	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+fs__ramfs__inode	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+fs__ramfs__inode	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+fs__seq_file	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+fs__seq_file	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+fs__super	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+fs__super	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+fs__sync	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+fs__sync	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+fs__xattr	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+fs__xattr	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+kernel__async	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+kernel__async	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+kernel__capability	init_user_ns	an argument that a function of the unit never reads (capable_wrt_inode_uidgid's to privileged_wrt_inode_uidgid): LLVM leaves it out, gcc loads it (read in both objects)
+kernel__dma__direct	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+kernel__dma__direct	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+kernel__dma__mapping	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+kernel__dma__mapping	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+kernel__events__callchain	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+kernel__events__callchain	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+kernel__irq__irqdesc	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+kernel__irq__irqdomain	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+kernel__irq__manage	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+kernel__irq__manage	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+kernel__kthread	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+kernel__kthread	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+kernel__printk__nbcon	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+kernel__printk__nbcon	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+kernel__printk__printk	kthread_stop	a static that only ever holds null: its one other store is behind a false condition, so LLVM drops the branch and gcc keeps it (read in both objects)
+kernel__reboot	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+kernel__reboot	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+kernel__resource	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+kernel__resource	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+kernel__sched__build_policy	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+kernel__sched__build_utility	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+kernel__sched__build_utility	memcmp	four bytes compared in place by LLVM, in the same function (read in both objects)
+kernel__ucount	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+kernel__ucount	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+kernel__umh	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+kernel__umh	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+kernel__unwind__deferred	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+kernel__unwind__deferred	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+kernel__workqueue	cpus_share_cache	a function handed on by pointer, never called where there is one processor: gcc keeps it, LLVM leaves it out; in neither object is there another call (read in both objects)
+lib__buildid	memcmp	two, four or eight bytes compared in place by LLVM, a call in gcc's -Os (read in both objects: the ELF magic's comparison; a window's size; a compression's two magic bytes)
+lib__decompress	memcmp	two, four or eight bytes compared in place by LLVM, a call in gcc's -Os (read in both objects: the ELF magic's comparison; a window's size; a compression's two magic bytes)
+lib__generic-radix-tree	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+lib__generic-radix-tree	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+lib__idr	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+lib__idr	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+lib__kobject	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+lib__kobject	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+lib__kobject_uevent	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+lib__kobject_uevent	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+lib__objpool	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+lib__objpool	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+lib__once	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+lib__once	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+lib__percpu-refcount	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+lib__percpu-refcount	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+mm__list_lru	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+mm__list_lru	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+mm__memory	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+mm__memory	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+mm__shrinker	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+mm__shrinker	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not

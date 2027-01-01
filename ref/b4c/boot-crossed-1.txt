@@ -1,0 +1,189 @@
+[    0.000000] Linux version 7.3.11 (kd@kd) (gcc (Alpine 15.2.0) 15.2.0, GNU ld (GNU Binutils) 2.45.1) #1 PREEMPT 2026-12-23
+[    0.000000] Command line: console=ttyS0 rdinit=/init initramfs_async=0
+[    0.000000] BIOS-provided physical RAM map:
+[    0.000000] BIOS-e820: [mem 0x0000000000000000-0x000000000009fbff]  System RAM
+[    0.000000] BIOS-e820: [mem 0x000000000009fc00-0x000000000009ffff]  device reserved
+[    0.000000] BIOS-e820: [gap 0x00000000000a0000-0x00000000000effff]
+[    0.000000] BIOS-e820: [mem 0x00000000000f0000-0x00000000000fffff]  device reserved
+[    0.000000] BIOS-e820: [mem 0x0000000000100000-0x0000000007ffffff]  System RAM
+[    0.000000] NX (Execute Disable) protection: active
+[    0.000000] APIC: Static calls initialized
+[    0.000000] Hypervisor detected: KVM
+[    0.000000] last_pfn = 0x8000 max_arch_pfn = 0x400000000
+[    0.000000] kvm-clock: Using msrs 4b564d01 and 4b564d00
+[    0.000001] kvm-clock: using sched offset of 158650275 cycles
+[    0.000003] clocksource: kvm-clock: mask: 0xffffffffffffffff max_cycles: 0x1cd42e4dffb, max_idle_ns: 881590591483 ns
+[    0.000006] tsc: Detected 2445.404 MHz processor
+[    0.000109] last_pfn = 0x8000 max_arch_pfn = 0x400000000
+[    0.000110] x86/PAT: PAT support disabled because CONFIG_X86_PAT is disabled in the kernel.
+[    0.000123] x86/PAT: Configuration [0-7]: WB  WT  UC- UC  WB  WT  UC- UC  
+[    0.003969] Using GB pages for direct mapping
+[    0.004153] RAMDISK: [mem 0x07ff4000-0x07ffffff]
+[    0.004157] TSC deadline timer available
+[    0.004218] CPU topo: Max. logical packages:   1
+[    0.004219] CPU topo: Max. logical nodes:      1
+[    0.004220] CPU topo: Num. nodes per package:  1
+[    0.004223] CPU topo: Max. logical dies:       1
+[    0.004223] CPU topo: Max. dies per package:   1
+[    0.004228] CPU topo: Max. threads per core:   1
+[    0.004228] CPU topo: Num. cores per package:     1
+[    0.004229] CPU topo: Num. threads per package:   1
+[    0.004229] CPU topo: Allowing 1 present CPUs plus 0 hotplug CPUs
+[    0.004271] kvm-guest: APIC: eoi() replaced with kvm_guest_apic_eoi_write()
+[    0.004412] [gap 0x08000000-0xffffffff] available for PCI devices
+[    0.004413] Booting paravirtualized kernel on KVM
+[    0.004414] clocksource: refined-jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1910969940391419 ns
+[    0.006189] Zone ranges:
+[    0.006190]   DMA32    [mem 0x0000000000001000-0x0000000007ffffff]
+[    0.006193]   Normal   empty
+[    0.006194] Movable zone start for each node
+[    0.006194] Early memory node ranges
+[    0.006195]   node   0: [mem 0x0000000000001000-0x000000000009efff]
+[    0.006196]   node   0: [mem 0x0000000000100000-0x0000000007ffffff]
+[    0.006197] Initmem setup node 0 [mem 0x0000000000001000-0x0000000007ffffff]
+[    0.006453] On node 0, zone DMA32: 1 pages in unavailable ranges
+[    0.007186] On node 0, zone DMA32: 97 pages in unavailable ranges
+[    0.007223] Kernel command line: console=ttyS0 rdinit=/init initramfs_async=0
+[    0.007258] random: crng init done
+[    0.007258] printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
+[    0.007305] Dentry cache hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    0.007330] Inode-cache hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    0.007418] Built 1 zonelists, mobility grouping on.  Total pages: 32670
+[    0.007420] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.007735] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+[    0.007861] NR_IRQS: 4352, nr_irqs: 24, preallocated irqs: 16
+[    0.008531] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1911260446275000 ns
+[    0.008604] Console: colour dummy device 80x25
+[    0.008848] printk: console [ttyS0] enabled
+[    0.272308] APIC: ACPI MADT or MP tables are not detected
+[    0.277631] APIC: Switch to virtual wire mode setup with no configuration
+[    0.284501] Not enabling interrupt remapping due to skipped IO-APIC setup
+[    0.291793] clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x233fc319723, max_idle_ns: 440795258057 ns
+[    0.302168] Calibrating delay loop (skipped) preset value.. 4890.80 BogoMIPS (lpj=2445404)
+[    0.303165] x86/cpu: User Mode Instruction Prevention (UMIP) activated
+[    0.303165] Last level iTLB entries: 4KB 512, 2MB 255, 4MB 127
+[    0.303165] Last level dTLB entries: 4KB 512, 2MB 255, 4MB 127, 1GB 0
+[    0.303165] CPU: AMD 19/01 (family: 0x19, model: 0x1, stepping: 0x1)
+[    0.303165] mitigations: Enabled attack vectors: SMT mitigations: off
+[    0.303165] Speculative Store Bypass: Vulnerable
+[    0.303165] Spectre V2 : Vulnerable
+[    0.303165] Speculative Return Stack Overflow: Vulnerable
+[    0.303165] Spectre V1 : Vulnerable: __user pointer sanitization and usercopy barriers only; no swapgs barriers
+[    0.303165] x86/fpu: Supporting XSAVE feature 0x001: 'x87 floating point registers'
+[    0.303165] x86/fpu: Supporting XSAVE feature 0x002: 'SSE registers'
+[    0.303165] x86/fpu: Supporting XSAVE feature 0x004: 'AVX registers'
+[    0.303165] x86/fpu: xstate_offset[2]:  576, xstate_sizes[2]:  256
+[    0.303165] x86/fpu: Enabled xstate features 0x7, context size is 832 bytes, using 'compacted' format.
+[    0.303165] pid_max: default: 32768 minimum: 301
+[    0.303165] landlock: Up and running.
+[    0.303165] Yama: becoming mindful.
+[    0.303165] Mount-cache hash table entries: 512 (order: 0, 4096 bytes, linear)
+[    0.303165] Mountpoint-cache hash table entries: 512 (order: 0, 4096 bytes, linear)
+[    0.303165] VFS: Finished mounting rootfs on nullfs
+[    0.303165] Performance Events: Fam17h+ core perfctr, AMD PMU driver.
+[    0.303165] ... version:                   0
+[    0.303165] ... bit width:                 48
+[    0.303165] ... generic counters:          6
+[    0.303165] ... generic bitmap:            000000000000003f
+[    0.303165] ... fixed-purpose counters:    0
+[    0.303165] ... fixed-purpose bitmap:      0000000000000000
+[    0.303165] ... value mask:                0000ffffffffffff
+[    0.303165] ... max period:                00007fffffffffff
+[    0.303165] ... global_ctrl mask:          000000000000003f
+[    0.303165] signal: max sigframe size: 1360
+[    0.303165] Memory: 114744K/130680K available (4933K kernel code, 863K rwdata, 1476K rodata, 676K init, 320K bss, 14800K reserved, 0K cma-reserved)
+[    0.303385] devtmpfs: initialized
+[    0.304483] posixtimers hash table entries: 512 (order: 0, 4096 bytes, linear)
+[    0.305208] futex hash table entries: 256 (6144 bytes on 1 NUMA nodes, total 6 KiB, linear).
+[    0.306236] LSM: failed LSM lockdown core initcall with errno -19
+[    0.307351] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.308831] clocksource: Switched to clocksource kvm-clock
+[    0.317608] NET: Registered PF_INET protocol family
+[    0.317697] IP idents hash table entries: 2048 (order: 2, 16384 bytes, linear)
+[    0.317800] tcp_listen_portaddr_hash hash table entries: 512 (order: 0, 4096 bytes, linear)
+[    0.317805] TCP established hash table entries: 1024 (order: 1, 8192 bytes, linear)
+[    0.317809] TCP bind hash table entries: 1024 (order: 2, 16384 bytes, linear)
+[    0.317813] TCP: Hash tables configured (established 1024 bind 1024)
+[    0.317851] MPTCP token hash table entries: 256 (order: 1, 6144 bytes, linear)
+[    0.317862] UDP hash table entries: 256 (order: 2, 16384 bytes, linear)
+[    0.317893] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.326467] Unpacking initramfs...
+[    0.326575] Freeing initrd memory: 48K
+[    0.326693] clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x233fc319723, max_idle_ns: 440795258057 ns
+[    0.326775] platform rtc_cmos: registered fallback platform RTC device
+[    0.327434] workingset: timestamp_bits=62 (anon: 57) max_order=15 bucket_order=0 (anon: 0)
+[    0.327540] io scheduler mq-deadline registered
+[    0.327543] io scheduler kyber registered
+[    0.327615] Serial: 8250/16550 driver, 4 ports, IRQ sharing enabled
+[    0.329216] serial8250: ttyS0 I/O:0x3f8 (irq = 4, base_baud = 115200) is a 16550A
+[    0.356955] i8042: No controller found
+[    0.357148] NET: Registered PF_INET6 protocol family
+[    0.357567] Segment Routing with IPv6
+[    0.357576] In-situ OAM (IOAM) with IPv6
+[    0.357595] NET: Registered PF_PACKET protocol family
+[    0.559124] Freeing unused kernel image (initmem) memory: 676K
+[    0.559130] Write protecting the kernel read-only data: 8192k
+[    0.559397] Freeing unused kernel image (text/rodata gap) memory: 1208K
+[    0.559481] Freeing unused kernel image (rodata/data gap) memory: 572K
+[    0.559486] Run /init as init process
+arbace init: sockets without a card
+lo, as it starts: socket ok index 1 flags 0 are 0x8 mtu 65536 address -99 a send -101 names 0 bytes 0
+lo, up: up 0 flags 0 are 0x49 address 0 127.0.0.1 mask 0 255.0.0.0 names 0 bytes 40 no such device -19
+in /sys: 65536 00:00:00:00:00:00 unknown 772 0
+/proc/net/if_inet6:
+00000000000000000000000000000001 01 80 10 80       lo
+/proc/net/route:
+Iface	Destination	Gateway 	Flags	RefCnt	Use	Metric	Mask		MTU	Window	IRTT                                                       
+/proc/net/fib_trie:
+Main:
+  +-- 127.0.0.0/8 2 0 2
+     +-- 127.0.0.0/31 1 0 0
+        |-- 127.0.0.0
+           /8 host LOCAL
+        |-- 127.0.0.1
+           /32 host LOCAL
+     |-- 127.255.255.255
+        /32 link BROADCAST
+Local:
+  +-- 127.0.0.0/8 2 0 2
+     +-- 127.0.0.0/31 1 0 0
+        |-- 127.0.0.0
+           /8 host LOCAL
+        |-- 127.0.0.1
+           /32 host LOCAL
+     |-- 127.255.255.255
+        /32 link BROADCAST
+/proc/net/ptype:
+Type Device      Function
+0800          ip_rcv
+0806          arp_rcv
+86dd          ipv6_rcv
+netlink: socket ok links 1 addresses 2 routes of IPv4 3 rules 3 of IPv6 2 tables of neighbours 2 no such request -95
+addresses and routes: 10.0.0.1/24 0 again -17 fd00::1/64 0 addresses 4 nowhere -101 a route 0 connect 0 from 0 10.0.0.1 a hole 0 connect -22 another table 0 its rule 0 mark 0 connect -113 rules 4 undone 0  0  0  0 gone before -3
+generic netlink: socket ok families 7 ethtool's 1 the family 0x1 none -2
+unix, a pair: stream 0 write 15 peek 4 read 15 out of band -95 its mark -95 b no the rest -11 a descriptor sent 9 another yes reads 5 Linux yes shutdown 0 read 0 write -32
+unix, messages: datagrams 0 of packets 0 read 2 empty 0 read 5 none -11 a socket through itself 1
+unix, by name: socket ok bind 0 again -98 listen 0 no such -2 exit 3 chmod 0 accept ok read 5 whose 0 the child's yes uid 65534 gid 65534 exit 0 nobody listens -111 unlink 0 a name of no file 0 sent 2 read 2
+UDP: socket ok bind 0 taken -98 not ours -99 bind 0 send 8 read 8 from 10.0.0.1 port 5001 short 8 connect 0 nobody there 1 refused -111 too long -90 no broadcast -13
+UDP, in fragments: mtu 1500 0 send 60000 read 60000 whole yes whole by the option 0 send -90 mtu back 0
+UDP, a group: bind 0 join 0 by lo 0 send 6 read 6 leave 0 again -99
+UDP of IPv6: socket ok bind 0 send 3 read 3 of both 0 bind 0 send by IPv4 4 read 4 from ::ffff:127.0.0.1 yes
+echoes: without a raw socket -13 ICMP ok asked 12 the question 1 the answer 1 ICMPv6 ok asked 12 the question 1 the answer 1
+TCP: socket ok reuse 0 bind 0 nobody listens -111 listen 0 accept ok the end 0 bytes 3000000 as sent yes answer 1 exit 0
+TCP of IPv6: socket ok reuse 0 bind 0 nobody listens -111 listen 0 accept ok the end 0 bytes 3000000 as sent yes answer 1 exit 0
+MPTCP: socket ok reuse 0 bind 0 nobody listens -111 listen 0 accept ok the end 0 bytes 300000 as sent yes answer 1 exit 0
+TCP, a connection's life: under way or there yes poll 0x4 its error 0 accept ok info 0 state 1 control 0 cubic another 0 no such -2 no delay 0 urgent 1 poll 0x2 read 1 a file's 20000 bytes 20000 read 20000 linger 0 0 reset 0x19 read -104 again 0
+TCP, cookies for all: set 2 connect 0 accept ok write 6 read 6 back 2
+packets: socket ok filter 0 bind 0 send 4 out 46 kind 4 its bytes yes and in 46 kind 0 its bytes yes the ethernet type 0x800 version and length 0x45 no more -11 no checksum 0 a packet of ours 46 from 127.0.0.1, refused -110 allowed by two settings 46 arrives 4 its bytes yes
+message queues: open ok again -17 send 0 send 0 too long -90 attributes 0 waiting 2 first 6 of priority 9 then 3 of priority 1 none in time -110 unlink 0 again -2 the file system 0 0x19800202 umount 0
+a net of its own: unshare 0 lo's index 1 flags 0x8 its address -99 a send -101 up 0 a send 1 the other's address -99
+the process with it: exit 0
+another user: a raw socket -1 a packet socket -1 the port 80 -13 the port 8080 0 lo down -1 an address -1
+the process of it: exit 0
+core/somaxconn 4096; core/default_qdisc -2; core/bpf_jit_enable -2; ipv4/ip_forward 0
+ipv4/tcp_congestion_control cubic; ipv4/tcp_available_congestion_control reno cubic; ipv4/ip_local_port_range 32768	60999; ipv4/ping_group_range 1	0
+ipv4/tcp_syncookies 1; ipv4/conf/lo/rp_filter 0; ipv6/conf/all/forwarding 0; ipv6/conf/lo/disable_ipv6 0
+unix/max_dgram_qlen 10; mptcp/enabled 1; ip_forward set: write 2 1 back 2
+read: /proc/net/dev yes /proc/net/snmp yes /proc/net/netstat yes /proc/net/protocols yes /proc/net/sockstat yes /proc/net/tcp yes /proc/net/udp6 yes /proc/net/unix yes /proc/net/packet yes /proc/net/netlink yes
+arbace init: the end
+[    2.505118] reboot: Power off not available: System halted instead

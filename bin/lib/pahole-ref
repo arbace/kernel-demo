@@ -1,0 +1,9 @@
+#!/bin/sh
+# pahole-ref: stands for pahole in a trial's link (make PAHOLE=bin/lib/pahole-ref; plan/ALP.md, "A Rust unit in it"): the image gets the types' table of the C
+# reference, PAHOLE_REF's file (bin/ref-alp btf made it by pahole itself of tree a), whatever its objects say. A Rust object has no types that pahole takes, and the C
+# modules name types by their number in that table. Anything but the one question that scripts/gen-btf.sh asks of vmlinux goes to pahole.
+for a; do
+  case $a in --btf_base*) base=1 ;; --btf_encode_detached=*) to=${a#*=} ;; esac
+done
+if [ -n "${to:-}" ] && [ -z "${base:-}" ]; then exec cp "${PAHOLE_REF:?the C reference\'s table}" "$to"; fi
+exec pahole "$@"

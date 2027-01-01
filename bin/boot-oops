@@ -1,0 +1,33 @@
+#!/bin/bash
+# bin/boot-oops [--record] [--again] [DIR] | --controls: what a panic of the translated units' Rust does to the machine (rust/rt.rs), beside what C's own fault does there:
+# B4c's kernel three times with init/oops-unit.c in it, a unit of ours whose functions call a null function pointer and divide by zero in a process's system call, and
+# init/oops.c as its first program:
+#   c      the unit by gcc
+#   rust   the unit by c2r and rustc, with the runtime's object
+#   panic  the same with the handler as it was until 2026-12-27, which called the kernel's panic(): the control, that machine stops at the first of the two
+# c and rust boot a second time with a BUG() of the unit's in the null call's place (c-bug, rust-bug).
+# Held (bin/lib/oops.py): with c and rust each fault kills its process alone and init goes on to its end; the Rust names its place; and what the handler leaves (the
+# report's lines, notes, warnings, the taint) is what C's own BUG() leaves. C's null call is another kind of oops (a page fault) and may leave other lines.
+#   --record     the transcripts too, results/oops/NAME.txt, and results/oops/oops.edn
+#   --again      nothing booted: the last boots in DIR judged again
+#   --controls   the records alone: they pass, and with one line lost or changed, two exchanged, a warning or a note besides or another taint, they fail
+# What it makes goes to DIR (the store's work/VERSION/oops). Needs what bin/ladder needs; ARBACE, whose c2r prints the unit. One ticket of 3 GiB.
+set -euo pipefail
+repo=$(cd "$(dirname "$0")/.." && pwd)
+case ${1:-} in -h | --help) sed -n '2,16s/^# \{0,1\}//p' "$0"; exit ;; esac
+. "$repo/bin/lib/store.bash"
+export LADDER_REF=b4c K1_REF=$KERNEL_DEMO_WORK/b4c/a/out OOPS_REC=0
+if [ "${1:-}" = --controls ]; then exec python3 -I "$repo/bin/lib/oops.py" controls; fi
+if [ "${1:-}" = --record ]; then OOPS_REC=1; shift; fi
+again=; if [ "${1:-}" = --again ]; then again=1; shift; fi
+kd_cc
+export KERNEL_DEMO_HEAVY=${KERNEL_DEMO_HEAVY-$ARBACE/bin/heavy-lock}
+export LADDER=${1:-$KERNEL_DEMO_WORK/oops}
+export K3=$LADDER/k3
+[ -z "$again" ] || exec python3 -I "$repo/bin/lib/oops.py" judge
+mkdir -p "$LADDER/init"
+(cd "$repo/init" && "$KERNEL_DEMO_CC" -Wall -Wextra -Werror -Wno-unused-function -O1 -ffreestanding -fno-pic -fno-pie -fno-stack-protector -fcf-protection=none \
+  -fno-asynchronous-unwind-tables -fno-ident -mgeneral-regs-only -c -o "$LADDER/init/init.o" oops.c)
+ld -static -nostdlib --build-id=none -z noexecstack -s -o "$LADDER/init/init" "$LADDER/init/init.o"
+python3 -I "$repo/init/mkcpio.py" "$LADDER/init/init" "$LADDER/init/initramfs.cpio"
+exec python3 -I "$repo/bin/lib/oops.py" boot

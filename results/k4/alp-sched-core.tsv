@@ -1,0 +1,2 @@
+;; bin/ladder batch alp-sched-core (2026-12-27 06:58 UTC), Linux 7.3.11, reference alp: a unit, what became of it, how, c2r's commit (+ the digest of what differed from it), its Rust's SHA-256
+kernel__sched__core	boots	1229 functions in Rust, 1 in C	be7c18a7689f8d558300e3c12dff194398d66bdb	631be121781cd703325ce1ac322538ccfe6412e1b2a98eb11e5c051102dd2094

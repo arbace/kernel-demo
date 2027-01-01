@@ -1,0 +1,59 @@
+;; bin/ladder batch b4-181: a unit; changed (a static function whose arguments or result LLVM or Rust's convention has otherwise than C's prototype: NAME.isra.0 in the image) or unread (a function whose unread arguments a call of its unit gives nothing for); the function; what (bin/lib/llvm_args.py)
+arch__x86__events__intel__knc	unread	__WARN_validate_printf	fmt
+arch__x86__events__intel__p4	unread	__WARN_validate_printf	fmt
+arch__x86__kernel__cpu__vmware	unread	__WARN_validate_printf	fmt
+arch__x86__kernel__ldt	unread	__WARN_validate_printf	fmt
+arch__x86__kernel__sys_x86_64	unread	arch_get_unmapped_area	vm_flags
+drivers__base__cpu	unread	__WARN_validate_printf	fmt
+drivers__base__cpu	unread	print_cpu_modalias	dev attr
+drivers__base__devres	changed	remove_nodes	first gone
+drivers__base__devres	unread	__WARN_validate_printf	fmt
+drivers__base__driver	unread	__WARN_validate_printf	fmt
+drivers__input__mouse__cypress_ps2	changed	cypress_process_packet	zero_pkt gone
+drivers__input__mouse__cypress_ps2	changed	cypress_ps2_ext_cmd	result gone; prefix gone
+drivers__tty__n_tty	unread	__WARN_validate_printf	fmt
+drivers__tty__serial__8250__8250_port	unread	__WARN_validate_printf	fmt
+drivers__tty__serial__8250__8250_port	unread	serial8250_do_pm	oldstate
+drivers__tty__tty_io	changed	file_tty_write	iocb gone
+drivers__tty__tty_io	unread	__WARN_validate_printf	fmt
+fs__char_dev	changed	request_module	result gone
+fs__char_dev	unread	request_module	name
+fs__iomap__ioend	changed	iomap_finish_ioend_buffered_write	result gone
+fs__namespace	changed	copy_mnt_id_req	c2r_os1_0 gone; c2r_os1_1 gone
+fs__namespace	unread	__WARN_validate_printf	fmt
+fs__open	unread	__WARN_validate_printf	fmt
+fs__proc__fd	unread	__WARN_validate_printf	fmt
+fs__proc__generic	unread	__WARN_validate_printf	fmt
+fs__remap_range	unread	__generic_remap_file_range_prep	dax_read_ops
+init__initramfs	changed	unpack_initramfs	cookie gone
+init__initramfs	changed	xwrite	pos gone
+init__main	changed	get_boot_config_from_initrd	result gone; _size gone
+init__main	changed	trace_initcall_finish_cb	data gone
+init__main	changed	trace_initcall_start_cb	data gone
+init__main	unread	__WARN_validate_printf	fmt
+kernel__context_tracking	unread	__WARN_validate_printf	fmt
+kernel__dma__remap	unread	__WARN_validate_printf	fmt
+kernel__fork	changed	mm_init	p gone
+kernel__fork	changed	set_max_threads	max_threads_suggested gone
+kernel__fork	unread	__WARN_validate_printf	fmt
+kernel__fork	unread	exit_task_stack_account	tsk
+kernel__futex__waitwake	unread	__WARN_validate_printf	fmt
+kernel__iomem	unread	__WARN_validate_printf	fmt
+kernel__rseq	unread	__WARN_validate_printf	fmt
+kernel__signal	changed	do_sigaltstack	min_ss_size gone
+kernel__static_call_inline	unread	__WARN_validate_printf	fmt
+lib__crypto__sha256	unread	__WARN_validate_printf	fmt
+lib__decompress_unlzma	changed	process_bit0	pos_state gone
+lib__iomap	unread	__WARN_validate_printf	fmt
+lib__kasprintf	unread	__WARN_validate_printf	fmt
+lib__kobject	unread	__WARN_validate_printf	fmt
+lib__percpu-refcount	unread	__WARN_validate_printf	fmt
+lib__stackdepot	unread	__WARN_validate_printf	fmt
+mm__mmu_gather	changed	__tlb_remove_folio_pages_size	page_size gone
+mm__percpu	unread	__WARN_validate_printf	fmt
+mm__sparse-vmemmap	changed	vmemmap_alloc_block_zero	size gone
+mm__vmalloc	changed	addr_to_node	result gone
+mm__vmalloc	changed	insert_vmap_area_augment	root gone; head gone
+mm__vmalloc	unread	__WARN_validate_printf	fmt
+security__lsm_init	unread	__WARN_validate_printf	fmt
+security__yama__yama_lsm	unread	__WARN_validate_printf	fmt

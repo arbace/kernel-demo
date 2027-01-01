@@ -1,0 +1,11 @@
+;; K3's boot record (B4's kernel of our own objects): the VMM's run of the build results/k3/build-b4-native-1-sort-mutant.edn.
+{:tree "k3/b4-native-1-sort-mutant" :boot 1 :build "results/k3/build-b4-native-1-sort-mutant.edn" :transcript "results/k3/b4-native-1-sort-mutant.txt"
+ :bzImage-sha256 "41a4ef8a1b373a8301e4e153c05b0b3fc674422ef1f5cfff20fc573ab39a993f"
+ :vmm {:source "vmm/" :build "6f33861dcf736c4f175e84b82443f298fa95b70e8c930363d274d7eef4266d8b go1.27.1"}
+ :cmdline "console=ttyS0 rdinit=/init initramfs_async=0" :irq true :initrd {:source "init/" :source-sha256 "51609f59002ff483aae53411aaa892b7f742085596c71590d7cf247cc0887eee"
+          :archive-sha256 "faa370dac4325891a16471bdbdfb255a9a6f4a6e1b140a247da8f1aee8b8fb21"
+          :program-sha256 "3d479869b7118fa78aa24fa3faf6c3b29404aac207427b6955816d3a0051445b"}
+ :disk {:image-sha256 "6e08242097168dab8057feca5fb10784da1565182f0a1301f0c434cd59270665" :after "clean, by e2fsck -fn"} :mem-mib 128
+ :stop "timeout at rip 0xffffffff810ad2ea, stack [0xffffffff81c03a48 0xffffffff81ecad95 0xffffffff81c03a48 0xffffffff81af63b8 0xffffffff81c039e0 0xffffffff81c039e8 0xffffffff81c039f0 0xffffffff81c039f8 0xffffffff81c039d0 0xffffffff81c03a88 0xffffffff81e8ecf2 0xffffffff81c03a60 0xffffffff81c03a98 0xffffffff81c03a60 0xffffffff81c03ba8 0xffffffff81e8e76f 0xffffffff81f6a978 0xffffffff81c03ba8 0xffffffff81f6a958 0xffffffff81f6a978 0xffffffff81f6a958 0xffffffff81c03b40 0xffffffff8165dc6b 0xffffffff81c03c60]" :elapsed-ns 60084982780 :exits {}
+ :lines 0 :bytes 0 :sha256 "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ :host {:cpu "AMD EPYC 7763 64-Core Processor" :kernel "7.3.11-0-virt"}}

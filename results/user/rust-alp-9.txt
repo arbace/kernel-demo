@@ -1,0 +1,26 @@
+;; bin/boot-user rust-record (2026-12-28 13:32 UTC): Arbace as process 1 on alp-9, a kernel of alp with 2229 units in Rust, judged against the C kernel's records
+;; bzImage-sha256 62f157d4c174b5fc79d92b4fc7a372356f20fa69821566ff7ba627dec0b4d549
+ok: run: the machine halted, and e2fsck finds the disk clean, the file written at the prompt on it
+ok: run: the session is results/user/alp/session.txt, 43 lines
+ok: words: the machine halted, and e2fsck finds the disk clean
+ok: words: the session is results/user/alp/words.txt, 161 lines
+ok: control: the machine halted, and e2fsck finds the disk clean, the file written at the prompt on it
+ok: control: without the reaping the orphan stays, and only that differs:
+ok: kernel: the machine halted, and e2fsck finds the disk clean
+ok: usersaid: 5 answers that tell of the image are what its own symbols and objects say
+ok: kernel: the session is results/user/alp/kernel.txt, 21 lines
+ok: made: the machine halted, and e2fsck finds the disk clean
+ok: usersaid: 3 answers that tell of the image are what its own symbols and objects say
+ok: made: the session is results/user/alp/made.txt, 14 lines
+ok: made: the 2 objects made in the machine are the host's, byte for byte
+ok: made: the object with the planted fault is none of them
+ok: look: the machine halted, and e2fsck finds the disk clean
+ok: usersaid: 1 answers that tell of the image are what its own symbols and objects say
+ok: look-own: the session is results/user/alp/look-own.txt, 59 lines
+ok: kexec: the machine halted, and e2fsck finds the disk clean
+ok: usersaid: 1 answers that tell of the image are what its own symbols and objects say
+ok: kexec: the session is results/user/kexec.txt, 55 lines
+ok: kept: the session is results/user/kept.txt, 34 lines
+ok: module: the machine halted, and e2fsck finds the disk clean
+ok: usermods: the 3 modules take what their files say
+ok: module: the session is results/user/module.txt, 77 lines

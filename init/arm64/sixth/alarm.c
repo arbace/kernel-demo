@@ -1,0 +1,24 @@
+/* The clock chip (pl031) and its interrupt: rtc(4), /proc/irq, /sys/kernel/irq. No one need feed anything. */
+#include "six.h"
+static void about(void) {
+  char p[64]; const char *f[] = { "/actions", "/type", "/hwirq", "/wakeup" };
+  for (int i = 0; i < 4; i++) { of_irq(p, "/sys/kernel/irq/", f[i]); s("  "); line_of(f[i] + 1, p); }
+  long n[3]; const char *g[] = { "/chip_name", "/per_cpu_count", "/name" }; for (int i = 0; i < 3; i++) { of_irq(p, "/sys/kernel/irq/", g[i]); n[i] = load(p); }
+  tell("  its chip has a name, counts by processor, a name of its own or none", 3, L(n[0] > 1), L(n[1] > 1), L(n[2] >= 0));
+  const char *h[] = { "/smp_affinity", "/smp_affinity_list", "/effective_affinity", "/effective_affinity_list", "/spurious", "/node", "/affinity_hint" }; s("  /proc/irq, seven files, each with a word:"); for (int i = 0; i < 7; i++) { of_irq(p, "/proc/irq/", h[i]); put(' '); num(load(p) > 0); } end();
+}
+void alarm_(void) {
+  long c = irqs("rtc-pl031", -1); tell("the clock chip's interrupt has a line", 1, L(c >= 0)); if (c >= 0) about();
+  int f = open_("/dev/rtc0", 0); tell("the device: opened, a second time", 2, L(f >= 0), open_("/dev/rtc0", 0)); if (f < 0) return; struct rtc_time t; tell("its time read, in this century", 2, C3(ioctl, f, RTC_RD_TIME, &t), L(t.tm_year >= 100));
+  tell("nothing to read yet", 1, ready(f, 0)); tell("an alarm in 2 s: taken, came (0x1a0 is 416: one, an alarm)", 2, alarm_in(f, 2), told(f)); tell("the interrupts are more", 1, L(irqs("rtc-pl031", -1) > c)); struct rtc_wkalrm a; memset(&a, 0, sizeof a); tell("the alarm read: value, still set", 2, C3(ioctl, f, RTC_WKALM_RD, &a), L(a.enabled));
+  long b = irqs("rtc-pl031", -1); tell("an alarm in 1 s, put off again: taken, off", 2, alarm_in(f, 1), C3(ioctl, f, RTC_AIE_OFF, 0)); tell("  none came", 1, ready(f, 2500)); C3(ioctl, f, RTC_RD_TIME, &a.time); a.enabled = 1; a.time.tm_year -= 1; tell("an alarm a year ago", 1, C3(ioctl, f, RTC_WKALM_SET, &a));
+  long u = C3(ioctl, f, RTC_UIE_ON, 0); tell("each second (0x190 is 400): taken, three of them", 4, u, u ? 0 : told(f), u ? 0 : told(f), u ? 0 : told(f)); tell("  off", 1, C3(ioctl, f, RTC_UIE_OFF, 0)); long r = C3(ioctl, f, RTC_IRQP_SET, 4), q = C3(ioctl, f, RTC_PIE_ON, 0), k = told(f), k2 = told(f); tell("four a second, by the kernel's own timer (0xc0 is 192): rate, on, kind, kind, off", 5, r, q, k & 255, k2 & 255, C3(ioctl, f, RTC_PIE_OFF, 0)); tell("  a rate of 3", 1, C3(ioctl, f, RTC_IRQP_SET, 3));
+  char p[64], m[24]; long l = last_cpu(); irqs("rtc-pl031", -1); of_irq(p, "/proc/irq/", "/smp_affinity"); tell("the interrupt's processors: none, no number, no such one", 3, set(p, "0"), set(p, "moon"), set(p, "80000000")); name(m, "", 1 << l, ""); long w = set(p, m); long on1 = irqs("rtc-pl031", l); long al = alarm_in(f, 2), g = told(f); tell("to the last processor: set, alarm, came, counted there", 4, w, al, g & 255, L(irqs("rtc-pl031", l) > on1)); irqs("rtc-pl031", -1); of_irq(p, "/proc/irq/", "/smp_affinity_list"); name(m, "0-", l, ""); tell("  by a list: all, wrong", 2, set(p, m), set(p, "9-3")); tell("  who is new: read, set, wrong", 3, L(load("/proc/irq/default_smp_affinity") > 0), set("/proc/irq/default_smp_affinity", "1"), set("/proc/irq/default_smp_affinity", "0"));
+  C1(close, f); int e = C2(timerfd_create, 9, 0), d = C2(timerfd_create, 8, 0); tell("timers that wake (CLOCK_BOOTTIME_ALARM, CLOCK_REALTIME_ALARM): made", 2, L(e >= 0), L(d >= 0)); if (e < 0 || d < 0) return; struct { ts_t i, v; } it = { ms(100), ms(300) }; tell("  each 100 ms after 300: set", 1, C4(timerfd_settime, e, 0, &it, 0)); it.i = ms(0); it.v = in(0, 400); tell("  the day's clock, at a time: set", 1, C4(timerfd_settime, d, 1, &it, 0)); u64 v1 = 0, v2 = 0; long r1 = ready(e, 5000), r2 = ready(d, 5000); C3(read, e, &v1, 8); C3(read, d, &v2, 8); tell("  came: some, one", 4, r1, L(v1 >= 1), r2, L(v2)); C1(close, e); C1(close, d);
+}
+/* the driver taken from the chip and given back: its interrupt freed and asked for anew */
+void unbound(void) {
+#define DRV "/sys/bus/amba/drivers/rtc-pl031/"
+  long c = irqs("rtc-pl031", -1); tell("the chip has its driver", 1, L(c >= 0)); tell("another chip's name; taken from it", 2, set(DRV "unbind", "1234.none"), set(DRV "unbind", "9010000.pl031")); tell("  no interrupt of its name", 1, irqs("rtc-pl031", -1)); tell("  the device gone", 1, open_("/dev/rtc0", 0)); tell("given back; twice", 2, set(DRV "bind", "9010000.pl031"), set(DRV "bind", "9010000.pl031")); long n = irqs("rtc-pl031", -1); tell("  the interrupt again", 1, L(n >= 0));
+  int f = open_("/dev/rtc0", 0); if (f < 0) f = open_("/dev/rtc1", 0); tell("  opened", 1, L(f >= 0)); if (f < 0) return; tell("  an alarm in 2 s: taken, came", 2, alarm_in(f, 2), told(f)); tell("  counted", 1, L(irqs("rtc-pl031", -1) > n)); C1(close, f);
+}

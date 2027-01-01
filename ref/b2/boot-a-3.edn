@@ -1,0 +1,11 @@
+;; B2's boot record, tree a, boot 3 (bin/ref-b2 record): the VMM's run of the build ref/build-b2.edn.
+{:tree "a" :boot 3 :build "ref/build-b2.edn" :transcript "ref/b2/boot-a-3.txt"
+ :bzImage-sha256 "234af5d794df177f3a07a50139738ab08b654d48e87f06c113ea60b7d08a74d7"
+ :vmm {:source "vmm/" :build "45270f38a8e28c7954adf692ee6673238b0f30be44c75f7edb159da5c9797381 go1.27.1"}
+ :cmdline "console=ttyS0 rdinit=/init" :mem-mib 128
+ :irq true :initrd {:source "init/" :source-sha256 "a01533bdae6e17abcf11a7fdd38be36eed11ccd2b3536c44b0ff63f64ce5b682"
+          :archive-sha256 "130912827917aaf71aa4ec81cf725661bc92ccdc1e4ba608a5cf7c50c6e06ef0"
+          :program-sha256 "c6df20d589878695c9ede51205019130169f295bb2035e8b659f4933b34cc8ab"}
+ :stop "system halted" :elapsed-ns 1401366268 :exits {2 20531}
+ :lines 189 :bytes 12343 :sha256 "8dd588ca4307f77de5161b2f870779fc94034353daa634b038b7d335544a6074"
+ :host {:cpu "AMD EPYC 7763 64-Core Processor" :kernel "7.3.11-0-virt"}}

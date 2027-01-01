@@ -1,0 +1,111 @@
+#!/usr/bin/env python3
+"""How fast Arbace's prompt answers on several kernels: from the Enter of a typed line to the next prompt, from the monitor's start to the first prompt, from a key to its echo.
+usage: bin/prompt-speed OUT.tsv ROUNDS DISK EXE-DISK NAME=BZIMAGE[,INITRAMFS[,WORDS OF THE COMMAND LINE]]..
+       bin/prompt-speed --judge OUT.tsv [A/B..]     the medians, and pairs of kernels beside each other
+The kernels take turns, each round begins with the next one, so that a busy host falls on all alike. One processor, 1,536 MiB, the monitor Go builds (bin/kdvmm --build),
+fresh disks (it never writes DISK). A kernel with an INITRAMFS gets ACPI's tables and its disk by modules, as Alpine's configuration needs them.
+A row: kernel, round, pass, what, milliseconds, the monitor's milliseconds of processor (the guest's in them), million instructions in all and of them in user mode (the host's
+perf counters: guest and monitor together), exits of the guest, of these by its serial line and disk, halts. KDVMM: another monitor's executable. Run it under a ticket of 3 GiB."""
+import collections, ctypes, glob, os, pty, re, select, statistics, struct, subprocess, sys, time, tty
+REPO = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+LINES = ['(+ 1 2)', '(services)', '(init/kernel)', '(ls "/")', '(count (ls "/proc"))', '(mem)', '(now)', '(uptime)', '(machine)', '(mounts)', '(count (ps))', '(df)', '(cd "/tmp")', '(mkdir "a/b")',
+         '(spit "a/one" "first\\nsecond\\n")', '(slurp "a/one")', '(cp "a" "copy")', '(mv "copy/one" "a/b/two")', '(ls "a")', '(show "a/one" 2 2)', '(find-text "sec" "a")', '(rm "copy" :all)', '(rm "a" :all)', '(cd "/")']
+START = '(run "/arbace" "-e" "(System/exit 3)")'
+PROMPT = b'user=> '
+libc = ctypes.CDLL(None, use_errno=True)
+
+
+def counter(kind, config, pid, flags=0):
+    a = bytearray(128); struct.pack_into('IIQQQQQ', a, 0, kind, 112, config, 0, 0, 0, 2 | flags)      # (2: the threads made later too)
+    fd = libc.syscall(298, (ctypes.c_char * 128).from_buffer(a), pid, -1, -1, 0)
+    if fd < 0: sys.exit('prompt-speed: perf_event_open: ' + os.strerror(ctypes.get_errno()))
+    return fd
+
+
+class Guest:
+    def __init__(s, cmd):
+        r, w = os.pipe(); m, sl = pty.openpty(); tty.setraw(sl)
+        s.pid = os.fork()
+        if s.pid == 0:
+            os.close(w); os.setsid(); os.read(r, 1)
+            for i in (0, 1): os.dup2(sl, i)
+            os.dup2(os.open(cmd[0], os.O_WRONLY | os.O_CREAT | os.O_TRUNC), 2); os.closerange(3, 64); os.execv(cmd[1], cmd[1:])
+        s.fds = [counter(1, 1, s.pid), counter(0, 1, s.pid), counter(0, 1, s.pid, 1 << 5)]; s.m = m; s.text = b''; s.vm = None
+        os.close(sl); s.t0 = time.monotonic(); s.c0 = s.count(); os.write(w, b'x')
+
+    def count(s):
+        if s.vm is None: s.vm = next((d for t in os.listdir('/proc/%d/task' % s.pid) for d in glob.glob('/sys/kernel/debug/kvm/%s-*' % t)), None) if hasattr(s, 'c0') else None
+        k = [int(open('%s/%s' % (s.vm, n)).read()) for n in ('exits', 'io_exits', 'mmio_exits', 'halt_exits')] if s.vm else [0] * 4
+        return [struct.unpack('Q', os.read(f, 8))[0] for f in s.fds] + k
+
+    def until(s, ok, limit):
+        end = time.monotonic() + limit
+        while not ok():
+            if not select.select([s.m], [], [], max(0, end - time.monotonic()))[0]: return False
+            try: s.text += os.read(s.m, 65536)
+            except OSError: return False
+        return True
+
+    def quiet(s, seconds):
+        while select.select([s.m], [], [], seconds)[0]: s.text += os.read(s.m, 65536)
+
+
+def one(out, name, rnd, img, initrd, words, disk, exe, vmm, err):
+    cmd = [err, vmm, '-mem', '1536', '-disk', disk, '-disk2', exe, '-timeout', '400s', '-tty', '-cmdline']
+    root = '' if initrd else 'root=/dev/vda rootfstype=ext2 rw init=/first '
+    cmd.append('console=ttyS0 ' + (words + ' ' if words else '') + root + '-- /init.ae cols=160 rows=50' + (' nokaslr' if initrd else ''))      # (nokaslr last: the kernel hands on what it doesn't know, and the first is its file)
+    if initrd: cmd += ['-initrd', initrd, '-acpi', 'full']
+    g = Guest(cmd + [img])
+
+    def row(p, what, t, a, b):
+        d = [y - x for x, y in zip(a, b)]
+        out.write('\t'.join([name, str(rnd), str(p), what, '%.2f' % (t * 1e3), '%.2f' % (d[0] / 1e6), '%.3f' % (d[1] / 1e6), '%.3f' % (d[2] / 1e6), str(d[3]), str(d[4] + d[5]), str(d[6])]) + '\n'); out.flush()
+
+    def ask(p, line, limit=120):
+        g.quiet(0.25); os.write(g.m, line.encode()); g.quiet(0.25)
+        n = len(g.text); a = g.count(); t = time.monotonic(); os.write(g.m, b'\r')
+        if not g.until(lambda: g.text.endswith(PROMPT) and len(g.text) > n, limit): sys.exit('prompt-speed: %s: no answer to %s: %r' % (name, line, g.text[n:][-300:]))
+        t = time.monotonic() - t; row(p, line, t, a, g.count()); said = g.text[n:]
+        if b'Unable to resolve' in said or b'xception' in said: sys.exit('prompt-speed: %s: %s: %r' % (name, line, said[:300]))
+    if not g.until(lambda: g.text.endswith(PROMPT), 200): sys.exit('prompt-speed: %s: no prompt: %r' % (name, g.text[-400:]))
+    row(0, 'start', time.monotonic() - g.t0, g.c0, g.count())
+    for p in (1, 2, 3):
+        for l in LINES: ask(p, l)
+        g.quiet(0.25); ts = []; a = g.count()
+        for c in '(str :twenty :four :keys)'[:24]:
+            n = len(g.text); t = time.monotonic(); os.write(g.m, c.encode()); g.until(lambda: len(g.text) > n, 5); ts.append(time.monotonic() - t); g.quiet(0.03)
+        row(p, 'a key', statistics.median(ts), a, a)
+        os.write(g.m, b')\r'); g.until(lambda: g.text.endswith(PROMPT), 60)
+        ask(p, START)
+    os.write(g.m, b'(halt)\r'); g.until(lambda: False, 30); os.waitpid(g.pid, 0)
+    e = open(err).read().strip().splitlines()[-1]; print('%s %d: %s' % (name, rnd, e[:200]), flush=True)
+    open(err + '.txt', 'wb').write(g.text)
+
+
+def judge(f, pairs):
+    v = collections.defaultdict(list); names = []
+    for l in open(f):
+        if l[0] == '#': continue
+        x = l.rstrip('\n').split('\t'); y = [float(y) for y in x[4:]]; v[x[0], x[3]].append(y[:4] + [y[2] - y[3]] + y[4:] + [int(x[1]), int(x[2])])
+        if x[0] not in names: names.append(x[0])
+    med = lambda n, w, i: statistics.median(x[i] for x in v[n, w])
+    groups = [('start', ['start']), ('a key', ['a key']), ('(+ 1 2)', ['(+ 1 2)']), ('(services)', ['(services)']), ('(init/kernel)', ['(init/kernel)']), ('(ls "/")', ['(ls "/")']), ('the other 20', LINES[4:]), ('all 24 lines', LINES), ('a program started', [START])]
+    cols = ['ms', 'processor ms', 'M instructions', 'of them user', 'of them kernel, the host\'s with it', 'exits', 'device exits', 'halts']
+    for i, c in enumerate(cols):
+        if c == 'halts': continue
+        print('\n%s | ' % c + ' | '.join(names) + ' | ' + ' | '.join(pairs))
+        for g, ws in groups:
+            s = {n: sum(med(n, w, i) for w in ws) for n in names}
+            print('%s | ' % g + ' | '.join('%.1f' % s[n] for n in names) + ' | ' + ' | '.join('%.2f' % (s[p.split('/')[0]] / s[p.split('/')[1]]) if s[p.split('/')[1]] else '-' for p in pairs))
+    print('\nthe 24 lines together, round by round, ms: ' + '; '.join('%s %s' % (n, ' '.join('%.0f' % sum(statistics.median(x[0] for x in v[n, w] if x[8] == r) for w in LINES) for r in sorted({x[8] for x in v[n, LINES[0]]}))) for n in names))
+
+
+if sys.argv[1:2] == ['--judge']: judge(sys.argv[2], sys.argv[3:]); sys.exit()
+if len(sys.argv) < 6: sys.exit(__doc__)
+o, rounds, disk, exe = sys.argv[1], int(sys.argv[2]), sys.argv[3], sys.argv[4]; ks = [(a.split('=', 1)[0], *(a.split('=', 1)[1].split(',', 2) + ['', ''])[:3]) for a in sys.argv[5:]]
+vmm = os.environ.get('KDVMM') or subprocess.run([REPO + '/bin/kdvmm', '--build'], capture_output=True, text=True, check=True).stdout.split()[0]
+with open(o, 'w') as out:
+    out.write('# bin/prompt-speed: kernel, round, pass, what, ms, processor ms, million instructions, of them user mode, exits, of them the devices\', halts\n')
+    for r in range(rounds):
+        for i in range(len(ks)):
+            n, img, initrd, words = ks[(i + r) % len(ks)]; one(out, n, r + 1, img, initrd, words, disk, exe, vmm, '%s.%s-%d.err' % (o, n, r + 1))

@@ -1,0 +1,77 @@
+;; bin/ladder batch x-ext4: a unit, a name gcc's object of it asks the kernel for and its Rust does not, the cause (plan/names-known.tsv)
+fs__ext4__acl	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__acl	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__balloc	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__balloc	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__block_validity	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__block_validity	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__crypto	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__crypto	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__dir	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__dir	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__dir	__x86_indirect_thunk_r10	a call through another register
+fs__ext4__dir	__x86_indirect_thunk_rax	a call through another register
+fs__ext4__ext4_jbd2	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__ext4_jbd2	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__extents_status	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__extents_status	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__extents_status	__x86_indirect_thunk_r12	a call through another register
+fs__ext4__fast_commit	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__fast_commit	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__fast_commit	__x86_indirect_thunk_r12	a call through another register
+fs__ext4__file	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__file	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__fsmap	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__fsmap	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__fsmap	__x86_indirect_thunk_r8	a call through another register
+fs__ext4__fsmap	__x86_indirect_thunk_rax	a call through another register
+fs__ext4__hash	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__hash	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__ialloc	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__ialloc	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__indirect	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__indirect	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__inline	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__inline	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__inline	__x86_indirect_thunk_rax	a call through another register
+fs__ext4__inode	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__inode	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__inode	__x86_indirect_thunk_rax	a call through another register
+fs__ext4__ioctl	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__ioctl	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__ioctl	__x86_indirect_thunk_rax	a call through another register
+fs__ext4__mballoc	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__mballoc	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__mballoc	__x86_indirect_thunk_r14	a call through another register
+fs__ext4__mballoc	__x86_indirect_thunk_rax	a call through another register
+fs__ext4__migrate	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__migrate	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__mmp	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__mmp	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__move_extent	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__move_extent	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__namei	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__namei	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__orphan	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__orphan	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__page-io	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__page-io	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__readpage	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__readpage	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__resize	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__resize	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__sysfs	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__sysfs	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__verity	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__verity	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__verity	__x86_indirect_thunk_rax	a call through another register
+fs__ext4__xattr	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__xattr	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__xattr	__x86_indirect_thunk_rax	a call through another register
+fs__ext4__xattr_trusted	more:__x86_return_thunk	a bool that a function hands on from its last call: gcc jumps to that function, the Rust calls it, makes the byte 0 or 1 and returns (read in both objects)
+fs__ext4__extents	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__extents	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__super	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__super	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext4__super	__x86_indirect_thunk_r10	a call through another register
+fs__ext4__super	__x86_indirect_thunk_rax	a call through another register

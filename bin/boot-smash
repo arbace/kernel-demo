@@ -1,0 +1,33 @@
+#!/bin/bash
+# bin/boot-smash [--record] [--again] [--image BZIMAGE] [DIR] | --controls: the two hardenings at work, C's and the Rust's (plan/HARDENING.md), IN A GUEST ALONE: Alpine's kernel
+# (alp, C's own; --image: another) four times with one small module of ours, init/smash, whose functions (unit.c) are made four ways:
+#   c, c-off         by gcc with the kernel's options; without -fstack-protector-strong and -fzero-call-used-regs
+#   rust, rust-off   by c2r and rustc with RUST_HARDEN=1; without
+# Each boot loads the module three times: it tells what stands in the registers behind three functions; has an array of 16 bytes filled; has 40 bytes written into it.
+# Held (bin/lib/smash.py): c and rust end with the kernel's own word that a stack is corrupted, before the function returns, and the 16 bytes go through; the two without end some other way,
+# which must not be told as the guard's. Behind an ordinary function c and rust leave no argument register but 0, and so behind the one that has a call in the last place too (the Rust by a piece of code
+# of its module's own, plan/HARDENING.md); the two without leave some.
+#   --record     the transcripts too, results/smash/NAME.txt, and results/smash/smash.edn
+#   --again      nothing made or booted: the last boots in DIR judged again
+#   --controls   the judge alone: on what was recorded, or until then on lines made for it; each with something wrong must be refused
+# No module comes near this host's kernel: it is linked, laid into an archive (init/deep/mkcpio.py) and started by bin/kdvmm; loaded elsewhere it refuses (init/smash/main.c), and
+# test/guest-only-test reads that it does. What it makes goes to DIR (the store's work/VERSION/smash). Needs alp's tree a, ARBACE with c2r and objcopy --stack-guard,
+# HARDENED_OBJDUMP. One ticket of 4 GiB.
+set -euo pipefail
+repo=$(cd "$(dirname "$0")/.." && pwd)
+case ${1:-} in -h | --help) sed -n '2,20s/^# \{0,1\}//p' "$0"; exit ;; --controls) exec python3 -IB "$repo/bin/lib/smash.py" controls ;; esac
+. "$repo/bin/lib/store.bash"
+export LADDER_REF=alp K1_REF=$KERNEL_DEMO_WORK/alp/a/out SMASH_REC=0 SMASH_IMAGE=
+again=
+while :; do case ${1:-} in --record) SMASH_REC=1; shift ;; --again) again=1; shift ;; --image) SMASH_IMAGE=$(realpath "$2"); shift 2 ;; *) break ;; esac; done
+kd_cc
+export KERNEL_DEMO_HEAVY=${KERNEL_DEMO_HEAVY-$ARBACE/bin/heavy-lock}
+export LADDER=${1:-$KERNEL_DEMO_WORK/smash}
+export K3=$LADDER/k3
+[ -z "$again" ] || exec python3 -IB "$repo/bin/lib/smash.py" judge
+: "${HARDENED_OBJDUMP:?the pinned llvm-objdump}"
+mkdir -p "$LADDER/init"
+(cd "$repo/init/smash" && "$KERNEL_DEMO_CC" -Wall -Wextra -Werror -Wno-unused-function -O1 -ffreestanding -fno-pic -fno-pie -fno-stack-protector -fcf-protection=none \
+  -fno-asynchronous-unwind-tables -fno-ident -mgeneral-regs-only -c -o "$LADDER/init/init.o" init.c)
+ld -static -nostdlib --build-id=none -z noexecstack -s -o "$LADDER/init/init" "$LADDER/init/init.o"
+exec python3 -IB "$repo/bin/lib/smash.py" boot

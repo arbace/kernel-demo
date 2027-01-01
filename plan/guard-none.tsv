@@ -1,0 +1,2 @@
+;; bin/lib/harden.py: functions that C keeps without a stack guard by an attribute of their own (__no_stack_protector), which c2r's text doesn't tell: unit, function, the C's reason. A unit whose command says -fno-stack-protector is not named here.
+init__main	start_kernel	it sets the guard's word itself, and never returns

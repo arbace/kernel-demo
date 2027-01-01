@@ -1,0 +1,13 @@
+;; bin/ladder batch alp-4: a unit, a function, a check of a copy, and: constant (asked of a size that is a number, which C exempts), asked (that too, but gcc's object asks it at as many places, of an argument), more (the Rust's object makes it, gcc's does not), fewer (the other way round); bin/lib/checks.py
+arch__x86__mm__mem_encrypt_amd	snp_memcpy	__fortify_panic	more
+kernel__kprobes	is_cfi_preamble_symbol	__fortify_panic	more
+kernel__bpf__stackmap	callchain_store	__fortify_panic	more
+kernel__bpf__stackmap	stackid_new_bucket	__fortify_panic	more
+net__ipv4__arp	arp_mc_map	__fortify_panic	more
+arch__x86__kernel__fpu__regset	fpregs_get	__fortify_panic	more
+arch__x86__kernel__fpu__regset	fpregs_set	__fortify_panic	more
+arch__x86__kernel__fpu__regset	xfpregs_get	__fortify_panic	more
+arch__x86__kernel__fpu__regset	xfpregs_set	__fortify_panic	more
+arch__x86__kernel__fpu__xstate	copy_uabi_to_xstate	__check_object_size	asked
+mm__slub	__fill_map	__fortify_panic	more
+mm__slub	bootstrap	__fortify_panic	more

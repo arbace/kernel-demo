@@ -1,0 +1,27 @@
+;; edits of a unit's Rust that change nothing, each with why (read by bin/run-k3 harness-mutants): unit, function, line, edit, reason
+lib__cmdline	get_options	186	> to >=	a range that fills the array exactly: either branch leaves the count at the size and ends the loop
+lib__bitmap	bitmap_alloc	3109	wrapping_add( to wrapping_sub(	in the branch of memory allocation's profiling, off in this configuration: never run
+kernel__printk__printk_ringbuffer	data_alloc	975	> to >=	a block is at most half the ring, so with the rest it wraps over its span is less than the whole: the equal case never comes
+kernel__printk__printk_ringbuffer	_prb_commit	1749	== to !=	a warning's condition alone, and this configuration has no warnings: nothing hangs on it
+arch__x86__kernel__e820	e820__reallocate_tables	3090	!= to ==	the choice between two copies of the same allocation, with the profiling off in this configuration
+kernel__params	parse_one	6045	wrapping_add( to wrapping_sub(	the argument of the parameters' lock, whose body is empty: CONFIG_SYSFS is off
+lib__string	strncasecmp	287	as i32 to as i8 as i32	a shortcut for equal bytes: missed, the letters' case is made equal and compared equal just after
+lib__hexdump	hex_to_bin	173	as i32 to as i8 as i32	the result, -1 to 15, fits a signed byte
+lib__hexdump	hex_dump_to_buffer	266	as i32 to as i8 as i32	the number of groups, at most 32, fits a signed byte
+lib__kstrtox	_parse_integer_fixup_radix	319	as i32 to as i8 as i32	the character table's entry masked with 68: a sign's extension touches neither bit
+lib__cmdline	memparse	262	|| to &&	both operands are an unsigned value below 0: never true
+lib__cmdline	memparse	252	>= to >	a shift of 0: either branch gives 0
+kernel__printk__printk_ringbuffer	desc_push_tail	804	wrapping_sub( to wrapping_add(	not reached: another CPU has taken the tail meanwhile; the harness calls from one thread
+kernel__printk__printk_ringbuffer	get_data	1158	& to |	a block's two positions are both odd (no data) or both even: the second test decides alone
+kernel__printk__printk_ringbuffer	prb_next_reserve_seq	2023	& to |	nothing reserved yet: without the early return the sum below is 0 too
+arch__x86__kernel__e820	-	2218	as i32 to as i8 as i32	a truth value, 0 or 1
+lib__string	__tolower	238	as i32 to as i8 as i32	a byte plus 32 kept as a byte: the same modulo 256
+kernel__printk__printk_ringbuffer	desc_read_finalized_seq	1885	&& to ||	a failed block's two positions are set together: one is 1 only when both are
+kernel__printk__printk_ringbuffer	desc_reserve	901	!( to (	a warning's condition alone, and this configuration has no warnings
+kernel__printk__printk_ringbuffer	prb_reserve_in_last	1372	& to |	a block's two positions are both odd (no data) or both even: the second test decides alone
+kernel__printk__printk_ringbuffer	_prb_commit	1752	== to !=	a warning's condition alone, and this configuration has no warnings
+lib__vsprintf	-	13563	as i32 to as i8 as i32	a hexadecimal digit's character, below 128
+lib__vsprintf	-	13594	> to >=	the two are equal there, and one is given the other's value
+lib__vsprintf	-	13523	as i32 to as i8 as i32	one low bit of the byte is asked for
+lib__vsprintf	-	16325	!= to ==	after a return: no CONFIG_OF
+lib__vsprintf	vsscanf	17688	as i32 to as i8 as i32	one bit of the class table's byte is asked for

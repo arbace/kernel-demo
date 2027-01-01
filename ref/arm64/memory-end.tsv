@@ -1,0 +1,34 @@
+# The line "Memory:" by where a kernel ends (plan/ARM64.md, "The hardened kernel"): 30 boots at 2026-12-29T17:26 UTC, to the panic without a root; no program, no counting of instructions. KiB.
+# less, same, more: gcc's own objects linked by GNU ld with one object more, plain .bss that nobody uses, last in .bss (512, 1,344 and 1,856 KiB); nothing before it moved. Image SHA-256: less 544163173a19, same e636e4827a1e, more 8659044bca4d.
+# room: from the kernel's end to the next boundary of 2 MiB. together: available and reserved. The kernels whose room is 256 KiB have 4 less than C's on gic3 and gic2-smp2, the others none.
+kernel	room	machine	boot	available	reserved	together
+c	1600	gic3	1	981584	61968	1043552
+c	1600	gic3	2	981584	61968	1043552
+c	1600	gic2-smp2	1	982268	62112	1044380
+c	1600	gic2-smp2	2	982268	62112	1044380
+c	1600	gic2	1	981940	61964	1043904
+c	1600	gic2	2	981940	61964	1043904
+less	1088	gic3	1	981072	62480	1043552
+less	1088	gic3	2	981072	62480	1043552
+less	1088	gic2-smp2	1	981756	62624	1044380
+less	1088	gic2-smp2	2	981756	62624	1044380
+less	1088	gic2	1	981428	62476	1043904
+less	1088	gic2	2	981428	62476	1043904
+same	256	gic3	1	980236	63312	1043548
+same	256	gic3	2	980236	63312	1043548
+same	256	gic2-smp2	1	980920	63456	1044376
+same	256	gic2-smp2	2	980920	63456	1044376
+same	256	gic2	1	980596	63308	1043904
+same	256	gic2	2	980596	63308	1043904
+more	1792	gic3	1	979728	63824	1043552
+more	1792	gic3	2	979728	63824	1043552
+more	1792	gic2-smp2	1	980412	63968	1044380
+more	1792	gic2-smp2	2	980412	63968	1044380
+more	1792	gic2	1	980084	63820	1043904
+more	1792	gic2	2	980084	63820	1043904
+m2h	256	gic3	1	982284	61264	1043548
+m2h	256	gic3	2	982284	61264	1043548
+m2h	256	gic2-smp2	1	982968	61408	1044376
+m2h	256	gic2-smp2	2	982968	61408	1044376
+m2h	256	gic2	1	982644	61260	1043904
+m2h	256	gic2	2	982644	61260	1043904

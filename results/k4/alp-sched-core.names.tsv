@@ -1,0 +1,11 @@
+;; bin/ladder batch alp-sched-core: a unit, a name gcc's object of it asks the kernel for and its Rust does not, the cause (plan/names-known.tsv)
+kernel__sched__core	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+kernel__sched__core	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+kernel__sched__core	__x86_indirect_thunk_r13	a call through another register
+kernel__sched__core	__x86_indirect_thunk_r14	a call through another register
+kernel__sched__core	__x86_indirect_thunk_r15	a call through another register
+kernel__sched__core	__x86_indirect_thunk_r8	a call through another register
+kernel__sched__core	__x86_indirect_thunk_rax	a call through another register
+kernel__sched__core	__x86_indirect_thunk_rcx	a call through another register
+kernel__sched__core	__x86_indirect_thunk_rdx	a call through another register
+kernel__sched__core	seq_write	a string whose length gcc knows for constant (__builtin_constant_p) and c2r does not: as many calls of the one as of the other two (read in mm/slub, 4, and kernel/sched/core, 1)

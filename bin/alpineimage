@@ -1,0 +1,80 @@
+#!/bin/bash
+# bin/alpineimage [b4|b4c [DIR]]: a disk that holds Alpine's own busybox and OpenRC (plan/B4.md): DIR/alpine.img, an ext2 of 16 MiB (default DIR:
+# the store's work/VERSION/b4/alpine, or b4c/alpine). For b4c's kernel, which has sockets, ifupdown-ng too, with syslog, klogd and networking in the runlevels
+# (plan/B4C.md). Its files are the packages' that this host has installed, each checked against the digest that
+# apk's database records (bin/lib/alpine_root.py; DIR/root.tsv lists them, DIR/versions.txt the packages), and a few of our own writing below: the
+# accounts, the first program's table, the runlevels. Nothing that this host changed is taken, and nothing of it belongs in a repository.
+set -euo pipefail
+export LC_ALL=C
+repo=$(cd "$(dirname "$0")/.." && pwd)
+. "$repo/bin/lib/store.bash"
+which=${1:-b4}
+case $which in b4|b4c) ;; *) echo "alpineimage: b4 or b4c" >&2; exit 2 ;; esac
+dir=${2:-$KERNEL_DEMO_WORK/$which/alpine}
+t=$dir/root
+kd_disktools
+rm -rf "$t"; mkdir -p "$t"
+packages=(alpine-baselayout alpine-baselayout-data busybox busybox-binsh busybox-openrc busybox-mdev-openrc mdev-conf musl libcap2 openrc openrc-user)
+[ $which = b4 ] || packages+=(ifupdown-ng)
+python3 -I "$repo/bin/lib/alpine_root.py" "$t" "${packages[@]}"
+cut -f1 "$dir/root.tsv" | sort -u > "$dir/versions.txt"
+# what the package's trigger makes: a link for each of busybox's programs
+"$t/lib/ld-musl-x86_64.so.1" "$t/bin/busybox" --list-full | while read -r p; do
+  [ -e "$t/$p" ] || [ -L "$t/$p" ] || { mkdir -p "$t/$(dirname "$p")"; ln -s /bin/busybox "$t/$p"; }
+done
+# ours
+printf 'root:x:0:0:root:/root:/bin/sh\nnobody:x:65534:65534:nobody:/:/sbin/nologin\n' > "$t/etc/passwd"
+for g in root tty:5 disk:6 lp:7 kmem:9 floppy:11 uucp:14 audio:18 cdrom:19 dialout:20 input:23 tape:26 video:27 netdev:28 kvm:34 render:35 \
+  utmp:406 $([ $which = b4 ] || echo adm:4 wheel:10) nobody:65534; do echo "${g%:*}:x:$([ "$g" = root ] && echo 0 || echo "${g#*:}"):"; done > "$t/etc/group"      # those that mdev's table names
+echo $which > "$t/etc/hostname"
+printf '127.0.0.1\tlocalhost\n::1\tlocalhost\n' > "$t/etc/hosts"
+printf '/dev/vda\t/\text2\trw\t0 0\n' > "$t/etc/fstab"
+cat > "$t/etc/inittab" <<'END'
+::sysinit:/sbin/openrc sysinit
+::sysinit:/sbin/openrc boot
+::wait:/sbin/openrc default
+::once:/etc/b4
+::shutdown:/sbin/openrc shutdown
+END
+cat > "$t/etc/b4" <<'END'
+#!/bin/sh
+# what the boot says of itself once OpenRC is through, then the end
+exec > /dev/console 2>&1
+echo "b4: $(busybox | head -n 1 | cut -d' ' -f1,2), $(openrc --version)"
+echo "b4: process 1 is $(cat /proc/1/comm), the runlevel $(rc-status -r), the root $(awk '$2 == "/" { print $3 }' /proc/mounts | tail -n 1)"
+rc-status -a
+ls / | tr '\n' ' '; echo
+echo "b4: the end"
+poweroff
+END
+[ $which = b4 ] || { printf 'klogd:x:100:101:klogd:/dev/null:/sbin/nologin\n' >> "$t/etc/passwd"; echo klogd:x:101: >> "$t/etc/group"; } # as its package's script does
+services="sysinit/devfs sysinit/dmesg sysinit/mdev boot/bootmisc boot/hostname boot/sysctl shutdown/killprocs shutdown/mount-ro"
+if [ $which = b4c ]; then
+  services+=" boot/networking boot/syslog boot/osclock default/klogd"
+  mkdir -p "$t/etc/network" "$t/var/log"
+  printf 'auto lo\niface lo inet loopback\niface lo inet6 loopback\n' > "$t/etc/network/interfaces"
+  sed '/^echo "b4: the end"$/,$d' "$t/etc/b4" > "$t/etc/b4c"       # its lines, then what the net shows
+  cat >> "$t/etc/b4c" <<'END'
+ip -o addr show dev lo | awk '{ print "b4c: " $2, $3, $4 }'
+ping -c 2 -W 2 127.0.0.1 | sed -n 's/^\([0-9]* packets.*\)/b4c: IPv4: \1/p'
+ping -6 -c 2 -W 2 localhost | sed -n 's/^\([0-9]* packets.*\)/b4c: IPv6: \1/p'
+nc -l -p 5000 < /etc/hostname > /tmp/heard & sleep 1
+echo "b4c: TCP brought $(echo hello | nc -w 2 127.0.0.1 5000)"
+logger -t b4c "a line for the log"; sleep 1
+echo "b4c: the log has $(grep -c 'b4c: a line for the log' /var/log/messages) line of ours, $(grep -q 'kern\..* kernel: ' /var/log/messages && echo and || echo but not) the kernel's"
+echo "b4: the end"
+poweroff
+END
+  chmod 755 "$t/etc/b4c"; mv "$t/etc/b4c" "$t/etc/b4"
+fi
+chmod 755 "$t/etc/b4"
+for s in $services; do
+  mkdir -p "$t/etc/runlevels/${s%/*}"; ln -s "/etc/init.d/${s#*/}" "$t/etc/runlevels/$s"
+done
+mkdir -p "$t/etc/runlevels/default" "$t/root"
+find "$t" -exec touch -h -d @0 {} +
+rm -f "$dir/alpine.img"
+SOURCE_DATE_EPOCH=0 mke2fs -q -t ext2 -b 1024 -I 256 -m 0 -L alpine -U 6b64656d-6f00-4000-8000-000000000006 \
+  -E hash_seed=6b64656d-6f00-4000-8000-000000000007,root_owner=0:0,lazy_itable_init=0 -d "$t" "$dir/alpine.img" 16384
+rm -rf "$t"
+(cd "$dir" && sha256sum alpine.img)

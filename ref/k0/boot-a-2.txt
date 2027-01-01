@@ -1,4 +1,4 @@
-Linux version 7.3.8 (kd@kd) (gcc (Alpine 15.2.0) 15.2.0, GNU ld (GNU Binutils) 2.45.1) #1 PREEMPT 2026-12-06
+Linux version 7.3.11 (kd@kd) (gcc (Alpine 15.2.0) 15.2.0, GNU ld (GNU Binutils) 2.45.1) #1 PREEMPT 2026-12-23
 Command line: console=ttyS0
 BIOS-provided physical RAM map:
 BIOS-e820: [mem 0x0000000000000000-0x000000000009fbff]  System RAM
@@ -11,7 +11,7 @@ APIC: Static calls initialized
 Hypervisor detected: KVM
 last_pfn = 0x8000 max_arch_pfn = 0x400000000
 kvm-clock: Using msrs 4b564d01 and 4b564d00
-kvm-clock: using sched offset of 157560900 cycles
+kvm-clock: using sched offset of 113249907 cycles
 clocksource: kvm-clock: mask: 0xffffffffffffffff max_cycles: 0x1cd42e4dffb, max_idle_ns: 881590591483 ns
 tsc: Detected 2445.404 MHz processor
 last_pfn = 0x8000 max_arch_pfn = 0x400000000
@@ -28,7 +28,7 @@ CPU topo: Max. threads per core:   1
 CPU topo: Num. cores per package:     1
 CPU topo: Num. threads per package:   1
 CPU topo: Allowing 1 present CPUs plus 0 hotplug CPUs
-kvm-guest: APIC: eoi() replaced with 0xffffffff8102ad70()
+kvm-guest: APIC: eoi() replaced with 0xffffffff8102add0()
 [gap 0x08000000-0xffffffff] available for PCI devices
 Booting paravirtualized kernel on KVM
 clocksource: refined-jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645519600211568 ns
@@ -87,7 +87,7 @@ Performance Events: Fam17h+ core perfctr, AMD PMU driver.
 ... max period:                00007fffffffffff
 ... global_ctrl mask:          000000000000003f
 signal: max sigframe size: 1360
-Memory: 121324K/130680K available (1454K kernel code, 752K rwdata, 324K rodata, 584K init, 232K bss, 8648K reserved, 0K cma-reserved)
+Memory: 121272K/130680K available (1455K kernel code, 752K rwdata, 324K rodata, 584K init, 232K bss, 8648K reserved, 0K cma-reserved)
 clocksource: Switched to clocksource kvm-clock
 clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x233fc319723, max_idle_ns: 440795258057 ns
 platform rtc_cmos: registered fallback platform RTC device

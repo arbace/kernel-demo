@@ -1,0 +1,246 @@
+;; bin/ladder batch alp-4: a unit, a name gcc's object of it asks the kernel for and its Rust does not, the cause (plan/names-known.tsv)
+lib__once	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+lib__once	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+lib__rbtree	__x86_indirect_thunk_r8	a call through another register
+lib__list_sort	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+lib__list_sort	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+lib__list_sort	__x86_indirect_thunk_r12	a call through another register
+lib__kasprintf	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+lib__kasprintf	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+lib__assoc_array	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+lib__assoc_array	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+lib__assoc_array	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+lib__assoc_array	__x86_indirect_thunk_r13	a call through another register
+lib__assoc_array	__x86_indirect_thunk_rax	a call through another register
+lib__assoc_array	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__acpi__acpica__nsprepkg	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+drivers__acpi__acpica__nsprepkg	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+drivers__acpi__acpica__utresrc	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+drivers__acpi__acpica__utresrc	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+drivers__acpi__acpica__utresrc	__x86_indirect_thunk_r13	a call through another register
+drivers__acpi__acpica__nsaccess	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+drivers__acpi__acpica__nsaccess	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+drivers__acpi__acpica__dsfield	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+drivers__acpi__acpica__dsfield	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+block__badblocks	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+block__badblocks	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+block__badblocks	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+block__badblocks	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__tty__tty_ldsem	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+drivers__tty__tty_ldsem	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+drivers__thermal__thermal_trip	__x86_indirect_thunk_r12	a call through another register
+drivers__thermal__thermal_trip	__x86_indirect_thunk_rbp	a call through another register
+drivers__thermal__thermal_trip	__x86_indirect_thunk_rcx	a call through another register
+arch__x86__kernel__cpu__topology_amd	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+arch__x86__kernel__cpu__topology_amd	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+arch__x86__kernel__apic__ipi	__x86_indirect_thunk_rax	a call through another register
+kernel__unwind__deferred	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+kernel__unwind__deferred	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+kernel__unwind__deferred	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+kernel__unwind__deferred	__x86_indirect_thunk_rax	a call through another register
+kernel__unwind__deferred	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__base__devres	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__base__devres	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+drivers__base__devres	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+drivers__base__devres	__x86_indirect_thunk_r12	a call through another register
+drivers__base__devres	__x86_indirect_thunk_r13	a call through another register
+drivers__base__devres	__x86_indirect_thunk_r14	a call through another register
+drivers__base__devres	__x86_indirect_thunk_rax	a call through another register
+drivers__base__devres	__x86_indirect_thunk_rbp	a call through another register
+drivers__base__devres	__x86_indirect_thunk_rdx	a call through another register
+drivers__base__devres	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+kernel__nscommon	__x86_indirect_thunk_rax	a call through another register
+arch__x86__mm__kaslr	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+arch__x86__mm__kaslr	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+kernel__module__version	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+kernel__module__version	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+kernel__ksysfs	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+kernel__ksysfs	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+kernel__irq__kexec	__x86_indirect_thunk_rax	a call through another register
+drivers__acpi__acpi_memhotplug	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__acpi__acpi_memhotplug	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+drivers__acpi__acpi_memhotplug	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+drivers__acpi__acpi_memhotplug	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__tty__serial__serial_port	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+drivers__tty__serial__serial_port	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+drivers__tty__serial__serial_port	__x86_indirect_thunk_rax	a call through another register
+crypto__rsassa-pkcs1	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+crypto__rsassa-pkcs1	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+crypto__rsassa-pkcs1	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+crypto__rsassa-pkcs1	__x86_indirect_thunk_rax	a call through another register
+crypto__rsassa-pkcs1	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+arch__x86__hyperv__nested	__SCK__WARN_trap	the marker of a warning in .discard.addressable, a static in a branch both compilers drop: neither object calls __SCT__WARN_trap, and the link throws the section away (read in both objects)
+arch__x86__hyperv__nested	__x86_indirect_thunk_r8	a call through another register
+arch__x86__pci__direct	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+arch__x86__pci__direct	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+arch__x86__pci__direct	__x86_indirect_thunk_rax	a call through another register
+fs__verity__open	__x86_indirect_thunk_rax	a call through another register
+drivers__acpi__numa__srat	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+drivers__acpi__numa__srat	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+arch__x86__mm__mem_encrypt_amd	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+arch__x86__mm__mem_encrypt_amd	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+drivers__tty__serial__8250__8250_dma	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+drivers__tty__serial__8250__8250_dma	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+drivers__tty__serial__8250__8250_dma	__x86_indirect_thunk_r10	a call through another register
+drivers__tty__serial__8250__8250_dma	__x86_indirect_thunk_rax	a call through another register
+drivers__tty__serial__8250__8250_dma	__x86_indirect_thunk_rdx	a call through another register
+fs__iomap__iter	__SCK__WARN_trap	the marker of a warning in .discard.addressable, a static in a branch both compilers drop: neither object calls __SCT__WARN_trap, and the link throws the section away (read in both objects)
+fs__iomap__iter	__x86_indirect_thunk_r10	a call through another register
+fs__iomap__iter	__x86_indirect_thunk_rax	a call through another register
+block__blk-mq-dma	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+block__blk-mq-dma	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+mm__hugetlb_sysfs	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+mm__hugetlb_sysfs	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+drivers__pci__hotplug__pciehp_core	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__pci__hotplug__pciehp_core	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+drivers__pci__hotplug__pciehp_core	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+drivers__pci__hotplug__pciehp_core	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__tty__serial__8250__8250_core	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__tty__serial__8250__8250_core	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+drivers__tty__serial__8250__8250_core	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+drivers__tty__serial__8250__8250_core	__x86_indirect_thunk_rax	a call through another register
+drivers__tty__serial__8250__8250_core	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+io_uring__filetable	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+io_uring__filetable	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+kernel__bpf__memalloc	__x86_indirect_thunk_rax	a call through another register
+kernel__bpf__memalloc	__x86_indirect_thunk_rdx	a call through another register
+mm__process_vm_access	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+mm__process_vm_access	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__verity__measure	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__verity__measure	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__fcntl	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+fs__fcntl	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__fcntl	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__fcntl	__x86_indirect_thunk_rax	a call through another register
+fs__fcntl	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+arch__x86__platform__efi__efi	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+arch__x86__platform__efi__efi	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+arch__x86__platform__efi__efi	memcmp	a GUID of the firmware's tables compared in place by LLVM, in the same function, 3 and 3 (read in both objects)
+kernel__time__timekeeping	__x86_indirect_thunk_r12	a call through another register
+kernel__kprobes	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+kernel__kprobes	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+kernel__kprobes	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+kernel__kprobes	__x86_indirect_thunk_rax	a call through another register
+kernel__kprobes	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+fs__readdir	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__readdir	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__readdir	__x86_indirect_thunk_r13	a call through another register
+fs__readdir	__x86_indirect_thunk_rax	a call through another register
+drivers__watchdog__watchdog_core	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+drivers__watchdog__watchdog_core	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+drivers__watchdog__watchdog_core	__x86_indirect_thunk_rax	a call through another register
+kernel__trace__trace_events_trigger	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+kernel__trace__trace_events_trigger	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+kernel__trace__trace_events_trigger	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+kernel__trace__trace_events_trigger	__x86_indirect_thunk_rax	a call through another register
+kernel__trace__trace_events_trigger	__x86_indirect_thunk_rdx	a call through another register
+kernel__trace__trace_events_trigger	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+kernel__trace__trace_events_trigger	seq_write	a string whose length gcc knows for constant (__builtin_constant_p) and c2r does not: as many calls of the one as of the other two (read in mm/slub, 4, and kernel/sched/core, 1)
+fs__splice	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__splice	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__splice	__x86_indirect_thunk_r14	a call through another register
+fs__splice	__x86_indirect_thunk_r9	a call through another register
+fs__splice	__x86_indirect_thunk_rax	a call through another register
+fs__splice	__x86_indirect_thunk_rcx	a call through another register
+fs__splice	__x86_indirect_thunk_rdx	a call through another register
+fs__read_write	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__read_write	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__read_write	__x86_indirect_thunk_r10	a call through another register
+fs__read_write	__x86_indirect_thunk_r8	a call through another register
+fs__read_write	__x86_indirect_thunk_rax	a call through another register
+fs__read_write	__x86_indirect_thunk_rcx	a call through another register
+fs__read_write	__x86_indirect_thunk_rdx	a call through another register
+drivers__ata__libata-scsi	__kmalloc_large_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__ata__libata-scsi	__x86_indirect_thunk_r12	a call through another register
+drivers__ata__libata-scsi	__x86_indirect_thunk_r13	a call through another register
+drivers__ata__libata-scsi	__x86_indirect_thunk_r15	a call through another register
+drivers__ata__libata-scsi	__x86_indirect_thunk_rax	a call through another register
+drivers__ata__libata-scsi	__x86_indirect_thunk_rbx	a call through another register
+drivers__ata__libata-scsi	__x86_indirect_thunk_rcx	a call through another register
+drivers__ata__libata-scsi	__x86_indirect_thunk_rdx	a call through another register
+drivers__base__power__wakeup	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__base__power__wakeup	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+drivers__base__power__wakeup	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+drivers__base__power__wakeup	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__base__power__wakeup	seq_write	a string whose length gcc knows for constant (__builtin_constant_p) and c2r does not: as many calls of the one as of the other two (read in mm/slub, 4, and kernel/sched/core, 1)
+mm__ksm	__x86_indirect_thunk_rax	a call through another register
+mm__ksm	memset	a loop that clears a table, which gcc makes a memset in the reference and leaves a loop in the C beside the Rust, where the table is reached through its address: the same function, one call (read in both objects)
+net__core__bpf_ksock	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+net__core__bpf_ksock	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+net__core__bpf_ksock	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+net__core__bpf_ksock	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__connector__cn_queue	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__connector__cn_queue	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+net__ethtool__pause	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+net__ethtool__pause	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+net__ethtool__pause	__x86_indirect_thunk_rax	a call through another register
+net__ethtool__mm	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+net__ethtool__mm	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+net__ethtool__mm	__x86_indirect_thunk_rax	a call through another register
+net__ethtool__mm	__x86_indirect_thunk_rcx	a call through another register
+net__ethtool__mm	__x86_indirect_thunk_rdx	a call through another register
+kernel__bpf__liveness	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+kernel__bpf__liveness	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+net__core__netdev_queues	__x86_indirect_thunk_rax	a call through another register
+net__core__dev_ioctl	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+net__core__dev_ioctl	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+net__core__dev_ioctl	__x86_indirect_thunk_rax	a call through another register
+security__landlock__domain	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+security__landlock__domain	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+security__landlock__domain	__x86_indirect_thunk_r12	a call through another register
+net__ipv4__proc	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+net__ipv4__proc	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+net__ipv4__proc	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+net__ipv4__proc	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+net__ipv4__proc	seq_write	a string whose length gcc knows for constant (__builtin_constant_p) and c2r does not: as many calls of the one as of the other two (read in mm/slub, 4, and kernel/sched/core, 1)
+net__mptcp__diag	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+net__mptcp__diag	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+net__mptcp__pm_userspace	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+net__mptcp__pm_userspace	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+net__ipv4__arp	nf_hooks_needed	the static key that lets a call past an empty list of hooks where gcc knows family and hook for constants (__builtin_constant_p); the Rust asks the list itself, which is empty then, and goes on the same way (read in both texts)
+net__ipv4__arp	seq_write	a string whose length gcc knows for constant (__builtin_constant_p) and c2r does not: as many calls of the one as of the other two (read in mm/slub, 4, and kernel/sched/core, 1)
+security__security	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+security__security	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+security__security	__x86_indirect_thunk_rax	a call through another register
+arch__x86__entry__vdso__vma	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+arch__x86__entry__vdso__vma	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+arch__x86__kernel__irq	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+arch__x86__kernel__irq	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+arch__x86__kernel__irq	__x86_indirect_thunk_rax	a call through another register
+arch__x86__kernel__nmi	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+arch__x86__kernel__nmi	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+arch__x86__kernel__nmi	__x86_indirect_thunk_rax	a call through another register
+arch__x86__kernel__process	__x86_indirect_thunk_rax	a call through another register
+arch__x86__kernel__process	__x86_indirect_thunk_rbx	a call through another register
+arch__x86__kernel__process	get_random_u16	a random number below 8192: gcc knows the bound for constant (__builtin_constant_p) and takes 16 bits, c2r does not; one call in the same function (read in both objects)
+arch__x86__kernel__fpu__signal	__SCK__WARN_trap	the marker of a warning in .discard.addressable, a static in a branch both compilers drop: neither object calls __SCT__WARN_trap, and the link throws the section away (read in both objects)
+arch__x86__kernel__fpu__signal	__SCK__preempt_schedule	the marker of a call that may preempt in .discard.addressable, a static in a branch both compilers drop: neither object calls __SCT__preempt_schedule, and the link throws the section away (read in both objects)
+arch__x86__kernel__fpu__signal	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+arch__x86__kernel__fpu__signal	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+mm__memory	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+mm__memory	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+mm__memory	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+mm__memory	__x86_indirect_thunk_r12	a call through another register
+mm__memory	__x86_indirect_thunk_r9	a call through another register
+mm__memory	__x86_indirect_thunk_rax	a call through another register
+mm__memory	__x86_indirect_thunk_rdx	a call through another register
+mm__memory	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__ata__libata-core	__kmalloc_large_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__ata__libata-core	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+drivers__ata__libata-core	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+drivers__ata__libata-core	__x86_indirect_thunk_r14	a call through another register
+drivers__ata__libata-core	__x86_indirect_thunk_rax	a call through another register
+drivers__ata__libata-core	__x86_indirect_thunk_rdx	a call through another register
+arch__x86__kernel__fpu__xstate	__SCK__preempt_schedule	the marker of a call that may preempt in .discard.addressable, a static in a branch both compilers drop: neither object calls __SCT__preempt_schedule, and the link throws the section away (read in both objects)
+arch__x86__kernel__fpu__xstate	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+arch__x86__kernel__fpu__xstate	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+mm__slub	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+mm__slub	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+mm__slub	__x86_indirect_thunk_rax	a call through another register
+mm__slub	__x86_indirect_thunk_rdx	a call through another register
+mm__slub	seq_putc	a string whose length gcc knows for constant (__builtin_constant_p) and c2r does not: as many calls of the one as of the other two (read in mm/slub, 4, and kernel/sched/core, 1)
+mm__slub	seq_write	a string whose length gcc knows for constant (__builtin_constant_p) and c2r does not: as many calls of the one as of the other two (read in mm/slub, 4, and kernel/sched/core, 1)
+kernel__rcu__tree	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+kernel__rcu__tree	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+kernel__rcu__tree	__x86_indirect_thunk_rax	a call through another register
+kernel__rcu__tree	__x86_indirect_thunk_rdx	a call through another register

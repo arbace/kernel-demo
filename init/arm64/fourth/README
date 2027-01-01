@@ -1,0 +1,22 @@
+The fourth process 1 for an arm64 kernel: time, futexes, unix sockets, softirqs, a second processor. Ours, written from the manual pages (sections 2, 3 and 7) and Arm's Architecture Reference Manual; no text of the kernel.
+
+  CLANG=... LLD=... ./make.sh OUT     clang and ld.lld 23.1.5, no libc; OUT/init, OUT/fourth.cpio (../mkcpio.py)
+
+It runs only as process 1 of a guest: any other process says so and ends. Each part is a process of its own with 100 s, then power off by itself. One line a fact; no time, address or process number of ours in any line; of a time only
+whether it came too early and whether it came much too late (3 s). Under -icount a transcript is the same byte for byte twice; without it (two processors) the program's lines are the same.
+
+  timers      nanosleep, clock_nanosleep by 14 clocks, timerfd, the real clock set, timer_create in each of its ways, setitimer, the order of what is due
+  many        3000 timers by file and 1500 by signal, a part taken back and a part moved; 64 waits by the coarse clock
+  futexes     bits, moving, a change with two calls, many at once, the newer calls
+  inherit     locks with an owner: errors, order by priority, a chain of four that lends its priority on, a ring, owners that die
+  requeues    from a plain wait to such a lock
+  pairs       streams, datagrams, packets: peeking, urgent bytes, full, half shut, gone; waiting for all, for some, for a while; splice
+  named       names of files and names apart, connecting in every order, a full queue
+  passing     descriptors, credentials, a descriptor of the sender; cycles that only the collector ends
+  full        a full receiver, watched and waited for; a network of its own
+  mapped      sockets in a map of bpf, with a program that sees what comes
+  processors  affinity, membarrier; a second processor used, taken away and brought back, under a timer and four sleepers; a hundred thousand wakings; softirqs; the loopback; what the kernel tells of a sleeper
+  traces      the trace points of calls and signals by tracefs, perf_event_open and bpf
+  marks       those of timers, interrupts and softirqs in the same three ways
+  rest        timers' signals ignored and heard again, a terminal's interrupt, PTRACE_LISTEN, a frozen group, epoll within epoll, futexes with a node
+  beyond      what only later processors have, each by what the kernel says the processor can; nothing on cortex-a53 and neoverse-n1

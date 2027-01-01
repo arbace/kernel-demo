@@ -1,0 +1,69 @@
+i: mbcache in
+i: crc16 in
+i: jbd2 in
+i: ext4 in
+i: virtio_blk in
+/dev/vda /new ext4 rw,relatime 0 0
+
+   OpenRC 0.64.3 is starting up Linux 7.3.11-0-virt (x86_64)
+
+ * Mounting /proc ... [ ok ]
+ * Mounting /run ... [ ok ]
+ * /run/openrc: creating directory
+ * /run/lock: creating directory
+ * /run/lock: correcting owner
+ * Caching service dependencies ... [ ok ]
+ * Mounting devtmpfs on /dev ... [ ok ]
+ * Mounting /dev/mqueue ... [ ok ]
+ * Mounting /dev/pts ... [ ok ]
+ * Mounting /dev/shm ... [ ok ]
+ * Mounting /sys ... [ ok ]
+ * Mounting security filesystem ... [ ok ]
+ * Mounting debug filesystem ... [ ok ]
+ * Mounting trace filesystem ... [ ok ]
+ * Mounting persistent storage (pstore) filesystem ... [ ok ]
+ * Mounting bpf filesystem ... [ ok ]
+ * Starting busybox mdev ... [ ok ]
+ * Scanning hardware for mdev ... [ ok ]
+ * Checking local filesystems  ... [ ok ]
+ * Remounting filesystems ... [ ok ]
+ * Mounting local filesystems ... [ ok ]
+ * Configuring kernel parameters ... [ ok ]
+ * Creating user login records ... [ ok ]
+ * Cleaning /tmp directory ... [ ok ]
+ * Setting hostname to b4 from /etc/hostname ... [ ok ]
+b4: BusyBox v1.38.0, openrc (OpenRC) 0.64.3
+b4: process 1 is init, the runlevel default, the root ext4
+Runlevel: nonetwork
+Runlevel: default
+Runlevel: shutdown
+ killprocs [  stopped  ]
+ mount-ro [  stopped  ]
+Runlevel: boot
+ sysctl [  started  ]
+ bootmisc [  started  ]
+ hostname [  started  ]
+Runlevel: sysinit
+ dmesg [  started  ]
+ devfs [  started  ]
+ mdev [  started  ]
+Dynamic Runlevel: hotplugged
+Dynamic Runlevel: needed/wanted
+ sysfs [  started  ]
+ fsck [  started  ]
+ root [  started  ]
+ localmount [  started  ]
+Dynamic Runlevel: manual
+bin dev etc home lib lost+found media mnt opt proc root run sbin srv sys tmp usr var 
+b4: the end
+ * Unmounting loop devices
+ * Unmounting filesystems
+ * Stopping busybox mdev ... [ ok ]
+ * Terminating remaining processes ... [ ok ]
+ * Killing remaining processes ... [ ok ]
+ * Remounting remaining filesystems read-only ... *   Unmounted /
+ [ ok ]
+The system is going down NOW!
+Sent SIGTERM to all processes
+Sent SIGKILL to all processes
+Requesting system poweroff

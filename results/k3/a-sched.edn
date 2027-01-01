@@ -1,0 +1,8 @@
+;; K3's boot record (bin/run-k3 boot): the VMM's run of the build results/k3/build-a-sched.edn.
+{:tree "k3/a-sched" :boot 1 :build "results/k3/build-a-sched.edn" :transcript "results/k3/a-sched.txt"
+ :bzImage-sha256 "888a2c0db263ca7fe73efab05ffdc50781eb6c0936ab677074730de8ec8a437d"
+ :vmm {:source "vmm/" :build "1ffa77a7630be37ded3fac9bfe0629c4933ef29e2bbeaf533c7ca490dc051831 go1.27.1"}
+ :cmdline "console=ttyS0 ignore_loglevel" :mem-mib 128
+ :stop "panic end marker" :elapsed-ns 499263002 :exits {2 12933}
+ :lines 134 :bytes 6614 :sha256 "becdb01206d26da23376e69fee855c6e793d5928bf7da6b54c4ce02b57326fbe"
+ :host {:cpu "AMD EPYC 7763 64-Core Processor" :kernel "7.3.11-0-virt"}}

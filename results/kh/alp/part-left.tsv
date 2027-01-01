@@ -1,0 +1,38 @@
+;; Of the held functions that no start enters and that ask c2r_rt::part_left (units whose text is alp-8's or alp-9's), whether one of 300 or 600 drawn inputs took a place before the array (int3 in part_left's negative arm; 28 December 2026): a unit, a function, calls, calls with such a place, those where gcc's object stopped, what the unchanged Rust does there
+arch__x86__kernel__apic__io_apic	mp_unregister_ioapic	484	0	0	-
+arch__x86__kernel__cpu__microcode__core	mc_cpu_online	499	0	0	-
+arch__x86__kernel__mpparse	check_irq_src	622	0	0	-
+arch__x86__kernel__mpparse	replace_intsrc_all	528	0	0	-
+arch__x86__xen__enlighten_pvh	pvh_reserve_extra_memory	794	0	0	-
+arch__x86__xen__time	xen_setup_timer	802	0	0	-
+block__bio-integrity	bio_integrity_init_user	306	0	0	-
+crypto__acompress	acomp_request_clone	538	0	0	-
+drivers__acpi__acpica__exconfig	acpi_ex_load_op	616	0	0	-
+drivers__base__regmap__regmap	_regmap_raw_write_impl	460	0	0	-
+drivers__base__regmap__regmap	regmap_register_patch	493	0	0	-
+drivers__block__xen-blkfront	talk_to_blkback	305	0	0	-
+drivers__tty__hvc__hvc_console	hvc_console_print	464	0	0	-
+drivers__xen__xenbus__xenbus_client	xenbus_unmap_ring_pv	368	0	0	-
+fs__dcache	d_mark_tmpfile_name	339	0	0	-
+fs__namei	nd_alloc_stack	308	0	0	-
+io_uring__zcrx	io_zcrx_append_area	330	0	0	-
+kernel__auditsc	__audit_log_nfcfg	451	0	0	-
+kernel__auditsc	__audit_mq_sendrecv	489	0	0	-
+kernel__auditsc	audit_alloc_name	481	0	0	-
+kernel__auditsc	audit_log_task	394	0	0	-
+kernel__bpf__btf	btf_repeat_fields	401	0	0	-
+kernel__bpf__verifier	bpf_prog_verify_signature	300	0	0	-
+kernel__crash_core	crash_exclude_mem_range	752	0	0	-
+kernel__crash_core	crash_prepare_elf64_headers	632	0	0	-
+kernel__trace__trace	backup_instance_area	376	0	0	-
+lib__crypto__mpi__mpicoder	mpi_read_buffer	455	0	0	-
+lib__crypto__sha1	__sha1_final	330	0	0	-
+lib__crypto__sha1	sha1_update	438	0	0	-
+lib__crypto__sha256	__sha256_final	328	0	0	-
+mm__mempolicy	mempolicy_set_node_perf	415	0	0	-
+net__core__filter	bpf_xdp_pull_data	268	0	0	-
+net__core__sock_reuseport	reuseport_grow	345	30	30	goes on: the check is lost
+net__ipv6__addrconf	ipv6_inherit_eui64	335	0	0	-
+net__xdp__xsk_buff_pool	xp_fill_cb	314	0	0	-
+net__xdp__xsk_buff_pool	xp_init_dma_info	324	0	0	-
+security__apparmor__lib	aa_resize_str_table	448	44	44	stops as well

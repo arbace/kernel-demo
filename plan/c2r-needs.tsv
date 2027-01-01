@@ -1,0 +1,10 @@
+;; The commits of Arbace that cured silent wrong code in c2r (commit, what); `pending`: known, its commit not in the joint branch yet. A print made without one of them is printed
+;; again before its unit counts (bin/ladder table: rehearsed; bin/ladder batch says so)
+;; The line `published`: the one commit of Arbace's main that holds every cure below without descending from it, for main takes a branch as one commit (bin/lib/cures.py). Its arbace/kernel and arbace/repr are
+;; those of the branch's commit 057276be77, trees aa70e38ad045 and 36163a8865f1, and that one descends from every cure here and from the asm printer's (bin/lib/board.py, ASM_CURE) (2026-12-31).
+published	89746a755907600346eeca19aafdf7045aefcc18	the kernel work, joined into one commit
+a08171a7f650a3200a499a044b4735f4742bc0cf	eight faults of the asm printer: an operand's offset, an unnamed operand's effects, an empty text's operands, a static written by a text alone, a _Bool in a wider register, nostack claimed for a text that moves rsp, and two more
+e28c3da270d4c8c71fa64580f161613bf455ba3a	a member's address tested against null, a static marked used or in a section folded to its first value, a compound literal's padding
+a4b104bac9d8f16506bac16ee0ff341f6ab9c1ec	a local of a statement expression that hides an outer name; a labelled block that leaves itself by a `break`, taken for one that never ends; two objects' addresses compared; const objects in read-only memory
+4c622ff70650fc8261fb7cefa02aa1afddb9b46e	a structure passed by value of which some reach the function in other places; a number for a _Bool parameter in the copies of an asm function; old bytes in the padding of a structure of three scalars or more
+2e04ffe0bb00e70f418afa5a86d2a652a252c377	a structure that holds a union, stored from a result of a call, a `?:` or a local nobody points to: bytes of the union lost; a loop `do { } while (0 && x)` printed as one without an end; `p - 1 - q` printed as `p + 1 - q`

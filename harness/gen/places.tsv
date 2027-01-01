@@ -1,0 +1,17 @@
+;; Where the functions of a unit can be entered at all, for those of Alpine's kernel that neither a start or a program enters nor the harness holds (bin/run-kh ends): a class, a pattern of
+;; units, one of functions (- any), what it is. The first row that fits counts. Read from the units' names and places on 28 December 2026, not run: a class says what a boot would need,
+;; not that nothing else could. A unit without a row: `program`, a program or a word on the command line may do.
+xen	^arch__x86__xen__|^drivers__xen__|xen-|hvc_xen	-	a machine that Xen runs
+hyperv	hyperv|^drivers__hv__|mshyperv	-	a machine that Hyper-V runs
+sealed	coco__sev|coco__tdx|coco__core|mem_encrypt_amd|drivers__virt__coco	-	AMD's SEV-SNP or Intel's TDX: a guest whose memory is sealed
+vmware	cpu__vmware|vmw_pvscsi	-	VMware's machine (QEMU has its disk controller)
+kvm	kernel__kvm$|cpuidle-haltpoll|paravirt	-	a word of KVM's to its guest that kdvmm does not give
+entry	-	^(fred_|noist_|xenpv_|xen_pv_|kernel_|user_)?exc_|^sysvec_|^fred_|^spurious_interrupt|^asm_	an exception or an interrupt that no program causes here
+fred	entry_fred|kernel__fred$	-	an Intel CPU with FRED
+cpu	arch__x86__events__|cpu__mce__|cpu__mtrr__|cpu__microcode__|cpu__umwait|fpu__xstate|kernel__cet$|amd_nb|acpi__cstate|intel_pstate|amd-pstate	-	a CPU of a kind (its counters, its machine check, its frequency), seen by its number or its registers
+efi	drivers__firmware__efi__|firmware__sysfb	-	a machine with EFI's firmware
+iommu	drivers__iommu__	-	an IOMMU (QEMU has Intel's and AMD's; their nested and shared tables, no)
+ata	drivers__ata__	-	a disk at an ATA controller (QEMU has both kinds), and one that fails
+scsi	drivers__scsi__|drivers__block__|block__bsg	-	a SCSI disk (QEMU has), and one that fails
+device	drivers__misc__mei|nvdimm|8250_exar|8250_dma|drivers__dax|drivers__rtc|dmaengine|mailbox|power_supply|drivers__acpi__|drivers__pci__|drivers__virtio__|virtio_console|regmap|platform-msi|dmi	-	a device or a table of the firmware's
+cpus	x2apic|apic__ipi|smpboot|kernel__smp$|kernel__itmt|sched__core|sched__build_policy|sched__fair|kernel__rcu__|locking__|rqspinlock|callthunks|tick-broadcast|clockevents	-	two processors or more (init/smp, written, not run), or a word on the command line

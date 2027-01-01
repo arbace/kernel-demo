@@ -1,5 +1,5 @@
 #!/bin/bash
-# bin/demo STEP...: the demonstration of README.md ("The demonstration"), in its levels. STEPs:
+# bin/demo STEP...: the demonstration (README.md, "Try it"; plan/RUN.md), in its levels. STEPs:
 #   check     Level 1, light (seconds; no build, no network, no KVM): every judge over the committed records with its
 #             negative controls, then a summary table. Exit 0 when nothing fails.
 #   fetch     the pinned kernel into the store, every byte checked (bin/fetch, then bin/fetch --check). Network
@@ -20,13 +20,15 @@ usage() { sed -n '2,/^set -/p' "$0" | sed '$d; s/^# \{0,1\}//' >&2; exit 2; }
 [ $# -gt 0 ] || usage
 KERNEL_DEMO_RESOLVE_ONLY=1 . "$repo/bin/lib/store.bash"
 unset KERNEL_DEMO_RESOLVE_ONLY
-work=${DEMO_WORK:-$KERNEL_DEMO_STORE/demo}
+work=${DEMO_WORK:-$KERNEL_DEMO_STORE/demo/$KERNEL_DEMO_VERSION}
 
 say() { echo "demo: $*"; }
 die() { echo "demo: $*" >&2; exit 1; }
 
 # ----------------------------------------------------------------------------------------------------------- Level 1
-rows=() nfail=0 nrow=0
+rows=() nfail=0 nrow=0 nskip=0
+# check_skip MILESTONE WHAT WHY: a check that can't run here; the table and the last line say so
+check_skip() { nskip=$((nskip + 1)); rows+=("$1|$2|skipped|$3"); say "check: skipped: $2: $3"; }
 # check_row MILESTONE WHAT CMD...: one judge, its output in CWORK/N.log; exit 0 pass, else FAIL
 check_row() {
   local m=$1 what=$2 st=0 line log
@@ -44,17 +46,69 @@ check_row() {
 step_check() {
   cwork=$repo/.tmp/demo-check; rm -rf "$cwork"; mkdir -p "$cwork"
   say "check: Level 1, the judges over the committed records"
+  # only committed records are read: no script makes a store, which would stand where ../arbace is to be cloned
+  export KERNEL_DEMO_RESOLVE_ONLY=1 TMPDIR=${TMPDIR:-$cwork/tmp}; mkdir -p "$TMPDIR"
+  check_row demo "the scripts' places: without the checkout's own path store.bash refuses in one line and makes nothing; its control" env -u KERNEL_DEMO_RESOLVE_ONLY test/store-test
+  check_row demo "no tool mounts anything on the host; its controls" test/no-mount-test
+  check_row demo "every BUG() or WARN() that the Rust's objects lack beside gcc's has been read; its control" test/bugs-read-test
+  check_row demo "every row of a table that the Rust's objects lack in a unit has been read; its controls" test/rows-test
+  check_row demo "every variable of gcc's objects that is not equal in the Rust's is of an allowed kind or has been read; its controls" test/data-test
+  # (bin/lib/image_rows.py, objtool's tables against the instructions, is no row here: it needs a linked vmlinux; its last run is results/k4/alp-11h.image-rows.txt)
+  check_row demo "what replaces a kernel, loads a module, mounts or reboots refuses by itself outside a guest; read, never run; its controls" test/guest-only-test
+  check_row demo "a comparison stops when the list of its functions' units was not made, though an earlier one stands there; its control" test/units-lists-test
+  check_row demo "the board is made from the records alone, and a wrong record is refused by name; its controls" test/board-test
+  if [ "$(uname -m)" = x86_64 ] && command -v "${GCC:-gcc}" > /dev/null; then
+    check_row demo "the generated harness's runner, on a file of our own: memory lent to a function, planted faults told" test/lent-test
+  else check_skip demo "test/lent-test, the generated harness's runner" "needs a gcc on x86-64 (GCC names another)"; fi
+  if [ -x "${ARBACE_EXE:-$ARBACE/target/seed/amd64/arbace}" ]; then
+    check_row demo "ACPI's tables made by Arbace (vmm/acpi.ae) are the monitor's; its controls" test/acpi-test
+  else check_skip demo "test/acpi-test, ACPI's tables made by Arbace" "no Arbace built at $ARBACE (ARBACE_EXE names another)"; fi
   check_row K0 "the pins and the records agree" bin/judge-boot --records
   check_row K0 "the reference's second boot against the reference" bin/judge-boot ref/boot-k0.txt ref/k0/boot-a-2.txt
   check_row K0 "the build at another path (tree b) against the reference" bin/judge-boot ref/boot-k0.txt ref/k0/boot-b-1.txt
   check_row K0 "the judge's controls (crossed, mutant, tampered, masked numbers, reproducibility)" bin/judge-boot --controls
+  check_row B2 "the pins, the program and the records agree" bin/judge-boot --records b2
+  check_row B2 "the second reference (a program runs): its second boot against the first" bin/judge-boot ref/boot-b2.txt ref/b2/boot-a-2.txt
+  check_row B2 "its controls (crossed, mutant, tampered, stack pointers, archive, reproducibility)" bin/judge-boot --controls b2
+  check_row B3 "the pins, the program and the records agree" bin/judge-boot --records b3
+  check_row B3 "the third reference (the rest of a small kernel): its second boot against the first" bin/judge-boot ref/boot-b3.txt ref/b3/boot-a-2.txt
+  check_row B3 "its controls (B2's, and the kernel's clock)" bin/judge-boot --controls b3
+  check_row B4 "the first kernel with a disk: the pins, the program and the records agree" bin/judge-boot --records b4
+  check_row B4 "its further boots, and its controls (mutant, a byte of the disk, another disk, a result, reproducibility)" bin/judge-boot --controls b4
+  check_row B4c "sockets without a card: the pins, the program and the records agree" bin/judge-boot --records b4c
+  check_row B4c "its further boots, and its controls (crossed, mutant, results, archive, reproducibility)" bin/judge-boot --controls b4c
+  check_row input "a keyboard and a mouse on B3's kernel: the records, the further boots, the controls" bin/ref-input controls
+  check_row Alpine "Alpine's own kernel to its halt on Arbace's x86-64 machine against KVM's boot, and the judge's controls" \
+    python3 -I bin/lib/judge_alpine.py --controls results/alpine/kvm.txt results/alpine/x86m.txt
+  check_row Alpine "the comparison of our programs' transcripts: its three allowances and their controls" python3 -I bin/lib/judge_programs.py --controls
+  check_row B4c "a null call and a division by zero in a system call, in C and in Rust: the process dies, the machine goes on; its controls" bin/boot-oops --controls
+  check_row alp "a smashed stack and the registers behind a function, in C and in Rust, with the hardenings and without: the judge's controls" bin/boot-smash --controls
+  check_row alp "no return of a hardened kernel clears a result: the judge on lists with one thing wrong each" python3 -IB bin/lib/results_kept.py controls
+  check_row alp "Alpine's whole configuration: the pins, the programs and the records agree" bin/judge-boot --records alp
+  check_row alp "the boots with programs, with ACPI, with modules and with the last programs for units that OpenRC's does not enter: their second boots, their controls" bin/boot-units --controls
+  check_row alp "its second boot, its controls (crossed, mutant, lines, disk, archive), and the build at another path when it is recorded" bin/judge-boot --controls alp
+  check_row pages "the tables of README.md and plan/STATUS.md say what the records say" bin/numbers --check
+  check_row harness "a unit printed again: which functions run anew, and each rule of that left out must show" bin/run-kh since
+  check_row pages "its controls: a digit changed, a table's mark gone" bin/numbers --controls
+  local w=was/7.3.8
+  check_row arm64 "arm64's boots: the transcripts, the program and the tables agree" bin/judge-arm64 --records
+  check_row arm64 "arm64's boots with units in Rust against C's on five machines, a planted fault, a refused kernel, the judge's controls" bin/judge-arm64 --controls
+  check_row arm64 "the comparison of a kernel's wider round of boots with C's: the committed transcripts pass, with one thing wrong each they are refused" bin/arm64-round --controls
+  check_row q35 "Alpine's kernel on QEMU's machines with real devices: ours against C's, five altered transcripts refused" bin/boot-q35 --records
+  check_row smp "Alpine's kernel on two processors and four, a program of races: ours against nine starts of C each, two faults planted refused" bin/boot-smp --records
+  check_row smp "its judge's controls: a line missing, twice, changed, moved" bin/boot-smp --controls
+  check_row arm64 "arm64's 38 modules of units in Rust against C's modules, in five boots; the controls" bin/judge-arm64-modules --controls
+  check_row K0 "the first pin, 7.3.8: its second boot against its reference" bin/judge-boot $w/ref/boot-k0.txt $w/ref/k0/boot-a-2.txt
+  check_row K1 "7.3.8's kernel from repr/c's printed C against its reference" bin/judge-boot $w/ref/boot-k0.txt $w/results/k1/boot-k1-1.txt
+  check_row K3 "7.3.8's 23 units in Rust (r15) against its reference" bin/judge-boot $w/ref/boot-k3.txt $w/results/k3/r15.txt
   echo
   echo "| milestone | check | verdict | the judge's line |"
   echo "|---|---|---|---|"
   local r a b c d
   for r in "${rows[@]}"; do IFS='|' read -r a b c d <<< "$r"; echo "| $a | $b | $c | $d |"; done
   echo
-  say "check: ${#rows[@]} checks, $nfail failing (logs in ${cwork#$repo/})"
+  say "check: $nrow checks, $nfail failing, $nskip skipped (logs in ${cwork#$repo/})"
+  for r in "${rows[@]}"; do IFS='|' read -r a b c d <<< "$r"; [ "$c" != skipped ] || say "check: skipped: $b, $d"; done
   [ "$nfail" = 0 ]
 }
 
@@ -83,6 +137,7 @@ side() {
 step_fetch() {
   sub fetch 01 kernel bin/fetch
   sub fetch 02 kernel-check bin/fetch --check
+  sub fetch 03 controls bin/fetch controls
 }
 
 step_k0() {

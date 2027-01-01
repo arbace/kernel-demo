@@ -1,0 +1,13 @@
+#!/bin/bash
+# bin/pp-units STEP: the reference kernel's C units preprocessed by Arbace (its bin/repr-c pp-units) held to gcc -E, token by token
+# (bin/lib/pp_units.py's header lists the steps: ref, run, record, control). The texts stay in the store, WORK/pp; the record,
+# results/k4/pp-units.tsv, holds counts and digests. Environment: ARBACE (the checkout whose preprocessor runs), PP_WORK (default
+# work/VERSION/pp), PP_HEAVY (what each portion of `run` runs under, e.g. Arbace's bin/heavy-lock with HEAVY_MEM_GIB set; none by
+# default), PP_FIRST (a command before each portion), PP_JOBS (1), PP_PORTION (units a process, 50), PP_GOMEMLIMIT (1800MiB: a
+# process of 2 GiB, about 5 s a unit).
+set -euo pipefail
+repo=$(cd "$(dirname "$0")/.." && pwd)
+. "$repo/bin/lib/store.bash"
+kd_cc
+export PP_WORK=${PP_WORK:-$KERNEL_DEMO_WORK/pp}
+exec python3 -I "$repo/bin/lib/pp_units.py" "$repo" "$@"

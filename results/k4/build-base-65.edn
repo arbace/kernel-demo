@@ -1,0 +1,85 @@
+;; K4's build record (bin/ladder batch): the reference build with the units of :rust replaced by their Rust (c2r, rustc), relinked
+;; by Kbuild: the facts of the build, none of its products.
+{:tree "k4/base-65" :rust ["arch__x86__boot__startup__gdt_idt" "arch__x86__boot__startup__map_kernel" "arch__x86__kernel__e820" "arch__x86__kernel__head64" "arch__x86__kernel__setup" "drivers__base__core" "drivers__tty__serial__8250__8250_core" "drivers__tty__serial__8250__8250_port" "drivers__tty__serial__serial_core" "drivers__tty__tty_io" "fs__dcache" "fs__namei" "fs__namespace" "init__do_mounts" "init__main" "kernel__panic" "kernel__params" "kernel__printk__nbcon" "kernel__printk__printk" "kernel__printk__printk_ringbuffer" "lib__bitmap" "lib__bsearch" "lib__buildid" "lib__bust_spinlocks" "lib__cmdline" "lib__crypto__blake2s" "lib__crypto__chacha-block-generic" "lib__crypto__sha256" "lib__ctype" "lib__debug_locks" "lib__errseq" "lib__extable" "lib__find_bit" "lib__flex_proportions" "lib__hexdump" "lib__idr" "lib__kasprintf" "lib__kfifo" "lib__klist" "lib__kobject" "lib__kobject_uevent" "lib__kstrtox" "lib__llist" "lib__lockref" "lib__maple_tree" "lib__math__int_sqrt" "lib__math__reciprocal_div" "lib__once" "lib__plist" "lib__radix-tree" "lib__random32" "lib__ratelimit" "lib__rbtree" "lib__rcuref" "lib__refcount" "lib__rhashtable" "lib__siphash" "lib__sort" "lib__string" "lib__string_helpers" "lib__sys_info" "lib__timerqueue" "lib__vdso__datastore" "lib__vsprintf" "lib__xarray"]
+ :c2r {"2e04ffe0bb00e70f418afa5a86d2a652a252c377" ["arch__x86__boot__startup__gdt_idt" "arch__x86__boot__startup__map_kernel" "arch__x86__kernel__e820" "arch__x86__kernel__head64" "arch__x86__kernel__setup" "drivers__tty__serial__8250__8250_core" "drivers__tty__serial__8250__8250_port" "init__do_mounts" "init__main" "kernel__panic" "kernel__params" "kernel__printk__nbcon" "kernel__printk__printk" "kernel__printk__printk_ringbuffer" "lib__bitmap" "lib__bsearch" "lib__buildid" "lib__bust_spinlocks" "lib__cmdline" "lib__crypto__blake2s" "lib__crypto__chacha-block-generic" "lib__crypto__sha256" "lib__ctype" "lib__debug_locks" "lib__errseq" "lib__extable" "lib__find_bit" "lib__flex_proportions" "lib__hexdump" "lib__idr" "lib__kasprintf" "lib__kfifo" "lib__klist" "lib__kobject" "lib__kobject_uevent" "lib__llist" "lib__lockref" "lib__math__int_sqrt" "lib__math__reciprocal_div" "lib__once" "lib__plist" "lib__radix-tree" "lib__random32" "lib__ratelimit" "lib__rbtree" "lib__rcuref" "lib__refcount" "lib__siphash" "lib__sort" "lib__string" "lib__string_helpers" "lib__sys_info" "lib__timerqueue" "lib__vdso__datastore" "lib__vsprintf"] "aff05b98132fe3185f2bcb1f5e9a8c8a6824ce8d" ["drivers__base__core" "drivers__tty__serial__serial_core" "drivers__tty__tty_io" "fs__dcache" "fs__namei" "fs__namespace" "lib__kstrtox" "lib__maple_tree" "lib__rhashtable" "lib__xarray"]}  ;; Arbace's commit that printed each
+ :origin {:rustc 2192 :rustc-bytes 323143 :gcc 30 :gcc-bytes 1866 :replaced 4}  ;; the units' functions in vmlinux, by the object their bytes came from
+ :units {  ;; :gcc the shim's; :c-whole a function of the unit that is C whole; :replaced a weak one, by a strong one elsewhere
+  "arch__x86__boot__startup__gdt_idt" {:rs "70b10e369f6f3ce15cd95621ab7539f9f3b8e8b3df6afc88e3b61479b9ad34ab" :shim "a07726ec6be23f12f62451c29328972b0f830b0b1d6cff9b402787f684ab9ca9" :rustc 2 :gcc 2}
+  "arch__x86__boot__startup__map_kernel" {:rs "5a5d10628ab29d65260f228451b050d61211b38ca3cfb9049162c64e1bca5cfc" :shim "0dd2a94a3c3d6c19cfb40167b43bf7187e8ae17cf51c7ff1432c485f28849861" :rustc 1 :gcc 6}
+  "arch__x86__kernel__e820" {:rs "0e80f4fc7bce6d15483d8fde9ed47833a370dcfe8a81ddefaddc65d0865be4d6" :shim "-" :rustc 38 :gcc 0}
+  "arch__x86__kernel__head64" {:rs "5c473d7cdb08a6919884078decd7ce46f88893f585b514c2582e9dcbb51c2a55" :shim "-" :rustc 9 :gcc 0}
+  "arch__x86__kernel__setup" {:rs "6849bfe85d9d6ec19a1fb2b54657516f8f25e47bacf8c44d068a8091912db3ce" :shim "-" :rustc 16 :gcc 0}
+  "drivers__base__core" {:rs "9d0c781ffd14f9d3ff159e6219d7ef7974a6557e275ba85dc957730dae35f368" :shim "-" :rustc 183 :gcc 0}
+  "drivers__tty__serial__8250__8250_core" {:rs "6fa85e129b33f86e13c32f4f0301da02df66f64ab4f73dfd1ab20d89cf120fac" :shim "-" :rustc 45 :gcc 0}
+  "drivers__tty__serial__8250__8250_port" {:rs "fac34ccdbd713f5c31a70db827597f636e38da2c8b9307d8f09ecf840f7ea5e0" :shim "-" :rustc 138 :gcc 0}
+  "drivers__tty__serial__serial_core" {:rs "876f903ccd68982690efdfc8408d5ebb7752dd5946ea26c34525e4eb717f7379" :shim "-" :rustc 159 :gcc 0}
+  "drivers__tty__tty_io" {:rs "64b23373dec7e4266933de9bc5bf3cfb2a83cca5aab68468f36bea2065f0146a" :shim "6ec1fc29d39bb73f131145df10cc55bda05447969a709310fdd8ced7d5929975" :rustc 121 :gcc 14}
+  "fs__dcache" {:rs "6e031f59de6b0e0265bf4ffda5e8e17807bfa35168d3245328efca540b0be8f3" :shim "-" :rustc 98 :gcc 0}
+  "fs__namei" {:rs "829639e70b537f49ba38ff54c363cbdee57bd2feb3981d13c47e96870922b40c" :shim "-" :rustc 190 :gcc 0}
+  "fs__namespace" {:rs "e62d86a85cc33479231cbadaf0f703fe9c4d627c339975d6896ce666f8340510" :shim "9977ff79c8f99f708a1957e874c39e4e9374fd9336ff9d3c7eb3894b6dfc51c7" :rustc 232 :gcc 8 :c-whole ["wants_mount_setattr" "wants_mount_setattr"]}
+  "init__do_mounts" {:rs "8dc52609b17aadfea518b3fc45daf36dfb373d520a4e3c39cc5eafe689eb18d7" :shim "-" :rustc 20 :gcc 0}
+  "init__main" {:rs "2677c85cc0469ea11a9d067ef8b1e29b5ec24ddcc4cfabd9fa4ed4b218588ad8" :shim "-" :rustc 49 :gcc 0 :replaced ["arch_post_acpi_subsys_init" "free_initmem" "poking_init" "trap_init"]}
+  "kernel__panic" {:rs "0c54af7c42ae7dd611c0649f8cb701dd7ad58181392c80ea7d0fa21cfe46fffa" :shim "-" :rustc 35 :gcc 0}
+  "kernel__params" {:rs "37e9037d488c985f07326ec5b5f3e3c0339209d57d78a1271e72a2beb46eb8e6" :shim "-" :rustc 38 :gcc 0}
+  "kernel__printk__nbcon" {:rs "0d9df15f6882f5ebf011d5381bda9878b96876b1ee97d606deec83b5a84eacfa" :shim "-" :rustc 42 :gcc 0}
+  "kernel__printk__printk" {:rs "058ad9b84f7a55d7e2464371da3cbc5a922823491382d62e488feae7fadb6433" :shim "-" :rustc 99 :gcc 0}
+  "kernel__printk__printk_ringbuffer" {:rs "0c581c60a333190ab25428d2d5f36f14b82874bb0aa530dfe05f099caefb9642" :shim "-" :rustc 22 :gcc 0}
+  "lib__bitmap" {:rs "ab554a88936f80ea3b78f9bdda24066f545775e92ceb8a95c6ba1437302c702e" :shim "-" :rustc 33 :gcc 0}
+  "lib__bsearch" {:rs "b986f25a85027b1d51afea8a56facb3df391cd9d505f52f2d378ee54d7f44b43" :shim "-" :rustc 2 :gcc 0}
+  "lib__buildid" {:rs "6fd95e6c9ddae42277fc63c92d961bc3d73ea1a5e3eaa6434a9405ad1715bda1" :shim "-" :rustc 11 :gcc 0}
+  "lib__bust_spinlocks" {:rs "8683e550f11076650f78b8cd245a47d66c31491e4eac4686e23fef8da80b9696" :shim "-" :rustc 1 :gcc 0}
+  "lib__cmdline" {:rs "3d5973bafa5b2b06737c35a1b6ecc93b6041ffb0d74f687a992893bff5ba2cdc" :shim "-" :rustc 5 :gcc 0}
+  "lib__crypto__blake2s" {:rs "2e0eebc8b5a35c67e33498cf07f91ba1ced8f3b4e382a3268124ac82593c8118" :shim "-" :rustc 4 :gcc 0}
+  "lib__crypto__chacha-block-generic" {:rs "5e5f4a3bab177f2c0d6e8639be1c0ed9663aa2939e0e0785844c47d7ff265f60" :shim "-" :rustc 3 :gcc 0}
+  "lib__crypto__sha256" {:rs "5caf5e256273056b85462959002d2ea502ec137bbdf69ac441972eecaabd234c" :shim "-" :rustc 34 :gcc 0}
+  "lib__ctype" {:rs "0d7d1a0c37f2e409e1449ceaaeab135de4c789cf738293f49932df342bc5fc04" :shim "-" :rustc 0 :gcc 0}
+  "lib__debug_locks" {:rs "cb97c526aac036e8fd4938b0fd33f60f945a53022e035d34daa37127fa069fb6" :shim "-" :rustc 1 :gcc 0}
+  "lib__errseq" {:rs "6da62cfc32568eaf37da0a92caffefbc90f1553c19f00b19b8c4753ca272a83f" :shim "-" :rustc 4 :gcc 0}
+  "lib__extable" {:rs "8d52d7dd366540dbb5f9f72a9ad3483627be30b74c81b333224a8a17687e0a67" :shim "-" :rustc 5 :gcc 0}
+  "lib__find_bit" {:rs "4a5761768e2e9d27630b25f8c6dc6043a033f15a2ce2f657791ea701a1761757" :shim "-" :rustc 16 :gcc 0}
+  "lib__flex_proportions" {:rs "0e81d0ac491edb4a1667981906e2bfc2d34a5fde37300505b1a9fd57003bdeb8" :shim "-" :rustc 9 :gcc 0}
+  "lib__hexdump" {:rs "8a08fcb321420908e177a67c03fd9e3181aa3021c995a4de7f3d0536bccead58" :shim "-" :rustc 5 :gcc 0}
+  "lib__idr" {:rs "b32dd431b463156fa60a3b86ce911b514beafe15e4b77ddc0979d0068bd694bd" :shim "-" :rustc 14 :gcc 0}
+  "lib__kasprintf" {:rs "70891009378cecad83f07ecd17a3cabbfc36928a1c9b4d01bb337f38d47014da" :shim "-" :rustc 4 :gcc 0}
+  "lib__kfifo" {:rs "4a946e89b298ae279d9e54e8757fd750dda74870a93b8bba49196b054317bf39" :shim "-" :rustc 30 :gcc 0}
+  "lib__klist" {:rs "a62d71fb0b8a2e3466799c28efa16c42f39f49ae90e4fa01f9ec0b85537b626e" :shim "-" :rustc 15 :gcc 0}
+  "lib__kobject" {:rs "b41bc282d66888e63957b19a80fbc155a8534b730deb89c509c564f47a670e63" :shim "-" :rustc 36 :gcc 0}
+  "lib__kobject_uevent" {:rs "6961c43886b7bc302075e461ecbe7b26dc021964b5d9574272329419b694fc2a" :shim "-" :rustc 5 :gcc 0}
+  "lib__kstrtox" {:rs "ed87ab3c3fb30b8bac84d071bc69dcd22986494d936d58dac7d75884761f30b2" :shim "-" :rustc 28 :gcc 0}
+  "lib__llist" {:rs "5a657f538ace61fc7e038e79b45ec6f6fdf33ea9fa6b7609cd14e17b236c3245" :shim "-" :rustc 3 :gcc 0}
+  "lib__lockref" {:rs "7d12192224dba5a439c5bad71e67201aec550c9c9b359be258be26136bd97916" :shim "-" :rustc 6 :gcc 0}
+  "lib__maple_tree" {:rs "c978f31e7a7e2f011dc74f6db746119ddd95babba2d26d583f0e94ecb2e7d150" :shim "-" :rustc 94 :gcc 0}
+  "lib__math__int_sqrt" {:rs "1e0401dbb3f9741c69172f492543803375be72cab394ae5b8fb67c52abe90606" :shim "-" :rustc 1 :gcc 0}
+  "lib__math__reciprocal_div" {:rs "b078a07bd236388f6844ddd714cf66a705a7812549252e75655d500e84d548f4" :shim "-" :rustc 2 :gcc 0}
+  "lib__once" {:rs "bb3b2f3a3636eaebc948d8b872640a97fd20c74a14e319e4269731ddb4345523" :shim "-" :rustc 6 :gcc 0}
+  "lib__plist" {:rs "f28a5c19d275f7e7788b24c5d69502c3ed7a1080be307f55f9ef1fa2e9de651f" :shim "-" :rustc 3 :gcc 0}
+  "lib__radix-tree" {:rs "6de8c7100d0468f418067a96516c2273edd89d97011c80ad04d8b48fcb0dbe20" :shim "-" :rustc 35 :gcc 0}
+  "lib__random32" {:rs "983e14b0910c8208178d69f4286bb394a1d84d7837e71e18f370faeaea9ea590" :shim "-" :rustc 3 :gcc 0}
+  "lib__ratelimit" {:rs "505699e8d394bf796863d834b998773c940a28db5af36cc4832b6711964e4f59" :shim "-" :rustc 1 :gcc 0}
+  "lib__rbtree" {:rs "30229ac601f1389b099a603bc744fb21ac7e737a078353a9dd84f7af64a56e2e" :shim "-" :rustc 12 :gcc 0}
+  "lib__rcuref" {:rs "f8e4bc43316de70f24d7b35a5a9b2d34fbb5ee567159d8b6dbfef8f59aa678fe" :shim "-" :rustc 2 :gcc 0}
+  "lib__refcount" {:rs "adc0b120ee892a71ea87533efaac6dd2eeb41247a9363b4037d5bc076969d341" :shim "-" :rustc 6 :gcc 0}
+  "lib__rhashtable" {:rs "bcc6bab457c8d7c01e7addda411b6c5e5d4103023d773b2d5c4cc91122c9954e" :shim "-" :rustc 28 :gcc 0}
+  "lib__siphash" {:rs "ba7333161cebcd938fc75853ed196c12cd4052a36e1989704f1e96249daa2658" :shim "-" :rustc 12 :gcc 0}
+  "lib__sort" {:rs "95e0acdee7760425cea8b1dd347cf44539936495a5c397e35f367c8119cdf4dc" :shim "-" :rustc 7 :gcc 0}
+  "lib__string" {:rs "351c7ad8a221710e7befc5a612bacb17b22a3e5fd1fe09622d084c622abb0f40" :shim "-" :rustc 28 :gcc 0}
+  "lib__string_helpers" {:rs "987b5a900858df0cd4161333f89bf84e0c43da3ed1d353695e84244ccea62c83" :shim "-" :rustc 20 :gcc 0}
+  "lib__sys_info" {:rs "871bf9e390b55f7f23988f25706bbca9639f62c28432426d8c145568dd75f7cb" :shim "-" :rustc 2 :gcc 0}
+  "lib__timerqueue" {:rs "816888a902942dec65400c222c6a5bed7eca4ad2214048346a402022706c54f2" :shim "-" :rustc 4 :gcc 0}
+  "lib__vdso__datastore" {:rs "eb85e3771c29959faa2f76bfacf004c8d9ea23a4c36d1249c81db371f4222e7d" :shim "-" :rustc 3 :gcc 0}
+  "lib__vsprintf" {:rs "c66fcd6dddca3c934c7b10c2d1edcec7ddb2d0f0195e361a7d8be138a678fecf" :shim "-" :rustc 71 :gcc 0}
+  "lib__xarray" {:rs "e7d77a2f9811dcd03720f31886c4cb5730cd639ea89af2e44ed95dca6994176e" :shim "-" :rustc 41 :gcc 0}}
+ :kernel {:pin "pin/linux.edn" :version "7.3.11" :sha256 "8113b22d40f3b971283e134e5c666b3ad7f3874d9c1e9bbc0356ca3ff6cfc65e"}
+ :work "base-65"  ;; a scratch outside the store
+ :reference "work/7.3.11/k0/a/out"
+ :config {:fragment "plan/k0.config" :fragment-sha256 "345090f8fe6ee89813fb7a785c6785363b776415305c7958a430ff305782706f"
+          :options-y 493 :dotconfig-sha256 "8c7ca5a38e8fb0bc1359afb2f95a966e3309a99ef38964ed254886f5595ccee0"}
+ :toolchain {:gcc "gcc (Alpine 15.2.0) 15.2.0" :ld "GNU ld (GNU Binutils) 2.45.1" :make "GNU Make 4.4.1"
+             :pin "pin/toolchain.edn" :pin-sha256 "d8fb7e47e7dd8fcc9d546ef4647fa41901c718b6212d2f48a7b6560f8374cbed"}
+ :knobs {:KBUILD_BUILD_TIMESTAMP "2026-12-23" :KBUILD_BUILD_USER "kd" :KBUILD_BUILD_HOST "kd" :KBUILD_BUILD_VERSION "1"}
+ :banner "Linux version 7.3.11 (kd@kd) (gcc (Alpine 15.2.0) 15.2.0, GNU ld (GNU Binutils) 2.45.1) #1 PREEMPT 2026-12-23"
+ :vmlinux {:bytes 8527184 :sha256 "e0a053fbfe577df068cae7d0b51e514cc7354c6e884cbf0dcfa3d9e446962fda" :text 1715381 :data 1524876 :bss 335872
+           :objects 568}
+ :bzImage {:bytes 947200 :sha256 "a58c9482f647be5d8a3e8275137a9f9a99a75df480578ee40665810968260c1d"}
+ :system-map-sha256 "ff6447816106ab24f0ba04a0f05a48daf10a01d24af9d494543e580325ca4095"
+ :symbols {"_text" "ffffffff81000000" "_stext" "ffffffff81000000" "_etext" "ffffffff81176350" "_sinittext" "ffffffff814bd000" "_einittext" "ffffffff814e1137" "__start_rodata" "ffffffff81200000" "__end_rodata" "ffffffff81254000" "__end_rodata_hpage_align" "ffffffff81400000" "_sdata" "ffffffff81400000" "_edata" "ffffffff814bc300" "__init_begin" "ffffffff814bd000" "__init_end" "ffffffff81550000" "__bss_start" "ffffffff81550000" "__bss_stop" "ffffffff8158a000" "_brk_end" "ffffffff814305b8" "kvm_guest_apic_eoi_write" "ffffffff8102b560"}}

@@ -1,0 +1,4 @@
+;; bin/ladder batch b4-773: a unit, functions of gcc's object of it, a run-time check of a size they make, at how many places there and in the Rust's object, and: less (the unit is in part: a run-time size check fewer than gcc's), narrower, same, not read; the size that is missing or the cause (plan/checks-less.tsv)
+drivers__tty__vt__keyboard	vt_do_diacrit vt_do_kdgkb_ioctl	user copy size	3	2	same	the checks of the two tables given, 768 bytes and 3,072, stand each before its copy; they share a call
+fs__proc__base	environ_read mem_rw proc_pid_cmdline_read	user copy size	4	3	same	two checks of one function share a call
+kernel__capability	__x64_sys_capget	__copy_overflow	1	0	same	the text asks with the local table's 24 bytes, and the length is 12 times 1 or 2: LLVM proves it (__do_sys_capget, which both entries go through)

@@ -1,0 +1,7 @@
+;; bin/ladder batch x-ext4: a unit, a function, a check of a copy, and: constant (asked of a size that is a number, which C exempts), asked (that too, but gcc's object asks it at as many places, of an argument), more (the Rust's object makes it, gcc's does not), fewer (the other way round); bin/lib/checks.py
+fs__ext4__fast_commit	ext4_fc_add_tlv	__fortify_panic	more
+fs__ext4__inline	ext4_read_inline_data	__fortify_panic	more
+fs__ext4__inline	ext4_write_inline_data	__fortify_panic	more
+fs__ext4__inline	get_max_inline_xattr_value_size	__fortify_panic	more
+fs__ext4__verity	pagecache_write	__fortify_panic	more
+fs__ext4__xattr	ext4_xattr_inode_read	__fortify_panic	more

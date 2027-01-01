@@ -1,0 +1,24 @@
+#!/bin/bash
+# bin/vdso-check BZIMAGE NAME: the vDSO of a kernel with B4's configuration, called in that kernel by init/vdso.c, process 1 of an archive of its own: each function
+# compared with the system call, and stepped one instruction at a time with the vDSO's own table of ways out (.eh_frame) asked at each. Two boots by bin/kdvmm: with the
+# clock the kernel takes by itself in a guest (kvm-clock, which the vDSO leaves to the system call here) and with the processor's (the vDSO reads it).
+# Writes results/k3/NAME-vdso.txt and NAME-vdso-tsc.txt; exit 1 when one says anything is wrong, or doesn't come to its end. Needs /dev/kvm, gcc at the pin with
+# the host's libc.a, and Arbace (ARBACE: test/core/native-obj/unwind/steps.c, the table's reader).
+set -euo pipefail
+repo=$(cd "$(dirname "$0")/.." && pwd)
+. "$repo/bin/lib/store.bash"
+[ $# = 2 ] && [ -f "$1" ] || { sed -n 2,7p "$0"; exit 2; }
+steps=$ARBACE/test/core/native-obj/unwind; [ -f "$steps/steps.c" ] || { echo "vdso-check: no $steps/steps.c" >&2; exit 1; }
+kd_cc; t=$(mktemp -d "$KERNEL_DEMO_STORE/vdso.XXXXXX"); trap 'rm -r "$t"' EXIT
+(cd "$repo/init" && "$KERNEL_DEMO_CC" -Wall -Wextra -Werror -O1 -static -no-pie -fno-pie -fcf-protection=none -I"$steps" -o "$t/init" vdso.c)
+python3 -I "$repo/init/mkcpio.py" "$t/init" "$t/initramfs.cpio"
+bad=0
+for how in "" "-tsc clocksource=tsc tsc=reliable"; do
+  end=${how%% *} more=; [ -z "$how" ] || more=" ${how#* }"
+  o=$repo/results/k3/$2-vdso$end.txt
+  "$repo/bin/kdvmm" -mem 512 -timeout 60s -irq -cmdline "console=ttyS0 rdinit=/init$more" -initrd "$t/initramfs.cpio" "$1" > "$o" 2> "$t/said" || true
+  n=$(grep -ac '^vdso: .*: right' "$o" || true)
+  if [ "$n" = 19 ] && ! grep -aq 'WRONG\|^steps: ' "$o" && grep -aq '^vdso: ended by signal 0, status 0' "$o"; then w=ok; else w=WRONG bad=1; fi
+  echo "vdso-check: $2$end: $w, $n of 19 right; $(grep -a 'the ways out: ' "$o" | tr -d '\r' | sed 's/.*right: //'); $(tail -1 "$t/said" | cut -d';' -f1)"
+done
+exit $bad

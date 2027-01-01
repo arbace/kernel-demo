@@ -1,0 +1,40 @@
+;; bin/lib/rows.py --unread: rows of tables (results/k4/alp-10.rows.tsv) that the Rust has not in a whole unit, or that no place of its text shows, each read, 2026-12-29 (alp-10's 2,229 units). A unit, the table, what the
+;; row says, the kind, the function and its helper, the reading. A BUG's or WARN's line lost in a unit is read in plan/bugs-less.tsv.
+;; LOST: the C asks __builtin_constant_p, gcc answers 1, c2r's text of that print says no. shim: the function is one of the C shim's. table, static call: the text calls by a pointer or a trampoline that the program doesn't follow; the row is in the function called. copies: gcc has several copies of the one place in the source, which the text has;
+;; the source asks no __builtin_constant_p there, or the text answers it yes. Asked only of the keys that a helper may lose (GUARDED in bin/lib/rows.py): nf_hook, nf_hook_list and the small sets of bitmap_weight.
+net__ipv6__mcast	__jump_table	nf_hooks_needed+848 2	LOST	NF_HOOK, by nf_hook of include/linux/netfilter.h:243: the text (print of 87e3c56a28) has one nf_hook without the question. The result is C's: with no hook set the list is empty and nf_hook says 1; only the short way round is gone, for MLD's and IGMPv6's packets sent. The print of ec5e67b43c, alp-11's, has it
+drivers__cpufreq__amd-pstate	__jump_table	__tracepoint_amd_pstate_epp_perf+8 2	static call	amd_pstate_profile_set, by amd_pstate_set_epp: gcc calls the trampoline at three places, rustc at one; msr_set_epp has the row in both
+drivers__cpufreq__amd-pstate	calls of __SCT__	tp_func_amd_pstate_epp_perf	static call	the same
+kernel__sched__fair	__jump_table	cpusets_enabled_key 2	static call	sched_group_set_idle, by calc_group_shares: gcc has __sched_group_set_shares called at two places, rustc at one; tg_cpus has the row, which rustc folds into the two that call it
+drivers__virtio__virtio_ring	__bug_table	drivers/virtio/virtio_ring.c:4020 913	table	virtqueue_add's callers, by the add of split_ops and its three likes: gcc has a copy of virtqueue_add in each caller, rustc one function for all
+drivers__virtio__virtio_ring	__bug_table	drivers/virtio/virtio_ring.c:676 0	table	the same
+drivers__virtio__virtio_ring	__bug_table	drivers/virtio/virtio_ring.c:677 0	table	the same
+drivers__virtio__virtio_ring	__bug_table	drivers/virtio/virtio_ring.c:686 0	table	the same
+drivers__virtio__virtio_ring	__bug_table	drivers/virtio/virtio_ring.c:694 903	table	the same
+drivers__virtio__virtio_ring	__jump_table	debug line virtqueue_add_split drivers/virtio/virtio_ring.c:713+40 2	table	the same
+drivers__virtio__virtio_ring	__jump_table	debug line virtqueue_add_split drivers/virtio/virtio_ring.c:817+40 2	table	the same
+drivers__virtio__virtio_ring	calls of __SCT__	WARN_trap	table	the same
+drivers__ata__libahci	.altinstructions	feature 4*32+23	copies	ahci_save_initial_config, by hweight_long itself: one place in the source, two in gcc's object
+block__bfq-iosched	.altinstructions	feature 4*32+23	copies	bfq_setup_cooperator, by hweight32 of BFQQ_SEEKY itself: gcc's copies of bfq_may_be_close_cooperator and others
+fs__super	.altinstructions	feature 4*32+23	copies	thaw_super_locked, by hweight32 of may_unfreeze, freeze_dec, freeze_inc and the waking: a place each in the text, all four there
+mm__page_alloc	.altinstructions	feature 4*32+23	copies	free_pages_bulk's callers' sum: the one row of each object is in free_frozen_page_commit; bitmap_weight is asked with yes (c2r_cp1)
+net__core__dev	.altinstructions	feature 4*32+23	copies	dev_change_xdp_fd, by hweight32 of dev_xdp_attach itself: one row in each object, gcc calls dev_xdp_attach more often
+net__core__dev	__jump_table	nf_hooks_needed+400 2	copies	netif_receive_skb_list_internal, by nf_hook_ingress_active, which asks nothing: one row in each object, in __netif_receive_skb_core
+net__ipv4__ipmr	__jump_table	nf_hooks_needed+192 2	copies	ip_mr_input, by nf_hook__2__2, answered yes: one row in each object, in ipmr_queue_fwd_xmit; gcc calls ip_mr_forward at three places, rustc at one
+arch__x86__boot__startup__sev-startup	__ex_table	type 8 flags 0 imm 0	more	alp-11: 27, gcc 7, each read. 13 are sev_es_terminate folded into its 13 calls (each writes that call's set and reason, then VMGEXIT and halt), 1 the function itself; svsm_perform_msr_protocol has 2, twice more in copies in svsm_setup and pvalidate_4k_page (6); __sev_cpuid_hv 4, one a register, where gcc has one place for all; early_set_pages_state 2; get_hv_features 1. No place that C lacks
+net-core-dev	__jump_table	nf_hooks_needed+400 0	copies	arm64: as x86-64's: one row in each object, in __netif_receive_skb_core
+kernel-events-core	__bug_table	kernel/events/core.c:2513 903	table	arm64: visit_groups_merge, by merge_sched_in, handed on as an address: gcc has a copy of visit_groups_merge for it; one row in each object
+kernel-events-core	__bug_table	kernel/events/core.c:2866 903	table	the same
+arch-arm64-kvm-nested	.altinstructions	cap 65	shim	this_cpu_reset_vncr_fixmap, by kvm_vcpu_put_hw_mmu and kvm_handle_vncr_abort: the function stands in the C shim (c2r-asm), whose object is not in the list compared
+arch-arm64-kvm-nested	.altinstructions	cap 1 by alt_cb_patch_nops	shim	the same
+arch-arm64-kvm-nested	.altinstructions	cap 48	shim	the same
+arch-arm64-kvm-nested	__jump_table	kvm_protected_mode_initialized 0	shim	the same
+arch-arm64-kvm-nested	__bug_table	arch/arm64/kvm/nested.c:928 0	shim	the same
+arch-arm64-kvm-nested	__bug_table	arch/arm64/kvm/nested.c:941 0	shim	the same
+arch-arm64-kvm-nested	__bug_table	arch/arm64/kvm/nested.c:918 0	shim	the same
+arch-arm64-kvm-nested	__bug_table	arch/arm64/include/asm/cpufeature.h:524 0	shim	the same
+drivers-virtio-virtio-ring	__bug_table	drivers/virtio/virtio_ring.c:4020 909	table	arm64, as x86's above: gcc has a copy of virtqueue_add and of the adds it calls by split_ops in each caller, rustc one function for all
+drivers-virtio-virtio-ring	__bug_table	drivers/virtio/virtio_ring.c:694 903	table	the same
+drivers-virtio-virtio-ring	__bug_table	drivers/virtio/virtio_ring.c:676 0	table	the same
+drivers-virtio-virtio-ring	__jump_table	debug line virtqueue_add_split drivers/virtio/virtio_ring.c:713+40 0	table	the same
+drivers-virtio-virtio-ring	__jump_table	debug line virtqueue_add_split drivers/virtio/virtio_ring.c:817+40 0	table	the same

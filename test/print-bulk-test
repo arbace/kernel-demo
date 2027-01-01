@@ -1,0 +1,53 @@
+#!/usr/bin/env python3
+"""test/print-bulk-test: which prints bin/print-bulk takes for a run's: those of its text, its commit, and told what the run tells (options, switches); none printed another way, a word that a unit has no print among
+them; and what `adopt` refuses of another host's. bin/ladder is a stand-in; nothing is printed."""
+import argparse, json, os, shutil, sys, tempfile, types
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); T = tempfile.mkdtemp(prefix='print-bulk-', dir=os.environ.get('TMPDIR') or REPO + '/.tmp')
+A, B, bad, kept = 'a' * 40, 'b' * 40, 0, []
+opts = {'u': '-O2 -fwrapv', 'v': '-O2'}
+L = types.ModuleType('ladder')
+L.REPO, L.REF, L.CACHE, L.L, L.RES, L.WHICH, L.SC = REPO, T, T + '/cache', T, T, 'alp', types.SimpleNamespace(SWITCHES={'C2R_SHARE': '1'}, missing=lambda *_: [], default=lambda _: True)
+L.tus = lambda: opts
+L.switches = lambda: {k: v for k, v in sorted(os.environ.items()) if k.startswith('C2R_')}
+L.print_words = lambda i, a: 'w %s %s %s %s' % (i, opts[i], a.accepted, L.switches())
+L.print_key = lambda s, i, a: 'k ' + s + L.print_words(i, a)
+L.pdir = lambda k: L.CACHE + '/print/' + k
+L.keep = lambda i, *a, **k: kept.append((i, k.get('words')))
+L.k3 = types.SimpleNamespace(c2r_at=lambda: A, sha=lambda f: 'sum', by=lambda f: dict(l.rstrip('\n').split('\t') for l in open(f)))
+sys.modules['ladder'] = L; sys.path.insert(0, REPO + '/bin/lib'); sys.argv = ['print-bulk']
+import print_bulk as P
+
+
+def row(what, ok):
+    global bad
+    bad += not ok; print('%s: %s' % ('ok' if ok else 'WRONG', what))
+
+
+def m(i='u', at=A, text='t', n=1, a=None, **k):
+    a = a or argparse.Namespace(accepted=True, text='gcc'); d = dict(unit=i, text=text, c2r=at, at=n, words=L.print_words(i, a), key=L.print_key(text, i, a), status='ok'); d.update(k); return d
+
+
+try:
+    a = argparse.Namespace(accepted=True); mine = m()
+    row('a print told the same is taken', P.pick([mine], [A], 'u', a) is mine)
+    o = opts['u']; opts['u'] = '-O2'; other = m(n=9); opts['u'] = o
+    row('one of the same text and commit, with other options, is not', P.pick([other], [A], 'u', a) is None)
+    row('and not where it is the later one', P.pick([mine, other], [A], 'u', a) is mine)
+    os.environ['C2R_X'] = '1'; sw = m(); del os.environ['C2R_X']; row('one with another switch is not', P.pick([sw], [A], 'u', a) is None)
+    row("one that gcc's object did not stand beside is not", P.pick([m(a=argparse.Namespace(accepted=False, text='source'))], [A], 'u', a) is None)
+    row('one of another commit is not', P.pick([m(at=B)], [A], 'u', a) is None)
+    row('a record from before it named its words: by its key', P.pick([m(words=None)], [A], 'u', a) is not None and P.pick([dict(other, words=None)], [A], 'u', a) is None)
+    os.makedirs(P.OUT); w = L.print_words('u', argparse.Namespace(accepted=True, text='gcc'))
+    open(P.OUT + '/tried.tsv', 'w').write('u\tended\t%s\t%s\nv\tended\t%s\tanother\n' % (A, w, A) + 'v\tended\t%s\n' % A); row('a unit without a print under other words is tried again', list(P.noted('tried.tsv', A, a)) == ['u'])
+    # adopt
+    open(P.OUT + '/plan.tsv', 'w').write('1\tu\t-\n'); open(P.OUT + '/objects.tsv', 'w').write('u\to\tt\tsum\n'); S, F = T + '/sums', T + '/from'; os.makedirs(S); os.makedirs(F + '/u')
+    def adopt(words=w, by='c2r\t%s\nswitches\t\n' % A, text='t', head=A):
+        kept.clear(); open(S + '/u.o.sums', 'w').write('text\t%s\nobject\tsum\n' % text + ('words\t%s\n' % words if words else '')); open(F + '/u/u.row', 'w').write('\t'.join(['u'] + ['-'] * 16 + ['sum']) + '\n'); open(F + '/u/u.by', 'w').write(by)
+        try: P.adopt(argparse.Namespace(accepted=True, head=head, lots='1', source=F, sums=S, some=False))
+        except SystemExit: pass
+        return kept == [('u', w)]
+    row('adopt: a print sent with these words', adopt())
+    for what, k in ('other options', dict(words=other['words'])), ('no word on them', dict(words='')), ('another text', dict(text='x')), ('another commit, by its caller', dict(head=B)), ('another commit, by its record', dict(by='c2r\t%s\nswitches\t\n' % B)), ("a switch that isn't ours", dict(by='c2r\t%s\nswitches\tC2R_Y\n' % A)):
+        row('adopt: refused: ' + what, not adopt(**k) and not kept)
+finally: shutil.rmtree(T, ignore_errors=True)
+print('print-bulk-test: ' + ('%d WRONG' % bad if bad else 'all as it must be')); sys.exit(bool(bad))

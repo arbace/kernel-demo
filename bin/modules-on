@@ -1,0 +1,69 @@
+#!/bin/bash
+# bin/modules-on [--hardened | --as DIR] KERNEL OUT: the 25 modules of alp's boots (plan/MODULES-ALP.md), all 123 units from the prints there are, joined and tried on a kernel of ours, one command.
+# KERNEL is a folder of bin/ladder's, LADDER/rungs/NAME: its bzImage, and its record of the build, NAME.edn's place in BUILD (default results/k4/build-NAME.edn). The steps, each ending the command when it fails:
+#   1 the units compiled and joined by Kbuild's steps (bin/ladder batch --to ko): OUT/ko, the tables in OUT/results. No unit is printed: one without a print ends it.
+#     --hardened: each unit with the guard and the cleared registers (RUST_HARDEN=1, plan/HARDENING.md), each module with pieces of its own; no function may be unguarded without its reason,
+#     and no return may clear a result (bin/lib/results_kept.py modules, with a planted fault).
+#     --as DIR: DIR's NAME.ko as they are. A module is made against C's build (its vermagic, the sums of the names it asks for, its types), never against KERNEL, so plain ones go from kernel to kernel.
+#   2 what the loader reads of each (exports and their sums, .modinfo with the vermagic, the module's own structure) held to C's module (bin/lib/ko_compare.py)
+#   3 the five boots of bin/boot-ko: openrc units modules more ko
+#   4 ext4's six disks in two starts, and the root on an ext4 (bin/boot-fs), held to results/k4/boots/fs
+# Environment: LADDER, and ARBACE and HARDENED_OBJDUMP as bin/hardened-kernel for --hardened; LADDER_OBJ "WIDTH GIB LOT" (default here 4 5 150). Step 1 takes its own tickets; 3 and 4 run a guest
+# of 1 GiB at a time under this command's own (KERNEL_DEMO_HEAVY, default ARBACE's bin/heavy-lock).
+set -euo pipefail
+export LC_ALL=C
+repo=$(cd "$(dirname "$0")/.." && pwd)
+. "$repo/bin/lib/store.bash"
+hard= as=
+while :; do case ${1:-} in --hardened) hard=1; shift ;; --as) as=$(realpath "$2"); shift 2 ;; *) break ;; esac; done
+[ $# = 2 ] && [ -f "$1/bzImage" ] || { sed -n '2,12s/^# \{0,1\}//p' "$0" >&2; exit 2; }
+kernel=$(realpath "$1") name=$(basename "$(realpath "$1")"); mkdir -p "$2"; out=$(realpath "$2")
+build=$(realpath "${BUILD:-$repo/results/k4/build-$name.edn}")
+sum=$(sha256sum < "$kernel/bzImage" | cut -d' ' -f1)
+grep -q "$sum" "$build" || { echo "modules-on: $build isn't the record of $kernel/bzImage ($sum)" >&2; exit 1; }
+fail() { echo "modules-on: $*" >&2; exit 1; }
+mapfile -t ids < <(awk -F'\t' '$1 == "C" { u = $2; sub(/\.c$/, "", u); gsub("/", "__", u); print u }' "$repo/ref/units-alp-modules.tsv")
+[ ${#ids[@]} = 123 ] || fail "${#ids[@]} units, not 123"
+ko=${as:-$out/ko}
+if [ -z "$as" ]; then
+  export LADDER=${LADDER:-$KERNEL_DEMO_WORK/k4} LADDER_OBJ=${LADDER_OBJ:-4 5 150}; b=m-$name; mkdir -p "$out/results"
+  if [ -n "$hard" ]; then
+    : "${HARDENED_OBJDUMP:?the pinned llvm-objdump}" "${ARBACE:?a checkout of Arbace}"; export RUST_HARDEN=1; b=$b-h
+    grep -q '(defn retargeted' "$ARBACE/arbace/asm/guard.ae" 2> /dev/null || fail "ARBACE ($ARBACE) can't turn a jump: arbace/asm/guard.ae has no retargeted"
+  fi
+  # (a unit whose print is missing would be printed here, for hours: said instead)
+  "$repo/bin/ladder" --ref alp prints "${ids[@]}" > "$out/prints" || fail "no print of $(awk -F'\t' '$2 == "-" { printf " %s", $1 }' "$out/prints")"
+  rm -rf "${LADDER:?}/ko/$b" "${ko:?}"
+  st=0; "$repo/bin/ladder" --ref alp batch "$b" --to ko --accepted --any-print "${ids[@]}" > "$out/ladder.log" 2>&1 || st=$?
+  mv "$repo/results/k4/$b".*tsv "$out/results/" 2> /dev/null || true          # (a batch's tables go to the checkout: these are OUT's until somebody records them)
+  [ $st = 0 ] || { tail -n 5 "$out/ladder.log" >&2; fail "the units: $out/ladder.log"; }
+  if grep 'HARDENED, BUT\|units in Rust, [1-9][0-9]* in C\|REFUSED' "$out/ladder.log"; then fail "see $out/ladder.log"; fi
+  if [ -n "$hard" ]; then
+    # (no return clears a result: each held to the type that gcc's C gives the function; then the same with one fault planted, which must be told)
+    for x in '' --planted; do python3 -IB "$repo/bin/lib/results_kept.py" modules "$LADDER/ko/$b" "$KERNEL_DEMO_WORK/alp/a/out" $x || fail "a return that clears a result, or a planted one not told, above"; done
+  fi
+  mkdir "$ko"; for f in "$LADDER/ko/$b"/*.ko; do case $f in *.g.ko) ;; *) cp "$f" "$ko/" ;; esac; done
+  echo "modules-on: joined: $(grep -c 'units in Rust, 0 in C' "$out/ladder.log") modules, $(sed -n 's/^ladder: objects: //p' "$out/ladder.log")"
+fi
+mods=("$ko"/*.ko); [ ${#mods[@]} = 25 ] || fail "$ko has ${#mods[@]} modules, not 25"
+ref=$KERNEL_DEMO_WORK/alp
+for f in "${mods[@]}"; do
+  n=$(basename "$f"); c=$(find "$ref/a/out" "$ref/modules/up" -name "$n" -path '*/*/*' -print -quit)
+  python3 -I "$repo/bin/lib/ko_compare.py" "$c" "$f" > "$out/$n.compare" || fail "$n: the loader reads another thing than of C's: $out/$n.compare"
+done
+echo "modules-on: 25 modules: exports, sums, vermagic and parameters are C's"
+heavy=${KERNEL_DEMO_HEAVY-${ARBACE:-}/bin/heavy-lock}
+export MODULES_ON_KO=$ko MODULES_ON_OUT=$out MODULES_ON_IMG=$kernel/bzImage MODULES_ON_BUILD=$build MODULES_ON_REPO=$repo
+# shellcheck disable=SC2016
+HEAVY_MEM_GIB=3 $heavy bash -euo pipefail -c '
+  cd "$MODULES_ON_REPO"; bad=0; o=$MODULES_ON_OUT; mkdir -p "$o/boots" "$o/fs"
+  bin/boot-ko "$MODULES_ON_KO" "$o/boots" --image "$MODULES_ON_IMG" "$MODULES_ON_BUILD" openrc units modules more ko || bad=1
+  for d in day old wide fast odd bare root; do
+    for s in 1 2; do
+      from=(); r=$d-$s; if [ $d = root ]; then [ $s = 2 ] || continue; r=root; elif [ $s = 2 ]; then from=(--from "$o/fs/$d-1.img"); fi
+      bin/boot-fs "$MODULES_ON_KO" "$o/fs/$d-$s" --image "$MODULES_ON_IMG" "${from[@]}" $d $s || bad=1
+      if cmp "results/k4/boots/fs/$r.txt" "$o/fs/$d-$s.txt"; then echo "modules-on: $d $s: C'\''s lines"; else bad=1; fi
+    done
+    rm -f "$o/fs/$d"-?.img
+  done; exit $bad' || fail "a boot, above"
+echo "modules-on: $name: 25 modules${hard:+, hardened}, five boots and seven disks as C's: $out"

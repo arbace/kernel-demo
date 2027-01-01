@@ -1,0 +1,4 @@
+;; bin/ladder batch k3-lib-1: a unit, a function of it that is not in Rust, why (the class of c2r's refusal)
+arch__x86__boot__startup__gdt_idt	rip_rel_ptr	shim:imm-param
+arch__x86__boot__startup__map_kernel	rip_rel_ptr	shim:imm-param
+drivers__tty__serial__serial_core	check_copy_size	c2r-symbol

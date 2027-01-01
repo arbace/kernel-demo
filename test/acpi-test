@@ -1,0 +1,33 @@
+#!/bin/bash
+# test/acpi-test [--full | --record]: the ACPI tables that vmm/acpi.ae makes are those that vmm/acpi.go's newACPI wrote when test/acpi-tables.txt was recorded: four
+# machines, each a line of its options, length and SHA-256. The record names acpi.go and the two places of main.go it uses, so a change of either is refused until recorded
+# again. Its controls: a digit of the record changed, another acpi.go. A second or two; needs Arbace's stage 0 (ARBACE_EXE).
+# --full: both sides made now, byte for byte (vmm/acpi-check.ae); --record: that, and then the record written. They need vmm/ in forms (bin/kdvmm --forms, a minute once).
+set -euo pipefail
+export LC_ALL=C
+repo=$(cd "$(dirname "$0")/.." && pwd)
+case ${1:-} in '') KERNEL_DEMO_RESOLVE_ONLY=1 ;; --full | --record) KERNEL_DEMO_RESOLVE_ONLY= ;; *) sed -n '2,/^set -/p' "$0" | sed '$d; s/^# \{0,1\}//' >&2; exit 2 ;; esac
+. "$repo/bin/lib/store.bash"
+exe=${ARBACE_EXE:-$ARBACE/target/seed/amd64/arbace} record=$repo/test/acpi-tables.txt
+[ -x "$exe" ] || { echo "acpi-test: no Arbace at $exe (ARBACE_EXE)" >&2; exit 1; }
+mkdir -p "$repo/.tmp"; t=$(mktemp -d "$repo/.tmp/acpi-test.XXXXXX"); trap 'rm -rf "$t"' EXIT
+export TMPDIR=$t
+{ cat "$repo/vmm/acpi.go"; grep -E '^[[:space:]](kernelAddr|uartBase) ' "$repo/vmm/main.go"; } | sha256sum | sed 's/ .*//; s/^/acpi.go /' > "$t/now"
+cat > "$t/digests.ae" <<'A'
+(load-file (System/getenv "ACPI"))
+(doseq [mode [:full :reduced] rtc [true false]]
+  (let [b (acpi/image {:mode mode :rtc rtc})]
+    (println (name mode) (if rtc "rtc" "-") (alength b)
+             (apply str (map #(format "%02x" (bit-and % 0xff)) (.digest (java.security.MessageDigest/getInstance "SHA-256") b))))))
+A
+ACPI=$repo/vmm/acpi.ae "$exe" "$t/digests.ae" >> "$t/now" || { echo "FAIL: vmm/acpi.ae makes no tables"; exit 1; }
+if [ -n "${1:-}" ]; then
+  forms=$("$repo/bin/kdvmm" --forms-dir)
+  ARBACE_PATH=$forms "$exe" "$repo/vmm/acpi-check.ae" || { echo "FAIL: the tables differ from acpi.go's"; exit 1; }
+  [ "$1" != --record ] || { cp "$t/now" "$record"; echo "recorded: ${record#"$repo/"}"; }
+fi
+same() { cmp -s "$1" "$2"; }
+same "$record" "$t/now" || { echo "FAIL: not as recorded (after a change of acpi.go: test/acpi-test --record):"; diff "$record" "$t/now" || true; exit 1; }
+sed '3s/.$/x/' "$record" > "$t/digit"; { echo x; cat "$repo/vmm/acpi.go"; } | sha256sum | sed 's/ .*//; s/^/acpi.go /' > "$t/other"; sed 1d "$t/now" >> "$t/other"
+! same "$t/digit" "$t/now" && ! same "$record" "$t/other" || { echo "FAIL: a control passes"; exit 1; }
+echo "acpi-test: $(($(wc -l < "$t/now") - 1)) of 4 machines' tables are acpi.go's, as recorded; 2 of 2 controls refused"

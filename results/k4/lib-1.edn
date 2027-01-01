@@ -1,0 +1,8 @@
+;; K4's boot record (bin/ladder batch): the VMM's run of the build results/k4/build-lib-1.edn.
+{:tree "k4/lib-1" :boot 1 :build "results/k4/build-lib-1.edn" :transcript "results/k4/lib-1.txt"
+ :bzImage-sha256 "b1f1dbbd3224a4a184e8076da4e37145015e70bea0cb4a25f6f425c88c0a10c1"
+ :vmm {:source "vmm/" :build "4e57c24c26871fb5094f7ebd49f02dd6b6ac5becbbde3e9abbbaa1ac0797caa2 go1.27.1"}
+ :cmdline "console=ttyS0 ignore_loglevel" :mem-mib 128
+ :stop "panic end marker" :elapsed-ns 1366282281 :exits {2 12908}
+ :lines 134 :bytes 6614 :sha256 "f6161a256b4bf2204784e6aae0dc72ce3473c3e7f60ca3bddb6dfc43051e550c"
+ :host {:cpu "AMD EPYC 7763 64-Core Processor" :kernel "7.3.11-0-virt"}}

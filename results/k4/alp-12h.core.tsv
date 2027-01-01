@@ -1,0 +1,14 @@
+;; the functions of Rust's own library that are in alp-12h's image, and __request_module's entry and body: whether each compares a guard (llvm-objdump 23.1.5; a call of __stack_chk_fail), and whether it returns
+;; vmlinux e1243028d2a9f163ac8e2fddcd449e70ba61ef7d45f5298f8c7b1128dcc042d9
+_RNvMsa_NtCsepF9NWpjgsC_4core3fmtNtB5_9Formatter12pad_integral	no guard	returns
+_RNvNtCsepF9NWpjgsC_4core6option13unwrap_failed	no guard	no return
+_RNvNtCsepF9NWpjgsC_4core9panicking18panic_bounds_check	no guard	no return
+_RNvNtCsepF9NWpjgsC_4core9panicking5panic	no guard	no return
+_RNvNtCsepF9NWpjgsC_4core9panicking9panic_fmt	no guard	no return
+_RNvNtNtCsepF9NWpjgsC_4core3str5count14do_count_chars	no guard	returns
+_RNvNtNtCsepF9NWpjgsC_4core9panicking11panic_const24panic_const_div_overflow	no guard	no return
+_RNvNtNtCsepF9NWpjgsC_4core9panicking11panic_const24panic_const_rem_overflow	no guard	no return
+_RNvNvMsa_NtCsepF9NWpjgsC_4core3fmtNtB7_9Formatter12pad_integral12write_prefix	no guard	returns
+_RNvXsi_NtNtNtCsepF9NWpjgsC_4core3fmt3num3impjNtB9_7Display3fmt	no guard	returns
+__request_module	guard	returns
+__request_module.c2r_ra	guard	returns

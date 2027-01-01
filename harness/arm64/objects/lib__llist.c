@@ -1,0 +1,3 @@
+#include "h.h"
+struct node { struct node *next; }; struct head { struct node *first; }; struct node *llist_del_first(struct head *), *llist_reverse_order(struct node *); bool llist_del_first_this(struct head *, struct node *);
+int main(void) { static struct node n[50]; struct head h = { 0 }; for (int i = 0; i < 50; i++) { n[i].next = h.first; h.first = &n[i]; } for (int i = 0; i < 5; i++) add(llist_del_first(&h) - n); add(llist_del_first_this(&h, &n[3])); add(llist_del_first_this(&h, &n[44])); struct node *p = llist_reverse_order(h.first); int k = 0; for (; p; p = p->next, k++) add(p - n); printf("%d\n", k); h.first = 0; add(llist_del_first(&h) == 0); said("lists"); return 0; }

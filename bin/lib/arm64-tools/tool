@@ -1,0 +1,22 @@
+#!/bin/bash
+# The binutils for AArch64 as a kernel's link calls them, by Arbace's own programs: a64-NAME links here, and `$CROSS` is the path of this folder with a64- behind it (bin/arm64-kernel).
+#   ld        arbace.asm.gld; @FILE is taken apart here
+#   as        Arbace's assembler; AS=llvm: llvm-mc (a table of names in a second for two minutes, the same object: ALP's arm64 trials)
+#   objcopy   a linked file: arbace.asm.objcopy; an object, or one section taken out: LLVM's, which knows AArch64's relocations
+#   nm readelf ar      this host's GNU ones, which read or pack ELF64 of any machine; objdump strip: LLVM's
+# ARBACE (a checkout), ARBACE_HOST_EXE, LLVM_BIN. How long ld, as and objcopy took goes to standard error.
+set -euo pipefail
+n=$(basename "$0"); n=${n#a64-}; : "${ARBACE:?}" "${LLVM_BIN:?}"
+tool() { local s; s=$(date +%s); (root=$ARBACE; . "$root/bin/lib/tmpdir.bash"; . "$root/bin/lib/tools.bash"; export ARBACE_PATH=$root GOMAXPROCS=${GOMAXPROCS:-8} GOMEMLIMIT=${GOMEMLIMIT:-6GiB}; arbace_tool -m "$@"); echo "$n: $(($(date +%s) - s)) s" >&2; }
+case $n in
+  ld) a=(); for x; do case $x in @*) mapfile -t l < "${x#@}"; a+=("${l[@]}") ;; *) a+=("$x") ;; esac; done; tool arbace.asm.gld link "${a[@]}" ;;
+  as) o=; i=; while [ $# -gt 0 ]; do case $1 in -EL|-mabi=lp64) ;; -o) o=$2; shift ;; -*) echo "a64-as: $1" >&2; exit 2 ;; *) i=$1 ;; esac; shift; done
+      if [ "${AS:-}" = llvm ]; then exec "$LLVM_BIN/llvm-mc" -triple=aarch64-linux-gnu -filetype=obj -o "$o" "$i"; fi
+      "$ARBACE/bin/repr-asm" --arch arm64 object "$i" "$o" ;;
+  objcopy) case " $* " in *" --prefix-symbols="*|*" --rename-section "*|*" --update-section "*|*" --only-section="*) exec "$LLVM_BIN/llvm-objcopy" "$@" ;; esac
+      [ $# != 2 ] || exec cp "$1" "$2" # (nothing asked of it)
+      a=(); for x; do case $x in --remove-section=*) a+=(-R "${x#*=}") ;; *) a+=("$x") ;; esac; done; tool arbace.asm.objcopy "${a[@]}" ;;
+  nm|readelf|ar) exec "/usr/bin/$n" "$@" ;;
+  objdump|strip) exec "$LLVM_BIN/llvm-$n" "$@" ;;
+  *) echo "arm64-tools: no program $n" >&2; exit 2 ;;
+esac

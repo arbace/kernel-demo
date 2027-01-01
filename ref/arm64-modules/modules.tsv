@@ -1,0 +1,41 @@
+# arm64's 38 modules of units in Rust (plan/MODULES-ALP.md, "arm64"): by bin/lib/modules_arm64.py, 2026-12-29. No module is here (GPL-2.0).
+# c: what of the module is not Rust beside its .mod.o and .module-common.o, by gcc from modpost's C. panics: names of Rust's core that the module's own c2r-panic defines. alone: names of the kernel that one side asks for alone.
+module	units	not_rust	panics	ours_alone	c_alone	bytes	sha256
+af_alg	1	-	1	-	__stack_chk_fail latent_entropy	47520	fee90303bbbfeca37452954fdbbfe3ebba3f01b619522ca153816b9600ead18e
+algif_hash	1	-	0	-	latent_entropy	23816	1ba3320f28e7b00acf94d6b7738c82c97be7874c32cea79a06a381f0c4a3a55a
+algif_skcipher	1	-	0	-	__stack_chk_fail latent_entropy	22288	ce4d6623dacff31b60b535a5e114decb017a6cb0a273284eb51906c700f31679
+cmac	1	-	0	-	__stack_chk_fail latent_entropy	13496	26dab9ed9ca678cbba0f63daed86d122b93de00eec97bd81cf3857788732e316
+md5	1	-	0	-	__stack_chk_fail latent_entropy	15696	72a5f132b4dce57f55e4be811521ae9bb7a21e6195ea95398ee62920b438cd89
+sha3	1	-	0	-	latent_entropy memset	15560	9cfe7a1b9ff9dec2426c67b6ddfc87fa42656d4275512c40b63990b098e30934
+twofish_common	1	-	0	-	-	20448	d3f110f651f44672c15fd11391f020231c7a5a52c33ea3b5cc30040128895247
+twofish_generic	1	-	0	-	latent_entropy	13632	351e6e39386a329410ece69a8a57f132788894456cb09313952d5dc87ef7e7ef
+loop	1	-	1	-	__stack_chk_fail latent_entropy	64144	93907ac23a43b25956c0c5cfb4582c88f4b740052816d0a78d29515d38bbdaab
+virtio_blk	1	-	2	_printk	__stack_chk_fail latent_entropy memset	49672	f72d89a267a6dd5551b7cfb76e2319f154bcaf6710c174d2d0672267c05a8204
+zram	6	-	2	-	__stack_chk_fail latent_entropy memset	69472	8156c2b4f0e522aea5a26f59a552d784b7498213d446bf170d27180f89175d3e
+raid1	1	-	2	-	__stack_chk_fail latent_entropy	94840	852023ec178d0616aa5e33de03a91a5ebfe3323856df24690495040807334f4e
+dummy	1	-	0	-	__stack_chk_fail latent_entropy	16592	c354141f0e8c8b48c4fe3f2c916960ed03a5fe3f4211a505463a98ccca858742
+net_failover	1	-	0	-	__stack_chk_fail memset	29952	a32b6231d3fc302658a98d98ca3da644b9bb6590e1363c8349190f7887301667
+veth	1	-	1	-	__stack_chk_fail latent_entropy	59152	d3640e83d19e13525a13c28f8266f367d2117928a957a6dbe9db2e02dc73a398
+virtio_net	1	-	2	-	__stack_chk_fail latent_entropy	184152	0bb1b888819784b7a80e2543c17368ccd1eeafddd5e062e06c8ac95fffeff7a6
+ext4	37	-	2	-	__stack_chk_fail latent_entropy	1788168	017d8baa604f2ab5f4b4b2cab7e0b0d60449bc260dc0b9edb0ceae0da736e372
+fat	7	-	2	-	__stack_chk_fail latent_entropy	154840	84d3bf7bf7dc16e9c511f1f1dc6168fc9fe3384796780e98f2c5bdacce650923
+vfat	1	-	2	_printk	__stack_chk_fail latent_entropy	36952	0c2748c23157f5f8cd4cbef087dfc1269d7dfa3c4570ff6d53c484eae102b6c1
+fuse	19	-	2	__copy_overflow radix_tree_preloads	__stack_chk_fail latent_entropy	414232	76460caa160a5c298438d26ff3020d934e5559a9e37460a1b05b40aef4e49195
+jbd2	6	-	2	-	__stack_chk_fail latent_entropy	303520	67242059c51c98a6467a1a3e3ae844b7a5885dbefb6f157a05f4cf223a74c59f
+mbcache	1	-	0	-	__stack_chk_fail latent_entropy memset	26000	9a0f0f95c2714d8652aadb828afab2c2926e7b3d544cd9805a7ff4164a420139
+nls_ascii	1	-	0	-	latent_entropy	10592	3ed527c56fb8e8074a0a239cc278b9890586630e57daad8fb9ce2bcf6193b56e
+nls_cp437	1	-	0	-	latent_entropy	14904	da137fe93777a1d5c1a01d0af65f934cd32443a68139e01192cae090c4acf180
+overlay	11	-	2	-	__stack_chk_fail latent_entropy memset	312792	5246081964920bdcc65e4a92ec02688b06af49b1e6b690f3dbf2a8709eabc79f
+crc16	1	-	0	-	-	7832	1f189ed9d29ce3c31fdc577075ce005deece02ad6b8eb4ef9c4ea04ae6a75c18
+libsha3	1	sha3-ce-core.o	1	_printk	__stack_chk_fail latent_entropy	23744	632ca44ec4a6373afd611e555b2ab200ed648ee72e78772082272e588d2aea0e
+failover	1	-	0	-	__stack_chk_fail latent_entropy	21656	98fba62669beceea673b625d1059725431fb445e7e92eb89b536f55811942969
+nf_defrag_ipv4	1	-	0	-	latent_entropy	13424	6a4304a22e188a839d0755da7d2b5416ceb4933c9303c7659399c2d80c28953f
+nf_defrag_ipv6	2	-	1	-	__stack_chk_fail latent_entropy memcmp	37880	83a92c3879a0105fb86cf2fa79c8f0504c30c2d3c4cdb71d9ecc7ac9c865a206
+nf_conntrack	21	-	2	-	__stack_chk_fail latent_entropy	296960	0df23a09e5f32f11499d5062a9e77ab211e2a0681f7231275e48e3ea5499d4ee
+nf_nat	7	-	1	-	__stack_chk_fail latent_entropy memcmp	82360	3ff248870a2abbaad7537f76df5a317ac80f57b630c2e96ce49540feb012880d
+nf_tables	25	-	2	-	__stack_chk_fail latent_entropy	475520	7d0797e31ff95e382357ca01ee79f8e357e52f23db6ef6810fe423cdacb0bb29
+nft_chain_nat	1	-	0	-	__stack_chk_fail latent_entropy	12560	c0794bf0027960bdd1d8474fe6051882d98e5ebacc18ca88537d2697567fb0f3
+nft_ct	1	-	2	_printk	__stack_chk_fail latent_entropy	48704	0ff889051defc1a85f61f64e3078bd60342eaf02b44a05af07895e7a0ca23443
+nft_limit	1	-	0	-	__stack_chk_fail latent_entropy	24000	b94bfdc85eeb2cd53badf350020dfdc624c6a19b134696cb60867ef943e09d76
+nft_redir	1	-	0	-	__stack_chk_fail latent_entropy memset	18424	a121c0f0452ade0b854af2dd8ef306b3364df51ae3672018c603fef4efd3e120
+af_packet	1	-	2	-	__stack_chk_fail latent_entropy	106288	270ffb049ecfd79682adcf5d2d58aea2e3bb72326db4b65bb745cc4c9784225f

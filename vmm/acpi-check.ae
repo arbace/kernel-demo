@@ -1,0 +1,45 @@
+;; vmm/acpi.ae's tables against vmm/acpi.go's, byte for byte: both register sets, with the clock and without. The Go side is that file's own newACPI, read
+;; into Arbace's forms and run by Arbace's interpreter of them, so no Go toolchain is needed:
+;;
+;;   (cd vmm && ARBACE/bin/repr-go read --reader native --goos linux --goarch amd64 --out FORMS .)      a minute, once
+;;   ARBACE_PATH=FORMS arbace vmm/acpi-check.ae                                                         seconds; ends with 1 at a difference
+;;
+;; Its controls: a table with one bit turned must be found, and so must the tables of another machine.
+(ns acpi-check (:require [arbace.go :as go] [arbace.string :as str]))
+(load-file (str (or (.getParent (java.io.File. (.getAbsolutePath (java.io.File. ^String *file*)))) "/") "/acpi.ae"))
+(require 'go.kdvmm)
+
+(in-ns 'go.kdvmm)
+(go/func TablesHex "TablesHex is what newACPI writes into a guest's memory, from acpiAddr to the kernel's place, in hexadecimal; or why it does not.\n"
+  ^string [^string mode ^bool rtc]
+  (let [mem (make (slice byte) kernelAddr)
+        (values _ err) (newACPI mem mode rtc (fn [^bool level]))]
+    (when (!= err nil) (return (.Error err)))
+    (range [_ b (subslice mem 0 acpiAddr)]
+      (when (!= b 0) (return "written below the tables")))
+    (return (fmt/Sprintf "%x" (subslice mem acpiAddr)))))
+(in-ns 'acpi-check)
+
+(defn- whole "The array as TablesHex gives the BIOS area: zeros behind it." [^bytes b]
+  (let [sb (StringBuilder.)]
+    (doseq [x b] (.append sb (format "%02x" (bit-and x 0xff))))
+    (dotimes [_ (- acpi/most acpi/base (alength b))] (.append sb "00"))
+    (str sb)))
+(defn- differs "Where the first different byte is, or nil." [^String a ^String b]
+  (if (= (count a) (count b))
+    (first (for [i (range 0 (count a) 2) :when (not= (subs a i (+ i 2)) (subs b i (+ i 2)))] (quot i 2)))
+    (str "a length of " (count a) " and " (count b) " digits")))
+
+(def wrong (atom 0))
+(defn- say [ok & ws] (when-not ok (swap! wrong inc)) (println (str (if ok "ok: " "WRONG: ") (apply str ws))))
+
+(doseq [mode [:full :reduced] rtc [true false]]
+  (let [ours (acpi/image {:mode mode :rtc rtc}) theirs (go.kdvmm/TablesHex (name mode) rtc) at (differs (whole ours) theirs)]
+    (say (nil? at) "-acpi " (name mode) (when rtc " -rtc") ": " (alength ours) " bytes" (when at (str "; the first difference: " at)))
+    (let [turned (aclone ours) i (quot (alength ours) 2)]
+      (aset turned i (unchecked-byte (bit-xor 1 (aget turned i))))
+      (say (= i (differs (whole turned) theirs)) "  a bit turned at " i " is found"))
+    (say (some? (differs (whole (acpi/image {:mode mode :rtc (not rtc)})) theirs)) "  the tables of a machine " (if rtc "without" "with") " the clock are found")))
+(let [why (go.kdvmm/TablesHex "some" false)]
+  (say (and (str/includes? why "full or reduced") (= :refused (try (acpi/image {:mode :some}) (catch Exception _ :refused)))) "a mode that is none is refused by both"))
+(System/exit (if (zero? @wrong) 0 1))

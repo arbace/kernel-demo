@@ -1,0 +1,45 @@
+#!/bin/bash
+# bin/emulate k0|b2|b3 VMLINUX OUT.txt [X86M-OPTION...]: a kernel booted by Arbace's x86-64 machine (bin/repr-asm x86m; Arbace's
+# doc/asm/KERNEL-EMU-SURVEY.md) instead of KVM, and judged against the reference's boot. No /dev/kvm is needed, so any host serves; time is
+# the count of instructions, so every run of an image is the same, byte for byte. VMLINUX is the ELF image, entered at its 64-bit entry,
+# or a bzImage, entered as kdvmm does in 32-bit code, whose wrapper unpacks the kernel first (half a minute); - is the store's vmlinux
+# of the reference, + its bzImage. OUT.txt is the transcript, OUT.edn its boot record, :elapsed-ns the machine's own time.
+# The machine is the reference's: its command line, memory, serial interrupts and initial RAM disk (the store's, by its digest).
+# BUILD names VMLINUX's own build record when it is not the reference's (the judge holds the sizes the kernel prints to it).
+# ARBACE names a checkout that has the machine; X86M an executable of it already built.
+set -euo pipefail
+repo=$(cd "$(dirname "$0")/.." && pwd)
+. "$repo/bin/lib/store.bash"
+[ $# -ge 3 ] || { sed -n '2,10s/^# \{0,1\}//p' "$0" >&2; exit 2; }
+ref=$1 image=$2 out=$3; shift 3
+rec=$repo/ref/boot-$ref.edn
+[ -f "$rec" ] || { echo "emulate: no reference $ref" >&2; exit 2; }
+case $image in -) image=$KERNEL_DEMO_WORK/$ref/a/out/vmlinux ;; +) image=$KERNEL_DEMO_WORK/$ref/a/out/arch/x86/boot/bzImage ;; esac
+what=vmlinux; [ "$(dd if="$image" bs=1 skip=514 count=4 2>/dev/null | tr -d '\0')" != HdrS ] || what=bzImage
+mkdir -p "$(dirname "$out")"
+[[ $out == *.txt ]] || { echo "emulate: OUT ends in .txt" >&2; exit 2; }
+khz=2445404 # the reference host's clock; the machine's own
+opts=(--cmdline "$(edn_str "$rec" cmdline)" --mem "$(edn_num "$rec" mem-mib)" --tsc-khz $khz)
+stop=$(edn_str "$rec" stop)
+[ "$stop" != "panic end marker" ] || opts+=(--until "---[ end Kernel panic")
+! grep -q ':irq true' "$rec" || opts+=(--irq)
+disk= sum=$(edn_str "$rec" archive-sha256)
+if [ -n "$sum" ]; then
+  disk=$KERNEL_DEMO_WORK/$ref/init/initramfs.cpio
+  [ "$(sha256sum < "$disk" | cut -d' ' -f1)" = "$sum" ] || { echo "emulate: $disk is not the reference's initial RAM disk" >&2; exit 1; }
+  opts+=(--initrd "$disk")
+fi
+if [ -n "${X86M:-}" ]; then run=("$X86M" run --cpuid "$ARBACE/test/asm/x86m/cpuid-epyc-7763.txt"); else run=("$ARBACE/bin/repr-asm" x86m run); fi
+st=0; "${run[@]}" "${opts[@]}" "$@" "$image" > "$out" 2> "${out%.txt}.err" || st=$?
+said=$(tail -n 1 "${out%.txt}.err")
+[ $st = 0 ] || { echo "emulate: status $st: $said" >&2; exit 1; }
+ticks=$(sed -n 's/.* instructions, \([0-9]*\) ticks.*/\1/p' <<< "$said")
+{ echo ";; A boot on Arbace's x86-64 machine (bin/emulate), judged against ref/boot-$ref.txt."
+  echo "{:build \"${BUILD:-$(edn_str "$rec" build)}\" :transcript \"${out##*/}\" :$what-sha256 \"$(sha256sum < "$image" | cut -d' ' -f1)\""
+  echo " :machine \"arbace/x86m\" :arbace \"$(git -C "$ARBACE" rev-parse HEAD)\""
+  echo " :cmdline \"$(edn_str "$rec" cmdline)\" :mem-mib $(edn_num "$rec" mem-mib)"
+  [ -z "$sum" ] || echo " :irq true :initrd {:archive-sha256 \"$sum\"}"
+  echo " :stop \"$stop\" :elapsed-ns $((ticks * 1000000 / khz)) :lines $(wc -l < "$out") :sha256 \"$(sha256sum < "$out" | cut -d' ' -f1)\""
+  echo " :host $(sed -n 's/.*:host \({.*}\)}.*/\1/p' "$rec")}"; } > "${out%.txt}.edn"
+echo "emulate: $said"
+exec "$repo/bin/judge-boot" "$repo/ref/boot-$ref.txt" "$out"

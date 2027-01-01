@@ -1,0 +1,571 @@
+# bin/ladder executed, from bin/run-k3 executed: a unit, C or S (.pi), its functions in the image, those the first command line's boot runs, the place of its first among
+# that boot's first runs, those run at either command line, functions no watch could be set in (Linux 7.3.11, bzImage 4de783545681c9ef)
+unit	kind	functions	run	first	run_either	unwatched
+init/main.c	C	29	18	129	28	0
+init/version.c	C	1	0		0	0
+init/do_mounts.c	C	16	4	7203	14	0
+init/noinitramfs.c	C	1	1	10999	1	0
+init/calibrate.c	C	4	2	6086	2	0
+init/init_task.c	C	0	0		0	0
+arch/x86/boot/startup/gdt_idt.c	C .pi	2	2	1	2	0
+arch/x86/boot/startup/map_kernel.c	C .pi	1	1	14	1	0
+arch/x86/entry/entry.S	S	4	0		0	0
+arch/x86/entry/entry_64.S	S	46	10	77	12	0
+arch/x86/entry/syscall_64.c	C	3	0		0	0
+arch/x86/entry/common.c	C	0	0		0	0
+arch/x86/entry/vdso/vma.c	C	9	1	10486	1	0
+arch/x86/entry/vdso/extable.c	C	1	0		0	0
+@out/arch/x86/entry/vdso/vdso64/vdso64-image.c	C	1	1	10485	1	0
+arch/x86/entry/thunk.S	S	2	1	11327	1	0
+arch/x86/events/core.c	C	87	11	6025	11	3
+arch/x86/events/probe.c	C	2	1	11385	1	0
+arch/x86/events/utils.c	C	5	0		0	0
+arch/x86/events/amd/core.c	C	53	5	9089	5	0
+arch/x86/events/amd/lbr.c	C	9	1	9100	1	0
+arch/x86/events/amd/ibs.c	C	35	1	11381	1	0
+arch/x86/events/msr.c	C	14	6	11383	6	0
+arch/x86/events/intel/core.c	C	162	1	10488	1	0
+arch/x86/events/intel/bts.c	C	17	1	9330	1	0
+arch/x86/events/intel/ds.c	C	76	0		0	0
+arch/x86/events/intel/knc.c	C	15	0		0	0
+arch/x86/events/intel/lbr.c	C	51	0		0	0
+arch/x86/events/intel/p4.c	C	17	0		0	0
+arch/x86/events/intel/p6.c	C	16	0		0	0
+arch/x86/events/intel/pt.c	C	55	1	10455	1	0
+arch/x86/events/zhaoxin/core.c	C	18	0		0	0
+arch/x86/platform/pvh/enlighten.c	C	3	0		0	0
+arch/x86/platform/pvh/head.S	S	1	0		0	0
+arch/x86/realmode/init.c	C	4	3	1482	3	0
+arch/x86/realmode/rmpiggy.S	S	0	0		0	0
+arch/x86/kernel/head_64.S	S	6	3	0	3	0
+arch/x86/kernel/head64.c	C	9	9	36	9	0
+arch/x86/kernel/ebda.c	C	1	1	734	1	0
+arch/x86/kernel/platform-quirks.c	C	2	1	123	1	0
+arch/x86/kernel/process_64.c	C	23	4	7723	5	0
+arch/x86/kernel/signal.c	C	8	1	9361	1	0
+arch/x86/kernel/signal_64.c	C	4	0		0	0
+arch/x86/kernel/traps.c	C	36	2	2602	2	0
+arch/x86/kernel/idt.c	C	10	9	48	9	0
+arch/x86/kernel/irq.c	C	8	3	5754	3	0
+arch/x86/kernel/irq_64.c	C	1	1	4196	1	0
+arch/x86/kernel/dumpstack_64.c	C	3	0		0	0
+arch/x86/kernel/time.c	C	6	5	1176	5	0
+arch/x86/kernel/ioport.c	C	3	0		0	0
+arch/x86/kernel/dumpstack.c	C	16	0		0	0
+arch/x86/kernel/nmi.c	C	11	4	6473	5	0
+arch/x86/kernel/setup.c	C	7	7	346	7	0
+arch/x86/kernel/x86_init.c	C	23	4	705	4	0
+arch/x86/kernel/i8259.c	C	21	8	3748	8	0
+arch/x86/kernel/irqinit.c	C	3	3	4177	3	0
+arch/x86/kernel/irq_work.c	C	4	0		3	0
+arch/x86/kernel/probe_roms.c	C	8	2	1263	2	0
+arch/x86/kernel/sys_x86_64.c	C	5	0		0	0
+arch/x86/kernel/bootflag.c	C	1	1	10458	1	0
+arch/x86/kernel/e820.c	C	33	24	740	24	0
+arch/x86/kernel/pci-dma.c	C	3	2	2672	2	0
+arch/x86/kernel/quirks.c	C	11	1	1798	1	0
+arch/x86/kernel/kdebugfs.c	C	1	1	10460	1	0
+arch/x86/kernel/alternative.c	C	37	24	675	24	0
+arch/x86/kernel/i8253.c	C	1	1	5640	1	0
+arch/x86/kernel/hw_breakpoint.c	C	11	1	6441	2	0
+arch/x86/kernel/tsc.c	C	37	11	172	12	1
+arch/x86/kernel/tsc_msr.c	C	2	0		0	0
+arch/x86/kernel/io_delay.c	C	3	1	1797	1	0
+arch/x86/kernel/rtc.c	C	7	2	4636	2	0
+arch/x86/kernel/resource.c	C	1	0		0	0
+arch/x86/kernel/irqflags.S	S	1	0		0	0
+arch/x86/kernel/static_call.c	C	5	3	653	3	0
+arch/x86/kernel/process.c	C	34	6	6204	11	1
+arch/x86/kernel/fpu/init.c	C	2	2	6333	2	0
+arch/x86/kernel/fpu/bugs.c	C	1	0		0	0
+arch/x86/kernel/fpu/core.c	C	27	9	6345	12	0
+arch/x86/kernel/fpu/regset.c	C	6	0		0	0
+arch/x86/kernel/fpu/signal.c	C	10	1	9362	1	0
+arch/x86/kernel/fpu/xstate.c	C	30	9	6342	9	0
+arch/x86/kernel/ptrace.c	C	19	1	6403	1	0
+arch/x86/kernel/step.c	C	7	2	7828	2	0
+arch/x86/kernel/stacktrace.c	C	3	0		0	0
+arch/x86/kernel/cpu/cacheinfo.c	C	23	7	1352	7	0
+arch/x86/kernel/cpu/scattered.c	C	1	1	441	1	0
+arch/x86/kernel/cpu/topology_common.c	C	7	5	489	5	0
+arch/x86/kernel/cpu/topology_ext.c	C	2	0		0	0
+arch/x86/kernel/cpu/topology_amd.c	C	4	1	503	1	0
+arch/x86/kernel/cpu/cpuid_parser.c	C	5	3	380	3	0
+arch/x86/kernel/cpu/common.c	C	48	31	46	31	0
+arch/x86/kernel/cpu/rdrand.c	C	1	1	6171	1	0
+arch/x86/kernel/cpu/match.c	C	2	1	550	1	0
+arch/x86/kernel/cpu/bugs.c	C	49	5	6227	5	0
+arch/x86/kernel/cpu/aperfmperf.c	C	6	0		0	0
+arch/x86/kernel/cpu/cpuid-deps.c	C	6	5	461	5	0
+arch/x86/kernel/cpu/cpuid_0x2_table.c	C	0	0		0	0
+arch/x86/kernel/cpu/umwait.c	C	5	1	11482	1	0
+@out/arch/x86/kernel/cpu/capflags.c	C	0	0		0	0
+arch/x86/kernel/cpu/powerflags.c	C	0	0		0	0
+arch/x86/kernel/cpu/topology.c	C	11	7	1805	7	0
+arch/x86/kernel/cpu/feat_ctl.c	C	4	0		0	0
+arch/x86/kernel/cpu/intel.c	C	9	1	424	1	0
+arch/x86/kernel/cpu/tsx.c	C	9	2	6199	2	0
+arch/x86/kernel/cpu/amd.c	C	17	8	506	8	0
+arch/x86/kernel/cpu/hygon.c	C	6	0		0	0
+arch/x86/kernel/cpu/centaur.c	C	4	0		0	0
+arch/x86/kernel/cpu/zhaoxin.c	C	4	0		0	0
+arch/x86/kernel/cpu/microcode/core.c	C	10	3	83	3	0
+arch/x86/kernel/cpu/microcode/intel.c	C	17	1	9365	1	0
+arch/x86/kernel/cpu/microcode/amd.c	C	25	1	9367	1	0
+arch/x86/kernel/cpu/perfctr-watchdog.c	C	6	0		0	0
+arch/x86/kernel/cpu/vmware.c	C	14	2	1032	2	0
+arch/x86/kernel/cpu/hypervisor.c	C	2	1	1029	1	0
+arch/x86/kernel/cpu/mshyperv.c	C	9	1	1037	1	0
+arch/x86/kernel/reboot.c	C	15	1	10319	1	0
+arch/x86/kernel/tsc_sync.c	C	6	3	1249	4	0
+arch/x86/kernel/mpparse.c	C	19	7	1373	7	0
+arch/x86/kernel/apic/apic.c	C	71	30	1366	30	0
+arch/x86/kernel/apic/apic_common.c	C	4	0		0	0
+arch/x86/kernel/apic/apic_noop.c	C	13	0		0	0
+arch/x86/kernel/apic/ipi.c	C	10	0		2	0
+arch/x86/kernel/apic/vector.c	C	36	7	3741	7	1
+arch/x86/kernel/apic/init.c	C	3	3	998	3	0
+arch/x86/kernel/apic/hw_nmi.c	C	4	1	9370	1	0
+arch/x86/kernel/apic/io_apic.c	C	81	6	1898	6	1
+arch/x86/kernel/apic/x2apic_phys.c	C	19	1	6001	1	0
+arch/x86/kernel/apic/x2apic_cluster.c	C	17	1	6004	1	0
+arch/x86/kernel/apic/apic_flat_64.c	C	6	5	1843	5	0
+arch/x86/kernel/apic/probe_64.c	C	2	1	5749	1	0
+arch/x86/kernel/trace_clock.c	C	1	0		0	0
+arch/x86/kernel/hpet.c	C	20	3	5633	3	0
+arch/x86/kernel/kvm.c	C	37	17	1041	17	0
+arch/x86/kernel/kvmclock.c	C	20	10	1075	10	0
+arch/x86/kernel/paravirt.c	C	4	1	2011	2	0
+arch/x86/kernel/paravirt-spinlocks.c	C	0	0		0	0
+arch/x86/kernel/pvclock.c	C	10	7	1141	7	0
+arch/x86/kernel/perf_regs.c	C	4	0		0	0
+arch/x86/kernel/unwind_guess.c	C	4	0		0	0
+arch/x86/kernel/vsmp_64.c	C	1	1	1796	1	0
+arch/x86/mm/init.c	C	23	18	1361	18	0
+arch/x86/mm/init_64.c	C	55	36	1429	36	0
+arch/x86/mm/fault.c	C	18	0		0	0
+arch/x86/mm/ioremap.c	C	19	3	695	3	0
+arch/x86/mm/extable.c	C	6	0		0	0
+arch/x86/mm/mmap.c	C	10	0		0	0
+arch/x86/mm/pgtable.c	C	34	7	1821	7	0
+arch/x86/mm/physaddr.c	C	1	1	4419	1	0
+arch/x86/mm/tlb.c	C	41	18	1392	18	0
+arch/x86/mm/cpu_entry_area.c	C	4	4	2603	4	0
+arch/x86/mm/maccess.c	C	1	1	1268	1	0
+arch/x86/mm/pgprot.c	C	2	0		0	0
+arch/x86/mm/pat/set_memory.c	C	92	32	1109	32	0
+arch/x86/mm/pat/memtype.c	C	26	2	1353	2	0
+arch/x86/virt/svm/cmdline.c	C	1	0		0	0
+kernel/fork.c	C	62	18	130	28	0
+kernel/exec_domain.c	C	1	0		0	0
+kernel/exec_state.c	C	9	1	6758	2	0
+kernel/panic.c	C	30	7	144	11	0
+kernel/cpu.c	C	16	10	132	10	0
+kernel/exit.c	C	36	2	9002	12	0
+kernel/softirq.c	C	34	17	3486	18	0
+kernel/resource.c	C	57	12	1288	12	0
+kernel/sysctl.c	C	15	0		0	0
+kernel/capability.c	C	5	0		0	0
+kernel/ptrace.c	C	23	0		0	0
+kernel/user.c	C	5	1	10491	2	0
+kernel/signal.c	C	119	9	7511	16	0
+kernel/sys.c	C	56	1	10326	1	0
+kernel/umh.c	C	12	1	11000	1	0
+kernel/workqueue.c	C	154	76	3491	78	0
+kernel/pid.c	C	37	14	5015	20	0
+kernel/task_work.c	C	9	0		4	0
+kernel/extable.c	C	7	3	1015	3	0
+kernel/params.c	C	37	3	916	4	0
+kernel/kthread.c	C	59	28	3459	30	0
+kernel/sys_ni.c	C	218	0		0	0
+kernel/nsproxy.c	C	17	5	6766	9	0
+kernel/nstree.c	C	21	4	7428	4	0
+kernel/nscommon.c	C	6	1	7631	2	0
+kernel/notifier.c	C	26	13	1906	13	0
+kernel/ksysfs.c	C	1	1	9925	1	0
+kernel/cred.c	C	20	5	6741	9	0
+kernel/reboot.c	C	41	1	1905	1	0
+kernel/async.c	C	12	5	9860	5	0
+kernel/range.c	C	6	4	1690	4	0
+kernel/smpboot.c	C	11	4	3484	4	0
+kernel/ucount.c	C	14	3	7622	5	0
+kernel/regset.c	C	4	0		0	0
+kernel/ksyms_common.c	C	1	0		0	0
+kernel/sched/core.c	C	135	61	3372	64	0
+kernel/sched/fair.c	C	106	53	3400	55	0
+kernel/sched/build_policy.c	C	236	52	3382	64	0
+kernel/sched/build_utility.c	C	159	62	168	64	0
+kernel/locking/mutex.c	C	35	5	615	5	0
+kernel/locking/semaphore.c	C	14	2	4966	3	0
+kernel/locking/rwsem.c	C	19	7	3294	7	0
+kernel/locking/percpu-rwsem.c	C	10	1	6936	1	0
+kernel/power/qos.c	C	12	0		0	0
+kernel/printk/printk.c	C	99	41	139	52	0
+kernel/printk/printk_safe.c	C	9	6	140	7	0
+kernel/printk/nbcon.c	C	40	25	148	27	0
+kernel/printk/printk_ringbuffer.c	C	24	20	247	23	0
+kernel/irq/irqdesc.c	C	29	8	3740	8	0
+kernel/irq/handle.c	C	7	3	5777	3	0
+kernel/irq/manage.c	C	66	16	4533	16	0
+kernel/irq/spurious.c	C	7	1	5927	1	0
+kernel/irq/resend.c	C	4	2	3760	2	0
+kernel/irq/chip.c	C	62	19	4236	20	0
+kernel/irq/dummychip.c	C	3	0		0	0
+kernel/irq/devres.c	C	9	0		0	0
+kernel/irq/kexec.c	C	1	0		0	0
+kernel/irq/autoprobe.c	C	3	0		0	0
+kernel/irq/irqdomain.c	C	60	6	4113	6	0
+kernel/irq/matrix.c	C	16	4	4168	4	0
+kernel/rcu/update.c	C	6	2	3738	2	0
+kernel/rcu/sync.c	C	5	1	6938	1	0
+kernel/rcu/srcutiny.c	C	14	4	4618	5	0
+kernel/rcu/tiny.c	C	12	6	3737	6	0
+kernel/dma/mapping.c	C	45	0		0	0
+kernel/dma/direct.c	C	27	0		0	0
+kernel/dma/swiotlb.c	C	27	4	2675	4	0
+kernel/dma/remap.c	C	4	0		0	0
+kernel/entry/common.c	C	7	5	4921	5	0
+kernel/entry/syscall-common.c	C	2	0		0	0
+kernel/unwind/user.c	C	1	0		0	0
+kernel/unwind/deferred.c	C	9	2	4780	4	0
+kernel/time/time.c	C	34	3	4654	4	0
+kernel/time/timer.c	C	33	21	3515	22	0
+kernel/time/hrtimer.c	C	43	8	3447	18	0
+kernel/time/sleep_timeout.c	C	12	1	8416	4	0
+kernel/time/timekeeping.c	C	63	22	4634	23	0
+kernel/time/ntp.c	C	13	6	4676	7	0
+kernel/time/clocksource.c	C	31	12	1175	17	0
+kernel/time/jiffies.c	C	13	3	2013	3	0
+kernel/time/timer_list.c	C	3	0		0	0
+kernel/time/timeconv.c	C	1	0		0	0
+kernel/time/timecounter.c	C	2	0		0	0
+kernel/time/alarmtimer.c	C	15	1	11486	1	0
+kernel/time/posix-stubs.c	C	4	0		0	0
+kernel/time/clockevents.c	C	19	11	5653	11	0
+kernel/time/tick-common.c	C	15	7	4615	7	0
+kernel/time/tick-broadcast.c	C	19	5	4616	5	0
+kernel/time/vsyscall.c	C	4	1	4700	1	0
+kernel/up.c	C	4	1	4445	1	0
+kernel/irq_work.c	C	9	5	5859	6	0
+kernel/static_call.c	C	1	0		0	0
+kernel/static_call_inline.c	C	6	4	613	4	0
+kernel/events/core.c	C	325	18	4779	24	0
+kernel/events/ring_buffer.c	C	25	0		0	0
+kernel/events/callchain.c	C	8	1	10321	1	0
+kernel/events/hw_breakpoint.c	C	31	1	4853	2	0
+kernel/iomem.c	C	6	0		0	0
+mm/filemap.c	C	113	1	7480	1	0
+mm/mempool.c	C	24	4	10785	4	0
+mm/oom_kill.c	C	28	2	10520	2	0
+mm/fadvise.c	C	2	0		0	0
+mm/maccess.c	C	11	3	1267	3	0
+mm/page-writeback.c	C	51	7	7483	7	0
+mm/folio-compat.c	C	11	0		0	0
+mm/readahead.c	C	14	1	12998	1	0
+mm/folio.c	C	37	0		0	0
+mm/truncate.c	C	28	0		0	0
+mm/vmscan.c	C	47	5	11527	5	0
+mm/shrinker.c	C	6	2	3254	2	0
+mm/shmem.c	C	14	1	6838	1	0
+mm/util.c	C	50	6	3218	6	0
+mm/mmzone.c	C	5	4	2082	4	0
+mm/vmstat.c	C	3	2	2242	2	0
+mm/backing-dev.c	C	30	4	9928	4	0
+mm/mm_init.c	C	27	18	2021	18	0
+mm/percpu.c	C	38	26	2331	26	0
+mm/slab_common.c	C	25	12	1485	12	0
+mm/compaction.c	C	0	0		0	0
+mm/show_mem.c	C	5	0		0	0
+mm/interval_tree.c	C	22	0		0	0
+mm/list_lru.c	C	24	1	6945	1	0
+mm/workingset.c	C	10	1	11531	1	0
+mm/debug.c	C	2	0		0	0
+mm/gup.c	C	56	0		0	0
+mm/mmap_lock.c	C	3	0		0	0
+mm/vma_init.c	C	4	1	6760	1	0
+mm/highmem.c	C	0	0		0	0
+mm/memory.c	C	140	21	2832	21	0
+mm/mincore.c	C	8	0		0	0
+mm/mlock.c	C	26	0		0	0
+mm/mmap.c	C	48	4	6759	4	0
+mm/mmu_gather.c	C	20	0		0	0
+mm/mprotect.c	C	20	0		0	0
+mm/mremap.c	C	27	0		0	0
+mm/msync.c	C	1	0		0	0
+mm/page_vma_mapped.c	C	4	0		0	0
+mm/pagewalk.c	C	18	0		0	0
+mm/pgtable-generic.c	C	9	2	3357	2	0
+mm/rmap.c	C	65	1	6738	1	0
+mm/vmalloc.c	C	105	37	3195	37	0
+mm/vma.c	C	71	0		0	0
+mm/vma_exec.c	C	2	0		0	0
+mm/mseal.c	C	4	0		0	0
+mm/page_alloc.c	C	107	58	2086	60	0
+mm/page_frag_cache.c	C	6	0		0	0
+mm/init-mm.c	C	1	1	909	1	0
+mm/memblock.c	C	79	43	706	43	0
+mm/slub.c	C	95	46	2925	47	0
+mm/dmapool.c	C	9	0		0	0
+mm/sparse.c	C	8	7	2133	7	0
+mm/sparse-vmemmap.c	C	19	12	2177	12	0
+mm/early_ioremap.c	C	12	7	696	7	0
+fs/open.c	C	63	7	12303	7	0
+fs/read_write.c	C	66	0		0	0
+fs/file_table.c	C	24	8	6773	8	0
+fs/super.c	C	64	9	6918	10	0
+fs/char_dev.c	C	24	11	7473	11	0
+fs/stat.c	C	40	0		0	0
+fs/exec.c	C	37	4	8474	4	0
+fs/pipe.c	C	50	2	10772	2	0
+fs/namei.c	C	165	55	6768	56	0
+fs/fcntl.c	C	19	2	2560	2	0
+fs/ioctl.c	C	6	0		0	0
+fs/readdir.c	C	11	0		0	0
+fs/select.c	C	19	0		0	0
+fs/dcache.c	C	106	47	2573	49	0
+fs/inode.c	C	92	17	2598	17	0
+fs/attr.c	C	9	0		0	0
+fs/bad_inode.c	C	25	0		0	0
+fs/file.c	C	56	13	7663	16	0
+fs/filesystems.c	C	7	4	6839	5	0
+fs/namespace.c	C	180	57	6781	74	0
+fs/seq_file.c	C	50	1	7514	1	0
+fs/xattr.c	C	73	0		0	0
+fs/libfs.c	C	94	9	7054	9	0
+fs/fs-writeback.c	C	42	1	11538	1	0
+fs/pnode.c	C	15	0		7	0
+fs/splice.c	C	45	0		0	0
+fs/sync.c	C	18	0		0	0
+fs/utimes.c	C	7	0		0	0
+fs/d_path.c	C	16	0		0	0
+fs/stack.c	C	2	0		0	0
+fs/fs_struct.c	C	13	7	7412	10	0
+fs/statfs.c	C	17	0		0	0
+fs/fs_pin.c	C	8	0		0	0
+fs/nsfs.c	C	29	2	7519	2	0
+fs/fs_dirent.c	C	3	0		0	0
+fs/fs_context.c	C	17	9	6856	10	0
+fs/fs_parser.c	C	15	2	6886	2	0
+fs/fsopen.c	C	7	0		0	0
+fs/init.c	C	17	5	11002	8	0
+fs/kernel_read_file.c	C	4	0		0	0
+fs/mnt_idmapping.c	C	13	5	7048	5	0
+fs/remap_range.c	C	7	0		0	0
+fs/pidfs.c	C	36	7	7539	10	0
+fs/file_attr.c	C	12	0		0	0
+fs/fserror.c	C	7	2	6943	2	0
+fs/nullfs.c	C	13	4	7205	4	0
+fs/failfs.c	C	13	4	7449	4	0
+fs/anon_inodes.c	C	13	2	10796	2	0
+fs/devpts/inode.c	C	18	1	11553	1	0
+fs/ramfs/inode.c	C	14	9	6865	9	0
+fs/ramfs/file-mmu.c	C	1	0		0	0
+security/commoncap.c	C	23	0		0	0
+security/min_addr.c	C	2	1	10317	1	0
+lib/lockref.c	C	6	4	7106	4	0
+lib/bcd.c	C	2	0		0	0
+lib/sort.c	C	7	4	618	4	0
+lib/parser.c	C	10	0		0	0
+lib/debug_locks.c	C	1	1	13433	1	0
+lib/random32.c	C	3	2	9521	2	0
+lib/bust_spinlocks.c	C	1	1	13382	1	0
+lib/kasprintf.c	C	3	3	4116	3	0
+lib/bitmap.c	C	34	3	1859	3	0
+lib/scatterlist.c	C	33	0		0	0
+lib/list_sort.c	C	2	0		0	0
+lib/uuid.c	C	8	0		0	0
+lib/iov_iter.c	C	48	0		0	0
+lib/clz_ctz.c	C	4	0		0	0
+lib/bsearch.c	C	1	0		0	0
+lib/find_bit.c	C	17	4	1871	4	0
+lib/llist.c	C	3	0		1	0
+lib/lwq.c	C	2	0		0	0
+lib/memweight.c	C	1	0		0	0
+lib/kfifo.c	C	32	1	12809	4	0
+lib/percpu-refcount.c	C	14	0		0	0
+lib/rhashtable.c	C	32	3	4854	12	0
+lib/base64.c	C	2	0		0	0
+lib/once.c	C	6	4	5154	4	0
+lib/refcount.c	C	7	0		2	0
+lib/rcuref.c	C	2	0		0	0
+lib/usercopy.c	C	4	0		0	0
+lib/errseq.c	C	4	1	12390	1	0
+lib/bucket_locks.c	C	2	0		0	0
+lib/generic-radix-tree.c	C	8	0		0	0
+lib/bitmap-str.c	C	9	0		0	0
+lib/string_helpers.c	C	20	2	917	2	0
+lib/hexdump.c	C	5	0		0	0
+lib/kstrtox.c	C	28	2	2464	7	0
+lib/math/div64.c	C	1	0		0	0
+lib/math/gcd.c	C	1	0		0	0
+lib/math/lcm.c	C	2	0		0	0
+lib/math/int_log.c	C	2	0		0	0
+lib/math/int_pow.c	C	1	0		0	0
+lib/math/int_sqrt.c	C	1	1	10340	1	0
+lib/math/reciprocal_div.c	C	2	1	2945	1	0
+lib/crypto/blake2s.c	C	5	5	2509	5	0
+lib/crypto/x86/blake2s-core.S	S	2	1	10640	1	0
+lib/crypto/chacha-block-generic.c	C	3	2	4885	2	0
+lib/crypto/sha256.c	C	35	1	10570	1	0
+lib/crypto/x86/sha256-ssse3-asm.S	S	1	0		0	0
+lib/crypto/x86/sha256-avx-asm.S	S	1	0		0	0
+lib/crypto/x86/sha256-avx2-asm.S	S	1	0		0	0
+lib/crypto/x86/sha256-ni-asm.S	S	2	0		0	0
+lib/vdso/datastore.c	C	3	1	4627	1	0
+lib/iomap.c	C	27	0		0	0
+lib/iomap_copy.c	C	2	0		0	0
+lib/devres.c	C	19	0		0	0
+lib/syscall.c	C	2	0		0	0
+lib/strncpy_from_user.c	C	1	0		0	0
+lib/strnlen_user.c	C	1	0		0	0
+lib/group_cpus.c	C	1	0		0	0
+arch/x86/lib/msr.c	C	5	0		0	0
+arch/x86/lib/msr-reg.S	S	2	0		0	0
+arch/x86/lib/msr-reg-export.c	C	0	0		0	0
+arch/x86/lib/hweight.S	S	2	1	1862	1	0
+arch/x86/lib/iomem.c	C	3	0		0	0
+drivers/video/console/dummycon.c	C	10	5	4978	5	0
+drivers/video/console/vgacon.c	C	29	2	2007	2	0
+drivers/tty/tty_io.c	C	92	27	5409	33	0
+drivers/tty/n_tty.c	C	46	3	4955	23	0
+drivers/tty/tty_ioctl.c	C	24	3	5284	5	0
+drivers/tty/tty_ldisc.c	C	27	8	4956	10	0
+drivers/tty/tty_buffer.c	C	21	1	4988	8	0
+drivers/tty/tty_port.c	C	32	9	4987	13	0
+drivers/tty/tty_mutex.c	C	7	3	12490	3	0
+drivers/tty/tty_ldsem.c	C	10	3	12476	5	0
+drivers/tty/tty_baudrate.c	C	4	3	5258	3	0
+drivers/tty/tty_jobctrl.c	C	13	0		3	0
+drivers/tty/n_null.c	C	4	1	11554	1	0
+drivers/tty/pty.c	C	27	1	11556	1	0
+drivers/tty/vt/vt_ioctl.c	C	16	1	5008	1	0
+drivers/tty/vt/vc_screen.c	C	14	2	10853	2	0
+drivers/tty/vt/selection.c	C	9	1	5095	1	0
+drivers/tty/vt/keyboard.c	C	88	5	5009	5	0
+drivers/tty/vt/vt.c	C	122	26	4963	26	0
+@out/drivers/tty/vt/defkeymap.c	C	0	0		0	0
+drivers/tty/vt/consolemap.c	C	24	10	5028	10	0
+@out/drivers/tty/vt/consolemap_deftbl.c	C	0	0		0	0
+drivers/tty/vt/ucs.c	C	3	0		0	0
+drivers/tty/serial/serial_core.c	C	101	35	5257	48	0
+drivers/tty/serial/serial_base_bus.c	C	12	7	10474	7	0
+drivers/tty/serial/serial_ctrl.c	C	6	3	10476	3	0
+drivers/tty/serial/serial_port.c	C	13	6	10479	6	0
+drivers/tty/serial/earlycon.c	C	3	3	960	3	0
+drivers/tty/serial/8250/8250_core.c	C	35	14	5150	15	0
+drivers/tty/serial/8250/8250_platform.c	C	8	3	5152	3	0
+drivers/tty/serial/8250/8250_port.c	C	115	48	5162	60	0
+drivers/tty/serial/8250/8250_early.c	C	7	0		5	0
+drivers/char/mem.c	C	17	2	10804	2	0
+drivers/char/random.c	C	47	22	2504	22	0
+drivers/char/misc.c	C	6	1	10575	1	0
+drivers/base/component.c	C	24	0		0	0
+drivers/base/core.c	C	180	44	9932	44	0
+drivers/base/bus.c	C	54	19	9960	19	0
+drivers/base/dd.c	C	45	19	10179	19	0
+drivers/base/syscore.c	C	3	1	1942	1	0
+drivers/base/driver.c	C	8	3	10147	3	0
+drivers/base/class.c	C	29	12	9963	12	0
+drivers/base/platform.c	C	52	10	10216	10	0
+drivers/base/cpu.c	C	19	8	10222	8	0
+drivers/base/firmware.c	C	1	1	9964	1	0
+drivers/base/init.c	C	1	1	9927	1	0
+drivers/base/map.c	C	4	3	7474	3	0
+drivers/base/devres.c	C	54	0		0	0
+drivers/base/attribute_container.c	C	16	0		0	0
+drivers/base/transport_class.c	C	15	0		0	0
+drivers/base/topology.c	C	8	4	10616	4	0
+drivers/base/container.c	C	3	1	10309	1	0
+drivers/base/property.c	C	61	2	4146	2	0
+drivers/base/cacheinfo.c	C	32	10	6144	10	0
+drivers/base/swnode.c	C	44	3	10003	3	0
+drivers/base/faux.c	C	8	1	9965	1	0
+drivers/base/firmware_loader/builtin/main.c	C	0	0		0	0
+drivers/input/serio/serio.c	C	44	6	10623	6	0
+drivers/input/serio/i8042.c	C	34	3	12131	3	0
+drivers/input/serio/serport.c	C	12	1	12146	1	0
+drivers/input/serio/libps2.c	C	14	0		0	0
+drivers/input/input.c	C	82	4	10649	4	0
+drivers/input/input-compat.c	C	4	0		0	0
+drivers/input/input-mt.c	C	14	0		0	0
+drivers/input/input-poller.c	C	16	0		0	0
+drivers/input/ff-core.c	C	9	0		0	0
+drivers/input/touchscreen.c	C	6	0		0	0
+drivers/input/touch-overlay.c	C	6	0		0	0
+drivers/input/vivaldi-fmap.c	C	1	0		0	0
+drivers/input/keyboard/atkbd.c	C	54	1	12148	1	0
+drivers/input/mouse/psmouse-base.c	C	52	1	12162	1	0
+drivers/input/mouse/synaptics.c	C	36	1	12163	1	0
+drivers/input/mouse/focaltech.c	C	10	0		0	0
+drivers/input/mouse/alps.c	C	65	0		0	0
+drivers/input/mouse/byd.c	C	8	0		0	0
+drivers/input/mouse/logips2pp.c	C	9	0		0	0
+drivers/input/mouse/trackpoint.c	C	11	0		0	0
+drivers/input/mouse/cypress_ps2.c	C	13	0		0	0
+drivers/rtc/lib.c	C	7	0		0	0
+drivers/rtc/rtc-mc146818-lib.c	C	5	0		0	0
+drivers/clocksource/i8253.c	C	7	5	5650	5	0
+drivers/hid/hid-core.c	C	77	3	12167	3	0
+drivers/hid/hid-input.c	C	26	0		0	0
+drivers/hid/hid-quirks.c	C	4	0		0	0
+drivers/hid/hid-generic.c	C	6	1	12169	1	0
+lib/argv_split.c	C	2	0		0	0
+lib/buildid.c	C	11	0		0	0
+lib/cmdline.c	C	5	2	922	4	0
+lib/ctype.c	C	0	0		0	0
+lib/dec_and_lock.c	C	4	0		0	0
+lib/decompress.c	C	1	0		0	0
+lib/dump_stack.c	C	5	0		0	0
+lib/earlycpio.c	C	1	0		0	0
+lib/extable.c	C	5	0		0	0
+lib/flex_proportions.c	C	10	2	7485	2	0
+lib/idr.c	C	14	6	3522	7	0
+lib/iomem_copy.c	C	0	0		0	0
+lib/irq_regs.c	C	0	0		0	0
+lib/is_single_threaded.c	C	1	0		0	0
+lib/klist.c	C	18	11	9982	11	0
+lib/kobject.c	C	34	18	3761	18	0
+lib/kobject_uevent.c	C	5	4	9944	4	0
+lib/logic_pio.c	C	7	0		0	0
+lib/maple_tree.c	C	108	45	3264	45	0
+lib/memcat_p.c	C	1	0		0	0
+lib/nmi_backtrace.c	C	3	0		0	0
+lib/objpool.c	C	5	0		0	0
+lib/plist.c	C	3	0		0	0
+lib/radix-tree.c	C	38	17	3488	20	0
+lib/ratelimit.c	C	1	0		0	0
+lib/rbtree.c	C	12	6	3243	8	0
+lib/seq_buf.c	C	11	0		0	0
+lib/siphash.c	C	12	0		0	0
+lib/string.c	C	29	10	364	14	0
+lib/sys_info.c	C	2	1	13408	2	0
+lib/timerqueue.c	C	4	0		1	0
+lib/vsprintf.c	C	76	25	177	25	0
+lib/win_minmax.c	C	2	0		0	0
+lib/xarray.c	C	48	19	4295	19	0
+arch/x86/lib/bhi.S	S	1	0		0	0
+arch/x86/lib/clear_page_64.S	S	2	1	43	1	0
+arch/x86/lib/cmdline.c	C	2	2	84	2	0
+arch/x86/lib/cmpxchg16b_emu.S	S	1	0		0	0
+arch/x86/lib/copy_mc.c	C	3	0		0	0
+arch/x86/lib/copy_mc_64.S	S	1	0		0	0
+arch/x86/lib/copy_page_64.S	S	2	0		0	0
+arch/x86/lib/copy_user_64.S	S	1	0		0	0
+arch/x86/lib/copy_user_uncached_64.S	S	1	0		0	0
+arch/x86/lib/cpu.c	C	5	2	404	2	0
+arch/x86/lib/csum-copy_64.S	S	1	0		0	0
+arch/x86/lib/csum-partial_64.c	C	3	0		0	0
+arch/x86/lib/csum-wrappers_64.c	C	4	0		0	0
+arch/x86/lib/delay.c	C	13	4	1246	4	0
+arch/x86/lib/getuser.S	S	8	0		0	0
+arch/x86/lib/inat.c	C	6	4	6518	4	0
+arch/x86/lib/insn-eval.c	C	25	1	6598	1	0
+arch/x86/lib/insn.c	C	12	12	6493	12	0
+arch/x86/lib/memcpy_64.S	S	2	0		0	0
+arch/x86/lib/memmove_64.S	S	1	1	294	1	0
+arch/x86/lib/memset_64.S	S	2	0		0	0
+arch/x86/lib/misc.c	C	1	0		0	0
+arch/x86/lib/pc-conf-reg.c	C	0	0		0	0
+arch/x86/lib/putuser.S	S	8	0		0	0
+arch/x86/lib/usercopy.c	C	1	0		0	0
+arch/x86/lib/usercopy_64.c	C	4	0		0	0

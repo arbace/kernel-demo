@@ -1,0 +1,13 @@
+;; ALP's boot record, tree crossed, boot 1 (bin/ref-alp record): the VMM's run of the build ref/alp/build-crossed.edn.
+{:tree "crossed" :boot 1 :build "ref/alp/build-crossed.edn" :transcript "ref/alp/boot-crossed-1.txt"
+ :bzImage-sha256 "cf880ae20695c4cb5c4f012093a1018b6545d7ae98350c954356db1b0f0ca6ff"
+ :vmm {:source "vmm/" :build "14ead6d8e8b8ba097dcdf0c6f78d2350714ee077bfbd44dddfc2a5aa6944b5f3 go1.27.1"}
+ :cmdline "console=ttyS0 nokaslr initramfs_async=0" :mem-mib 1024
+ :started "1798265381.573051258"  ;; the host's clock, in seconds
+ :irq true :rtc true :initrd {:source "init/" :source-sha256 "9ecd6e8dfc25021d20587412ddeadc3a7e1b749377da11006ed3cbde340e844c"
+          :archive-sha256 "dd518e2f7d9466676cfb1a0be81513f87f2f908c6c0aba6d401e8977b2375b86"
+          :modules-sha256 ["ext2.ko" "bfb130d1871202b7e90ab436d7e2b6525f5ead9300dbbbc00274a6a8f01de04d" "mbcache.ko" "cd2cde6a8771fb0e22e6c3357661d36e663f2a6ec12ffa17c017f729083bd621" "virtio_blk.ko" "87ea34c6b9c652e2b0d26f0354a6d655b4a5bac13795876a0784fdaf52aacc5e"]}
+ :disk {:image-sha256 "703b6624ccb21dc2571c35c05492a805e34faf66fd4a1b9dd44f0cea70a2e903" :after "clean, by e2fsck -fn"}
+ :stop "system halted" :elapsed-ns 2503535353 :exits {2 30569}
+ :lines 224 :bytes 14921 :sha256 "1fc3fdf9ef4ebc3eba78d5d66fa51d56aaa58231c77dbb8bac566f10ba3a5546"
+ :host {:cpu "AMD EPYC 7763 64-Core Processor" :kernel "7.3.11-0-virt"}}

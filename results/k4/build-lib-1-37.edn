@@ -1,0 +1,57 @@
+;; K4's build record (bin/ladder batch): the reference build with the units of :rust replaced by their Rust (c2r, rustc), relinked
+;; by Kbuild: the facts of the build, none of its products.
+{:tree "k4/lib-1-37" :rust ["lib__bsearch" "lib__bust_spinlocks" "lib__debug_locks" "lib__math__int_sqrt" "lib__rcuref" "lib__kasprintf" "lib__llist" "lib__timerqueue" "lib__math__reciprocal_div" "lib__sys_info" "lib__extable" "lib__ratelimit" "lib__random32" "lib__errseq" "lib__crypto__chacha-block-generic" "lib__vdso__datastore" "lib__once" "lib__plist" "lib__refcount" "lib__lockref" "lib__crypto__blake2s" "lib__flex_proportions" "lib__find_bit" "lib__siphash" "lib__klist" "lib__buildid" "lib__kobject_uevent" "lib__idr" "lib__rbtree" "lib__crypto__sha256" "lib__kfifo" "lib__string_helpers" "lib__kobject" "lib__rhashtable" "lib__radix-tree" "lib__xarray" "lib__maple_tree"]
+ :c2r {"2e04ffe0bb00e70f418afa5a86d2a652a252c377" ["lib__bsearch" "lib__bust_spinlocks" "lib__debug_locks" "lib__math__int_sqrt" "lib__rcuref" "lib__kasprintf" "lib__llist" "lib__timerqueue" "lib__math__reciprocal_div" "lib__sys_info" "lib__extable" "lib__ratelimit" "lib__random32" "lib__errseq" "lib__crypto__chacha-block-generic" "lib__vdso__datastore" "lib__once" "lib__plist" "lib__refcount" "lib__lockref" "lib__crypto__blake2s" "lib__flex_proportions" "lib__find_bit" "lib__siphash" "lib__klist" "lib__buildid" "lib__kobject_uevent" "lib__idr" "lib__rbtree" "lib__crypto__sha256" "lib__kfifo" "lib__string_helpers" "lib__kobject" "lib__radix-tree"] "aff05b98132fe3185f2bcb1f5e9a8c8a6824ce8d" ["lib__rhashtable" "lib__xarray" "lib__maple_tree"]}  ;; Arbace's commit that printed each
+ :origin {:rustc 478 :rustc-bytes 89847 :gcc 0 :gcc-bytes 0 :replaced 0}  ;; the units' functions in vmlinux, by the object their bytes came from
+ :units {  ;; :gcc the shim's; :c-whole a function of the unit that is C whole; :replaced a weak one, by a strong one elsewhere
+  "lib__bsearch" {:rs "b986f25a85027b1d51afea8a56facb3df391cd9d505f52f2d378ee54d7f44b43" :shim "-" :rustc 2 :gcc 0}
+  "lib__bust_spinlocks" {:rs "8683e550f11076650f78b8cd245a47d66c31491e4eac4686e23fef8da80b9696" :shim "-" :rustc 1 :gcc 0}
+  "lib__debug_locks" {:rs "cb97c526aac036e8fd4938b0fd33f60f945a53022e035d34daa37127fa069fb6" :shim "-" :rustc 1 :gcc 0}
+  "lib__math__int_sqrt" {:rs "1e0401dbb3f9741c69172f492543803375be72cab394ae5b8fb67c52abe90606" :shim "-" :rustc 1 :gcc 0}
+  "lib__rcuref" {:rs "f8e4bc43316de70f24d7b35a5a9b2d34fbb5ee567159d8b6dbfef8f59aa678fe" :shim "-" :rustc 2 :gcc 0}
+  "lib__kasprintf" {:rs "70891009378cecad83f07ecd17a3cabbfc36928a1c9b4d01bb337f38d47014da" :shim "-" :rustc 4 :gcc 0}
+  "lib__llist" {:rs "5a657f538ace61fc7e038e79b45ec6f6fdf33ea9fa6b7609cd14e17b236c3245" :shim "-" :rustc 3 :gcc 0}
+  "lib__timerqueue" {:rs "816888a902942dec65400c222c6a5bed7eca4ad2214048346a402022706c54f2" :shim "-" :rustc 4 :gcc 0}
+  "lib__math__reciprocal_div" {:rs "b078a07bd236388f6844ddd714cf66a705a7812549252e75655d500e84d548f4" :shim "-" :rustc 2 :gcc 0}
+  "lib__sys_info" {:rs "871bf9e390b55f7f23988f25706bbca9639f62c28432426d8c145568dd75f7cb" :shim "-" :rustc 2 :gcc 0}
+  "lib__extable" {:rs "8d52d7dd366540dbb5f9f72a9ad3483627be30b74c81b333224a8a17687e0a67" :shim "-" :rustc 5 :gcc 0}
+  "lib__ratelimit" {:rs "505699e8d394bf796863d834b998773c940a28db5af36cc4832b6711964e4f59" :shim "-" :rustc 1 :gcc 0}
+  "lib__random32" {:rs "983e14b0910c8208178d69f4286bb394a1d84d7837e71e18f370faeaea9ea590" :shim "-" :rustc 3 :gcc 0}
+  "lib__errseq" {:rs "6da62cfc32568eaf37da0a92caffefbc90f1553c19f00b19b8c4753ca272a83f" :shim "-" :rustc 4 :gcc 0}
+  "lib__crypto__chacha-block-generic" {:rs "5e5f4a3bab177f2c0d6e8639be1c0ed9663aa2939e0e0785844c47d7ff265f60" :shim "-" :rustc 3 :gcc 0}
+  "lib__vdso__datastore" {:rs "eb85e3771c29959faa2f76bfacf004c8d9ea23a4c36d1249c81db371f4222e7d" :shim "-" :rustc 3 :gcc 0}
+  "lib__once" {:rs "bb3b2f3a3636eaebc948d8b872640a97fd20c74a14e319e4269731ddb4345523" :shim "-" :rustc 6 :gcc 0}
+  "lib__plist" {:rs "f28a5c19d275f7e7788b24c5d69502c3ed7a1080be307f55f9ef1fa2e9de651f" :shim "-" :rustc 3 :gcc 0}
+  "lib__refcount" {:rs "adc0b120ee892a71ea87533efaac6dd2eeb41247a9363b4037d5bc076969d341" :shim "-" :rustc 6 :gcc 0}
+  "lib__lockref" {:rs "7d12192224dba5a439c5bad71e67201aec550c9c9b359be258be26136bd97916" :shim "-" :rustc 6 :gcc 0}
+  "lib__crypto__blake2s" {:rs "2e0eebc8b5a35c67e33498cf07f91ba1ced8f3b4e382a3268124ac82593c8118" :shim "-" :rustc 4 :gcc 0}
+  "lib__flex_proportions" {:rs "0e81d0ac491edb4a1667981906e2bfc2d34a5fde37300505b1a9fd57003bdeb8" :shim "-" :rustc 9 :gcc 0}
+  "lib__find_bit" {:rs "4a5761768e2e9d27630b25f8c6dc6043a033f15a2ce2f657791ea701a1761757" :shim "-" :rustc 16 :gcc 0}
+  "lib__siphash" {:rs "ba7333161cebcd938fc75853ed196c12cd4052a36e1989704f1e96249daa2658" :shim "-" :rustc 12 :gcc 0}
+  "lib__klist" {:rs "a62d71fb0b8a2e3466799c28efa16c42f39f49ae90e4fa01f9ec0b85537b626e" :shim "-" :rustc 15 :gcc 0}
+  "lib__buildid" {:rs "6fd95e6c9ddae42277fc63c92d961bc3d73ea1a5e3eaa6434a9405ad1715bda1" :shim "-" :rustc 11 :gcc 0}
+  "lib__kobject_uevent" {:rs "6961c43886b7bc302075e461ecbe7b26dc021964b5d9574272329419b694fc2a" :shim "-" :rustc 5 :gcc 0}
+  "lib__idr" {:rs "b32dd431b463156fa60a3b86ce911b514beafe15e4b77ddc0979d0068bd694bd" :shim "-" :rustc 14 :gcc 0}
+  "lib__rbtree" {:rs "30229ac601f1389b099a603bc744fb21ac7e737a078353a9dd84f7af64a56e2e" :shim "-" :rustc 12 :gcc 0}
+  "lib__crypto__sha256" {:rs "5caf5e256273056b85462959002d2ea502ec137bbdf69ac441972eecaabd234c" :shim "-" :rustc 34 :gcc 0}
+  "lib__kfifo" {:rs "4a946e89b298ae279d9e54e8757fd750dda74870a93b8bba49196b054317bf39" :shim "-" :rustc 30 :gcc 0}
+  "lib__string_helpers" {:rs "987b5a900858df0cd4161333f89bf84e0c43da3ed1d353695e84244ccea62c83" :shim "-" :rustc 20 :gcc 0}
+  "lib__kobject" {:rs "b41bc282d66888e63957b19a80fbc155a8534b730deb89c509c564f47a670e63" :shim "-" :rustc 36 :gcc 0}
+  "lib__rhashtable" {:rs "bcc6bab457c8d7c01e7addda411b6c5e5d4103023d773b2d5c4cc91122c9954e" :shim "-" :rustc 28 :gcc 0}
+  "lib__radix-tree" {:rs "6de8c7100d0468f418067a96516c2273edd89d97011c80ad04d8b48fcb0dbe20" :shim "-" :rustc 35 :gcc 0}
+  "lib__xarray" {:rs "e7d77a2f9811dcd03720f31886c4cb5730cd639ea89af2e44ed95dca6994176e" :shim "-" :rustc 41 :gcc 0}
+  "lib__maple_tree" {:rs "c978f31e7a7e2f011dc74f6db746119ddd95babba2d26d583f0e94ecb2e7d150" :shim "-" :rustc 94 :gcc 0}}
+ :kernel {:pin "pin/linux.edn" :version "7.3.11" :sha256 "8113b22d40f3b971283e134e5c666b3ad7f3874d9c1e9bbc0356ca3ff6cfc65e"}
+ :work "lib-1-37"  ;; a scratch outside the store
+ :reference "work/7.3.11/k0/a/out"
+ :config {:fragment "plan/k0.config" :fragment-sha256 "345090f8fe6ee89813fb7a785c6785363b776415305c7958a430ff305782706f"
+          :options-y 493 :dotconfig-sha256 "8c7ca5a38e8fb0bc1359afb2f95a966e3309a99ef38964ed254886f5595ccee0"}
+ :toolchain {:gcc "gcc (Alpine 15.2.0) 15.2.0" :ld "GNU ld (GNU Binutils) 2.45.1" :make "GNU Make 4.4.1"
+             :pin "pin/toolchain.edn" :pin-sha256 "d8fb7e47e7dd8fcc9d546ef4647fa41901c718b6212d2f48a7b6560f8374cbed"}
+ :knobs {:KBUILD_BUILD_TIMESTAMP "2026-12-23" :KBUILD_BUILD_USER "kd" :KBUILD_BUILD_HOST "kd" :KBUILD_BUILD_VERSION "1"}
+ :banner "Linux version 7.3.11 (kd@kd) (gcc (Alpine 15.2.0) 15.2.0, GNU ld (GNU Binutils) 2.45.1) #1 PREEMPT 2026-12-23"
+ :vmlinux {:bytes 8382552 :sha256 "708042746cadbafa72c495d1816dae6965322ad0d209c4e425b955608857d60a" :text 1679681 :data 1520940 :bss 335872
+           :objects 568}
+ :bzImage {:bytes 926720 :sha256 "f0b5740c40642c72851eeec73e9c761c0d48a2cb26201116528cf17329aa58a5"}
+ :system-map-sha256 "bbe54252c9b0f852402f7b89162d44db9e8dd34c8c14fc30e922cef4e4cfdf6c"
+ :symbols {"_text" "ffffffff81000000" "_stext" "ffffffff81000000" "_etext" "ffffffff8116e840" "_sinittext" "ffffffff814bd000" "_einittext" "ffffffff814e06a7" "__start_rodata" "ffffffff81200000" "__end_rodata" "ffffffff81253000" "__end_rodata_hpage_align" "ffffffff81400000" "_sdata" "ffffffff81400000" "_edata" "ffffffff814bc3c0" "__init_begin" "ffffffff814bd000" "__init_end" "ffffffff8154f000" "__bss_start" "ffffffff8154f000" "__bss_stop" "ffffffff81589000" "_brk_end" "ffffffff814305c0" "kvm_guest_apic_eoi_write" "ffffffff8102add0"}}

@@ -1,0 +1,7 @@
+;; bin/ladder batch alp-7: a unit, a function of it that is not in Rust, why (the class of c2r's refusal)
+drivers__pnp__pnpacpi__rsparser	memcmp	c2r-symbol
+drivers__pnp__pnpacpi__rsparser	vendor_resource_matches	V, not yet
+drivers__pnp__pnpacpi__rsparser	pnpacpi_parse_allocated_vendor	V, not yet
+net__ipv6__ip6mr	ip6mr_cache_find_parent	c2r-symbol
+net__ipv6__ip6mr	ip6mr_cache_alloc	c2r-symbol
+net__ipv6__ip6mr	ip6mr_mfc_add	c2r-symbol

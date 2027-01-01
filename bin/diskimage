@@ -1,0 +1,28 @@
+#!/bin/bash
+# bin/diskimage [DIR]: B4's first program, its archive and its disk (plan/B4.md): DIR/init and DIR/initramfs.cpio of init/init4.c, as
+# bin/initramfs makes B2's, and DIR/disk.img, an ext2 of 4 MiB that the host's mke2fs fills with three files of our own (default DIR: the
+# store's work/VERSION/b4/init). The same bytes at each run: the UUID, the hash's seed and the time are said. Prints the three SHA-256.
+set -euo pipefail
+export LC_ALL=C
+repo=$(cd "$(dirname "$0")/.." && pwd)
+. "$repo/bin/lib/store.bash"
+dir=${1:-$KERNEL_DEMO_WORK/b4/init}
+mkdir -p "$dir"
+kd_disktools
+kd_cc
+(cd "$repo/init" && "$KERNEL_DEMO_CC" -Wall -Wextra -Werror -O1 -ffreestanding -fno-pic -fno-pie -fno-stack-protector -fcf-protection=none \
+  -fno-asynchronous-unwind-tables -fno-ident -mgeneral-regs-only -c -o "$dir/init.o" init4.c)
+ld -static -nostdlib --build-id=none -z noexecstack -s -o "$dir/init" "$dir/init.o"
+rm -f "$dir/init.o"
+python3 -I "$repo/init/mkcpio.py" "$dir/init" "$dir/initramfs.cpio"
+rm -rf "$dir/tree" "$dir/disk.img"
+mkdir -p "$dir/tree/d"
+echo 'a file of the disk' > "$dir/tree/hello"
+seq 1 60000 > "$dir/tree/d/large"
+ln -s ../hello "$dir/tree/d/link"
+find "$dir/tree" -exec touch -h -d @0 {} +
+chmod 755 "$dir/tree" "$dir/tree/d"; chmod 644 "$dir/tree/hello" "$dir/tree/d/large"
+SOURCE_DATE_EPOCH=0 mke2fs -q -t ext2 -b 1024 -I 256 -m 0 -L b4 -U 6b64656d-6f00-4000-8000-000000000004 \
+  -E hash_seed=6b64656d-6f00-4000-8000-000000000005,root_owner=0:0,lazy_itable_init=0 -d "$dir/tree" "$dir/disk.img" 4096
+rm -rf "$dir/tree"
+(cd "$dir" && sha256sum init initramfs.cpio disk.img)

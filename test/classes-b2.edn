@@ -1,0 +1,5 @@
+;; B2's own transcript classes (plan/B2.md), beside test/classes-k0.edn's, which hold for its boots too: the same shape, the same judge.
+;; They hold only where the reference's build is plan/b2.config's, b3.config's or b4.config's.
+[
+{:id :stack-random :rule :stack :pattern "^(init\\[1\\]: segfault at [0-9a-f]+ ip [0-9a-f]+ sp (?P<sp>[0-9a-f]{16}) error .*|traps: init\\[1\\] .* sp:(?P<sp2>[0-9a-f]+) error:.*)$" :why "the kernel's lines about process 1's faults name its stack pointer, and the kernel places the stack at random at each execve (randomize_stack_top, arch_align_stack). Checked: a multiple of 16 within the 16 GiB and the 8 MiB limit's worth of pages below STACK_TOP_MAX (0x7ffffffff000), and the same in every such line of one boot, since all the faults are one function's. Everything else in the line (the fault's address, the instruction's, the error code, the mapping) stays unmasked. Measured: another at each of nine boots, nothing else in these lines"}
+]

@@ -1,0 +1,738 @@
+c[?7l[2J[0mSeaBIOS (version rel-1.17.0-0-gb52ca86e094d-prebuilt.qemu.org)
+Booting from ROM...
+c[?7l[2JLinux version 7.3.11-0-virt (kd@kd) (gcc (Alpine 15.2.0) 15.2.0, GNU ld (GNU Binutils) 2.45.1) #1-Alpine SMP PREEMPT_DYNAMIC 2026-12-23 12:06:21
+Command line: console=ttyS0 earlyprintk=serial nokaslr rdinit=/init panic=-1 printk.time=0 initramfs_async=0 lsm=landlock,lockdown,yama,loadpin,safesetid,integrity,apparmor 
+BIOS-provided physical RAM map:
+BIOS-e820: [mem 0x0000000000000000-0x000000000009fbff]  System RAM
+BIOS-e820: [mem 0x000000000009fc00-0x000000000009ffff]  device reserved
+BIOS-e820: [gap 0x00000000000a0000-0x00000000000effff]
+BIOS-e820: [mem 0x00000000000f0000-0x00000000000fffff]  device reserved
+BIOS-e820: [mem 0x0000000000100000-0x000000003ffdffff]  System RAM
+BIOS-e820: [mem 0x000000003ffe0000-0x000000003fffffff]  device reserved
+BIOS-e820: [gap 0x0000000040000000-0x00000000afffffff]
+BIOS-e820: [mem 0x00000000b0000000-0x00000000bfffffff]  device reserved
+BIOS-e820: [gap 0x00000000c0000000-0x00000000fed1bfff]
+BIOS-e820: [mem 0x00000000fed1c000-0x00000000fed1ffff]  device reserved
+BIOS-e820: [gap 0x00000000fed20000-0x00000000fffbffff]
+BIOS-e820: [mem 0x00000000fffc0000-0x00000000ffffffff]  device reserved
+BIOS-e820: [gap 0x0000000100000000-0x000000fcffffffff]
+BIOS-e820: [mem 0x000000fd00000000-0x000000ffffffffff]  device reserved
+NX (Execute Disable) protection: active
+APIC: Static calls initialized
+DMI: SMBIOS 2.8 present.
+DMI: QEMU Standard PC (Q35 + ICH9, 2009), BIOS rel-1.17.0-0-gb52ca86e094d-prebuilt.qemu.org 04/01/2014
+DMI: Memory slots populated: 1/1
+last_pfn = 0x3ffe0 max_arch_pfn = 0x10000000000
+MTRR map: 4 entries (3 fixed + 1 variable; max 19), built from 8 variable MTRRs
+x86/PAT: Configuration [0-7]: WB  WC  UC- UC  WB  WP  UC- WT  
+found SMP MP-table at [mem 0x000f54c0-0x000f54cf]
+Using GB pages for direct mapping
+RAMDISK: [mem 0x3ff25000-0x3ffdffff]
+ACPI: Early table checksum verification disabled
+ACPI: RSDP 0x00000000000F52E0 000014 (v00 BOCHS )
+ACPI: RSDT 0x000000003FFE23EB 000038 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+ACPI: FACP 0x000000003FFE21CB 0000F4 (v03 BOCHS  BXPC     00000001 BXPC 00000001)
+ACPI: DSDT 0x000000003FFE0040 00218B (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+ACPI: FACS 0x000000003FFE0000 000040
+ACPI: APIC 0x000000003FFE22BF 000090 (v03 BOCHS  BXPC     00000001 BXPC 00000001)
+ACPI: HPET 0x000000003FFE234F 000038 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+ACPI: MCFG 0x000000003FFE2387 00003C (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+ACPI: WAET 0x000000003FFE23C3 000028 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+ACPI: Reserving FACP table memory at [mem 0x3ffe21cb-0x3ffe22be]
+ACPI: Reserving DSDT table memory at [mem 0x3ffe0040-0x3ffe21ca]
+ACPI: Reserving FACS table memory at [mem 0x3ffe0000-0x3ffe003f]
+ACPI: Reserving APIC table memory at [mem 0x3ffe22bf-0x3ffe234e]
+ACPI: Reserving HPET table memory at [mem 0x3ffe234f-0x3ffe2386]
+ACPI: Reserving MCFG table memory at [mem 0x3ffe2387-0x3ffe23c2]
+ACPI: Reserving WAET table memory at [mem 0x3ffe23c3-0x3ffe23ea]
+No NUMA configuration found
+Faking a node at [mem 0x0000000000000000-0x000000003ffdffff]
+NODE_DATA(0) allocated [mem 0x3ff209c0-0x3ff24fff]
+ACPI: PM-Timer IO Port: 0x608
+ACPI: LAPIC_NMI (acpi_id[0xff] dfl dfl lint[0x1])
+IOAPIC[0]: apic_id 0, version 32, address 0xfec00000, GSI 0-23
+ACPI: INT_SRC_OVR (bus 0 bus_irq 0 global_irq 2 dfl dfl)
+ACPI: INT_SRC_OVR (bus 0 bus_irq 5 global_irq 5 high level)
+ACPI: INT_SRC_OVR (bus 0 bus_irq 9 global_irq 9 high level)
+ACPI: INT_SRC_OVR (bus 0 bus_irq 10 global_irq 10 high level)
+ACPI: INT_SRC_OVR (bus 0 bus_irq 11 global_irq 11 high level)
+ACPI: Using ACPI (MADT) for SMP configuration information
+ACPI: HPET id: 0x8086a201 base: 0xfed00000
+CPU topo: Max. logical packages:   1
+CPU topo: Max. logical nodes:      1
+CPU topo: Num. nodes per package:  1
+CPU topo: Max. logical dies:       1
+CPU topo: Max. dies per package:   1
+CPU topo: Max. threads per core:   1
+CPU topo: Num. cores per package:     4
+CPU topo: Num. threads per package:   4
+CPU topo: Allowing 4 present CPUs plus 0 hotplug CPUs
+[gap 0x40000000-0xafffffff] available for PCI devices
+Booting paravirtualized kernel on bare hardware
+clocksource: refined-jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1910969940391419 ns
+Zone ranges:
+  DMA      [mem 0x0000000000001000-0x0000000000ffffff]
+  DMA32    [mem 0x0000000001000000-0x000000003ffdffff]
+  Normal   empty
+Movable zone start for each node
+Early memory node ranges
+  node   0: [mem 0x0000000000001000-0x000000000009efff]
+  node   0: [mem 0x0000000000100000-0x000000003ffdffff]
+Initmem setup node 0 [mem 0x0000000000001000-0x000000003ffdffff]
+On node 0, zone DMA: 1 pages in unavailable ranges
+On node 0, zone DMA: 97 pages in unavailable ranges
+On node 0, zone DMA32: 32 pages in unavailable ranges
+setup_percpu: NR_CPUS:256 nr_cpumask_bits:4 nr_cpu_ids:4 nr_node_ids:1
+percpu: Embedded 62 pages/cpu s217088 r8192 d28672 u524288
+Kernel command line: console=ttyS0 earlyprintk=serial nokaslr rdinit=/init panic=-1 printk.time=0 initramfs_async=0 lsm=landlock,lockdown,yama,loadpin,safesetid,integrity,apparmor 
+Unknown kernel command line parameters "earlyprintk=serial", will be passed to user space.
+random: crng init done
+printk: log buffer data + meta data: 131072 + 557056 = 688128 bytes
+Dentry cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+Inode-cache hash table entries: 65536 (order: 7, 524288 bytes, linear)
+Fallback order for Node 0: 0 
+Built 1 zonelists, mobility grouping on.  Total pages: 262014
+Policy zone: DMA32
+mem auto-init: stack:all(zero), heap alloc:on, heap free:off
+SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=4, Nodes=1
+Dynamic Preempt: lazy
+rcu: Preemptible hierarchical RCU implementation.
+rcu: 	RCU restricting CPUs from NR_CPUS=256 to nr_cpu_ids=4.
+	Trampoline variant of Tasks RCU enabled.
+	Tracing variant of Tasks RCU enabled.
+rcu: RCU calculated value of scheduler-enlistment delay is 100 jiffies.
+rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=4
+RCU Tasks: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+NR_IRQS: 16640, nr_irqs: 456, preallocated irqs: 16
+rcu: srcu_init: Setting srcu_struct sizes based on contention.
+clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1911260446275000 ns
+kfence: initialized - using 2097152 bytes for 255 objects at 0x(____ptrval____)-0x(____ptrval____)
+Console: colour *CGA 80x25
+printk: console [ttyS0] enabled
+ACPI: Core revision 20260408
+clocksource: hpet: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604467 ns
+APIC: Switch to symmetric I/O mode setup
+x2apic: IRQ remapping doesn't support X2APIC mode
+..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
+tsc: Unable to calibrate against PIT
+tsc: using HPET reference calibration
+tsc: Detected 2440.223 MHz processor
+clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x232ca4b8ded, max_idle_ns: 440795305963 ns
+Calibrating delay loop (skipped), value calculated using timer frequency.. 4880.44 BogoMIPS (lpj=2440223)
+x86/cpu: User Mode Instruction Prevention (UMIP) activated
+Last level iTLB entries: 4KB 0, 2MB 0, 4MB 0
+Last level dTLB entries: 4KB 0, 2MB 0, 4MB 0, 1GB 0
+mitigations: Enabled attack vectors: user_kernel, user_user, guest_host, guest_guest, SMT mitigations: auto
+Speculative Store Bypass: Vulnerable
+Spectre V2 : Mitigation: Retpolines
+Spectre V1 : Mitigation: usercopy/swapgs barriers and __user pointer sanitization
+Spectre V2 : Spectre v2 / SpectreRSB: Filling RSB on context switch and VMEXIT
+x86/fpu: Supporting XSAVE feature 0x001: 'x87 floating point registers'
+x86/fpu: Supporting XSAVE feature 0x002: 'SSE registers'
+x86/fpu: Supporting XSAVE feature 0x004: 'AVX registers'
+x86/fpu: Supporting XSAVE feature 0x008: 'MPX bounds registers'
+x86/fpu: Supporting XSAVE feature 0x010: 'MPX CSR'
+x86/fpu: xstate_offset[2]:  576, xstate_sizes[2]:  256
+x86/fpu: xstate_offset[3]:  960, xstate_sizes[3]:   64
+x86/fpu: xstate_offset[4]: 1024, xstate_sizes[4]:   64
+x86/fpu: Enabled xstate features 0x1f, context size is 1088 bytes, using 'standard' format.
+pid_max: default: 32768 minimum: 301
+landlock: Up and running.
+Yama: becoming mindful.
+AppArmor: AppArmor initialized
+VFS: Disk quotas dquot_6.6.0
+VFS: Dquot-cache hash table entries: 512 (4096 bytes)
+Mount-cache hash table entries: 2048 (order: 2, 16384 bytes, linear)
+Mountpoint-cache hash table entries: 2048 (order: 2, 16384 bytes, linear)
+VFS: Finished mounting rootfs on nullfs
+smpboot: CPU0: AMD QEMU TCG CPU version 2.5+ (family: 0x6, model: 0x6, stepping: 0x3)
+Performance Events: PMU not available due to virtualization, using software events only.
+signal: max sigframe size: 2032
+rcu: Hierarchical SRCU implementation.
+rcu: 	Max phase no-delay instances is 400.
+Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+NMI watchdog: Perf NMI watchdog permanently disabled
+smp: Bringing up secondary CPUs ...
+smpboot: x86: Booting SMP configuration:
+.... node  #0, CPUs:      #1 #2 #3
+calibrate_delay_direct() dropping max bogoMips estimate 1 = 2919770
+calibrate_delay_direct() dropping max bogoMips estimate 1 = 3424747
+calibrate_delay_direct() dropping min bogoMips estimate 2 = 2220037
+smp: Brought up 1 node, 4 CPUs
+smpboot: Total of 4 processors activated (19815.72 BogoMIPS)
+Memory: 975216K/1048056K available (15548K kernel code, 2076K rwdata, 10908K rodata, 2944K init, 4604K bss, 66784K reserved, 0K cma-reserved)
+devtmpfs: initialized
+x86/mm: Memory block size: 128MB
+posixtimers hash table entries: 2048 (order: 3, 32768 bytes, linear)
+futex hash table entries: 1024 (65536 bytes on 1 NUMA nodes, total 64 KiB, linear).
+NET: Registered PF_NETLINK/PF_ROUTE protocol family
+DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+audit: initializing netlink subsys (disabled)
+audit: type=2000 audit(1798459201.987:1): state=initialized audit_enabled=0 res=1
+thermal_sys: Registered thermal governor 'step_wise'
+cpuidle: using governor ladder
+cpuidle: using governor menu
+acpiphp: ACPI Hot Plug PCI Controller Driver version: 0.5
+PCI: ECAM [mem 0xb0000000-0xbfffffff] (base 0xb0000000) for domain 0000 [bus 00-ff]
+PCI: ECAM [mem 0xb0000000-0xbfffffff] reserved as E820 entry
+PCI: Using configuration type 1 for base access
+mtrr: your CPUs had inconsistent fixed MTRR settings
+mtrr: your CPUs had inconsistent variable MTRR settings
+mtrr: your CPUs had inconsistent MTRRdefType settings
+mtrr: probably your BIOS does not setup all CPUs.
+mtrr: corrected configuration.
+kprobes: kprobe jump-optimization is enabled. All kprobes are optimized if possible.
+HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+HugeTLB: 16380 KiB vmemmap can be freed for a 1.00 GiB page
+HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+HugeTLB: 28 KiB vmemmap can be freed for a 2.00 MiB page
+ACPI: Added _OSI(Module Device)
+ACPI: Added _OSI(Processor Device)
+ACPI: Added _OSI(Processor Aggregator Device)
+ACPI: 1 ACPI AML tables successfully acquired and loaded
+ACPI: \_SB_: platform _OSC: OS support mask [000a7eef]
+ACPI: Interpreter enabled
+ACPI: PM: (supports S0 S3 S5)
+ACPI: Using IOAPIC for interrupt routing
+PCI: Using host bridge windows from ACPI; if necessary, use "pci=nocrs" and report a bug
+PCI: Using E820 reservations for host bridge windows
+ACPI: Enabled 2 GPEs in block 00 to 3F
+ACPI: PCI Root Bridge [PCI0] (domain 0000 [bus 00-ff])
+acpi PNP0A08:00: _OSC: OS supports [ExtendedConfig ASPM ClockPM Segments MSI HPX-Type3]
+acpi PNP0A08:00: _OSC: platform does not support [PCIeHotplug LTR]
+acpi PNP0A08:00: _OSC: OS now controls [PME PCIeCapability]
+PCI host bridge to bus 0000:00
+pci_bus 0000:00: root bus resource [io  0x0000-0x0cf7 window]
+pci_bus 0000:00: root bus resource [io  0x0d00-0xffff window]
+pci_bus 0000:00: root bus resource [mem 0x000a0000-0x000bffff window]
+pci_bus 0000:00: root bus resource [mem 0x40000000-0xafffffff window]
+pci_bus 0000:00: root bus resource [mem 0xc0000000-0xfebfffff window]
+pci_bus 0000:00: root bus resource [mem 0x100000000-0x8ffffffff window]
+pci_bus 0000:00: root bus resource [bus 00-ff]
+acpi PNP0A08:00: OS native features: SHPCHotplug- PCIeHotplug- PME+ AER- DPC- LTR-
+pci 0000:00:00.0: [8086:29c0] type 00 class 0x060000 conventional PCI endpoint
+pci 0000:00:1f.0: [8086:2918] type 00 class 0x060100 conventional PCI endpoint
+pci 0000:00:1f.0: quirk: [io  0x0600-0x067f] claimed by ICH6 ACPI/GPIO/TCO
+pci 0000:00:1f.2: [8086:2922] type 00 class 0x010601 conventional PCI endpoint
+pci 0000:00:1f.2: BAR 4 [io  0xc040-0xc05f]
+pci 0000:00:1f.2: BAR 5 [mem 0xfebff000-0xfebfffff]
+pci 0000:00:1f.3: [8086:2930] type 00 class 0x0c0500 conventional PCI endpoint
+pci 0000:00:1f.3: BAR 4 [io  0x0700-0x073f]
+ACPI: PCI: Interrupt link LNKA configured for IRQ 10
+ACPI: PCI: Interrupt link LNKB configured for IRQ 10
+ACPI: PCI: Interrupt link LNKC configured for IRQ 11
+ACPI: PCI: Interrupt link LNKD configured for IRQ 11
+ACPI: PCI: Interrupt link LNKE configured for IRQ 10
+ACPI: PCI: Interrupt link LNKF configured for IRQ 10
+ACPI: PCI: Interrupt link LNKG configured for IRQ 11
+ACPI: PCI: Interrupt link LNKH configured for IRQ 11
+ACPI: PCI: Interrupt link GSIA configured for IRQ 16
+ACPI: PCI: Interrupt link GSIB configured for IRQ 17
+ACPI: PCI: Interrupt link GSIC configured for IRQ 18
+ACPI: PCI: Interrupt link GSID configured for IRQ 19
+ACPI: PCI: Interrupt link GSIE configured for IRQ 20
+ACPI: PCI: Interrupt link GSIF configured for IRQ 21
+ACPI: PCI: Interrupt link GSIG configured for IRQ 22
+ACPI: PCI: Interrupt link GSIH configured for IRQ 23
+iommu: Default domain type: Translated
+iommu: DMA domain TLB invalidation policy: lazy mode
+SCSI subsystem initialized
+pps_core: LinuxPPS API ver. 1 registered
+pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+PTP clock support registered
+PCI: Using ACPI for IRQ routing
+e820: register RAM buffer resource [mem 0x0009fc00-0x0009ffff]
+e820: register RAM buffer resource [mem 0x3ffe0000-0x3fffffff]
+clocksource: Switched to clocksource tsc-early
+AppArmor: AppArmor Filesystem Enabled
+acpi PNP0C01:00: Reserved [mem 0xb0000000-0xbfffffff]
+pnp: PnP ACPI init
+ACPI: IRQ 4 override to edge(!), high(!)
+pnp: PnP ACPI: found 3 devices
+clocksource: acpi_pm: mask: 0xffffff max_cycles: 0xffffff, max_idle_ns: 2085701024 ns
+NET: Registered PF_INET protocol family
+IP idents hash table entries: 16384 (order: 5, 131072 bytes, linear)
+tcp_listen_portaddr_hash hash table entries: 512 (order: 1, 8192 bytes, linear)
+TCP established hash table entries: 8192 (order: 4, 65536 bytes, linear)
+TCP bind hash table entries: 8192 (order: 6, 262144 bytes, linear)
+TCP: Hash tables configured (established 8192 bind 8192)
+MPTCP token hash table entries: 1024 (order: 3, 24576 bytes, linear)
+UDP hash table entries: 512 (order: 3, 32768 bytes, linear)
+NET: Registered PF_UNIX/PF_LOCAL protocol family
+NET: Registered PF_XDP protocol family
+pci_bus 0000:00: resource 4 [io  0x0000-0x0cf7 window]
+pci_bus 0000:00: resource 5 [io  0x0d00-0xffff window]
+pci_bus 0000:00: resource 6 [mem 0x000a0000-0x000bffff window]
+pci_bus 0000:00: resource 7 [mem 0x40000000-0xafffffff window]
+pci_bus 0000:00: resource 8 [mem 0xc0000000-0xfebfffff window]
+pci_bus 0000:00: resource 9 [mem 0x100000000-0x8ffffffff window]
+PCI: CLS 0 bytes, default 64
+Unpacking initramfs...
+Freeing initrd memory: 748K
+Initialise system trusted keyrings
+workingset: timestamp_bits=40 (anon: 35) max_order=18 bucket_order=0 (anon: 0)
+Key type asymmetric registered
+Asymmetric key parser 'x509' registered
+Block layer SCSI generic (bsg) driver version 0.4 loaded (major 247)
+io scheduler mq-deadline registered
+io scheduler kyber registered
+io scheduler bfq registered
+ERST DBG: ERST support is disabled.
+Serial: 8250/16550 driver, 4 ports, IRQ sharing enabled
+00:02: ttyS0 I/O:0x3f8 (irq = 4, base_baud = 115200) is a 16550A
+VMware PVSCSI driver - version 1.0.7.0-k
+ACPI: \_SB_.GSIA: Enabled at IRQ 16
+ahci 0000:00:1f.2: AHCI vers 0001.0000, 32 command slots, 1.5 Gbps, SATA mode
+ahci 0000:00:1f.2: 6/6 ports implemented (port mask 0x3f)
+ahci 0000:00:1f.2: flags: 64bit ncq only 
+scsi host0: ahci
+scsi host1: ahci
+scsi host2: ahci
+scsi host3: ahci
+scsi host4: ahci
+scsi host5: ahci
+ata1: SATA max UDMA/133 abar m4096@0xfebff000 port 0xfebff100 irq 24 lpm-pol 1
+ata2: SATA max UDMA/133 abar m4096@0xfebff000 port 0xfebff180 irq 24 lpm-pol 1
+ata3: SATA max UDMA/133 abar m4096@0xfebff000 port 0xfebff200 irq 24 lpm-pol 1
+ata4: SATA max UDMA/133 abar m4096@0xfebff000 port 0xfebff280 irq 24 lpm-pol 1
+ata5: SATA max UDMA/133 abar m4096@0xfebff000 port 0xfebff300 irq 24 lpm-pol 1
+ata6: SATA max UDMA/133 abar m4096@0xfebff000 port 0xfebff380 irq 24 lpm-pol 1
+clocksource: Watchdog remote CPU 3 read timed out
+i8042: PNP: PS/2 Controller [PNP0303:KBD,PNP0f13:MOU] at 0x60,0x64 irq 1,12
+serio: i8042 KBD port at 0x60,0x64 irq 1
+serio: i8042 AUX port at 0x60,0x64 irq 12
+rtc_cmos PNP0B00:00: RTC can wake from S4
+rtc_cmos PNP0B00:00: registered as rtc0
+input: AT Translated Set 2 keyboard as /devices/platform/i8042/serio0/input/input1
+rtc_cmos PNP0B00:00: setting system clock to 2026-12-28T12:00:03 UTC (1798459203)
+rtc_cmos PNP0B00:00: alarms up to one day, y3k, 242 bytes nvram, hpet irqs
+gre: GRE over IPv4 demultiplexer driver
+NET: Registered PF_INET6 protocol family
+Segment Routing with IPv6
+In-situ OAM (IOAM) with IPv6
+Key type dns_resolver registered
+IPI shorthand broadcast: enabled
+sched_clock: Marking stable (2176037906, -21414603)->(2224526709, -69903406)
+registered taskstats version 1
+Loading compiled-in X.509 certificates
+Loaded X.509 cert 'alpinelinux.org: Build time autogenerated kernel key: 502e0abe12eec9946d7a17dfb12db9c37feab14a'
+Demotion targets for Node 0: null
+Key type .fscrypt registered
+Key type fscrypt-provisioning registered
+AppArmor: AppArmor sha256 policy hashing enabled
+ata6: SATA link down (SStatus 0 SControl 300)
+ata3: SATA link down (SStatus 0 SControl 300)
+ata2: SATA link down (SStatus 0 SControl 300)
+ata1: SATA link down (SStatus 0 SControl 300)
+ata5: SATA link down (SStatus 0 SControl 300)
+ata4: SATA link down (SStatus 0 SControl 300)
+Freeing unused decrypted memory: 2028K
+tsc: Refined TSC clocksource calibration: 2445.323 MHz
+clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x233f765b1d8, max_idle_ns: 440795268461 ns
+clocksource: Switched to clocksource tsc
+Freeing unused kernel image (initmem) memory: 2944K
+Write protecting the kernel read-only data: 28672k
+Freeing unused kernel image (text/rodata gap) memory: 832K
+Freeing unused kernel image (rodata/data gap) memory: 1380K
+rodata_test: all tests were successful
+Run /init as init process
+init: begins, process 1
+init: /proc, /sys, /tmp, bpf, cgroup: 0 0 0 0 0
+init: part count
+processors: 4
+/sys/devices/system/cpu/online: 0-3
+/sys/devices/system/cpu/present: 0-3
+cpu 0: runs on: 0
+cpu 1: runs on: 1
+cpu 2: runs on: 2
+cpu 3: runs on: 3
+init: part count: through
+init: part locks
+cpu 0: held the lock: 200000
+cpu 1: held the lock: 200000
+cpu 2: held the lock: 200000
+cpu 3: held the lock: 200000
+under one lock, lost: 0
+cpu 0: held the owner's lock: 50000
+cpu 1: held the owner's lock: 50000
+cpu 2: held the owner's lock: 50000
+cpu 3: held the owner's lock: 50000
+under the owner's lock, lost, refused: 0 0
+left in the word: 0
+init: part locks: through
+init: part lent
+a semaphore: 0 0
+cpu 0: held the semaphore: 20000
+cpu 1: held the semaphore: 20000
+cpu 2: held the semaphore: 20000
+cpu 3: held the semaphore: 20000
+under the semaphore, lost: 0
+after 200 that ended with it: 1 0
+init: part lent: through
+init: part turns
+cpu 0: by a futex: 30000
+cpu 1: by a futex: 30000
+cpu 2: by a futex: 30000
+cpu 3: by a futex: 30000
+  wrong: 0
+cpu 0: by a pipe: 30000
+cpu 1: by a pipe: 30000
+cpu 2: by a pipe: 30000
+cpu 3: by a pipe: 30000
+  wrong: 0
+cpu 0: by an eventfd: 30000
+cpu 1: by an eventfd: 30000
+cpu 2: by an eventfd: 30000
+cpu 3: by an eventfd: 30000
+  wrong: 0
+init: part turns: through
+init: part crowd
+cpu 0: rounds of the bell: 3000
+cpu 1: rounds of the bell: 3000
+cpu 2: rounds of the bell: 3000
+cpu 3: rounds of the bell: 3000
+init: part crowd: through
+init: part pipes
+cpu 0: records: 60000
+cpu 1: records: 20000
+cpu 2: records: 20000
+cpu 3: records: 20000
+short, out of order, mixed: 0 0 0
+cpu 0: letters: 15000
+cpu 1: letters: 5000
+cpu 2: letters: 5000
+cpu 3: letters: 5000
+out of order: 0
+the queue gone: 0
+init: part pipes: through
+init: part numbers
+a file system in memory: 0
+blocks, free, files, free, before: 0 16384 16384 1000 999
+cpu 0: writes: 400
+cpu 1: writes: 400
+cpu 2: writes: 400
+cpu 3: writes: 400
+and after: 0 16384 16384 1000 999
+init: part numbers: through
+init: part mapped
+pages put anew: 20000
+an old page seen, refused: 0 0
+init: part mapped: through
+init: part protected_
+times made read-only: 20000
+changed all the same, refused, another error: 0 0 0
+init: part protected_: through
+kernel: clocksource: Marking clocksource tsc unstable due to frequency skew
+kernel: clocksource: Watchdog                    hpet interval:        503509320ns
+kernel: clocksource: Clocksource                  tsc interval:        504030141ns
+kernel: tsc: Marking TSC unstable due to clocksource watchdog
+kernel: TSC found unstable after boot, most likely due to broken BIOS. Use 'tsc=unstable'.
+kernel: sched_clock: Marking unstable (47401671540, -21416848)<-(47450164976, -69903406)
+kernel: clocksource: Switched to clocksource hpet
+init: part touched
+touched together, lost, thrown away: 0 0
+init: part touched: through
+init: part names
+rounds: 4000
+made, renamed, a directory made, linked, the directory gone, the link gone, the name gone: 4000 4000 4000 4000 4000 4000 4000
+the place is empty: 0
+init: part names: through
+init: part ends
+cpu 0: written at the end: 5000
+cpu 1: written at the end: 5000
+cpu 2: written at the end: 5000
+cpu 3: written at the end: 5000
+read again, lost, out of order: 0 0
+init: part ends: through
+init: part swapped
+two names: 1 1
+changed places: 20000
+not found, neither: 0 0
+init: part swapped: through
+init: part opened
+put in the other's place: 40000
+not read, mixed: 0 0
+init: part opened: through
+init: part looked
+came and went under the readers' eyes: 1500
+not read: 0
+init: part looked: through
+init: part fences
+the kinds there are, registered: 1023 0
+rounds, refused, both missed the other: 20000 0 0
+another kind: 1 0
+another kind: 2 0
+another kind: 4 0
+init: part fences: through
+init: part restarted
+cpu 0: additions: 300000
+cpu 1: additions: 300000
+cpu 2: additions: 300000
+cpu 3: additions: 300000
+lost, refused, not given back: 0 0 0
+init: part restarted: through
+init: part packets
+cpu 0: datagrams: 5000
+cpu 1: datagrams: 5000
+cpu 2: datagrams: 5000
+cpu 3: datagrams: 5000
+not sent, not received: 0 0
+counted in, out: 20000 20000
+cpu 0: connections: 100
+cpu 1: connections: 100
+cpu 2: connections: 100
+cpu 3: connections: 100
+with the right bytes: 400
+init: part packets: through
+init: part born
+cpu 0: children: 400
+cpu 1: children: 400
+cpu 2: children: 400
+cpu 3: children: 400
+wrong ends: 0
+none left: -10
+init: part born: through
+init: part signals
+cpu 0: signals: 20000
+cpu 1: signals: 20000
+cpu 2: signals: 20000
+cpu 3: signals: 20000
+none came: 0
+init: part signals: through
+init: part timers
+cpu 0: timers: 60
+cpu 1: timers: 60
+cpu 2: timers: 60
+cpu 3: timers: 60
+not set, not rung once: 0 0
+init: part timers: through
+init: part roaming
+cpu 0: moves: 5000
+cpu 1: moves: 5000
+cpu 2: moves: 5000
+cpu 3: moves: 5000
+refused, elsewhere: 0 0
+init: part roaming: through
+init: part inside_
+the module: 0
+inside locks: 0
+  spin: lost 0 of 100000
+  irq: lost 0 of 100000
+  bh: lost 0 of 50000
+  raw: lost 0 of 100000
+  try_: lost 0 of 50000
+  write_: lost 0 of 50000
+  bit: lost 0 of 50000
+  seq: lost 0 of 50000
+  rw, one writes: 30000 times, torn 0
+  seq, one writes: 100000 times, torn 0
+inside sleepers: 0
+  mutex: lost 0 of 50000
+  sem: lost 0 of 50000
+  down_: lost 0 of 20000
+  per: lost 0 of 100
+  mtry: lost 0 of 20000
+  sem, one writes: 20000 times, torn 0
+  per, one writes: 100 times, torn 0
+inside once: 0
+  bits set by one alone: 65536
+  the last of all: 256
+  additions lost: 0, by compare and exchange 0
+inside rcu: 0
+  made 3000, no room 0, given back 3000, read when gone 0
+inside srcu: 0
+  made 3000, no room 0, given back 3000, read when gone 0
+inside references: 0
+  the last out: in time 1, told 1, held after it 0; none live: 1; the plain count 1, at its end too early 0
+inside sums: 0
+  the sum 0 off, each processor's own 0 off, below what can be 0
+inside calls: 0
+  processors that ran another number than was asked: 0; on another processor 0; refused 0, still waiting 0
+inside stopped: 0
+  stood still 200 times, moved all the same 0
+inside timers: 0
+  for each processor 100, run 0 off, elsewhere 0, too late 0, refused 0
+inside queues: 0
+  for each processor 3000, run 0 off, elsewhere 0, too late 0, refused 0
+inside wakes: 0
+  woken: 0 short, never 0, the turns 0 off
+inside ups: 0
+  come 4, gone 0, here 4
+init: part inside_: through
+kernel: races: loading out-of-tree module taints kernel.
+kernel: races: module verification failed: signature and/or required key missing - tainting kernel
+init: part gone_
+the first may go: 0
+cpu 1: away 1, there are 0,2-3
+  what was bound to it: 2 is rung, elsewhere: 2
+  to be put there: -22
+  back, and on it: 1 0 1
+cpu 2: away 1, there are 0-1,3
+  what was bound to it: 2 is rung, elsewhere: 2
+  to be put there: -22
+  back, and on it: 1 0 2
+cpu 3: away 1, there are 0-2
+  what was bound to it: 2 is rung, elsewhere: 2
+  to be put there: -22
+  back, and on it: 1 0 3
+cpu 1: away 1, there are 0,2-3
+  what was bound to it: 2 is rung, elsewhere: 2
+  to be put there: -22
+  back, and on it: 1 0 1
+cpu 2: away 1, there are 0-1,3
+  what was bound to it: 2 is rung, elsewhere: 2
+  to be put there: -22
+  back, and on it: 1 0 2
+cpu 3: away 1, there are 0-2
+  what was bound to it: 2 is rung, elsewhere: 2
+  to be put there: -22
+  back, and on it: 1 0 3
+cpu 1: away 1, there are 0,2-3
+  what was bound to it: 2 is rung, elsewhere: 2
+  to be put there: -22
+  back, and on it: 1 0 1
+cpu 2: away 1, there are 0-1,3
+  what was bound to it: 2 is rung, elsewhere: 2
+  to be put there: -22
+  back, and on it: 1 0 2
+cpu 3: away 1, there are 0-2
+  what was bound to it: 2 is rung, elsewhere: 2
+  to be put there: -22
+  back, and on it: 1 0 3
+cpu 1: away 1, there are 0,2-3
+  what was bound to it: 2 is rung, elsewhere: 2
+  to be put there: -22
+  back, and on it: 1 0 1
+cpu 2: away 1, there are 0-1,3
+  what was bound to it: 2 is rung, elsewhere: 2
+  to be put there: -22
+  back, and on it: 1 0 2
+cpu 3: away 1, there are 0-2
+  what was bound to it: 2 is rung, elsewhere: 2
+  to be put there: -22
+  back, and on it: 1 0 3
+cpu 1: away 1, there are 0,2-3
+  what was bound to it: 2 is rung, elsewhere: 2
+  to be put there: -22
+  back, and on it: 1 0 1
+cpu 2: away 1, there are 0-1,3
+  what was bound to it: 2 is rung, elsewhere: 2
+  to be put there: -22
+  back, and on it: 1 0 2
+cpu 3: away 1, there are 0-2
+  what was bound to it: 2 is rung, elsewhere: 2
+  to be put there: -22
+  back, and on it: 1 0 3
+away: 1 1
+away: 2 1
+away: 3 1
+/sys/devices/system/cpu/online: 0
+back: 1 1
+back: 2 1
+back: 3 1
+/sys/devices/system/cpu/online: 0-3
+the busy ones: lost, wrong: 0 0
+none idle: 1
+init: part gone_: through
+kernel: smpboot: CPU 1 is now offline
+kernel: process 4048 (init) no longer affine to cpu1
+kernel: smpboot: Booting Node 0 Processor 1 APIC 0x1
+kernel: smpboot: CPU 2 is now offline
+kernel: process 4053 (init) no longer affine to cpu2
+kernel: smpboot: Booting Node 0 Processor 2 APIC 0x2
+kernel: smpboot: CPU 3 is now offline
+kernel: process 4058 (init) no longer affine to cpu3
+kernel: smpboot: Booting Node 0 Processor 3 APIC 0x3
+kernel: smpboot: CPU 1 is now offline
+kernel: process 4063 (init) no longer affine to cpu1
+kernel: smpboot: Booting Node 0 Processor 1 APIC 0x1
+kernel: smpboot: CPU 2 is now offline
+kernel: process 4068 (init) no longer affine to cpu2
+kernel: smpboot: Booting Node 0 Processor 2 APIC 0x2
+kernel: smpboot: CPU 3 is now offline
+kernel: process 4073 (init) no longer affine to cpu3
+kernel: smpboot: Booting Node 0 Processor 3 APIC 0x3
+kernel: smpboot: CPU 1 is now offline
+kernel: process 4078 (init) no longer affine to cpu1
+kernel: smpboot: Booting Node 0 Processor 1 APIC 0x1
+kernel: smpboot: CPU 2 is now offline
+kernel: process 4083 (init) no longer affine to cpu2
+kernel: smpboot: Booting Node 0 Processor 2 APIC 0x2
+kernel: smpboot: CPU 3 is now offline
+kernel: process 4088 (init) no longer affine to cpu3
+kernel: smpboot: Booting Node 0 Processor 3 APIC 0x3
+kernel: smpboot: CPU 1 is now offline
+kernel: process 4093 (init) no longer affine to cpu1
+kernel: smpboot: Booting Node 0 Processor 1 APIC 0x1
+kernel: smpboot: CPU 2 is now offline
+kernel: smpboot: Booting Node 0 Processor 2 APIC 0x2
+kernel: smpboot: CPU 3 is now offline
+kernel: select_fallback_rq: 1 callbacks suppressed
+kernel: process 4103 (init) no longer affine to cpu3
+kernel: smpboot: Booting Node 0 Processor 3 APIC 0x3
+kernel: smpboot: CPU 1 is now offline
+kernel: process 4108 (init) no longer affine to cpu1
+kernel: smpboot: Booting Node 0 Processor 1 APIC 0x1
+kernel: smpboot: CPU 2 is now offline
+kernel: process 4113 (init) no longer affine to cpu2
+kernel: smpboot: Booting Node 0 Processor 2 APIC 0x2
+kernel: smpboot: CPU 3 is now offline
+kernel: process 4118 (init) no longer affine to cpu3
+kernel: smpboot: Booting Node 0 Processor 3 APIC 0x3
+kernel: smpboot: CPU 1 is now offline
+kernel: smpboot: CPU 2 is now offline
+kernel: smpboot: CPU 3 is now offline
+kernel: smpboot: Booting Node 0 Processor 1 APIC 0x1
+kernel: smpboot: Booting Node 0 Processor 2 APIC 0x2
+kernel: smpboot: Booting Node 0 Processor 3 APIC 0x3
+init: part inside_again
+inside locks: 0
+  spin: lost 0 of 100000
+  irq: lost 0 of 100000
+  bh: lost 0 of 50000
+  raw: lost 0 of 100000
+  try_: lost 0 of 50000
+  write_: lost 0 of 50000
+  bit: lost 0 of 50000
+  seq: lost 0 of 50000
+  rw, one writes: 30000 times, torn 0
+  seq, one writes: 100000 times, torn 0
+inside sleepers: 0
+  mutex: lost 0 of 50000
+  sem: lost 0 of 50000
+  down_: lost 0 of 20000
+  per: lost 0 of 100
+  mtry: lost 0 of 20000
+  sem, one writes: 20000 times, torn 0
+  per, one writes: 100 times, torn 0
+inside once: 0
+  bits set by one alone: 65536
+  the last of all: 256
+  additions lost: 0, by compare and exchange 0
+inside rcu: 0
+  made 3000, no room 0, given back 3000, read when gone 0
+inside srcu: 0
+  made 3000, no room 0, given back 3000, read when gone 0
+inside references: 0
+  the last out: in time 1, told 1, held after it 0; none live: 1; the plain count 1, at its end too early 0
+inside sums: 0
+  the sum 0 off, each processor's own 0 off, below what can be 0
+inside calls: 0
+  processors that ran another number than was asked: 0; on another processor 0; refused 0, still waiting 0
+inside stopped: 0
+  stood still 200 times, moved all the same 0
+inside timers: 0
+  for each processor 100, run 0 off, elsewhere 0, too late 0, refused 0
+inside queues: 0
+  for each processor 3000, run 0 off, elsewhere 0, too late 0, refused 0
+inside wakes: 0
+  woken: 0 short, never 0, the turns 0 off
+inside ups: 0
+  come 22, gone 18, here 4
+the module gone: 0
+init: part inside_again: through
+init: the kernel's complaints of itself in its log: 0
+init: ends
+ACPI: PM: Preparing to enter system sleep state S5
+reboot: Power down

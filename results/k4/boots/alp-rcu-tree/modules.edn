@@ -1,0 +1,10 @@
+;; bin/boot-batch's boot modules of the batch alp-rcu-tree.
+{:build "results/k4/build-alp-rcu-tree.edn" :transcript "results/k4/boots/alp-rcu-tree/modules.txt" :bzImage-sha256 "cffbf3bef56a591812bb2c5cc7fd0b8b4ae9f870a2944769e68106449fdfe7c3"
+ :vmm {:source "vmm/" :build "1ffa77a7630be37ded3fac9bfe0629c4933ef29e2bbeaf533c7ca490dc051831 go1.27.1"}
+ :cmdline "console=ttyS0 nokaslr initramfs_async=0 kexec_load_disabled=0 lsm=landlock,lockdown,yama,loadpin,safesetid,integrity,bpf,apparmor UNITS=modules" :mem-mib 1024
+ :started "1798316581.631918136"  ;; the host's clock, in seconds
+ :irq true :rtc true :initrd {:source "init/units.c" :archive-sha256 "54a0f44599eefdf975c85124a82fa7601ee4511c05ad91b7d1b6b1b95de4c251" :program-sha256 "74ca79376e2fbb89916d6e64f9af759262a532268f7479d5ab793b35289eb53d"}
+ :disk {:image-sha256 "e3fdf28f1f983ab16320b69b44576243dd0898eadfbf84bccd1dfcd5348a5030" :after "clean, by e2fsck -fn"}
+ :stop "system halted" :elapsed-ns 6111168066
+ :lines 333 :bytes 24453 :sha256 "afc9a97c9bc6eece0c8c560ec975c38dfb14e3bd3e7e5e36dcc8f1ee03f27a4c"
+ :host {:cpu "AMD EPYC 7763 64-Core Processor" :kernel "7.3.11-0-virt"}}

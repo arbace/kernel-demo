@@ -1,0 +1,21 @@
+;; edits of a unit's Rust that change nothing (bin/run-kh mutants): unit, function, kind, the edit's digest as the step prints it, why
+lib__bcd	_bcd2bin	operator	24622daa	a digit of four bits is the same number signed or not
+lib__cmdline	parse_option_str	arguments	d0a9f731	a comparison of two strings asked for equality alone: symmetric
+lib__kstrtox	kstrtoll	constant	f71954bb	the first value of a variable that every path writes before it is read
+lib__kstrtox	kstrtou8_from_user	store	afc839ef	an end written into a buffer that begins as zeros
+lib__math__gcd	binary_gcd	operator	a959ec54	the equal case has returned just before
+lib__math__int_log	intlog10	constant	f71954bb	the first value of a variable that every path writes before it is read
+lib__string	memchr_inv	constant	f71954bb	the first value of a variable that every path writes before it is read
+lib__math__lcm	lcm	arguments	041ce430	the greatest common divisor of two numbers is symmetric
+lib__math__lcm	lcm_not_zero	arguments	041ce430	the least common multiple of two numbers is symmetric
+lib__math__lcm	lcm	operator	16531fee	one number zero makes the product zero by the other way too
+lib__cmdline	get_range	operator	a959ec54	asked only after a subtraction overflowed, which that of two equal numbers does not
+kernel__params	parse_args	constant	f71954bb	the value of a check of types alone, thrown away
+kernel__printk__printk_ringbuffer	prb_read_valid_info	arguments	2f0f6770	the zeros of a structure's padding, which nothing reads or copies
+arch__x86__kernel__apic__apic	__irq_msi_compose_msg	store	3a77d572	the whole message is zeros already
+arch__x86__mm__init_64	__kernel_physical_mapping_init	operator	dcf5d617	the two ways differ by a check whose answer this configuration drops
+arch__x86__mm__init_64	pgd_populate_init	operator	dcf5d617	the two ways differ by a check whose answer this configuration drops
+drivers__tty__tty_io	tty_tiocgserial	arguments	8801f476	zeros of the padding, and the whole structure is made zeros right after
+drivers__tty__tty_io	tiocsetd	operator	24622daa	the answer of a user access is 0 or -14, the same in eight bits
+fs__dcache	d_alloc_parallel	constant	f71954bb	a first value that is written over before it is read
+fs__namei	lookup_open	constant	a0c856a6	a state with no arm of its own: both go to the last one

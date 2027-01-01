@@ -1,0 +1,13 @@
+#!/bin/bash
+# bin/native-held NAME LINK OBJECTS [--link-made PATH]... [--fault]: is the kernel in LINK made of the objects that its record names? By digests and bytes, not by times.
+#   For a link that was taken up again (kernel-build --resume) after an object was exchanged: what the list of finished files says may be old by then.
+#   NAME      results/k3/build-NAME.edn, whose :native units are asked for in vmlinux
+#   LINK      the build's directory (vmlinux, arch/x86/boot/bzImage, each unit's object where Kbuild has it)
+#   OBJECTS   the objects as they were given to it, each with its note X.o.by (native HEAD, object SHA-256)
+#   --link-made PATH   an object that the build compiles itself although one was given: named, not held
+#   --fault   one object with another byte in a function read in OBJECTS' and LINK's place, as if it had been exchanged after the link; then a byte of the payload turned. Both must be found
+# Held: each object's digest; each loaded section of LINK's object the given one's; each function of it in vmlinux with its bytes; bzImage's payload unpacked is vmlinux.bin, vmlinux's code in it.
+# Not held: a unit that is data alone, against vmlinux; the C text the objects were compiled from. Light: reads alone, writes nothing.
+set -euo pipefail
+repo=$(cd "$(dirname "$0")/.." && pwd)
+exec python3 -IB "$repo/bin/lib/native_held.py" "$repo" "$@"

@@ -1,0 +1,20 @@
+# 18 of the 5123 units, Arbace 61d1685e4d, 5828bfdfbe (bin/print-units source): module equal 7, vmlinux equal 11
+# kind	unit	verdict	cause	text_bytes	full	read_s	peak_mib	cc_s	text_sha	print_sha
+module	@out/crypto/ecdsasignature.asn1.c	equal	-	1064	equal	0.8	1003	-	4d3304600382738e	-
+module	crypto/drbg.c	equal	-	18772	equal	90.1	1964	-	9d7a75a7e1170336	-
+module	drivers/crypto/intel/qat/qat_common/adf_mstate_mgr.c	equal	-	7915	equal	36.6	2034	-	d8ef5b73598ff6de	-
+module	drivers/md/dm-vdo/priority-table.c	equal	-	6565	equal	19.8	1940	-	c40dd7d5f8a3b541	-
+module	fs/configfs/item.c	equal	-	4759	equal	70.2	2089	-	24ce84dcca24187c	-
+module	fs/nls/mac-greek.c	equal	-	24914	equal	91.9	1976	-	e62c58f500fdfd66	-
+module	lib/ts_fsm.c	equal	-	10706	equal	102.3	1984	-	0308353cafdc74a7	-
+vmlinux	@out/arch/x86/entry/vdso/vdso32/vdso32-image.c	equal	-	57178	equal	30.9	1965	-	1890a127ed294f88	-
+vmlinux	arch/x86/lib/csum-wrappers_64.c	equal	-	1690	equal	41.9	2081	-	e3fdef1c75eaa489	-
+vmlinux	drivers/acpi/acpica/evmisc.c	equal	-	7262	equal	40.7	2076	-	d1cabc80bfe1d860	-
+vmlinux	drivers/acpi/acpica/hwgpe.c	equal	-	18406	equal	39.4	2083	-	0ba3f11f6fc2c3d0	-
+vmlinux	drivers/acpi/acpica/pswalk.c	equal	-	2486	equal	39.0	2076	-	a628a831d2ea43ed	-
+vmlinux	drivers/acpi/acpica/uthex.c	equal	-	2994	equal	40.2	2066	-	aa0362f4fb3b4e55	-
+vmlinux	drivers/misc/eeprom/eeprom_93cx6.c	equal	-	8882	equal	101.0	2019	-	08dd45af0f978296	-
+vmlinux	fs/proc/consoles.c	equal	-	2510	equal	115.3	2023	-	808aa192a1809b57	-
+vmlinux	kernel/ucount.c	equal	-	9658	equal	41.2	2070	-	262a7296d795e0ca	-
+vmlinux	lib/decompress_unlz4.c	equal	-	4357	equal	62.8	2084	-	71c8a0529467a76b	-
+vmlinux	lib/zlib_deflate/deftree.c	equal	-	38837	equal	5.6	1394	-	4e66a583a6049bee	-

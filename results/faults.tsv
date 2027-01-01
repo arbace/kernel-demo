@@ -1,0 +1,15 @@
+;; one-token faults planted in the Rust, and which means finds each: the reference, the units in Rust, the unit, the fault, the boot, the comparison call by call (bin/compare), the harness that calls the function on drawn inputs (bin/run-kh); then the comparison's differences, the functions with any, Arbace's commit, the date. By bin/ladder batch NAME --plant UNIT:N --compare, and bin/ladder harness FILE; -: not run
+b4	19	fs__open	build_open_flags, line 13850: & to |	NOT FOUND	NOT FOUND	found	0 in order, 0 in calls	-	577eca8713	2026-12-27T06:20Z
+b4	19	drivers__tty__tty_io	tty_register_device_attr, line 12449: wrapping_add( to wrapping_sub(	NOT FOUND	NOT FOUND	NOT FOUND	0 in order, 0 in calls	-	577eca8713	2026-12-27T06:22Z
+b4	19	fs__read_write	vfs_read, line 11630: & to |	NOT FOUND	NOT FOUND	found	0 in order, 0 in calls	-	577eca8713	2026-12-27T06:24Z
+b4	19	drivers__tty__tty_io	tty_register_driver, line 12840: wrapping_add( to wrapping_sub(	NOT FOUND	NOT FOUND	found	0 in order, 0 in calls	-	577eca8713	2026-12-27T06:26Z
+b4	19	mm__vmalloc	__get_vm_area_node, line 15056: | to &	NOT FOUND	found	found	0 in order, 72 in calls	__get_vm_area_node __vmalloc_node_noprof console_on_rootfs do_one_initcall filp_open get_vm_area_caller n_tty_open tty_init_dev tty_open vfs_open vzalloc_noprof	577eca8713	2026-12-27T06:34Z
+b4	19	drivers__tty__serial__8250__8250_port	serial8250_wait_for_xmitr, line 11210: & to |	NOT FOUND	NOT FOUND	NOT FOUND, not run	0 in order, 0 in calls	-	577eca8713	2026-12-27T06:38Z
+b4	19	fs__read_write	generic_write_checks, line 13867: != to ==	found	-	found	-	-	577eca8713	2026-12-27T06:42Z
+b4	19	drivers__tty__tty_io	tty_register_device_attr, line 12357: | to &	found	-	found	-	-	577eca8713	2026-12-27T06:42Z
+k0	541	lib__hexdump	hex_asc_upper: the boot's mutant	found	-	-	-	-	54c82d1466	2026-12-27T20:11Z
+k0	541	mm__page_alloc	build_all_zonelists, line 13895: == to !=	found	-	-	-	-	54c82d1466	2026-12-27T20:12Z
+k0	541	fs__namespace	sb_prepare_remount_readonly, line 11534: && to ||	NOT FOUND	NOT FOUND	-	0 in order, 0 in calls	-	54c82d1466	2026-12-27T20:17Z
+b4	21	fs__namespace	path_mount, line 17893: | to &	found by remount	-	-	-	-	54c82d1466	2026-12-27T20:36Z
+b4	21	fs__namespace	sb_prepare_remount_readonly, line 12288: && to ||	found by remount	-	-	-	-	54c82d1466	2026-12-27T20:38Z
+k0	541	arch__x86__boot__startup__map_kernel	__startup_64, line 1047: wrapping_add( to wrapping_sub(	found	-	-	-	-	925b2495c7	2026-12-27T23:21Z

@@ -1,0 +1,121 @@
+[    0.000000] Linux version 7.3.11 (kd@kd) (gcc (Alpine 15.2.0) 15.2.0, GNU ld (GNU Binutils) 2.45.1) #1 PREEMPT 2026-12-23
+[    0.000000] Command line: virtio_mmio.device=4K@0xd0000000:5 console=ttyS0 rdinit=/init initramfs_async=0
+[    0.000000] BIOS-provided physical RAM map:
+[    0.000000] BIOS-e820: [mem 0x0000000000000000-0x000000000009fbff]  System RAM
+[    0.000000] BIOS-e820: [mem 0x000000000009fc00-0x000000000009ffff]  device reserved
+[    0.000000] BIOS-e820: [gap 0x00000000000a0000-0x00000000000effff]
+[    0.000000] BIOS-e820: [mem 0x00000000000f0000-0x00000000000fffff]  device reserved
+[    0.000000] BIOS-e820: [mem 0x0000000000100000-0x0000000007ffffff]  System RAM
+[    0.000000] NX (Execute Disable) protection: active
+[    0.000000] APIC: Static calls initialized
+[    0.000000] Hypervisor detected: KVM
+[    0.000000] last_pfn = 0x8000 max_arch_pfn = 0x400000000
+[    0.000000] kvm-clock: Using msrs 4b564d01 and 4b564d00
+[    0.000028] kvm-clock: using sched offset of 207281322 cycles
+[    0.000084] clocksource: kvm-clock: mask: 0xffffffffffffffff max_cycles: 0x1cd42e4dffb, max_idle_ns: 881590591483 ns
+[    0.000168] tsc: Detected 2445.404 MHz processor
+[    0.003790] last_pfn = 0x8000 max_arch_pfn = 0x400000000
+[    0.003819] x86/PAT: PAT support disabled because CONFIG_X86_PAT is disabled in the kernel.
+[    0.003870] x86/PAT: Configuration [0-7]: WB  WT  UC- UC  WB  WT  UC- UC  
+[    0.008965] Using GB pages for direct mapping
+[    0.082471] RAMDISK: [mem 0x07ff8000-0x07ffffff]
+[    0.082725] TSC deadline timer available
+[    0.083075] CPU topo: Max. logical packages:   1
+[    0.083077] CPU topo: Max. logical nodes:      1
+[    0.083078] CPU topo: Num. nodes per package:  1
+[    0.083082] CPU topo: Max. logical dies:       1
+[    0.083082] CPU topo: Max. dies per package:   1
+[    0.083089] CPU topo: Max. threads per core:   1
+[    0.083109] CPU topo: Num. cores per package:     1
+[    0.083109] CPU topo: Num. threads per package:   1
+[    0.083110] CPU topo: Allowing 1 present CPUs plus 0 hotplug CPUs
+[    0.083335] kvm-guest: APIC: eoi() replaced with kvm_guest_apic_eoi_write()
+[    0.083750] [gap 0x08000000-0xffffffff] available for PCI devices
+[    0.083789] Booting paravirtualized kernel on KVM
+[    0.083827] clocksource: refined-jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1910969940391419 ns
+[    0.085181] Zone ranges:
+[    0.085183]   DMA32    [mem 0x0000000000001000-0x0000000007ffffff]
+[    0.085186]   Normal   empty
+[    0.085187] Movable zone start for each node
+[    0.085188] Early memory node ranges
+[    0.085188]   node   0: [mem 0x0000000000001000-0x000000000009efff]
+[    0.085189]   node   0: [mem 0x0000000000100000-0x0000000007ffffff]
+[    0.085229] Initmem setup node 0 [mem 0x0000000000001000-0x0000000007ffffff]
+[    0.086366] On node 0, zone DMA32: 1 pages in unavailable ranges
+[    0.087160] On node 0, zone DMA32: 97 pages in unavailable ranges
+[    0.087581] Kernel command line: virtio_mmio.device=4K@0xd0000000:5 console=ttyS0 rdinit=/init initramfs_async=0
+[    0.088109] random: crng init done
+[    0.088110] printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
+[    0.088210] Dentry cache hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    0.088256] Inode-cache hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    0.089016] Built 1 zonelists, mobility grouping on.  Total pages: 32670
+[    0.089075] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.091019] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+[    0.093208] NR_IRQS: 4352, nr_irqs: 24, preallocated irqs: 16
+[    0.096302] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1911260446275000 ns
+[    0.098073] Console: colour dummy device 80x25
+[    0.098942] printk: console [ttyS0] enabled
+[    0.334413] APIC: ACPI MADT or MP tables are not detected
+[    0.340184] APIC: Switch to virtual wire mode setup with no configuration
+[    0.347839] Not enabling interrupt remapping due to skipped IO-APIC setup
+[    0.355403] clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x233fc319723, max_idle_ns: 440795258057 ns
+[    0.365633] Calibrating delay loop (skipped) preset value.. 4890.80 BogoMIPS (lpj=2445404)
+[    0.371166] x86/cpu: User Mode Instruction Prevention (UMIP) activated
+[    0.372724] Last level iTLB entries: 4KB 512, 2MB 255, 4MB 127
+[    0.374628] Last level dTLB entries: 4KB 512, 2MB 255, 4MB 127, 1GB 0
+[    0.376751] CPU: AMD 19/01 (family: 0x19, model: 0x1, stepping: 0x1)
+[    0.379679] mitigations: Enabled attack vectors: SMT mitigations: off
+[    0.381717] Speculative Store Bypass: Vulnerable
+[    0.383840] Spectre V2 : Vulnerable
+[    0.385795] Speculative Return Stack Overflow: Vulnerable
+[    0.387670] Spectre V1 : Vulnerable: __user pointer sanitization and usercopy barriers only; no swapgs barriers
+[    0.391307] x86/fpu: Supporting XSAVE feature 0x001: 'x87 floating point registers'
+[    0.391641] x86/fpu: Supporting XSAVE feature 0x002: 'SSE registers'
+[    0.394625] x86/fpu: Supporting XSAVE feature 0x004: 'AVX registers'
+[    0.396624] x86/fpu: xstate_offset[2]:  576, xstate_sizes[2]:  256
+[    0.397626] x86/fpu: Enabled xstate features 0x7, context size is 832 bytes, using 'compacted' format.
+[    0.402962] pid_max: default: 32768 minimum: 301
+[    0.405681] landlock: Up and running.
+[    0.407656] Yama: becoming mindful.
+[    0.409849] Mount-cache hash table entries: 512 (order: 0, 4096 bytes, linear)
+[    0.411628] Mountpoint-cache hash table entries: 512 (order: 0, 4096 bytes, linear)
+[    0.416973] VFS: Finished mounting rootfs on nullfs
+[    0.424475] Performance Events: Fam17h+ core perfctr, AMD PMU driver.
+[    0.426687] ... version:                   0
+[    0.428625] ... bit width:                 48
+[    0.430624] ... generic counters:          6
+[    0.432628] ... generic bitmap:            000000000000003f
+[    0.433629] ... fixed-purpose counters:    0
+[    0.434630] ... fixed-purpose bitmap:      0000000000000000
+[    0.435628] ... value mask:                0000ffffffffffff
+[    0.436628] ... max period:                00007fffffffffff
+[    0.437628] ... global_ctrl mask:          000000000000003f
+[    0.441906] signal: max sigframe size: 1360
+[    0.445499] Memory: 117416K/130680K available (3373K kernel code, 797K rwdata, 1120K rodata, 736K init, 284K bss, 12224K reserved, 0K cma-reserved)
+[    0.447650] devtmpfs: initialized
+[    0.450497] posixtimers hash table entries: 512 (order: 0, 4096 bytes, linear)
+[    0.450701] futex hash table entries: 256 (6144 bytes on 1 NUMA nodes, total 6 KiB, linear).
+[    0.451885] LSM: failed LSM lockdown core initcall with errno -19
+[    0.455541] clocksource: Switched to clocksource kvm-clock
+[    0.468405] Unpacking initramfs...
+[    0.474985] Freeing initrd memory: 32K
+[    0.481025] virtio-mmio: Registering device virtio-mmio.0 at 0xd0000000-0xd0000fff, IRQ 5.
+[    0.494073] clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x233fc319723, max_idle_ns: 440795258057 ns
+[    0.494243] platform rtc_cmos: registered fallback platform RTC device
+[    0.518490] workingset: timestamp_bits=62 (anon: 57) max_order=15 bucket_order=0 (anon: 0)
+[    0.530466] io scheduler mq-deadline registered
+[    0.530485] io scheduler kyber registered
+[    0.543735] Serial: 8250/16550 driver, 4 ports, IRQ sharing enabled
+[    0.555029] serial8250: ttyS0 I/O:0x3f8 (irq = 4, base_baud = 115200) is a 16550A
+[    0.567049] virtio_blk virtio0: 1/0/0 default/read/poll queues
+[    0.575971] virtio_blk virtio0: [vda] 8192 512-byte logical blocks (4.19 MB/4.00 MiB)
+[    0.592690] i8042: No controller found
+[    0.616159] Freeing unused kernel image (initmem) memory: 736K
+[    0.616182] Write protecting the kernel read-only data: 6144k
+[    0.616336] Freeing unused kernel image (text/rodata gap) memory: 720K
+[    0.625116] Freeing unused kernel image (rodata/data gap) memory: 928K
+[    0.625175] Run /init as init process
+arbace init: what the kernel says of itself devtmpfs 0 the log ok its level 0
+a process that takes all memory: signal 9 marked 3 records yes init invoked oom-killer yes Tainted: [W]=WARN yes Call Trace: yes dump_stack_lvl yes Mem-Info: yes Out of memory: Killed process yes
+arbace init: the end the level again 0
+[    1.802120] reboot: Power off not available: System halted instead

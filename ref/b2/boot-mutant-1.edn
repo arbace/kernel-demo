@@ -1,0 +1,11 @@
+;; B2's boot record, tree mutant, boot 1 (bin/ref-b2 record): the VMM's run of the build ref/b2/build-mutant.edn.
+{:tree "mutant" :boot 1 :build "ref/b2/build-mutant.edn" :transcript "ref/b2/boot-mutant-1.txt"
+ :bzImage-sha256 "70f10ed72c44bac7f3b84c1ef6f0469e7bfcdabe32ea5a557f1d5eea0ba0f6d3"
+ :vmm {:source "vmm/" :build "45270f38a8e28c7954adf692ee6673238b0f30be44c75f7edb159da5c9797381 go1.27.1"}
+ :cmdline "console=ttyS0 rdinit=/init" :mem-mib 128
+ :irq true :initrd {:source "init/" :source-sha256 "a01533bdae6e17abcf11a7fdd38be36eed11ccd2b3536c44b0ff63f64ce5b682"
+          :archive-sha256 "130912827917aaf71aa4ec81cf725661bc92ccdc1e4ba608a5cf7c50c6e06ef0"
+          :program-sha256 "c6df20d589878695c9ede51205019130169f295bb2035e8b659f4933b34cc8ab"}
+ :stop "system halted" :elapsed-ns 1083875422 :exits {2 20506}
+ :lines 189 :bytes 12343 :sha256 "886696b306cc5665e94f0aa08bc071a2f8b74e14ce1bf93de47ce4abe3368807"
+ :host {:cpu "AMD EPYC 7763 64-Core Processor" :kernel "7.3.11-0-virt"}}

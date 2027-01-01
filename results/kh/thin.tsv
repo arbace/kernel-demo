@@ -1,0 +1,561 @@
+;; bin/run-kh table: a function held of whose blocks the inputs entered less than half: its unit, its name, the calls the same, the blocks of its code in gcc's object, those entered, whether a boot enters it
+arch__x86__entry__syscall_64	x64_sys_call	544	370	141	no boot
+arch__x86__entry__vdso__extable	fixup_vdso_exception	453	8	3	no boot
+arch__x86__events__amd__ibs	perf_ibs_handle_irq	138	75	34	no boot
+arch__x86__events__amd__ibs	perf_ibs_init	731	50	4	no boot
+arch__x86__events__core	init_hw_perf_events	1032	52	12	boot
+arch__x86__events__core	perf_clear_dirty_counters	456	18	4	no boot
+arch__x86__events__core	perf_event_print_debug	431	29	9	no boot
+arch__x86__events__core	perf_get_x86_pmu_capability	470	9	3	no boot
+arch__x86__events__core	x86_pmu_del	221	19	7	no boot
+arch__x86__events__core	x86_pmu_disable_all	465	9	3	no boot
+arch__x86__events__core	x86_pmu_enable	246	23	2	no boot
+arch__x86__events__core	x86_pmu_enable_all	519	7	3	no boot
+arch__x86__events__core	x86_pmu_extra_regs	309	13	5	no boot
+arch__x86__events__core	x86_pmu_handle_irq	472	13	4	no boot
+arch__x86__events__core	x86_pmu_max_precise	418	11	2	no boot
+arch__x86__events__core	x86_release_hardware	424	9	4	no boot
+arch__x86__events__core	x86_reserve_hardware	508	28	13	no boot
+arch__x86__events__intel__bts	bts_event_add	65	8	3	no boot
+arch__x86__events__intel__bts	bts_update	66	10	3	no boot
+arch__x86__events__intel__bts	intel_bts_disable_local	705	5	2	no boot
+arch__x86__events__intel__bts	intel_bts_enable_local	578	5	2	no boot
+arch__x86__events__intel__bts	intel_bts_interrupt	685	16	3	no boot
+arch__x86__events__intel__core	hybrid_td_is_visible	4	5	2	no boot
+arch__x86__events__intel__core	intel_pmu_bts_config	305	8	3	no boot
+arch__x86__events__intel__core	intel_pmu_init	1388	702	61	no boot
+arch__x86__events__intel__core	intel_pmu_late_setup	1625	23	6	no boot
+arch__x86__events__intel__ds	intel_pmu_drain_bts_buffer	430	20	4	no boot
+arch__x86__events__intel__ds	intel_pmu_drain_pebs_core	157	21	3	no boot
+arch__x86__events__intel__ds	intel_pmu_drain_pebs_icl	157	43	3	no boot
+arch__x86__events__intel__ds	intel_pmu_drain_pebs_nhm	214	44	3	no boot
+arch__x86__events__intel__ds	intel_pmu_pebs_late_setup	1108	14	5	no boot
+arch__x86__events__intel__lbr	intel_pmu_lbr_sched_task	581	43	6	no boot
+arch__x86__events__intel__pt	intel_pt_interrupt	743	13	2	no boot
+arch__x86__events__intel__pt	pt_buffer_reset_markers.isra.0	222	16	7	no boot
+arch__x86__events__intel__pt	pt_update_head.isra.0	22	13	3	no boot
+arch__x86__events__zhaoxin__core	zhaoxin_pmu_init	1486	20	4	no boot
+arch__x86__kernel__alternative	__apply_relocation	235	45	12	boot
+arch__x86__kernel__alternative	apply_alternatives	240	49	23	boot
+arch__x86__kernel__alternative	int3_exception_notify	35	7	3	boot
+arch__x86__kernel__alternative	smp_text_poke_batch_finish	476	27	2	boot
+arch__x86__kernel__apic__apic	apic_intr_mode_init	1014	11	3	boot
+arch__x86__kernel__apic__io_apic	IO_APIC_get_PCI_irq_vector	503	25	10	no boot
+arch__x86__kernel__apic__io_apic	check_timer	52	25	10	no boot
+arch__x86__kernel__apic__io_apic	find_irq_entry.isra.0	286	9	4	no boot
+arch__x86__kernel__apic__io_apic	find_isa_irq_apic	278	13	6	no boot
+arch__x86__kernel__apic__io_apic	io_apic_init_mappings	1175	16	4	boot
+arch__x86__kernel__apic__io_apic	mp_map_gsi_to_irq	508	5	2	no boot
+arch__x86__kernel__apic__io_apic	mp_map_pin_to_irq	277	25	2	no boot
+arch__x86__kernel__apic__io_apic	mp_register_ioapic	441	57	25	no boot
+arch__x86__kernel__apic__io_apic	mp_unregister_ioapic	553	20	6	no boot
+arch__x86__kernel__apic__io_apic	setup_IO_APIC	1205	77	31	boot
+arch__x86__kernel__apic__io_apic	unlock_ExtINT_logic	326	11	2	no boot
+arch__x86__kernel__apic__vector	x86_fwspec_is_hpet	514	9	4	no boot
+arch__x86__kernel__apic__vector	x86_fwspec_is_ioapic	400	9	4	no boot
+arch__x86__kernel__apic__vector	x86_vector_deactivate	19	10	3	no boot
+arch__x86__kernel__bootflag	sbf_init	1415	5	2	boot
+arch__x86__kernel__bootflag	sbf_read	1257	7	2	no boot
+arch__x86__kernel__bootflag	sbf_write	1164	9	2	no boot
+arch__x86__kernel__cpu__bugs	arch_prctl_spec_ctrl_get	781	28	12	no boot
+arch__x86__kernel__cpu__bugs	arch_prctl_spec_ctrl_set	812	40	11	no boot
+arch__x86__kernel__cpu__bugs	bhi_apply_mitigation	509	7	2	boot
+arch__x86__kernel__cpu__bugs	cpu_bugs_smt_update	813	52	10	boot
+arch__x86__kernel__cpu__bugs	cpu_select_mitigations	831	391	167	no boot
+arch__x86__kernel__cpu__bugs	its_apply_mitigation	407	8	3	boot
+arch__x86__kernel__cpu__bugs	mmio_apply_mitigation	509	7	2	boot
+arch__x86__kernel__cpu__bugs	mmio_update_mitigation	410	11	5	boot
+arch__x86__kernel__cpu__bugs	retbleed_apply_mitigation	441	10	4	boot
+arch__x86__kernel__cpu__bugs	spectre_v1_apply_mitigation	481	12	4	boot
+arch__x86__kernel__cpu__bugs	spectre_v2_apply_mitigation	405	23	4	boot
+arch__x86__kernel__cpu__bugs	spectre_v2_select_mitigation	507	23	8	boot
+arch__x86__kernel__cpu__bugs	spectre_v2_user_apply_mitigation	409	8	2	boot
+arch__x86__kernel__cpu__bugs	spectre_v2_user_select_mitigation	432	16	5	boot
+arch__x86__kernel__cpu__bugs	srso_select_mitigation	444	23	3	boot
+arch__x86__kernel__cpu__bugs	srso_update_mitigation	516	11	5	boot
+arch__x86__kernel__cpu__bugs	ssb_apply_mitigation	454	8	2	boot
+arch__x86__kernel__cpu__bugs	taa_update_mitigation	379	10	2	boot
+arch__x86__kernel__cpu__cacheinfo	cache_ap_online	290	6	2	no boot
+arch__x86__kernel__cpu__cacheinfo	cache_aps_init	619	8	2	no boot
+arch__x86__kernel__cpu__microcode__amd	apply_microcode_amd	398	9	3	no boot
+arch__x86__kernel__cpu__microcode__amd	get_cutoff_revision	448	46	19	no boot
+arch__x86__kernel__cpu__microcode__amd	get_patch_level	328	5	2	no boot
+arch__x86__kernel__cpu__microcode__amd	load_ucode_amd_bsp	780	11	5	no boot
+arch__x86__kernel__cpu__microcode__amd	reload_ucode_amd	744	6	2	no boot
+arch__x86__kernel__cpu__microcode__amd	verify_patch	466	12	3	no boot
+arch__x86__kernel__cpu__microcode__intel	intel_microcode_sanity_check	326	41	11	no boot
+arch__x86__kernel__cpu__microcode__intel	save_builtin_microcode	309	6	2	boot
+arch__x86__kernel__cpu__vmware	vmware_paravirt_ops_setup	627	6	2	no boot
+arch__x86__kernel__e820	-	982	17	6	no boot
+arch__x86__kernel__e820	-	1534	5	2	boot
+arch__x86__kernel__fpu__core	fpu_clone	1	11	3	boot
+arch__x86__kernel__fpu__regset	xfpregs_set	561	11	4	no boot
+arch__x86__kernel__fpu__xstate	__xfd_enable_feature	281	32	7	no boot
+arch__x86__kernel__fpu__xstate	copy_uabi_to_xstate	31	19	3	no boot
+arch__x86__kernel__fpu__xstate	fpu__init_system_xstate	1219	92	34	boot
+arch__x86__kernel__fpu__xstate	fpu_xstate_prctl	605	29	12	no boot
+arch__x86__kernel__head64	__early_make_pgtable	1017	24	3	boot
+arch__x86__kernel__hpet	hpet_disable	2437	8	2	no boot
+arch__x86__kernel__hpet	hpet_enable	1620	36	3	boot
+arch__x86__kernel__hw_breakpoint	hw_breakpoint_exceptions_notify	422	16	3	boot
+arch__x86__kernel__kvm	kvm_async_pf_task_wait_schedule	0	20	6	no boot
+arch__x86__kernel__mpparse	mpparse_get_smp_config	381	15	3	boot
+arch__x86__kernel__mpparse	smp_check_mpc	359	12	4	no boot
+arch__x86__kernel__mpparse	smp_read_mpc	429	18	2	no boot
+arch__x86__kernel__mpparse	update_mp_table	354	27	3	boot
+arch__x86__kernel__perf_regs	perf_get_regs_user	324	8	2	no boot
+arch__x86__kernel__probe_roms	find_oprom	916	14	4	no boot
+arch__x86__kernel__probe_roms	probe_roms	1962	23	11	boot
+arch__x86__kernel__ptrace	arch_ptrace	752	63	25	no boot
+arch__x86__kernel__quirks	force_hpet_resume	2241	18	4	no boot
+arch__x86__kernel__setup	memblock_x86_reserve_range_setup_data	594	12	3	boot
+arch__x86__kernel__setup	parse_setup_data	634	14	3	boot
+arch__x86__kernel__setup	setup_arch	300	40	17	boot
+arch__x86__kernel__traps	decode_bug	563	35	4	no boot
+arch__x86__kernel__tsc	detect_art	317	9	4	boot
+arch__x86__kernel__tsc	init_tsc_clocksource	598	12	3	boot
+arch__x86__kernel__tsc	tsc_refine_calibration_work	379	23	9	no boot
+arch__x86__kernel__tsc_msr	cpu_khz_from_msr	173	11	3	no boot
+arch__x86__kernel__unwind_guess	__unwind_start	937	8	2	no boot
+arch__x86__mm__fault	dump_pagetable	181	19	4	no boot
+arch__x86__mm__fault	spurious_kernel_fault	412	17	6	no boot
+arch__x86__mm__init_64	__init_extra_mapping	210	20	8	no boot
+arch__x86__mm__maccess	copy_from_kernel_nofault_allowed	816	5	2	boot
+arch__x86__mm__pat__memtype	memtype_free	555	11	2	no boot
+arch__x86__mm__pat__memtype	memtype_reserve	681	30	7	no boot
+arch__x86__mm__pat__memtype	pfnmap_setup_cachemode	1158	8	2	no boot
+arch__x86__mm__pat__set_memory	collapse_pmd_page	19	12	5	no boot
+arch__x86__mm__pat__set_memory	collapse_pud_page	66	16	5	no boot
+arch__x86__platform__pvh__enlighten	init_pvh_bootparams	287	13	4	no boot
+arch__x86__platform__pvh__enlighten	xen_prepare_pvh	484	22	6	no boot
+arch__x86__realmode__init	init_real_mode	1105	13	3	boot
+drivers__base__bus	__bus_probe_device	683	8	2	boot
+drivers__base__bus	bind_store	770	7	3	no boot
+drivers__base__bus	bus_add_driver	1648	19	2	boot
+drivers__base__bus	bus_find_device	1432	10	2	no boot
+drivers__base__bus	bus_find_device_reverse	1779	10	2	no boot
+drivers__base__bus	bus_for_each_dev	1530	11	2	boot
+drivers__base__bus	bus_for_each_drv	1695	10	2	boot
+drivers__base__bus	bus_register	1447	17	7	boot
+drivers__base__bus	bus_remove_device	1608	12	2	no boot
+drivers__base__bus	bus_remove_driver	1583	5	2	no boot
+drivers__base__bus	bus_sort_breadthfirst	1623	16	2	no boot
+drivers__base__bus	bus_unregister	1604	5	2	no boot
+drivers__base__bus	subsys_interface_register	1717	10	4	no boot
+drivers__base__bus	subsys_interface_unregister	1759	10	4	no boot
+drivers__base__bus	subsys_register	701	13	5	boot
+drivers__base__cacheinfo	cacheinfo_cpu_online	1017	6	2	boot
+drivers__base__cacheinfo	cpu_map_shared_cache	927	9	2	boot
+drivers__base__cacheinfo	detect_cache_attributes	1746	30	3	boot
+drivers__base__cacheinfo	fetch_cache_info	1996	7	3	no boot
+drivers__base__cacheinfo	last_level_cache_is_valid	1712	5	2	no boot
+drivers__base__class	class_dev_iter_init	2071	5	2	boot
+drivers__base__class	class_find_device	1467	9	3	boot
+drivers__base__class	class_for_each_device	1616	10	3	boot
+drivers__base__class	class_interface_register	1628	10	4	boot
+drivers__base__class	class_interface_unregister	1216	9	3	no boot
+drivers__base__core	__device_links_no_driver	219	11	5	no boot
+drivers__base__core	__fw_devlink_link_to_consumers	31	11	4	no boot
+drivers__base__core	device_link_add	412	62	27	no boot
+drivers__base__core	device_links_check_suppliers	431	35	14	boot
+drivers__base__core	device_shutdown	14	28	4	no boot
+drivers__base__dd	driver_deferred_probe_trigger	1344	5	2	boot
+drivers__base__dd	wait_for_device_probe	1412	6	2	boot
+drivers__base__devres	devres_get	1211	9	3	no boot
+drivers__base__devres	remove_nodes.isra.0	81	22	9	no boot
+drivers__base__swnode	software_node_add_links	510	18	8	no boot
+drivers__base__swnode	software_node_get_reference_args	63	19	2	no boot
+drivers__char__random	mix_interrupt_randomness	286	9	3	boot
+drivers__hid__hid-core	hid_find_field	569	18	6	no boot
+drivers__hid__hid-core	hid_report_raw_event	1087	73	28	no boot
+drivers__hid__hid-core	hid_setup_resolution_multiplier	4449	39	5	no boot
+drivers__hid__hid-input	hidinput_connect	552	645	24	no boot
+drivers__hid__hid-input	hidinput_count_leds	827	17	4	no boot
+drivers__hid__hid-input	hidinput_get_led_field	880	12	5	no boot
+drivers__hid__hid-quirks	hid_quirks_exit	1497	7	3	no boot
+drivers__hid__hid-quirks	hid_quirks_init	2535	17	7	no boot
+drivers__input__ff-core	input_ff_event	1278	13	6	no boot
+drivers__input__input	input_attach_handler.isra.0	147	5	2	no boot
+drivers__input__input-mt	input_mt_assign_slots	876	39	13	no boot
+drivers__input__mouse__alps	alps_detect	1455	13	2	no boot
+drivers__input__mouse__alps	alps_hw_init_rushmore_v3	2091	15	6	no boot
+drivers__input__mouse__alps	alps_hw_init_v3	2024	26	9	no boot
+drivers__input__mouse__alps	alps_hw_init_v4	2237	22	4	no boot
+drivers__input__mouse__alps	alps_hw_init_v7	2146	8	2	no boot
+drivers__input__mouse__alps	alps_identify	920	42	6	no boot
+drivers__input__mouse__alps	alps_setup_trackstick_v3	1816	14	3	no boot
+drivers__input__mouse__byd	byd_init	2544	11	4	no boot
+drivers__input__mouse__cypress_ps2	cypress_init	4071	32	9	no boot
+drivers__input__mouse__logips2pp	ps2pp_detect	1578	52	3	no boot
+drivers__input__mouse__psmouse-base	psmouse_matches_pnp_id	1534	13	3	no boot
+drivers__input__mouse__synaptics	synaptics_detect	1513	5	2	no boot
+drivers__input__mouse__synaptics	synaptics_init	2485	10	3	no boot
+drivers__input__mouse__synaptics	synaptics_query_hardware	822	7	2	no boot
+drivers__input__mouse__synaptics	synaptics_reconnect	938	17	7	no boot
+drivers__input__serio__i8042	i8042_command	2374	7	2	boot
+drivers__input__serio__i8042	i8042_kbd_bind_notifier	1196	6	2	no boot
+drivers__input__serio__i8042	i8042_set_mux_mode	1299	11	4	no boot
+drivers__input__serio__libps2	__ps2_command	1063	61	20	no boot
+drivers__input__serio__libps2	ps2_sliced_command	1057	5	2	no boot
+drivers__input__touchscreen	touchscreen_parse_properties	270	29	12	no boot
+drivers__tty__n_tty	n_tty_read	67	44	11	no boot
+drivers__tty__n_tty	n_tty_write	47	39	12	no boot
+drivers__tty__serial__8250__8250_core	serial8250_resume_port	1583	10	4	no boot
+drivers__tty__serial__8250__8250_core	serial8250_suspend_port	1670	7	2	no boot
+drivers__tty__serial__8250__8250_core	univ8250_console_match	583	14	3	boot
+drivers__tty__serial__serial_core	serial_core_register_port	261	74	24	boot
+drivers__tty__tty_io	show_cons_active	203	20	5	no boot
+drivers__tty__tty_io	tty_ioctl	131	104	23	no boot
+drivers__tty__tty_io	tty_kopen	182	10	3	no boot
+drivers__tty__tty_io	tty_open	191	26	9	boot
+drivers__tty__tty_io	tty_release	145	52	7	no boot
+drivers__tty__tty_io	tty_update_time	115	13	5	no boot
+drivers__tty__tty_jobctrl	tty_signal_session_leader	1310	22	5	no boot
+drivers__tty__tty_ldisc	tty_set_ldisc	1366	25	4	no boot
+drivers__tty__vt__consolemap	con_set_default_unimap	21	19	9	boot
+drivers__tty__vt__keyboard	vt_do_diacrit	700	61	30	no boot
+drivers__tty__vt__keyboard	vt_do_kdgkb_ioctl	1064	34	5	no boot
+drivers__tty__vt__selection	paste_selection	28	27	9	no boot
+drivers__tty__vt__vt	add_softcursor	118	12	4	boot
+drivers__tty__vt__vt	con_install	108	17	2	no boot
+drivers__tty__vt__vt	console_callback	181	15	6	no boot
+drivers__tty__vt__vt	csi_ECMA	332	70	23	no boot
+drivers__tty__vt__vt	do_con_write	75	20	6	no boot
+drivers__tty__vt__vt	do_unblank_screen	405	14	4	no boot
+drivers__tty__vt__vt	handle_esc	319	32	15	no boot
+drivers__tty__vt__vt	set_console	392	6	2	no boot
+drivers__tty__vt__vt	tioclinux	403	25	3	no boot
+drivers__tty__vt__vt	vt_console_print	268	36	6	no boot
+drivers__tty__vt__vt_ioctl	vt_ioctl	1717	175	28	no boot
+drivers__video__console__vgacon	vgacon_do_font_op.isra.0	43	49	14	no boot
+drivers__video__console__vgacon	vgacon_doresize	867	18	7	no boot
+drivers__video__console__vgacon	vgacon_font_get	894	6	2	no boot
+drivers__video__console__vgacon	vgacon_font_set	943	11	2	no boot
+drivers__video__console__vgacon	vgacon_scroll	906	19	7	no boot
+drivers__video__console__vgacon	vgacon_set_palette	900	6	2	no boot
+fs__d_path	__x64_sys_getcwd	28	17	6	no boot
+fs__dcache	d_alloc_parallel	327	42	13	boot
+fs__dcache	d_find_alias	326	17	2	no boot
+fs__dcache	d_find_alias_rcu	322	11	4	no boot
+fs__dcache	d_mark_tmpfile	162	10	2	no boot
+fs__dcache	d_mark_tmpfile_name	227	11	2	no boot
+fs__dcache	d_prune_aliases	317	11	4	no boot
+fs__dcache	d_splice_alias_ops	251	44	8	boot
+fs__dcache	d_walk	170	50	17	no boot
+fs__dcache	shrink_dcache_for_umount	163	18	5	no boot
+fs__dcache	shrink_dcache_tree	173	13	4	no boot
+fs__exec	alloc_bprm	825	17	2	boot
+fs__exec	begin_new_exec	506	113	33	no boot
+fs__exec	do_execveat_common	183	18	6	no boot
+fs__exec	kernel_execve	268	18	4	boot
+fs__fcntl	__x64_sys_fcntl	110	103	3	no boot
+fs__file	__x64_sys_close_range	334	28	12	no boot
+fs__file	dup_fd	116	20	3	boot
+fs__file	ksys_dup3	97	13	6	no boot
+fs__file_attr	__x64_sys_file_getattr	426	21	8	no boot
+fs__file_attr	__x64_sys_file_setattr	432	25	9	no boot
+fs__fs_context	vfs_parse_fs_param_source	213	9	3	boot
+fs__fsopen	__x64_sys_fsconfig	538	71	23	no boot
+fs__fsopen	fscontext_read	122	10	3	no boot
+fs__inode	__remove_inode_hash	292	9	4	no boot
+fs__inode	__wait_on_freeing_inode	131	15	3	no boot
+fs__inode	dump_mapping	425	21	7	no boot
+fs__inode	file_remove_privs_flags	81	14	5	no boot
+fs__inode	find_inode	116	20	8	no boot
+fs__inode	find_inode_fast	182	20	5	no boot
+fs__inode	ilookup	5	9	4	no boot
+fs__inode	ilookup5	1	7	3	no boot
+fs__inode	inode_lru_isolate	79	28	12	no boot
+fs__inode	touch_atime	54	18	4	no boot
+fs__ioctl	__x64_sys_ioctl	117	121	4	no boot
+fs__libfs	find_next_child	333	18	8	no boot
+fs__libfs	simple_empty	465	14	5	no boot
+fs__namei	filename_create	134	13	2	boot
+fs__namei	filename_linkat	246	14	5	no boot
+fs__namei	filename_mknodat	140	25	10	boot
+fs__namei	filename_renameat2	253	26	6	no boot
+fs__namei	filename_rmdir	20	12	3	no boot
+fs__namei	filename_unlinkat	65	13	3	no boot
+fs__namei	kern_path_parent	115	5	2	no boot
+fs__namei	link_path_walk	12	58	9	boot
+fs__namei	lookup_one_positive_killable	148	8	2	no boot
+fs__namei	may_linkat	41	8	3	no boot
+fs__namei	path_init	216	57	28	boot
+fs__namei	start_removing_path	47	9	2	no boot
+fs__namei	start_renaming_dentry	152	18	3	no boot
+fs__namei	start_renaming_two_dentries	132	16	5	no boot
+fs__namei	vfs_lookup_open	140	28	3	no boot
+fs__namei	vfs_mkdir	171	11	5	boot
+fs__namei	vfs_rename	33	67	3	no boot
+fs__namei	vfs_rmdir	252	9	2	no boot
+fs__namei	vfs_symlink	299	5	2	no boot
+fs__namei	vfs_unlink	326	9	3	no boot
+fs__namespace	__is_local_mountpoint	6	10	3	no boot
+fs__namespace	__x64_sys_fsmount	369	42	13	no boot
+fs__namespace	__x64_sys_listmount	392	50	7	no boot
+fs__namespace	__x64_sys_statmount	333	102	6	no boot
+fs__namespace	clone_mnt	105	21	8	boot
+fs__namespace	copy_mnt_ns	310	37	12	no boot
+fs__namespace	copy_tree	224	37	16	no boot
+fs__namespace	delayed_mntput	188	5	2	no boot
+fs__namespace	do_move_mount	64	26	5	no boot
+fs__namespace	grab_requested_root	189	13	6	no boot
+fs__namespace	namespace_unlock	319	13	6	boot
+fs__namespace	open_detached_copy	1	5	2	no boot
+fs__namespace	path_mount	18	116	44	no boot
+fs__namespace	path_pivot_root	85	25	3	boot
+fs__namespace	path_umount	163	48	19	no boot
+fs__nsfs	ns_ioctl	260	63	11	no boot
+fs__nsfs	nsfs_fh_to_dentry	204	32	8	no boot
+fs__open	do_ftruncate	118	7	3	no boot
+fs__pidfs	pidfd_ioctl	412	44	11	no boot
+fs__pidfs	pidfs_remove_pid	235	27	4	no boot
+fs__pipe	__do_pipe_flags	150	8	3	no boot
+fs__pipe	anon_pipe_write	116	52	18	no boot
+fs__pipe	do_pipe2	191	5	2	no boot
+fs__pipe	fifo_pipe_write	84	13	2	no boot
+fs__pnode	bulk_make_private	885	22	9	no boot
+fs__pnode	propagate_mnt	1027	66	26	no boot
+fs__pnode	propagate_umount	885	67	13	no boot
+fs__pnode	transfer_propagation	793	14	5	no boot
+fs__read_write	__x64_sys_copy_file_range	336	21	8	no boot
+fs__read_write	do_readv	86	7	3	no boot
+fs__read_write	do_sendfile	30	26	3	no boot
+fs__read_write	do_writev	86	7	3	no boot
+fs__read_write	ksys_read	59	8	3	no boot
+fs__read_write	ksys_write	119	8	3	no boot
+fs__read_write	vfs_copy_file_range	405	39	5	no boot
+fs__readdir	__x64_sys_getdents	126	7	3	no boot
+fs__readdir	__x64_sys_getdents64	190	7	3	no boot
+fs__remap_range	__generic_remap_file_range_prep	299	82	15	no boot
+fs__remap_range	vfs_dedupe_file_range	453	35	11	no boot
+fs__splice	do_splice	437	68	14	no boot
+fs__stat	do_readlinkat	180	13	6	no boot
+fs__super	__iterate_supers	245	19	5	no boot
+fs__super	do_thaw_all_callback	118	5	2	no boot
+fs__super	freeze_super	185	38	18	no boot
+fs__super	iterate_supers_type	505	19	4	no boot
+fs__super	super_dev_next	222	28	11	no boot
+fs__super	user_get_super	559	7	3	no boot
+fs__xattr	simple_xattr_set	124	105	24	no boot
+fs__xattr	simple_xattrs_free	298	28	6	no boot
+fs__xattr	vfs_getxattr_alloc	2391	10	3	no boot
+init__calibrate	calibrate_delay	46	72	14	boot
+init__calibrate	calibrate_delay_converge	0	16	2	no boot
+init__do_mounts	mount_root	550	16	4	boot
+init__do_mounts	prepare_namespace	497	23	7	boot
+init__do_mounts	wait_for_root.isra.0	0	7	3	no boot
+init__main	do_early_param	327	8	3	boot
+init__main	kernel_init	49	12	1	boot
+init__main	print_kernel_cmdline	271	23	5	boot
+init__main	print_unknown_bootoptions	286	19	4	boot
+init__main	unknown_bootoption	284	22	4	boot
+kernel__cpu	__cpuhp_state_add_instance_cpuslocked	1726	11	2	no boot
+kernel__cpu	__cpuhp_state_remove_instance	1792	12	5	no boot
+kernel__cpu	cpuhp_invoke_callback.isra.0	815	35	16	boot
+kernel__dma__swiotlb	swiotlb_exit	1204	15	3	boot
+kernel__dma__swiotlb	swiotlb_map	854	12	3	no boot
+kernel__events__core	__detach_global_ctx_data	190	9	4	no boot
+kernel__events__core	__perf_event_enable	228	8	3	no boot
+kernel__events__core	__perf_event_task_sched_out	418	44	10	no boot
+kernel__events__core	event_sched_in	161	13	3	no boot
+kernel__events__core	group_sched_out	238	7	3	no boot
+kernel__events__core	inherit_event.isra.0	305	18	4	no boot
+kernel__events__core	merge_sched_in	204	13	5	no boot
+kernel__events__core	perf_adjust_freq_unthr_events	280	12	5	no boot
+kernel__events__core	perf_event_alloc	736	61	23	no boot
+kernel__events__core	perf_event_create_kernel_counter	1388	23	7	no boot
+kernel__events__core	perf_event_exec	384	38	16	no boot
+kernel__events__core	perf_event_fork	458	17	2	boot
+kernel__events__core	perf_event_init_task	1959	35	15	boot
+kernel__events__core	perf_event_ksymbol	580	7	2	no boot
+kernel__events__core	perf_event_mmap	481	41	2	no boot
+kernel__events__core	perf_event_namespaces	424	6	2	boot
+kernel__events__core	perf_event_validate_size	94	11	5	no boot
+kernel__events__core	perf_mmap	32	25	11	no boot
+kernel__events__core	perf_pmu_migrate_context	27	15	4	no boot
+kernel__events__core	perf_pmu_unregister	491	36	3	no boot
+kernel__events__core	perf_sched_delayed	384	5	2	no boot
+kernel__events__core	perf_swevent_hrtimer	289	9	3	no boot
+kernel__events__core	visit_groups_merge.isra.0	243	54	12	no boot
+kernel__events__hw_breakpoint	toggle_bp_slot.isra.0	179	79	10	no boot
+kernel__exit	will_become_orphaned_pgrp	249	14	3	no boot
+kernel__fork	copy_process	277	208	57	boot
+kernel__fork	fork_idle	198	8	2	no boot
+kernel__irq__manage	request_nmi	1449	23	10	no boot
+kernel__irq__manage	request_percpu_nmi	1342	18	6	no boot
+kernel__irq_work	irq_work_run_list	556	8	2	boot
+kernel__kthread	kthreads_update_affinity	523	12	5	boot
+kernel__locking__percpu-rwsem	__percpu_down_read	295	7	2	no boot
+kernel__nsproxy	__x64_sys_setns	338	44	13	no boot
+kernel__nstree	__x64_sys_listns	665	85	8	no boot
+kernel__panic	do_oops_enter_exit	574	19	2	no boot
+kernel__pid	__x64_sys_pidfd_getfd	338	17	7	no boot
+kernel__printk__nbcon	__nbcon_atomic_flush_pending	631	9	3	boot
+kernel__printk__nbcon	nbcon_device_release	924	13	4	boot
+kernel__printk__printk	__console_rewind_all	251	8	3	no boot
+kernel__printk__printk	__pr_flush	250	26	2	no boot
+kernel__printk__printk	console_device	564	9	4	boot
+kernel__printk__printk	printk_kthreads_check_locked	273	22	9	boot
+kernel__printk__printk	printk_kthreads_shutdown	346	9	2	no boot
+kernel__printk__printk	printk_late_init	700	21	7	boot
+kernel__printk__printk	printk_parse_prefix	649	15	3	boot
+kernel__printk__printk	setup_log_buf	737	28	8	boot
+kernel__printk__printk	unregister_console_locked	362	40	7	no boot
+kernel__printk__printk	vprintk_emit	190	41	17	boot
+kernel__printk__printk_ringbuffer	prb_reserve_in_last	628	45	5	boot
+kernel__ptrace	__x64_sys_ptrace	436	75	31	no boot
+kernel__ptrace	ptrace_request	969	93	29	no boot
+kernel__rcu__tiny	rcu_process_callbacks	548	13	3	boot
+kernel__resource	iomem_map_sanity_check	1223	14	5	no boot
+kernel__sched__build_policy	__sched_setaffinity	173	9	4	no boot
+kernel__sched__build_policy	__x64_sys_sched_setattr	330	36	6	no boot
+kernel__sched__build_policy	balance_dl	38	9	4	no boot
+kernel__sched__build_policy	find_later_rq	48	15	5	no boot
+kernel__sched__build_policy	find_lock_later_rq	33	21	5	no boot
+kernel__sched__build_policy	find_lock_lowest_rq	99	14	4	no boot
+kernel__sched__build_policy	pick_next_pushable_dl_task	174	10	2	no boot
+kernel__sched__build_policy	pick_next_pushable_task	188	19	3	no boot
+kernel__sched__build_policy	pull_dl_task	26	22	4	no boot
+kernel__sched__build_policy	pull_rt_task	28	20	6	no boot
+kernel__sched__build_policy	push_dl_task	160	17	3	no boot
+kernel__sched__build_policy	task_woken_dl	86	8	3	no boot
+kernel__sched__build_policy	wakeup_preempt_dl	165	9	2	no boot
+kernel__sched__build_policy	wakeup_preempt_rt	111	8	3	no boot
+kernel__sched__build_utility	cpu_attach_domain.isra.0	18	21	10	boot
+kernel__sched__build_utility	sched_update_asym_prefer_cpu	408	12	3	no boot
+kernel__sched__build_utility	sysrq_sched_debug_show	5	15	5	no boot
+kernel__sched__build_utility	update_sched_domain_debugfs	467	11	2	boot
+kernel__sched__core	__cond_resched_lock	358	5	2	no boot
+kernel__sched__core	sched_cpu_activate	395	12	5	no boot
+kernel__sched__core	sched_init	2239	11	2	boot
+kernel__sched__core	sched_tick	48	19	8	boot
+kernel__sched__core	show_state_filter	269	13	6	no boot
+kernel__sched__fair	__dequeue_entity	232	35	8	boot
+kernel__sched__fair	pick_task_fair	165	60	23	boot
+kernel__sched__fair	wakeup_preempt_fair	192	36	4	boot
+kernel__signal	__x64_sys_rt_sigaction	476	16	6	no boot
+kernel__signal	__x64_sys_rt_sigqueueinfo	434	8	2	no boot
+kernel__signal	__x64_sys_rt_sigsuspend	425	7	3	no boot
+kernel__signal	__x64_sys_rt_sigtimedwait	336	27	4	no boot
+kernel__signal	__x64_sys_rt_tgsigqueueinfo	452	11	2	no boot
+kernel__smpboot	smpboot_thread_fn	86	36	12	boot
+kernel__static_call_inline	__static_call_update	1429	18	3	boot
+kernel__sys	__x64_sys_olduname	141	9	4	no boot
+kernel__sys	__x64_sys_prctl	535	119	2	no boot
+kernel__sys	prctl_set_mm	326	40	19	no boot
+kernel__sys	prctl_set_thp_disable	368	13	4	no boot
+kernel__time__hrtimer	__x64_sys_nanosleep	467	7	2	no boot
+kernel__time__ntp	second_overflow	1770	51	21	no boot
+kernel__time__timekeeping	get_device_system_crosststamp	349	60	11	no boot
+kernel__time__timekeeping	timekeeping_warp_clock	370	9	2	no boot
+kernel__umh	__usermodehelper_disable	627	12	5	no boot
+kernel__unwind__user	unwind_user	1302	21	7	no boot
+kernel__workqueue	__flush_work	334	10	3	boot
+kernel__workqueue	__flush_workqueue	406	28	2	no boot
+kernel__workqueue	assign_work	222	8	3	boot
+kernel__workqueue	pwq_tryinc_nr_active	119	21	4	boot
+kernel__workqueue	show_pwq	158	35	15	no boot
+kernel__workqueue	unbound_wq_update_pwq	161	12	5	boot
+kernel__workqueue	worker_thread	8	17	6	boot
+kernel__workqueue	workqueue_init	317	28	13	boot
+kernel__workqueue	workqueue_unbound_housekeeping_update	287	32	4	no boot
+kernel__workqueue	wq_update_node_max_active.isra.0	100	7	2	boot
+kernel__workqueue	wq_worker_sleeping	25	8	2	boot
+lib__buildid	__build_id_parse	459	10	4	no boot
+lib__crypto__sha256	sha256_finup_2x	32	5	2	no boot
+lib__earlycpio	find_cpio_data	1065	28	13	no boot
+lib__idr	ida_destroy	1200	24	9	no boot
+lib__kobject_uevent	kobject_synth_uevent	663	56	22	no boot
+lib__maple_tree	mas_ascend	9	28	12	no boot
+lib__maple_tree	mas_dup_free	91	13	6	no boot
+lib__maple_tree	mas_empty_area_rev	1279	63	31	no boot
+lib__maple_tree	mas_find_child	317	13	5	boot
+lib__maple_tree	mas_parent_gap	437	14	3	no boot
+lib__maple_tree	mas_update_gap	467	9	2	boot
+lib__maple_tree	mt_free_walk	216	10	2	no boot
+lib__maple_tree	mtree_alloc_cyclic	2994	5	2	no boot
+lib__maple_tree	mtree_alloc_range	3196	12	2	no boot
+lib__maple_tree	mtree_alloc_rrange	3115	12	2	no boot
+lib__math__gcd	gcd	1355	24	10	no boot
+lib__radix-tree	idr_destroy	1347	12	2	no boot
+lib__radix-tree	radix_tree_delete_item	1270	14	5	no boot
+lib__radix-tree	radix_tree_gang_lookup	1619	13	5	no boot
+lib__radix-tree	radix_tree_gang_lookup_tag	1390	15	5	no boot
+lib__radix-tree	radix_tree_gang_lookup_tag_slot	1301	14	5	no boot
+lib__radix-tree	radix_tree_next_chunk	1367	33	9	no boot
+lib__radix-tree	radix_tree_tag_get	1289	8	3	boot
+lib__rbtree	rb_erase	1510	60	10	no boot
+lib__string_helpers	string_unescape	1081	48	7	no boot
+lib__xarray	__xa_alloc	3015	10	4	boot
+lib__xarray	xa_extract	1228	44	9	no boot
+mm__filemap	filemap_fault	15	78	14	no boot
+mm__filemap	filemap_get_folios_dirty	162	13	6	no boot
+mm__filemap	filemap_map_pages	11	54	3	no boot
+mm__filemap	filemap_read	113	37	15	no boot
+mm__filemap	filemap_splice_read	113	20	7	no boot
+mm__filemap	mapping_seek_hole_data	236	32	15	no boot
+mm__folio	lru_deactivate_file	157	15	5	no boot
+mm__folio	lru_lazyfree	148	10	3	no boot
+mm__folio	release_pages	588	12	4	no boot
+mm__gup	follow_pmd_mask.isra.0	173	18	3	no boot
+mm__gup	get_user_pages	517	33	9	no boot
+mm__gup	get_user_pages_remote	591	39	16	no boot
+mm__gup	get_user_pages_unlocked	442	33	15	no boot
+mm__interval_tree	anon_rmap_tree_remove	1720	37	15	no boot
+mm__memblock	__next_mem_pfn_range	608	11	5	boot
+mm__memblock	memblock_discard	630	9	3	boot
+mm__memblock	reserve_mem	192	21	8	no boot
+mm__memory	copy_page_range	92	156	17	no boot
+mm__memory	do_swap_page	78	17	5	no boot
+mm__memory	follow_pfnmap_start	303	35	9	no boot
+mm__memory	generic_access_phys	404	23	4	no boot
+mm__mm_init	find_zone_movable_pfns_for_nodes	422	38	11	boot
+mm__mm_init	mem_debugging_and_hardening_init	446	18	8	boot
+mm__mm_init	mem_init_print_info	381	16	6	boot
+mm__mmap	__x64_sys_remap_file_pages	500	30	12	no boot
+mm__mprotect	change_protection	413	117	28	no boot
+mm__mremap	move_page_tables	435	72	12	no boot
+mm__oom_kill	__oom_kill_process	81	18	3	no boot
+mm__oom_kill	__x64_sys_process_mrelease	461	18	5	no boot
+mm__oom_kill	oom_badness	261	10	3	no boot
+mm__page-writeback	do_writepages	113	13	5	no boot
+mm__page-writeback	tag_pages_for_writeback	425	20	7	no boot
+mm__page_alloc	free_unref_folios	180	84	38	no boot
+mm__page_vma_mapped	page_vma_mapped_walk	480	66	22	no boot
+mm__pagewalk	folio_walk_start	451	22	8	no boot
+mm__percpu	free_percpu	61	52	5	boot
+mm__percpu	pcpu_alloc_noprof	1602	78	25	boot
+mm__percpu	pcpu_setup_first_chunk	602	53	6	boot
+mm__readahead	ksys_readahead	61	10	3	no boot
+mm__rmap	try_to_migrate_one	141	35	11	no boot
+mm__rmap	try_to_unmap_one	115	46	17	no boot
+mm__shmem	__shmem_file_setup	423	11	5	no boot
+mm__shmem	shmem_zero_setup	744	5	2	no boot
+mm__slab_common	kmem_dump_obj	440	33	9	no boot
+mm__slub	__refill_objects_node	254	28	8	no boot
+mm__slub	bootstrap	1	5	2	boot
+mm__slub	kfree_nolock	380	10	3	no boot
+mm__slub	kmem_cache_free_bulk	108	17	6	no boot
+mm__truncate	invalidate_inode_pages2_range	938	21	2	no boot
+mm__truncate	mapping_try_invalidate	983	16	7	no boot
+mm__truncate	truncate_folio_batch_exceptionals	269	18	6	no boot
+mm__truncate	truncate_inode_pages_range	1336	38	2	no boot
+mm__vma_exec	relocate_vma_down	200	15	4	no boot
+mm__vmalloc	__purge_vmap_area_lazy	59	24	6	boot
+mm__vmalloc	__vmap_pages_range_noflush	253	44	18	boot
+mm__vmalloc	free_vmap_block	150	9	2	no boot
+mm__vmalloc	ioremap_page_range	359	7	2	no boot
+mm__vmalloc	purge_fragmented_block	264	8	3	no boot
+mm__vmalloc	remap_vmalloc_range_partial	431	13	6	no boot
+mm__vmalloc	vfree	533	13	5	no boot
+mm__vmalloc	vm_map_ram	116	112	19	no boot
+mm__vmalloc	vm_unmap_ram	378	25	10	no boot
+mm__vmalloc	vmalloc_dump_obj	398	8	3	no boot
+mm__vmalloc	vmalloc_to_page	63	18	6	no boot
+mm__vmalloc	vread_iter	452	60	5	no boot
+mm__vmalloc	vrealloc_node_align_noprof	398	31	6	no boot
+mm__vmscan	shrink_folio_list.isra.0	111	98	29	no boot
+mm__vmscan	user_proactive_reclaim	674	30	11	no boot
+security__commoncap	cap_convert_nscap	398	13	6	no boot
+security__commoncap	cap_inode_getsecurity	1269	20	6	no boot

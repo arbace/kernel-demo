@@ -1,0 +1,25 @@
+#!/bin/bash
+# bin/boot-speed [--starts N] [--record NAME] DIR NAME=BZIMAGE NAME=BZIMAGE.. | --judge DIR: how long some plain loads take on several kernels, beside the first one: init/speed is process 1 of a guest under
+# /dev/kvm (bin/kdvmm, one processor, no disk, no network but its own lo). The kernels take turns, N rounds of all (3), so that a busy host falls on each alike.
+#   A load is timed in 41 short rounds; the shortest of them is what counts, for whatever else the host does only makes one longer. A kernel's number is the middle one of its starts; told are the ratio to the first
+#   kernel's and the spread: the least and the most a start of its own gives beside the middle of the first's. No time is told: it says nothing of any other machine.
+#   --record NAME   the table too, results/speed/NAME.tsv
+#   --judge DIR     the starts that DIR holds, judged again
+#   SPEED_WORDS     more words for each kernel's command line, a mitigation left out for a comparison
+# A ticket of 2 GiB for all starts; each takes about 15 s.
+set -euo pipefail
+repo=$(cd "$(dirname "$0")/.." && pwd)
+case ${1:-} in '' | -h | --help) sed -n '2,11s/^# \{0,1\}//p' "$0"; exit ;; esac
+. "$repo/bin/lib/store.bash"
+n=3 rec=
+while :; do case $1 in --starts) n=$2; shift 2 ;; --record) rec=$2; shift 2 ;; *) break ;; esac; done
+[ "$1" != --judge ] || exec python3 -IB "$repo/bin/lib/speed.py" judge "$2" "$rec"
+d=$1; shift; mkdir -p "$d"; d=$(cd "$d" && pwd); kd_cc
+(cd "$repo/init/speed" && "$KERNEL_DEMO_CC" -Wall -Wextra -Werror -Wno-unused-function -O1 -ffreestanding -fno-pic -fno-pie -fno-stack-protector -fcf-protection=none \
+  -fno-asynchronous-unwind-tables -fno-ident -mgeneral-regs-only -c -o "$d/init.o" speed.c)
+ld -static -nostdlib --build-id=none -z noexecstack -s -o "$d/init" "$d/init.o"
+python3 -IB "$repo/init/deep/mkcpio.py" "$d/cpio" init="$d/init"
+"$repo/bin/kdvmm" --build > "$d/vmm"
+${KERNEL_DEMO_HEAVY_FIRST:-}      # (a command of the host's own before the ticket, as bin/ladder's; none by default)
+HEAVY_MEM_GIB=2 ${KERNEL_DEMO_HEAVY-$ARBACE/bin/heavy-lock} python3 -IB "$repo/bin/lib/speed.py" boot "$d" "$n" "$repo/bin/kdvmm" "$@"
+exec python3 -IB "$repo/bin/lib/speed.py" judge "$d" "$rec"

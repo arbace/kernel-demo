@@ -1,0 +1,8 @@
+;; K3's boot record (bin/run-k3 boot): the VMM's run of the build results/k3/build-four.edn.
+{:tree "k3/four" :boot 1 :build "results/k3/build-four.edn" :transcript "results/k3/four.txt"
+ :bzImage-sha256 "be4c3608513bc66d2cc7efa0f9037973664003be8476da35096dcc46882eec6f"
+ :vmm {:source "vmm/" :build "6a0119165b7ce4bcac91f0681036ee24c3d7200540cbbe042801f5306661e505 go1.27.1"}
+ :cmdline "console=ttyS0 ignore_loglevel" :mem-mib 128
+ :stop "panic end marker" :elapsed-ns 604992824 :exits {2 12908}
+ :lines 134 :bytes 6614 :sha256 "4c1e04f82f684f738a3be4c7505daf92f4be2fdb1ef752ccb9db05c5cf836d47"
+ :host {:cpu "AMD EPYC 7763 64-Core Processor" :kernel "7.3.11-0-virt"}}

@@ -1,0 +1,4 @@
+;; bin/ladder batch b-one: a unit, a function of it in Rust, a question for an object's size (or the function called that asks it) that c2r can't answer though gcc may, its type: a check may be missing there (c2r's `lost`, Arbace's doc/core/SPEC.md 15.83)
+drivers__tty__vt__consolemap	con_get_unimap	copy_to_user	0
+kernel__events__core	perf_read_group	copy_to_user	0
+kernel__printk__printk	syslog_print	copy_to_user	0

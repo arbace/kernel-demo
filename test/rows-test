@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Every row of a table (static branches, alternatives, faults' ways out, BUG and WARN, static calls) that a record of kernels (results/k4/*.rows.tsv, bin/lib/rows.py --record) says the Rust's objects
+# lack in a whole unit, or that no place of the Rust's text writes, has its reading in plan/rows.tsv or plan/bugs-less.tsv; the controls: a plan without a line, and a record with one lost row more, are told
+set -euo pipefail
+cd "$(dirname "$0")/.."
+t=$(mktemp -d "${TMPDIR:-.tmp}/rows.XXXXXX"); trap 'rm -rf "$t"' EXIT
+for f in results/k4/*.rows.tsv; do
+  python3 -I bin/lib/rows.py --unread "$f" plan/rows.tsv plan/bugs-less.tsv > "$t/all" || { cat "$t/all"; exit 1; }
+  echo "$f: $(tail -1 "$t/all")"
+done
+told() { # told WHAT RECORD PLAN LINE: the only row told is LINE's
+  if python3 -I bin/lib/rows.py --unread "$2" "$3" plan/bugs-less.tsv > "$t/out"; then echo "CONTROL FAILED: $1 passes"; exit 1; fi
+  [ "$(grep -c '^NOT READ' "$t/out")" = 1 ] && grep -qF "NOT READ	$4" "$t/out" || { echo "CONTROL FAILED: $1:"; cat "$t/out"; exit 1; }
+}
+r=results/k4/alp-10.rows.tsv
+grep -v '^net__ipv6__mcast' plan/rows.tsv > "$t/plan"
+told "a plan without a line" "$r" "$t/plan" 'net__ipv6__mcast	__jump_table	nf_hooks_needed+848 2'
+grep -v '^net__ipv4__ipmr' plan/rows.tsv > "$t/plan"
+told "a plan without a line of a key that a helper may lose" "$r" "$t/plan" 'net__ipv4__ipmr	__jump_table	nf_hooks_needed+192 2'
+{ cat "$r"; printf 'mm__folio\t__ex_table\ttype 3 flags 0 imm 0\tlost\tlru_add\t1\t0\t1\t0\t1\twhole\n'; } > "$t/rec"
+told "a record with a row more" "$t/rec" plan/rows.tsv 'mm__folio	__ex_table	type 3 flags 0 imm 0'
+grep '^;' "$r" > "$t/none"
+if python3 -I bin/lib/rows.py --unread "$t/none" plan/rows.tsv plan/bugs-less.tsv > "$t/out" 2>&1; then echo "CONTROL FAILED: a record without a row passes"; exit 1; fi
+echo "ok: the controls, a plan without a line (two kinds), a record with a lost row more and a record without rows, are told"

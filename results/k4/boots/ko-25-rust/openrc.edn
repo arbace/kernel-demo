@@ -1,0 +1,10 @@
+;; bin/boot-ko's boot openrc: C's archive with these modules in the places of its own.
+{:build "results/k4/build-alp-10.edn" :transcript "results/k4/boots/ko-25-rust/openrc.txt" :bzImage-sha256 "83953557870465183ac2d4d2b50f6d1c30c27aad2218fd3f20ac5b0d9af4b2ca"
+ :vmm {:source "vmm/" :build "fcc8a729b7224298b0d13c1af5ab934b27ef7e27911e8445fe9909e3d307bf85 go1.27.1"}
+ :cmdline "console=ttyS0 nokaslr initramfs_async=0" :mem-mib 1024 :started "1798528526.247495465" :irq true :rtc true
+ :modules {"ext2" "376e4677bb38f4450576a19908a2d2ef84a22f8e63c2f834a51d6e12a502c8ef" "mbcache" "b4609b3a4a8d374b57a0ececfd0b22e689f7125c96887dc86533376e3444e3df" "virtio_blk" "21cf7ec0e1a588626e0794366d6403129b2f97596b3a9171ce1720f78d53d801"}
+ :initrd {:source "the reference's, but for :modules" :archive-sha256 "fc3da64c9b807407b63ee4e45d23bdf312a993879f409d6f49003e3b1f0a6b97"}
+ :disk {:image-sha256 "703b6624ccb21dc2571c35c05492a805e34faf66fd4a1b9dd44f0cea70a2e903" :after "clean, by e2fsck -fn"}
+ :stop "system halted" :elapsed-ns 5170533049
+ :lines 288 :bytes 17271 :sha256 "fc89412e1e24c758065554e653a831c94d55a9a11bebea06b02d6aadbd770f5e"
+ :host {:cpu "AMD EPYC 7763 64-Core Processor" :kernel "7.3.11-0-virt"}}

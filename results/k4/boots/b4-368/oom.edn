@@ -1,0 +1,9 @@
+;; bin/boot-batch's boot oom of the batch b4-368.
+{:build "results/k4/build-b4-368.edn" :transcript "results/k4/boots/b4-368/oom.txt" :bzImage-sha256 "4cbfe393fce4c5c1b76262c499cbfe286b53be5db232f1ef093aa1c1493d0fd4"
+ :vmm {:source "vmm/" :build "6f33861dcf736c4f175e84b82443f298fa95b70e8c930363d274d7eef4266d8b go1.27.1"}
+ :cmdline "console=ttyS0 rdinit=/init initramfs_async=0" :mem-mib 128
+ :irq true :initrd {:source "init/reach-oom.c" :archive-sha256 "daac5e583793f35aabfa632d540e40434f70dafeb76d1abccedbac329c9e95b9" :program-sha256 "f770336e45ba5bd3129b0cae4d3ccf95344e270df8d95a0a2d33e3f92788e168"}
+ :disk {:image-sha256 "6e08242097168dab8057feca5fb10784da1565182f0a1301f0c434cd59270665" :after "clean, by e2fsck -fn"}
+ :stop "system halted" :elapsed-ns 1440417329
+ :lines 121 :bytes 8530 :sha256 "7c4c0894e97f70bff4cc5131fd0f48c930d8ce58fd91f5edc57252d05791b3e8"
+ :host {:cpu "AMD EPYC 7763 64-Core Processor" :kernel "7.3.11-0-virt"}}

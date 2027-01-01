@@ -1,0 +1,23 @@
+;; bin/ladder batch alp-two: a unit, a function of it that is not in Rust, why (the class of c2r's refusal)
+mm__slub	fortify_memset_chk	c2r-symbol
+mm__slub	bitmap_zero	V, not yet
+mm__slub	get_random_u32_below	c2r-symbol
+mm__slub	__nodes_clear	V, not yet
+mm__slub	cpumask_clear	V, not yet
+mm__slub	__fill_map	V, not yet
+mm__slub	init_tracking	V, not yet
+mm__slub	setup_slab_debug	V, not yet
+mm__slub	alloc_slab_obj_exts_early	V, not yet
+mm__slub	slab_free_hook	V, not yet
+mm__slub	slab_free_freelist_hook	V, not yet
+mm__slub	maybe_wipe_obj_freeptr	V, not yet
+mm__slub	slab_post_alloc_hook	V, not yet
+mm__slub	free_to_pcs_bulk	V, not yet
+mm__slub	slab_free	V, not yet
+mm__slub	memcg_alloc_abort_single	V, not yet
+mm__slub	slab_free_bulk	V, not yet
+mm__slub	kvfree_rcu_cb	V, not yet
+mm__slub	kfree	V, not yet
+mm__slub	kmem_cache_free_bulk	V, not yet
+mm__slub	list_slab_objects	V, not yet
+mm__slub	add_location	V, not yet

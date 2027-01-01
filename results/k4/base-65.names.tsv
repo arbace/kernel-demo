@@ -1,0 +1,38 @@
+;; bin/ladder batch base-65: a unit, a name gcc's object of it asks the kernel for and its Rust does not, the cause (plan/names-known.tsv)
+drivers__tty__serial__8250__8250_core	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__tty__serial__8250__8250_core	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__tty__serial__8250__8250_port	__const_udelay	a delay gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__tty__serial__8250__8250_port	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__tty__serial__8250__8250_port	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__tty__serial__serial_core	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__tty__serial__serial_core	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__tty__tty_io	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__tty__tty_io	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+drivers__tty__tty_io	memcmp	four or eight bytes compared in place by LLVM, a call in gcc's -Os (read in both objects: the ELF magic's comparison; a window's size)
+fs__namei	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+fs__namei	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+fs__namespace	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+fs__namespace	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+init__do_mounts	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+init__do_mounts	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+kernel__panic	__const_udelay	a delay gcc knows for constant (__builtin_constant_p) and c2r does not
+kernel__printk__nbcon	__const_udelay	a delay gcc knows for constant (__builtin_constant_p) and c2r does not
+kernel__printk__nbcon	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+kernel__printk__nbcon	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+kernel__printk__printk	__const_udelay	a delay gcc knows for constant (__builtin_constant_p) and c2r does not
+kernel__printk__printk	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+kernel__printk__printk	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+kernel__printk__printk	kthread_stop	a static that only ever holds null: its one other store is behind a false condition, so LLVM drops the branch and gcc keeps it (read in both objects)
+lib__buildid	memcmp	four or eight bytes compared in place by LLVM, a call in gcc's -Os (read in both objects: the ELF magic's comparison; a window's size)
+lib__idr	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+lib__idr	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+lib__kobject	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+lib__kobject	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+lib__kobject_uevent	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+lib__kobject_uevent	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+lib__once	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+lib__once	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+lib__rhashtable	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+lib__rhashtable	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+lib__string_helpers	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+lib__string_helpers	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not

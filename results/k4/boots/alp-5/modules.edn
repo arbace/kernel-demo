@@ -1,0 +1,10 @@
+;; bin/boot-batch's boot modules of the batch alp-5.
+{:build "results/k4/build-alp-5.edn" :transcript "results/k4/boots/alp-5/modules.txt" :bzImage-sha256 "d43b1769caee550866bd6dd28a2768f9203c79441866289f034c3f41d56c81c2"
+ :vmm {:source "vmm/" :build "6f33861dcf736c4f175e84b82443f298fa95b70e8c930363d274d7eef4266d8b go1.27.1"}
+ :cmdline "console=ttyS0 nokaslr initramfs_async=0 kexec_load_disabled=0 lsm=landlock,lockdown,yama,loadpin,safesetid,integrity,bpf,apparmor UNITS=modules" :mem-mib 1024
+ :started "1798405225.838217464"  ;; the host's clock, in seconds
+ :irq true :rtc true :initrd {:source "init/units.c" :archive-sha256 "54a0f44599eefdf975c85124a82fa7601ee4511c05ad91b7d1b6b1b95de4c251" :program-sha256 "74ca79376e2fbb89916d6e64f9af759262a532268f7479d5ab793b35289eb53d"}
+ :disk {:image-sha256 "e3fdf28f1f983ab16320b69b44576243dd0898eadfbf84bccd1dfcd5348a5030" :after "clean, by e2fsck -fn"}
+ :stop "system halted" :elapsed-ns 6003151547
+ :lines 333 :bytes 24453 :sha256 "d37584b6b4159814e06f36a45e66aafb44a1feaf3939a06f3d18fa094c4eb86c"
+ :host {:cpu "AMD EPYC 7763 64-Core Processor" :kernel "7.3.11-0-virt"}}

@@ -1,0 +1,48 @@
+;; bin/ladder batch alp-2: a unit, a function of it that is not in Rust, why (the class of c2r's refusal)
+arch__x86__kernel__process	fortify_memcpy_chk	c2r-symbol
+arch__x86__kernel__process	force_reload_TR	V, not yet
+arch__x86__kernel__process	tss_copy_io_bitmap	V, not yet
+crypto__sha512	fortify_memcpy_chk	c2r-symbol
+crypto__sha512	__crypto_sha512_export	V, not yet
+crypto__sha512	__crypto_sha512_import	V, not yet
+crypto__sha512	__crypto_sha512_export_core	V, not yet
+crypto__sha512	__crypto_sha512_import_core	V, not yet
+drivers__ata__libata-pata-timings	fortify_memcpy_chk	c2r-symbol
+drivers__ata__libata-pata-timings	ata_timing_compute	V, not yet
+fs__iomap__iter	fortify_memset_chk	c2r-symbol
+fs__iomap__iter	iomap_iter_continue	V, not yet
+fs__verity__open	fortify_memset_chk	c2r-symbol
+fs__verity__open	fsverity_init_merkle_tree_params	V, not yet
+kernel__bpf__stackmap	fortify_memcpy_chk	c2r-symbol
+kernel__bpf__stackmap	stack_map_build_id_set_valid	V, not yet
+kernel__bpf__stackmap	stack_map_get_build_id_offset_sleepable	V, not yet
+kernel__bpf__stackmap	stack_map_get_build_id_offset	V, not yet
+kernel__bpf__stackmap	bpf_stackmap_extract	V, not yet
+kernel__time__timekeeping	fortify_memcpy_chk	c2r-symbol
+kernel__time__timekeeping	update_fast_timekeeper	V, not yet
+kernel__time__timekeeping	halt_fast_timekeeper	V, not yet
+kernel__time__timekeeping	timekeeping_restore_shadow	V, not yet
+kernel__time__timekeeping	timekeeping_update_from_shadow	V, not yet
+kernel__time__timekeeping	do_settimeofday64	V, not yet
+kernel__time__timekeeping	__timekeeping_inject_offset	V, not yet
+kernel__time__timekeeping	timekeeping_inject_offset	V, not yet
+kernel__time__timekeeping	change_clocksource	V, not yet
+kernel__time__timekeeping	timekeeping_init	V, not yet
+kernel__time__timekeeping	timekeeping_inject_sleeptime64	V, not yet
+kernel__time__timekeeping	timekeeping_resume	V, not yet
+kernel__time__timekeeping	timekeeping_suspend	V, not yet
+kernel__time__timekeeping	__timekeeping_advance	V, not yet
+kernel__time__timekeeping	timekeeping_advance	V, not yet
+kernel__time__timekeeping	__do_adjtimex	V, not yet
+kernel__time__timekeeping	do_adjtimex	V, not yet
+kernel__unwind__deferred	fortify_memset_chk	c2r-symbol
+kernel__unwind__deferred	unwind_deferred_init	V, not yet
+kernel__unwind__deferred	unwind_task_init	V, not yet
+mm__ksm	fortify_memset_chk	c2r-symbol
+mm__ksm	mas_init	V, not yet
+mm__ksm	vma_iter_init	V, not yet
+mm__ksm	scan_get_next_rmap_item	V, not yet
+security__security	fortify_memset_chk	c2r-symbol
+security__security	lsmprop_init	V, not yet
+security__security	security_release_secctx	V, not yet
+security__security	security_inode_getsecctx	V, not yet

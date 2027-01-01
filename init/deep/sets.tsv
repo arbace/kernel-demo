@@ -1,0 +1,11 @@
+# the parts in sets of a start each: name, the words after only=
+s1	sysfiles,procfiles,debugfiles,given,knobs
+s2	sem,shm,msg,mqueue,aio,locks,compat,sweep64,sweep32,uringsetup,uringfiles,uringregs,uringbufs,uringwaits
+s3	bpfmaps,bpfkfuncs,bpfgraph,bpfiters,bpftrace,bpfgroups,bpfjoined,bpfnames,bpfmore,bpfwalks
+s4	huge,thp,ksm,swap,advice,policy,memblocks,cgtree,cgold,sched,hotplug,clocks
+s5	tracefs,tracewords,probes,perf,evtrace,evperf tsc=reliable
+s6	evbpf,evtwo,seccomp,ptrace,keys,audit,landlock,ns,mounts,watch,core
+s7	disk,tables,limits,mirror,quota,cipher,sealed,holes,over,served,flash,beneath,peaks,hugefiles,asides
+s8	packed,layers,squash,pressure,far,armor,signals,faults,rseq,old32
+s9	within,owndisk
+s10	great,ruled,asks,bpflate

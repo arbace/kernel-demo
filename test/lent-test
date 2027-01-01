@@ -1,0 +1,98 @@
+#!/usr/bin/env python3
+"""test/lent-test: the generated harness's runner (harness/gen/run.c) on a file of our own, compiled twice (-O2 and -O0) as the two sides, without a kernel's unit.
+Lent memory: a function that reads behind an untyped address far from its argument ends on no case without it and on many with it; the two sides then agree, though one asks for the places in another order; and a planted fault
+in such a place, one of the result, one of a structure's padding on the stack that is handed out, are told. It needs a gcc (GCC, or the host's) and writes below .tmp alone."""
+import os, re, shutil, struct, subprocess, sys, tempfile
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); GEN = REPO + '/harness/gen/'; GCC = os.environ.get('GCC', 'gcc')
+sys.dont_write_bytecode = True
+UNIT = r'''
+typedef unsigned long u64;
+struct node { long v; struct node *next; void *data; char *name; char c; };
+struct box { char c; long v; };
+void u_sink(struct box *);
+long u_far(struct node *n) { struct node *m = n->next->next->next->next->next->next->next->next->next->next; long r = m->v + m->next->v; m->v = r ^ FAULT; m->c = 1; return r + RESULT; }
+long u_order(struct node *n) {
+#if ORDER
+	long b = n->next->next->next->next->next->next->next->v, a = n->next->next->next->next->next->next->data != 0;
+#else
+	long a = n->next->next->next->next->next->next->data != 0, b = n->next->next->next->next->next->next->next->v;
+#endif
+	return a * 3 + b; }
+long u_data(struct node *n) { u64 *p = n->next->next->next->next->next->data; long r = 0; for (int i = 0; i < 40; i++) r += p[i]; p[7] = r; return r; }
+long u_more(struct node *n) { struct node *m = n->next->next->next->next->next->next; long r = m->v; if (MORE && m->next && m->next->next) r += *(volatile long *)&m->next->next->v & 0; return r; }
+long u_null(struct node *n) { return *(volatile long *)(8 * (n != 0) & 0); }
+long u_box(long v) { struct box b; if (CLEAR) __builtin_memset(&b, 0, sizeof b); b.c = 1; b.v = v; u_sink(&b); return 0; }
+'''
+FUNCS = 'far', 'order', 'data', 'more', 'null', 'box'
+# the types, as kh.py writes them: kind, size, to, n, mem, nmem, cons, sgn, sem, callbacks
+TYPES = 'i 8 -1 0 0 0 0 1 0 -1;s 40 0 0 0 5 0 0 0 -1;p 8 1 0 0 0 0 0 0 -1;v 0 -1 0 0 0 0 0 0 -1;p 8 3 0 0 0 0 0 0 -1;i 1 -1 0 0 0 0 1 1 -1;p 8 5 0 0 0 0 0 0 -1;f 0 0 0 5 1 0 0 0 -1;i 1 -1 0 0 0 0 1 0 -1;f 0 0 0 6 1 0 0 0 -1;' \
+        's 16 0 0 7 2 0 0 0 -1;p 8 10 0 0 0 0 0 0 -1;f 0 -1 0 9 1 0 0 0 -1'.split(';')
+MEMBERS = '0 0;8 2;16 4;24 6;32 8;0 2;0 0;0 8;8 0;0 11'.split(';')
+REC = struct.Struct('<i' + 'IIIIQQQQ' * 6)
+
+
+def sh(*a, **k):
+    r = subprocess.run(['nice', '-n', '19', *a], capture_output=True, text=True, **k)
+    if r.returncode: raise SystemExit('lent-test: %s: %s' % (' '.join(a)[:200], (r.stderr or r.stdout)[-1500:]))
+    return r.stdout
+
+
+def main():
+    os.makedirs(REPO + '/.tmp', exist_ok=True); d = tempfile.mkdtemp(prefix='lent-test.', dir=REPO + '/.tmp'); bad = 0
+    try:
+        for s in 'run.c', 'stub.S': sh(GCC, '-O2', '-g0', '-fno-strict-aliasing', '-mno-red-zone', '-mincoming-stack-boundary=3', '-w', '-c', '-o', '%s/%s.o' % (d, s), GEN + s)
+        open(d + '/unit.c', 'w').write(UNIT)
+        with open(d + '/spec', 'w') as f:
+            f.write('%d %d 1 0 %d 0 0\n' % (len(TYPES), len(MEMBERS), len(FUNCS)) + '\n'.join(TYPES) + '\n')
+            for m in MEMBERS: f.write('%s 0 0 %s 0 0 0\n' % tuple(m.split()))
+            f.write('sink 12 0\n' + ''.join('%s %d 3\n' % (n, 9 if n == 'box' else 7) for n in FUNCS) + '0 0 0\n' * len(FUNCS))
+
+        def side(name, opt, **w):
+            w = dict(dict(FAULT=0, RESULT=0, ORDER=0, MORE=0, CLEAR=1), **w); o = '%s/%s' % (d, name)
+            sh(GCC, opt, '-w', '-fno-strict-aliasing', '-fno-delete-null-pointer-checks', '-fcf-protection=none', '-mno-red-zone', *['-D%s=%d' % x for x in w.items()], '-c', '-o', o + '.o', d + '/unit.c')
+            sh(GCC, '-static', '-no-pie', '-z', 'noexecstack', '-Wl,-Ttext-segment=0x41000000', '-Wl,--section-start=khstub=0x48000000', '-Wl,--no-warn-rwx-segments', '-Wl,--defsym=u_sink=0x48000000', '-o', o,
+               d + '/run.c.o', d + '/stub.S.o', o + '.o')
+            at = {m[3]: (int(m[1], 16), int(m[2], 16)) for m in re.finditer(r'^(\w+) (\w+) T u_(\w+)$', sh('nm', '-S', o), re.M) if m[3] in FUNCS}
+            with open(o + '.side', 'w') as f:
+                f.write('%d 0 0 0 0 0 %x %x 0 0 0 0\n' % (len(FUNCS), min(a for a, _ in at.values()), max(a + z for a, z in at.values())) + ''.join('%x\n' % at[n][0] for n in FUNCS) + '0\n0\n0\n0\n')
+            return o
+
+        def record(o, mode, tag, *more, **env):
+            sh(o, d + '/spec', o + '.side', mode, '%s/%s.cases' % (d, tag), o + '.out', o + '.hits', *more, env=dict(os.environ, **env)); b = open(o + '.out', 'rb').read()
+            return [REC.unpack_from(b, k * REC.size) for k in range(len(b) // REC.size)]
+
+        def row(what, ok, said):
+            nonlocal bad
+            bad += not ok; print('%s: %s: %s' % ('ok' if ok else 'WRONG', what, said))
+
+        def ended(R):
+            n = dict.fromkeys(FUNCS, 0)
+            for r in R:
+                for q in range(r[0]): n[FUNCS[r[2 + 8 * q]]] += r[1 + 8 * q] == 0
+            return n
+
+        def differ(A, B, old=False):
+            """The functions with a call that ended on the first side and is another on the second."""
+            out = set()
+            for a, b in zip(A, B):
+                for q in range(a[0]):
+                    x, y = a[1 + 8 * q:9 + 8 * q], b[1 + 8 * q:9 + 8 * q]
+                    if x[0]: break
+                    if q >= b[0] or y[0] or x[4:6] != y[4:6] or x[7] != y[7] or old and (y[2] >> 16 & 255) > x[2] >> 24: out.add(FUNCS[x[1]]); break
+            return out
+        c, far = side('c', '-O2'), ('far', 'order', 'data', 'more')
+        n = ended(record(c, 'gen', 'plain', '200', '1')); row('without lent memory no case reads forty words behind an address of no type, five structures deep', not n['data'], n)
+        A = record(c, 'gen', 'lent', '200', '1', KH_LENT='1'); n = ended(A); row('with it many do, and what reads at null still faults', all(n[f] >= 20 for f in far) and not n['null'], n)
+        row('the same cases again are the same', record(c, 'replay', 'lent') == A, '%d records' % len(A))
+        for what, opt, w, want in (('the same text at -O0', '-O0', {}, set()), ('the places asked for in another order', '-O0', dict(ORDER=1), set()), ('one place more read, nothing written', '-O0', dict(MORE=1), set()),
+                                   ('another number written into a lent place', '-O0', dict(FAULT=1), {'far'}), ('another result', '-O2', dict(RESULT=1), {'far'})):
+            g = differ(A, record(side('r', opt, **w), 'replay', 'lent')); row(what, g == want, 'differs in ' + (' '.join(sorted(g)) or 'nothing'))
+        O = record(c, 'replay', 'lent', KH_OLD='1')
+        for what, w, want in (('a structure on the stack handed out, its padding cleared on both sides', {}, set()), ('its padding cleared on the first side alone', dict(CLEAR=0), {'box'})):
+            g = differ(O, record(side('r', '-O0', **w), 'replay', 'lent', KH_OLD='1'), True); row(what, g == want, 'differs in ' + (' '.join(sorted(g)) or 'nothing'))
+        n = ended(record(c, 'gen', 'edge', '100', '1', KH_LENT='1', KH_EDGE='1')); row('numbers at the edges are drawn beside it', n['box'] >= 90, n)
+    finally: shutil.rmtree(d, ignore_errors=True)
+    print('lent-test: %s' % ('as it must be' if not bad else '%d WRONG' % bad)); return 1 if bad else 0
+
+
+sys.exit(main())

@@ -1,0 +1,57 @@
+# init/tables.c on kdvmm, one start each: the C kernel of ref/build-alp.edn and alp-9. For each file its first lines, their number and two digests; what the kernel wrote itself at the start is left out.
+
+## C
+init: begins
+/proc/kallsyms
+  T srso_alias_untrain_ret
+  T _stext
+  lines 163867, in their order 17387579843862545572, in any order 8766555054646364710
+/d/dynamic_debug/control
+  # filename:lineno [module]function flags format
+  init/main.c:1250 [main]initcall_blacklist =p "blacklisting initcall %s\n"
+  lines 1868, in their order 9388265068877362661, in any order 7512031072101975976
+/d/kprobes/blacklist
+  warn_thunk_thunk
+  asm_exc_divide_error
+  lines 707, in their order 14018983188983034045, in any order 16093349127082524729
+/t/eval_map: error 2
+/t/printk_formats
+  "CPU_ON"
+  "CPU_ON"
+  lines 164, in their order 6830013885430155813, in any order 5803157027574162190
+/t/available_events
+  initcall:initcall_finish
+  initcall:initcall_start
+  lines 1487, in their order 6331384626266445512, in any order 10802233314428591582
+ids of trace events: 1487, without one 0, the first 21, the last 1507, in their order 13638383181081465813
+init: ends
+ACPI: PM: Preparing to enter system sleep state S5
+reboot: Power down
+
+## alp-9
+init: begins
+/proc/kallsyms
+  T srso_alias_untrain_ret
+  T _stext
+  lines 159816, in their order 10251216660866655592, in any order 15884652777776627203
+/d/dynamic_debug/control
+  # filename:lineno [module]function flags format
+  init/main.c:1250 [main]initcall_blacklist =p "blacklisting initcall %s\n"
+  lines 1868, in their order 9388265068877362661, in any order 7512031072101975976
+/d/kprobes/blacklist
+  warn_thunk_thunk
+  asm_exc_divide_error
+  lines 712, in their order 11045032356592381685, in any order 15787176723194563396
+/t/eval_map: error 2
+/t/printk_formats
+  "CPU_ON"
+  "CPU_ON"
+  lines 164, in their order 6830013885430155813, in any order 5803157027574162190
+/t/available_events
+  initcall:initcall_finish
+  initcall:initcall_start
+  lines 1487, in their order 6331384626266445512, in any order 10802233314428591582
+ids of trace events: 1487, without one 0, the first 21, the last 1507, in their order 13638383181081465813
+init: ends
+ACPI: PM: Preparing to enter system sleep state S5
+reboot: Power down

@@ -1,0 +1,217 @@
+;; What the generated harness (bin/run-kh) knows of the kernel beyond its types; tab-separated, read by bin/lib/kh.py. No text of the kernel's: names alone.
+;; support OBJECT     the reference's own object, linked once a side: a unit's import it defines is that code, the same for both, not a call out
+;; noreturn NAME      an import that never returns (declared so by a macro the reader below does not see)
+;; pure NAME          an import of its arguments alone: its answer is theirs, and its call is not logged (a compiler may drop or join it)
+;; var NAME RULE      an imported variable: zero, const N, count N (N, in one case of six in an interrupt), below N; one without a line is drawn by its type
+;; (var NAME all: a table of no bound whose every element is drawn; zeros without it)
+;; fills NAME         an import that fills the structure on the stack its caller hands it: what it left out would be the stack's old bytes
+;; gives NAME STRUCTURE [UNIT]   an import whose untyped address is an entry of a tree: the STRUCTURE there (in one unit: another), or a number
+;; name NAME RULE     a parameter or a member of this name: const N, range A B, zero
+;; (as NAME STARS: a parameter whose C type is an untyped address: STARS pointers to the structure NAME, 1 without a number; chain: list nodes
+;; one after the other, the last one's next null; alone: a list's head or node that is in no list yet)
+;; (kids STRUCTURE MEMBER [PARENT OF MINE]: a list of up to three of the structure, linked by the member; PARENT points back to the structure OF whose member MINE the list is)
+;; (tag I.J ...: a member that says what the two unions after it hold, one in the other: for each of its values the place of the outer's member
+;; and of the inner's)
+;; member STRUCTURE NAME RULE   a member of one structure
+;; (mask M: a number and M; bytes N: a buffer of N bytes)
+;; unit UNIT STRUCTURE NAME RULE   a member in one unit alone: what its untyped address is there
+;; table UNIT VARIABLE STRUCTURE MEMBER   the unit's own table of lists, as its start would make it, of one head: up to three of the structure, linked by the member;
+;; patched: its address is in the code, set at the start; bytes N in place of the two: the pointer is a device's N bytes of registers in three cases of four
+;; (up STRUCTURE: a member that points to the STRUCTURE whose array holds this one: such a one is drawn as an element of it, never by itself)
+;; own UNIT VARIABLE STRUCTURE PARAMETER   the unit's functions take PARAMETER for an element of its own table VARIABLE (they subtract the table's address)
+;; still UNIT VARIABLE   an integer of the unit's own that `run-kh own` leaves as the start has it: the length of a table of its own, which no other value fits
+;; high UNIT NAME ADDRESS    an imported mark of the linker's, of no size, that the unit's code takes the kernel's own start from: at an address like the kernel's
+;; param UNIT FUNCTION PARAMETER RULE    (FUNCTION *: of every function of the unit) one parameter, by the function's documented contract: the reason after it
+;; (param UNIT FUNCTION return sign: the answer is a comparison's of memory, of which C promises the sign alone; a compiler that compares the words itself gives -1, 0 or 1)
+support	lib/string.o
+support	lib/ctype.o
+support	lib/hexdump.o
+support	lib/kstrtox.o
+support	lib/cmdline.o
+support	lib/find_bit.o
+support	arch/x86/lib/hweight.o
+support	lib/bitmap.o
+support	lib/sort.o
+support	lib/list_sort.o
+support	lib/vsprintf.o
+support	lib/uuid.o
+support	lib/siphash.o
+support	lib/string_helpers.o
+support	lib/math/gcd.o
+support	lib/math/int_pow.o
+support	lib/math/int_sqrt.o
+support	lib/math/div64.o
+support	lib/math/reciprocal_div.o
+support	lib/bcd.o
+support	lib/rbtree.o
+support	lib/llist.o
+support	lib/seq_buf.o
+support	lib/usercopy.o
+support	lib/argv_split.o
+support	kernel/time/timeconv.o
+support	arch/x86/lib/copy_user_64.o
+support	arch/x86/lib/copy_user_uncached_64.o
+support	arch/x86/lib/clear_page_64.o
+support	arch/x86/lib/copy_page_64.o
+support	arch/x86/lib/getuser.o
+support	arch/x86/lib/putuser.o
+support	arch/x86/lib/usercopy_64.o
+support	arch/x86/lib/usercopy.o
+support	arch/x86/lib/cmpxchg16b_emu.o
+support	arch/x86/lib/iomem.o
+support	arch/x86/kernel/irqflags.o
+support	arch/x86/entry/thunk.o
+support	kernel/time/time.o
+fills	__fs_parse
+gives	xas_load	folio
+gives	xas_find	folio
+gives	xas_find_marked	folio
+gives	xas_find_conflict	folio
+gives	__xas_next	folio
+gives	__xas_prev	folio
+gives	xas_load	ida_bitmap	lib__idr
+gives	xas_find	ida_bitmap	lib__idr
+gives	xas_find_marked	ida_bitmap	lib__idr
+var	__apicdrivers	all
+var	this_cpu_off	zero
+var	__per_cpu_offset	zero
+var	__preempt_count	count 0x8000000000000000	64 bits, the inverse of `reschedule` the highest (0x80000000 until 27 December: every call then ran as if in an NMI)
+var	cpu_number	zero
+var	fg_console	below 63	an index into the consoles' tables, which nobody checks
+var	pcpu_hot	zero
+var	system_state	zero
+var	nr_cpu_ids	below 257	the masks of CPUs have 256 bits (CONFIG_NR_CPUS): a larger number reads past them
+var	nr_node_ids	below 65	the masks of nodes have 64 bits
+var	oops_in_progress	zero
+var	phys_base	zero
+var	hardirq_stack_ptr	const 0x70010000	the runner's stack, its lower half: what a call leaves on a stack is no data
+var	vmemmap_base	const 0x62000000	the runner's PAGES and ARENA: the page of an address and the address of a page are there
+var	page_offset_base	const 0x60000000
+name	folioq_slot	range 0 30	a place in a queue's table of 31
+name	first_slot	range 0 30
+name	nr_segs	range 0 30	its bytes are folioq_slot's too
+name	xarray_start	range 0 30	and these
+name	cpu	const 0
+name	gfp	const 3264
+name	gfp_flags	const 3264
+name	gfp_mask	const 3264
+member	net_device	dev_addr	bytes 32	MAX_ADDR_LEN: every reader takes them all
+member	vring_virtqueue	layout	tag 0.0 1.0 0.0 1.0	split or packed: which of the two the union holds
+member	iov_iter	iter_type	tag 1.5 1.0 1.2 1.1 1.3 1.4 1.5	its pointer's kind
+member	plist_node	prio_list	alone	the unit's own calls link them
+member	plist_node	node_list	alone
+member	plist_head	node_list	alone
+member	uart_port	type	range 0 22
+member	scatterlist	page_link	mask 0xffffffffffffffc3	a page's address with two flags: a page's number is a difference divided exactly
+unit	fs__ramfs__inode	fs_context	s_fs_info	as ramfs_fs_info
+unit	fs__ramfs__inode	super_block	s_fs_info	as ramfs_fs_info
+unit	drivers__input__mouse__psmouse-base	device	driver_data	as ps2dev
+unit	drivers__input__mouse__byd	psmouse	private	as byd_data
+unit	drivers__input__mouse__focaltech	psmouse	private	as focaltech_data
+unit	drivers__input__mouse__alps	psmouse	private	as alps_data
+unit	drivers__input__mouse__cypress_ps2	psmouse	private	as cytp_data
+unit	drivers__input__mouse__trackpoint	psmouse	private	as trackpoint_data
+unit	drivers__input__mouse__synaptics	psmouse	private	as synaptics_data
+unit	fs__libfs	file	private_data	as simple_attr
+unit	drivers__tty__serial__serial_core	tty_struct	driver_data	as uart_state
+unit	drivers__tty__serial__serial_core	device	driver_data	as tty_port
+table	arch__x86__kernel__hpet	hpet_virt_address	bytes	1024
+table	fs__dcache	dentry_hashtable	dentry	d_hash	patched
+table	fs__namespace	mount_hashtable	mount	mnt_hash
+table	fs__namespace	mountpoint_hashtable	mountpoint	m_hash
+unit	arch__x86__events__intel__p4	-	idx	range 0 17	the counters of this CPU: past them the bit set is another variable's
+unit	drivers__tty__tty_io	file	private_data	as tty_file_private
+param	drivers__input__serio__libps2	ps2_command	param	bytes 16	as many bytes as the command says, 15 at most
+param	drivers__input__serio__libps2	__ps2_command	param	bytes 16
+param	drivers__input__mouse__alps	alps_decode_buttons_v3	p	bytes 8	a packet, or the answer to a command: the driver's own buffers
+param	drivers__input__mouse__alps	alps_decode_dolphin	p	bytes 8
+param	drivers__input__mouse__alps	alps_decode_packet_v7	p	bytes 8
+param	drivers__input__mouse__alps	alps_decode_pinnacle	p	bytes 8
+param	drivers__input__mouse__alps	alps_decode_rushmore	p	bytes 8
+param	drivers__input__mouse__alps	alps_decode_ss4_v2	p	bytes 8
+param	drivers__input__mouse__alps	alps_decode_packet_v7	psmouse	object	never null: gcc leaves out its load where the packet has no answer, rustc does not
+param	drivers__input__mouse__alps	alps_match_table	e7	bytes 4
+param	drivers__input__mouse__alps	alps_match_table	ec	bytes 4
+param	drivers__input__mouse__alps	alps_rpt_cmd	param	bytes 4
+param	lib__nmi_backtrace	nmi_trigger_cpumask_backtrace	exclude_cpu	range -1 63	a CPU's number, or none: it is taken out of a mask of 64
+param	kernel__panic	add_taint	flag	range 0 18	a taint's number
+param	kernel__panic	test_taint	flag	range 0 18	a taint's number
+param	kernel__panic	add_taint	lockdep_ok	range 0 1	an enumeration of two
+param	kernel__panic	__warn	taint	range 0 18	a taint's number
+param	drivers__tty__serial__8250__8250_core	serial8250_get_port	line	range 0 3	a place in the table of ports, four in this configuration
+param	drivers__tty__serial__8250__8250_core	serial8250_setup_port	index	range 0 3	a place in the table of ports, four in this configuration
+param	drivers__tty__serial__8250__8250_core	serial8250_suspend_port	line	range 0 3	a place in the table of ports, four in this configuration
+param	drivers__tty__serial__8250__8250_core	serial8250_resume_port	line	range 0 3	a place in the table of ports, four in this configuration
+param	drivers__tty__serial__8250__8250_core	serial8250_unregister_port	line	range 0 3	a place in the table of ports, four in this configuration
+member	vivaldi_data	num_function_row_keys	range 0 24	the places of its array
+member	uart_port	line	range 0 3
+var	nr_uarts	const 4
+member	console	index	range 0 3
+param	drivers__tty__serial__8250__8250_core	univ8250_console_device_lock	co	object	a registered console, never null
+param	drivers__tty__serial__8250__8250_core	univ8250_console_device_unlock	co	object	a registered console, never null
+param	drivers__input__vivaldi-fmap	vivaldi_function_row_physmap_show	data	object	its loop has no effect without sysfs: gcc never reads it, the Rust does
+param	drivers__rtc__lib	rtc_month_days	month	range 0 11	a place in the table of the months: C reads past it, the Rust stops
+param	drivers__rtc__lib	rtc_year_days	month	range 0 11	a place in the table of the months
+param	lib__vsprintf	put_dec_trunc8	r	range 0 99999999	eight digits at most: its table has a hundred pairs
+param	lib__vsprintf	put_dec_full8	r	range 0 99999999	eight digits at most: its table has a hundred pairs
+param	arch__x86__kernel__e820	cpcompare	a	as change_member 2	sort gives the address of an element
+param	arch__x86__kernel__e820	cpcompare	b	as change_member 2
+param	drivers__rtc__rtc-mc146818-lib	mc146818_get_time_callback	param_in	as mc146818_get_time_callback_param
+param	drivers__tty__serial__8250__8250_core	serial8250_interrupt	dev_id	as irq_info
+param	drivers__tty__serial__serial_core	serial_match_port	data	as uart_match
+param	kernel__params	param_array_free	arg	as kparam_array
+param	kernel__printk__nbcon	nbcon_kthread_func	__console	as console
+param	lib__list_sort	merge	a	chain	a merged run ends in null
+param	lib__list_sort	merge	b	chain
+param	lib__list_sort	merge_final	a	chain
+param	lib__list_sort	merge_final	b	chain
+param	drivers__tty__tty_io	this_tty	t	as tty_struct	the terminal the walk over the open files looks for
+own	kernel__time__ntp	tk_ntp_data	ntp_data	ntpdata
+member	zone	zone_pgdat	up pglist_data
+name	tkid	range 0 0	one timekeeper in this configuration: its table has one row
+member	x86_topology_system	dom_shifts	range 0 15
+param	arch__x86__kernel__cpu__topology	topology_register_boot_apic	apic_id	range 0 0x7fff	below MAX_LOCAL_APIC: the maps have a bit for each; the other caller of topo_register_apic checks it
+param	arch__x86__kernel__cpu__topology	topo_register_apic	apic_id	range 0 0x7fff	below MAX_LOCAL_APIC, as its caller has checked
+member	tty_ldisc_ops	num	range 0 30	an index into the disciplines' table of 31, which nobody checks
+param	kernel__softirq	open_softirq	nr	range 0 9	one of the ten softirqs' numbers: an index nobody checks
+member	vc_draw_region	from	mask 0x7ffffffe	an address of 16-bit cells; the length is the difference of the two
+member	vc_draw_region	to	mask 0x7ffffffe
+param	kernel__reboot	sys_off_notify	nb	as sys_off_handler	the block it is called with is the first member of a handler
+param	kernel__time__timer	run_timer_base	index	const 0	the one timer base of this configuration: an index nobody checks
+own	mm__mm_init	contig_page_data	pglist_data	pgdat	NODE_DATA's only node: the functions find it by a zone's link too
+unit	mm__mmap	vm_area_struct	vm_private_data	as vm_special_mapping	a special mapping is all this unit keeps there
+param	arch__x86__kernel__apic__io_apic	*	ioapic	range 0 127	an index into the controllers' table of 128, which nobody checks
+param	arch__x86__kernel__apic__io_apic	*	ioapic_idx	range 0 127
+param	arch__x86__kernel__apic__io_apic	*	apic	range 0 127
+param	mm__slub	*	nid	const 0	the one node of this configuration: a bit in a set of 64, which nobody checks
+param	arch__x86__events__amd__ibs	*	br_target_idx	range 0 7	an index into the eight registers read: nobody checks it, and gcc loads by it only when the answer needs it
+high	arch__x86__kernel__setup	_text	ffffffff80800000
+high	arch__x86__kernel__setup	_etext	ffffffff81000000
+high	arch__x86__kernel__setup	__end_rodata	ffffffff82000000
+high	arch__x86__kernel__setup	_edata	ffffffff83000000
+high	arch__x86__kernel__setup	__bss_stop	ffffffff84000000
+param	kernel__events__core	perf_event_comm_output	data	as perf_comm_event	an untyped word; its flag is a bool, which gcc shifts as it is
+member	unwind_work	bit	range 2 63	a bit's number in one word, two of them reserved
+param	kernel__events__core	perf_event_switch_output	data	as perf_switch_event
+param	kernel__events__core	perf_event_task_output	data	as perf_task_event
+param	kernel__events__core	perf_event_namespaces_output	data	as perf_namespaces_event
+param	kernel__events__core	perf_event_mmap_output	data	as perf_mmap_event
+param	kernel__events__core	perf_event_mmap_match	data	as perf_mmap_event
+param	kernel__events__core	__perf_event_output_stop	data	as remote_output
+param	kernel__events__core	perf_event_ksymbol_output	data	as perf_ksymbol_event
+param	kernel__events__core	perf_event_bpf_output	data	as perf_bpf_event
+param	kernel__events__core	perf_callchain_deferred_output	data	as perf_callchain_deferred_event
+param	kernel__events__core	perf_event_text_poke_output	data	as perf_text_poke_event
+member	mount	mnt_mounts	kids mount mnt_child mnt_parent mount mnt_mounts	the mounts below one
+member	fwnode_handle	suppliers	kids fwnode_link c_hook
+member	fwnode_handle	consumers	kids fwnode_link s_hook
+member	tty_driver	num	length termios 8	so many of its lines' tables
+param	arch__x86__events__intel__ds	get_next_pebs_record_by_bit	bit	range 0 63	a counter's number: its bit is tested in a word on the stack, and beyond it lies what each compiler put there
+param	block__t10-pi	ext_pi_ref_escape	ref_tag	bytes 6	a tag of six bytes, as its declaration says
+member	crypto_alg	cra_alignmask	range 0 15	an alignment's mask, at most MAX_CIPHER_ALIGNMASK where a buffer on the stack is aligned by it
+member		_skb_refdst	as dst_entry	a packet's route, kept as a number with a flag in its lowest bit (the member of a structure without a name)
+unit	crypto__cipher	crypto_alg	cra_blocksize	range 1 16	a cipher's block, at most MAX_CIPHER_BLOCKSIZE (checked where it is registered)
+still	mm__vmalloc	nr_vmap_nodes	the one node until vmalloc_init has made a table of more
+own	mm__kfence__report	kfence_metadata	kfence_metadata	meta	an entry of the table the variable points to: its number is the difference of the two
+param	net__shaper__shaper	net_shaper_handle_cmp	return	sign	memcmp's own answer, handed on
+param	lib__zstd__compress__zstd_ldm	ZSTD_ldm_gear_reset	minMatchLength	range 0 4096	a match's least length: the function has no effect in C, so gcc leaves its loop out, and a number of 60 bits is no end for the Rust that keeps it

@@ -1,0 +1,1641 @@
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HEFI stub: Loaded initrd from LINUX_EFI_INITRD_MEDIA_GUID device path
+Linux version 7.3.11-0-virt (kd@kd) (gcc (Alpine 15.2.0) 15.2.0, GNU ld (GNU Binutils) 2.45.1) #1-Alpine SMP PREEMPT_DYNAMIC 2026-12-23 12:06:21
+Command line: console=ttyS0 earlyprintk=serial nokaslr rdinit=/init panic=-1 printk.time=0 initramfs_async=0 lsm=landlock,lockdown,yama,loadpin,safesetid,integrity,apparmor efi=debug video=640x480  initrd=initrd
+BIOS-provided physical RAM map:
+BIOS-e820: [mem 0x0000000000000000-0x000000000009ffff]  System RAM
+BIOS-e820: [gap 0x00000000000a0000-0x00000000000fffff]
+BIOS-e820: [mem 0x0000000000100000-0x00000000007fffff]  System RAM
+BIOS-e820: [mem 0x0000000000800000-0x0000000000807fff]  ACPI NVS
+BIOS-e820: [mem 0x0000000000808000-0x000000000080afff]  System RAM
+BIOS-e820: [mem 0x000000000080b000-0x000000000080bfff]  ACPI NVS
+BIOS-e820: [mem 0x000000000080c000-0x0000000000810fff]  System RAM
+BIOS-e820: [mem 0x0000000000811000-0x00000000008fffff]  ACPI NVS
+BIOS-e820: [mem 0x0000000000900000-0x000000003ee41fff]  System RAM
+BIOS-e820: [mem 0x000000003ee42000-0x000000003ef02fff]  device reserved
+BIOS-e820: [mem 0x000000003ef03000-0x000000003f8ecfff]  System RAM
+BIOS-e820: [mem 0x000000003f8ed000-0x000000003fb6cfff]  device reserved
+BIOS-e820: [mem 0x000000003fb6d000-0x000000003fb7efff]  ACPI data
+BIOS-e820: [mem 0x000000003fb7f000-0x000000003fbfefff]  ACPI NVS
+BIOS-e820: [mem 0x000000003fbff000-0x000000003feaffff]  System RAM
+BIOS-e820: [mem 0x000000003feb0000-0x000000003feb3fff]  device reserved
+BIOS-e820: [mem 0x000000003feb4000-0x000000003feb5fff]  ACPI NVS
+BIOS-e820: [mem 0x000000003feb6000-0x000000003fef3fff]  System RAM
+BIOS-e820: [mem 0x000000003fef4000-0x000000003ff77fff]  device reserved
+BIOS-e820: [mem 0x000000003ff78000-0x000000003fffffff]  ACPI NVS
+BIOS-e820: [gap 0x0000000040000000-0x00000000dfffffff]
+BIOS-e820: [mem 0x00000000e0000000-0x00000000efffffff]  device reserved
+BIOS-e820: [gap 0x00000000f0000000-0x000000fcffffffff]
+BIOS-e820: [mem 0x000000fd00000000-0x000000ffffffffff]  device reserved
+NX (Execute Disable) protection: active
+APIC: Static calls initialized
+efi: EFI v2.7 by EDK II
+efi: SMBIOS=0x3f988000 ACPI=0x3fb7e000 ACPI 2.0=0x3fb7e014 MEMATTR=0x3d200018 INITRD=0x3d1e4f18 RNG=0x3fb72018 
+random: crng init done
+efi: mem00: [Conventional|   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x0000000000000000-0x000000000009ffff] (0MB)
+efi: mem01: [Conventional|   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x0000000000100000-0x00000000007fffff] (7MB)
+efi: mem02: [ACPI Mem NVS|   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x0000000000800000-0x0000000000807fff] (0MB)
+efi: mem03: [Conventional|   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x0000000000808000-0x000000000080afff] (0MB)
+efi: mem04: [ACPI Mem NVS|   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000000080b000-0x000000000080bfff] (0MB)
+efi: mem05: [Conventional|   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000000080c000-0x0000000000810fff] (0MB)
+efi: mem06: [ACPI Mem NVS|   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x0000000000811000-0x00000000008fffff] (0MB)
+efi: mem07: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x0000000000900000-0x000000000177ffff] (14MB)
+efi: mem08: [Conventional|   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x0000000001780000-0x0000000001ffffff] (8MB)
+efi: mem09: [Loader Code |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x0000000002000000-0x00000000051fffff] (50MB)
+efi: mem10: [Conventional|   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x0000000005200000-0x000000003b27afff] (864MB)
+efi: mem11: [Loader Code |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003b27b000-0x000000003bf6bfff] (12MB)
+efi: mem12: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003bf6c000-0x000000003bf8bfff] (0MB)
+efi: mem13: [Conventional|   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003bf8c000-0x000000003ca36fff] (10MB)
+efi: mem14: [Loader Data |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003ca37000-0x000000003d1e5fff] (7MB)
+efi: mem15: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d1e6000-0x000000003d385fff] (1MB)
+efi: mem16: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d386000-0x000000003d478fff] (0MB)
+efi: mem17: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d479000-0x000000003d48bfff] (0MB)
+efi: mem18: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d48c000-0x000000003d49ffff] (0MB)
+efi: mem19: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d4a0000-0x000000003d4a3fff] (0MB)
+efi: mem20: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d4a4000-0x000000003d4e2fff] (0MB)
+efi: mem21: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d4e3000-0x000000003d4e4fff] (0MB)
+efi: mem22: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d4e5000-0x000000003d4fdfff] (0MB)
+efi: mem23: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d4fe000-0x000000003d501fff] (0MB)
+efi: mem24: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d502000-0x000000003d508fff] (0MB)
+efi: mem25: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d509000-0x000000003d50bfff] (0MB)
+efi: mem26: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d50c000-0x000000003d51dfff] (0MB)
+efi: mem27: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d51e000-0x000000003d521fff] (0MB)
+efi: mem28: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d522000-0x000000003d527fff] (0MB)
+efi: mem29: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d528000-0x000000003d52bfff] (0MB)
+efi: mem30: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d52c000-0x000000003d538fff] (0MB)
+efi: mem31: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d539000-0x000000003d545fff] (0MB)
+efi: mem32: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d546000-0x000000003d575fff] (0MB)
+efi: mem33: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d576000-0x000000003d589fff] (0MB)
+efi: mem34: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d58a000-0x000000003d59ffff] (0MB)
+efi: mem35: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d5a0000-0x000000003d5a2fff] (0MB)
+efi: mem36: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d5a3000-0x000000003d5c0fff] (0MB)
+efi: mem37: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d5c1000-0x000000003d5c2fff] (0MB)
+efi: mem38: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d5c3000-0x000000003d5ebfff] (0MB)
+efi: mem39: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d5ec000-0x000000003d5f6fff] (0MB)
+efi: mem40: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d5f7000-0x000000003d605fff] (0MB)
+efi: mem41: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d606000-0x000000003d607fff] (0MB)
+efi: mem42: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d608000-0x000000003d629fff] (0MB)
+efi: mem43: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d62a000-0x000000003d62ffff] (0MB)
+efi: mem44: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d630000-0x000000003d65efff] (0MB)
+efi: mem45: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d65f000-0x000000003d661fff] (0MB)
+efi: mem46: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d662000-0x000000003d66efff] (0MB)
+efi: mem47: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d66f000-0x000000003d670fff] (0MB)
+efi: mem48: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d671000-0x000000003d67dfff] (0MB)
+efi: mem49: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d67e000-0x000000003d682fff] (0MB)
+efi: mem50: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d683000-0x000000003d68efff] (0MB)
+efi: mem51: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d68f000-0x000000003eae4fff] (20MB)
+efi: mem52: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003eae5000-0x000000003eafffff] (0MB)
+efi: mem53: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003eb00000-0x000000003eb01fff] (0MB)
+efi: mem54: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003eb02000-0x000000003eb04fff] (0MB)
+efi: mem55: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003eb05000-0x000000003eb07fff] (0MB)
+efi: mem56: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003eb08000-0x000000003eb0cfff] (0MB)
+efi: mem57: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003eb0d000-0x000000003eb11fff] (0MB)
+efi: mem58: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003eb12000-0x000000003eb40fff] (0MB)
+efi: mem59: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003eb41000-0x000000003eb42fff] (0MB)
+efi: mem60: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003eb43000-0x000000003eb89fff] (0MB)
+efi: mem61: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003eb8a000-0x000000003eb90fff] (0MB)
+efi: mem62: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003eb91000-0x000000003eb9afff] (0MB)
+efi: mem63: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003eb9b000-0x000000003eba1fff] (0MB)
+efi: mem64: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003eba2000-0x000000003ebb6fff] (0MB)
+efi: mem65: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003ebb7000-0x000000003ebbafff] (0MB)
+efi: mem66: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003ebbb000-0x000000003ebfffff] (0MB)
+efi: mem67: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003ec00000-0x000000003ee04fff] (2MB)
+efi: mem68: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003ee05000-0x000000003ee07fff] (0MB)
+efi: mem69: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003ee08000-0x000000003ee0bfff] (0MB)
+efi: mem70: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003ee0c000-0x000000003ee11fff] (0MB)
+efi: mem71: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003ee12000-0x000000003ee17fff] (0MB)
+efi: mem72: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003ee18000-0x000000003ee32fff] (0MB)
+efi: mem73: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003ee33000-0x000000003ee33fff] (0MB)
+efi: mem74: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003ee34000-0x000000003ee38fff] (0MB)
+efi: mem75: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003ee39000-0x000000003ee3dfff] (0MB)
+efi: mem76: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003ee3e000-0x000000003ee41fff] (0MB)
+efi: mem77: [Runtime Data|RUN|  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003ee42000-0x000000003ef02fff] (0MB)
+efi: mem78: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003ef03000-0x000000003ef09fff] (0MB)
+efi: mem79: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003ef0a000-0x000000003ef0cfff] (0MB)
+efi: mem80: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003ef0d000-0x000000003ef2dfff] (0MB)
+efi: mem81: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003ef2e000-0x000000003ef2ffff] (0MB)
+efi: mem82: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003ef30000-0x000000003ef42fff] (0MB)
+efi: mem83: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003ef43000-0x000000003ef47fff] (0MB)
+efi: mem84: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003ef48000-0x000000003ef50fff] (0MB)
+efi: mem85: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003ef51000-0x000000003ef53fff] (0MB)
+efi: mem86: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003ef54000-0x000000003ef73fff] (0MB)
+efi: mem87: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003ef74000-0x000000003ef76fff] (0MB)
+efi: mem88: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003ef77000-0x000000003ef79fff] (0MB)
+efi: mem89: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003ef7a000-0x000000003ef7cfff] (0MB)
+efi: mem90: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003ef7d000-0x000000003ef7dfff] (0MB)
+efi: mem91: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003ef7e000-0x000000003f390fff] (4MB)
+efi: mem92: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003f391000-0x000000003f3a1fff] (0MB)
+efi: mem93: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003f3a2000-0x000000003f3a5fff] (0MB)
+efi: mem94: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003f3a6000-0x000000003f3bcfff] (0MB)
+efi: mem95: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003f3bd000-0x000000003f8ecfff] (5MB)
+efi: mem96: [Runtime Data|RUN|  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003f8ed000-0x000000003f9ecfff] (1MB)
+efi: mem97: [Runtime Code|RUN|  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003f9ed000-0x000000003faecfff] (1MB)
+efi: mem98: [Reserved    |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003faed000-0x000000003fb6cfff] (0MB)
+efi: mem99: [ACPI Reclaim|   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003fb6d000-0x000000003fb7efff] (0MB)
+efi: mem100: [ACPI Mem NVS|   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003fb7f000-0x000000003fbfefff] (0MB)
+efi: mem101: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003fbff000-0x000000003fdfffff] (2MB)
+efi: mem102: [Conventional|   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003fe00000-0x000000003fe45fff] (0MB)
+efi: mem103: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003fe46000-0x000000003fe65fff] (0MB)
+efi: mem104: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003fe66000-0x000000003feaffff] (0MB)
+efi: mem105: [Reserved    |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003feb0000-0x000000003feb3fff] (0MB)
+efi: mem106: [ACPI Mem NVS|   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003feb4000-0x000000003feb5fff] (0MB)
+efi: mem107: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003feb6000-0x000000003feb6fff] (0MB)
+efi: mem108: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003feb7000-0x000000003fec7fff] (0MB)
+efi: mem109: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003fec8000-0x000000003fef3fff] (0MB)
+efi: mem110: [Runtime Data|RUN|  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003fef4000-0x000000003ff77fff] (0MB)
+efi: mem111: [ACPI Mem NVS|   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003ff78000-0x000000003fffffff] (0MB)
+efi: mem112: [Reserved    |   |  |  |  |  |  |  |  |  |  |   |  |  |  |UC] range=[0x00000000e0000000-0x00000000efffffff] (256MB)
+efi: mem113: [Reserved    |   |  |  |  |  |  |  |  |  |  |   |  |  |  |  ] range=[0x000000fd00000000-0x000000ffffffffff] (12288MB)
+DMI: SMBIOS 2.8 present.
+DMI: QEMU Standard PC (Q35 + ICH9, 2009), BIOS edk2-stable202408-prebuilt.qemu.org 08/13/2024
+DMI: Memory slots populated: 1/1
+tsc: Fast TSC calibration using PIT
+tsc: Detected 1000.007 MHz processor
+last_pfn = 0x3fef4 max_arch_pfn = 0x10000000000
+MTRR map: 4 entries (2 fixed + 2 variable; max 18), built from 8 variable MTRRs
+x86/PAT: Configuration [0-7]: WB  WC  UC- UC  WB  WP  UC- WT  
+Using GB pages for direct mapping
+Secure boot disabled
+RAMDISK: [mem 0x3ca3f000-0x3d1e1fff]
+ACPI: Early table checksum verification disabled
+ACPI: RSDP 0x000000003FB7E014 000024 (v02 BOCHS )
+ACPI: XSDT 0x000000003FB7D0E8 000054 (v01 BOCHS  BXPC     00000001      01000013)
+ACPI: FACP 0x000000003FB78000 0000F4 (v03 BOCHS  BXPC     00000001 BXPC 00000001)
+ACPI: DSDT 0x000000003FB79000 00304B (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+ACPI: FACS 0x000000003FBDD000 000040
+ACPI: APIC 0x000000003FB77000 000078 (v03 BOCHS  BXPC     00000001 BXPC 00000001)
+ACPI: HPET 0x000000003FB76000 000038 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+ACPI: MCFG 0x000000003FB75000 00003C (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+ACPI: WAET 0x000000003FB74000 000028 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+ACPI: BGRT 0x000000003FB73000 000038 (v01 INTEL  EDK2     00000002      01000013)
+ACPI: Reserving FACP table memory at [mem 0x3fb78000-0x3fb780f3]
+ACPI: Reserving DSDT table memory at [mem 0x3fb79000-0x3fb7c04a]
+ACPI: Reserving FACS table memory at [mem 0x3fbdd000-0x3fbdd03f]
+ACPI: Reserving APIC table memory at [mem 0x3fb77000-0x3fb77077]
+ACPI: Reserving HPET table memory at [mem 0x3fb76000-0x3fb76037]
+ACPI: Reserving MCFG table memory at [mem 0x3fb75000-0x3fb7503b]
+ACPI: Reserving WAET table memory at [mem 0x3fb74000-0x3fb74027]
+ACPI: Reserving BGRT table memory at [mem 0x3fb73000-0x3fb73037]
+No NUMA configuration found
+Faking a node at [mem 0x0000000000000000-0x000000003fef3fff]
+NODE_DATA(0) allocated [mem 0x3fe419c0-0x3fe45fff]
+ACPI: PM-Timer IO Port: 0x608
+ACPI: LAPIC_NMI (acpi_id[0xff] dfl dfl lint[0x1])
+IOAPIC[0]: apic_id 0, version 32, address 0xfec00000, GSI 0-23
+ACPI: INT_SRC_OVR (bus 0 bus_irq 0 global_irq 2 dfl dfl)
+ACPI: INT_SRC_OVR (bus 0 bus_irq 5 global_irq 5 high level)
+ACPI: INT_SRC_OVR (bus 0 bus_irq 9 global_irq 9 high level)
+ACPI: INT_SRC_OVR (bus 0 bus_irq 10 global_irq 10 high level)
+ACPI: INT_SRC_OVR (bus 0 bus_irq 11 global_irq 11 high level)
+ACPI: Using ACPI (MADT) for SMP configuration information
+ACPI: HPET id: 0x8086a201 base: 0xfed00000
+CPU topo: Max. logical packages:   1
+CPU topo: Max. logical nodes:      1
+CPU topo: Num. nodes per package:  1
+CPU topo: Max. logical dies:       1
+CPU topo: Max. dies per package:   1
+CPU topo: Max. threads per core:   1
+CPU topo: Num. cores per package:     1
+CPU topo: Num. threads per package:   1
+CPU topo: Allowing 1 present CPUs plus 0 hotplug CPUs
+[gap 0x40000000-0xdfffffff] available for PCI devices
+Booting paravirtualized kernel on bare hardware
+clocksource: refined-jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1910969940391419 ns
+Zone ranges:
+  DMA      [mem 0x0000000000001000-0x0000000000ffffff]
+  DMA32    [mem 0x0000000001000000-0x000000003fef3fff]
+  Normal   empty
+Movable zone start for each node
+Early memory node ranges
+  node   0: [mem 0x0000000000001000-0x000000000009ffff]
+  node   0: [mem 0x0000000000100000-0x00000000007fffff]
+  node   0: [mem 0x0000000000808000-0x000000000080afff]
+  node   0: [mem 0x000000000080c000-0x0000000000810fff]
+  node   0: [mem 0x0000000000900000-0x000000003ee41fff]
+  node   0: [mem 0x000000003ef03000-0x000000003f8ecfff]
+  node   0: [mem 0x000000003fbff000-0x000000003feaffff]
+  node   0: [mem 0x000000003feb6000-0x000000003fef3fff]
+Initmem setup node 0 [mem 0x0000000000001000-0x000000003fef3fff]
+On node 0, zone DMA: 1 pages in unavailable ranges
+On node 0, zone DMA: 96 pages in unavailable ranges
+On node 0, zone DMA: 8 pages in unavailable ranges
+On node 0, zone DMA: 1 pages in unavailable ranges
+On node 0, zone DMA: 239 pages in unavailable ranges
+On node 0, zone DMA32: 193 pages in unavailable ranges
+On node 0, zone DMA32: 786 pages in unavailable ranges
+On node 0, zone DMA32: 6 pages in unavailable ranges
+On node 0, zone DMA32: 268 pages in unavailable ranges
+setup_percpu: NR_CPUS:256 nr_cpumask_bits:1 nr_cpu_ids:1 nr_node_ids:1
+percpu: Embedded 62 pages/cpu s217088 r8192 d28672 u2097152
+Kernel command line: console=ttyS0 earlyprintk=serial nokaslr rdinit=/init panic=-1 printk.time=0 initramfs_async=0 lsm=landlock,lockdown,yama,loadpin,safesetid,integrity,apparmor efi=debug video=640x480  initrd=initrd
+Unknown kernel command line parameters "earlyprintk=serial", will be passed to user space.
+printk: log buffer data + meta data: 131072 + 557056 = 688128 bytes
+Dentry cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+Inode-cache hash table entries: 65536 (order: 7, 524288 bytes, linear)
+Fallback order for Node 0: 0 
+Built 1 zonelists, mobility grouping on.  Total pages: 260546
+Policy zone: DMA32
+mem auto-init: stack:all(zero), heap alloc:on, heap free:off
+SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+Dynamic Preempt: lazy
+rcu: Preemptible hierarchical RCU implementation.
+rcu: 	RCU restricting CPUs from NR_CPUS=256 to nr_cpu_ids=1.
+	Trampoline variant of Tasks RCU enabled.
+	Tracing variant of Tasks RCU enabled.
+rcu: RCU calculated value of scheduler-enlistment delay is 100 jiffies.
+rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=1
+RCU Tasks: Setting shift to 0 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=1.
+NR_IRQS: 16640, nr_irqs: 256, preallocated irqs: 16
+rcu: srcu_init: Setting srcu_struct sizes based on contention.
+clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1911260446275000 ns
+kfence: initialized - using 2097152 bytes for 255 objects at 0x(____ptrval____)-0x(____ptrval____)
+Console: colour dummy device 80x25
+printk: console [ttyS0] enabled
+ACPI: Core revision 20260408
+clocksource: hpet: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604467 ns
+APIC: Switch to symmetric I/O mode setup
+x2apic: IRQ remapping doesn't support X2APIC mode
+..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
+clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0xe6a1db2333, max_idle_ns: 440795249466 ns
+Calibrating delay loop (skipped), value calculated using timer frequency.. 2000.01 BogoMIPS (lpj=1000007)
+x86/cpu: User Mode Instruction Prevention (UMIP) activated
+Last level iTLB entries: 4KB 0, 2MB 0, 4MB 0
+Last level dTLB entries: 4KB 0, 2MB 0, 4MB 0, 1GB 0
+mitigations: Enabled attack vectors: user_kernel, user_user, guest_host, guest_guest, SMT mitigations: auto
+Speculative Store Bypass: Vulnerable
+Spectre V2 : Mitigation: Retpolines
+Spectre V1 : Mitigation: usercopy/swapgs barriers and __user pointer sanitization
+Spectre V2 : Spectre v2 / SpectreRSB: Filling RSB on context switch and VMEXIT
+x86/fpu: Supporting XSAVE feature 0x001: 'x87 floating point registers'
+x86/fpu: Supporting XSAVE feature 0x002: 'SSE registers'
+x86/fpu: Supporting XSAVE feature 0x004: 'AVX registers'
+x86/fpu: Supporting XSAVE feature 0x008: 'MPX bounds registers'
+x86/fpu: Supporting XSAVE feature 0x010: 'MPX CSR'
+x86/fpu: xstate_offset[2]:  576, xstate_sizes[2]:  256
+x86/fpu: xstate_offset[3]:  960, xstate_sizes[3]:   64
+x86/fpu: xstate_offset[4]: 1024, xstate_sizes[4]:   64
+x86/fpu: Enabled xstate features 0x1f, context size is 1088 bytes, using 'standard' format.
+efi: EFI runtime memory map:
+efi: mem00: [Runtime Data|RUN|  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003fef4000-0x000000003ff77fff] (0MB)
+efi: mem01: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003fec8000-0x000000003fef3fff] (0MB)
+efi: mem02: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003feb7000-0x000000003fec7fff] (0MB)
+efi: mem03: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003feb6000-0x000000003feb6fff] (0MB)
+efi: mem04: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003fe66000-0x000000003feaffff] (0MB)
+efi: mem05: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003fe46000-0x000000003fe65fff] (0MB)
+efi: mem06: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003fbff000-0x000000003fdfffff] (2MB)
+efi: mem07: [Runtime Code|RUN|  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003f9ed000-0x000000003faecfff] (1MB)
+efi: mem08: [Runtime Data|RUN|  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003f8ed000-0x000000003f9ecfff] (1MB)
+efi: mem09: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003f3bd000-0x000000003f8ecfff] (5MB)
+efi: mem10: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003f3a6000-0x000000003f3bcfff] (0MB)
+efi: mem11: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003f3a2000-0x000000003f3a5fff] (0MB)
+efi: mem12: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003f391000-0x000000003f3a1fff] (0MB)
+efi: mem13: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003ef7e000-0x000000003f390fff] (4MB)
+efi: mem14: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003ef7d000-0x000000003ef7dfff] (0MB)
+efi: mem15: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003ef7a000-0x000000003ef7cfff] (0MB)
+efi: mem16: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003ef77000-0x000000003ef79fff] (0MB)
+efi: mem17: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003ef74000-0x000000003ef76fff] (0MB)
+efi: mem18: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003ef54000-0x000000003ef73fff] (0MB)
+efi: mem19: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003ef51000-0x000000003ef53fff] (0MB)
+efi: mem20: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003ef48000-0x000000003ef50fff] (0MB)
+efi: mem21: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003ef43000-0x000000003ef47fff] (0MB)
+efi: mem22: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003ef30000-0x000000003ef42fff] (0MB)
+efi: mem23: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003ef2e000-0x000000003ef2ffff] (0MB)
+efi: mem24: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003ef0d000-0x000000003ef2dfff] (0MB)
+efi: mem25: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003ef0a000-0x000000003ef0cfff] (0MB)
+efi: mem26: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003ef03000-0x000000003ef09fff] (0MB)
+efi: mem27: [Runtime Data|RUN|  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003ee42000-0x000000003ef02fff] (0MB)
+efi: mem28: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003ee3e000-0x000000003ee41fff] (0MB)
+efi: mem29: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003ee39000-0x000000003ee3dfff] (0MB)
+efi: mem30: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003ee34000-0x000000003ee38fff] (0MB)
+efi: mem31: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003ee33000-0x000000003ee33fff] (0MB)
+efi: mem32: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003ee18000-0x000000003ee32fff] (0MB)
+efi: mem33: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003ee12000-0x000000003ee17fff] (0MB)
+efi: mem34: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003ee0c000-0x000000003ee11fff] (0MB)
+efi: mem35: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003ee08000-0x000000003ee0bfff] (0MB)
+efi: mem36: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003ee05000-0x000000003ee07fff] (0MB)
+efi: mem37: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003ec00000-0x000000003ee04fff] (2MB)
+efi: mem38: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003ebbb000-0x000000003ebfffff] (0MB)
+efi: mem39: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003ebb7000-0x000000003ebbafff] (0MB)
+efi: mem40: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003eba2000-0x000000003ebb6fff] (0MB)
+efi: mem41: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003eb9b000-0x000000003eba1fff] (0MB)
+efi: mem42: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003eb91000-0x000000003eb9afff] (0MB)
+efi: mem43: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003eb8a000-0x000000003eb90fff] (0MB)
+efi: mem44: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003eb43000-0x000000003eb89fff] (0MB)
+efi: mem45: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003eb41000-0x000000003eb42fff] (0MB)
+efi: mem46: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003eb12000-0x000000003eb40fff] (0MB)
+efi: mem47: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003eb0d000-0x000000003eb11fff] (0MB)
+efi: mem48: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003eb08000-0x000000003eb0cfff] (0MB)
+efi: mem49: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003eb05000-0x000000003eb07fff] (0MB)
+efi: mem50: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003eb02000-0x000000003eb04fff] (0MB)
+efi: mem51: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003eb00000-0x000000003eb01fff] (0MB)
+efi: mem52: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003eae5000-0x000000003eafffff] (0MB)
+efi: mem53: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d68f000-0x000000003eae4fff] (20MB)
+efi: mem54: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d683000-0x000000003d68efff] (0MB)
+efi: mem55: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d67e000-0x000000003d682fff] (0MB)
+efi: mem56: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d671000-0x000000003d67dfff] (0MB)
+efi: mem57: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d66f000-0x000000003d670fff] (0MB)
+efi: mem58: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d662000-0x000000003d66efff] (0MB)
+efi: mem59: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d65f000-0x000000003d661fff] (0MB)
+efi: mem60: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d630000-0x000000003d65efff] (0MB)
+efi: mem61: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d62a000-0x000000003d62ffff] (0MB)
+efi: mem62: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d608000-0x000000003d629fff] (0MB)
+efi: mem63: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d606000-0x000000003d607fff] (0MB)
+efi: mem64: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d5f7000-0x000000003d605fff] (0MB)
+efi: mem65: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d5ec000-0x000000003d5f6fff] (0MB)
+efi: mem66: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d5c3000-0x000000003d5ebfff] (0MB)
+efi: mem67: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d5c1000-0x000000003d5c2fff] (0MB)
+efi: mem68: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d5a3000-0x000000003d5c0fff] (0MB)
+efi: mem69: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d5a0000-0x000000003d5a2fff] (0MB)
+efi: mem70: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d58a000-0x000000003d59ffff] (0MB)
+efi: mem71: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d576000-0x000000003d589fff] (0MB)
+efi: mem72: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d546000-0x000000003d575fff] (0MB)
+efi: mem73: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d539000-0x000000003d545fff] (0MB)
+efi: mem74: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d52c000-0x000000003d538fff] (0MB)
+efi: mem75: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d528000-0x000000003d52bfff] (0MB)
+efi: mem76: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d522000-0x000000003d527fff] (0MB)
+efi: mem77: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d51e000-0x000000003d521fff] (0MB)
+efi: mem78: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d50c000-0x000000003d51dfff] (0MB)
+efi: mem79: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d509000-0x000000003d50bfff] (0MB)
+efi: mem80: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d502000-0x000000003d508fff] (0MB)
+efi: mem81: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d4fe000-0x000000003d501fff] (0MB)
+efi: mem82: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d4e5000-0x000000003d4fdfff] (0MB)
+efi: mem83: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d4e3000-0x000000003d4e4fff] (0MB)
+efi: mem84: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d4a4000-0x000000003d4e2fff] (0MB)
+efi: mem85: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d4a0000-0x000000003d4a3fff] (0MB)
+efi: mem86: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d48c000-0x000000003d49ffff] (0MB)
+efi: mem87: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d479000-0x000000003d48bfff] (0MB)
+efi: mem88: [Boot Code   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d386000-0x000000003d478fff] (0MB)
+efi: mem89: [Boot Data   |RUN|  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003d1e6000-0x000000003d385fff] (1MB)
+efi: mem90: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000003bf6c000-0x000000003bf8bfff] (0MB)
+efi: mem91: [Boot Data   |   |  |  |  |  |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x0000000000900000-0x000000000177ffff] (14MB)
+efi: memattr: Processing EFI Memory Attributes table:
+efi: memattr:  0x00003ee42000-0x00003ef02fff [Runtime Data|RUN|  |  |  |  |  |XP|  |  |  |   |  |  |  |  ]
+efi: memattr:  0x00003f8ed000-0x00003f9ecfff [Runtime Data|RUN|  |  |  |  |  |XP|  |  |  |   |  |  |  |  ]
+efi: memattr:  0x00003f9ed000-0x00003faaefff [Runtime Code|RUN|  |  |  |  |  |  |  |  |  |   |  |  |  |  ]
+efi: memattr:  0x00003faaf000-0x00003faaffff [Runtime Code|RUN|  |  |  |  |  |XP|  |  |  |   |  |  |  |  ]
+efi: memattr:  0x00003fab0000-0x00003fab2fff [Runtime Code|RUN|  |  |  |  |  |  |  |  |RO|   |  |  |  |  ]
+efi: memattr:  0x00003fab3000-0x00003fab4fff [Runtime Code|RUN|  |  |  |  |  |XP|  |  |  |   |  |  |  |  ]
+efi: memattr:  0x00003fab5000-0x00003fab6fff [Runtime Code|RUN|  |  |  |  |  |  |  |  |RO|   |  |  |  |  ]
+efi: memattr:  0x00003fab7000-0x00003fab8fff [Runtime Code|RUN|  |  |  |  |  |XP|  |  |  |   |  |  |  |  ]
+efi: memattr:  0x00003fab9000-0x00003fabdfff [Runtime Code|RUN|  |  |  |  |  |  |  |  |RO|   |  |  |  |  ]
+efi: memattr:  0x00003fabe000-0x00003fabffff [Runtime Code|RUN|  |  |  |  |  |XP|  |  |  |   |  |  |  |  ]
+efi: memattr:  0x00003fac0000-0x00003fac2fff [Runtime Code|RUN|  |  |  |  |  |  |  |  |RO|   |  |  |  |  ]
+efi: memattr:  0x00003fac3000-0x00003fac4fff [Runtime Code|RUN|  |  |  |  |  |XP|  |  |  |   |  |  |  |  ]
+efi: memattr:  0x00003fac5000-0x00003fad1fff [Runtime Code|RUN|  |  |  |  |  |  |  |  |RO|   |  |  |  |  ]
+efi: memattr:  0x00003fad2000-0x00003fad4fff [Runtime Code|RUN|  |  |  |  |  |XP|  |  |  |   |  |  |  |  ]
+efi: memattr:  0x00003fad5000-0x00003fad7fff [Runtime Code|RUN|  |  |  |  |  |  |  |  |RO|   |  |  |  |  ]
+efi: memattr:  0x00003fad8000-0x00003fadafff [Runtime Code|RUN|  |  |  |  |  |XP|  |  |  |   |  |  |  |  ]
+efi: memattr:  0x00003fadb000-0x00003fadefff [Runtime Code|RUN|  |  |  |  |  |  |  |  |RO|   |  |  |  |  ]
+efi: memattr:  0x00003fadf000-0x00003fae1fff [Runtime Code|RUN|  |  |  |  |  |XP|  |  |  |   |  |  |  |  ]
+efi: memattr:  0x00003fae2000-0x00003fae4fff [Runtime Code|RUN|  |  |  |  |  |  |  |  |RO|   |  |  |  |  ]
+efi: memattr:  0x00003fae5000-0x00003fae7fff [Runtime Code|RUN|  |  |  |  |  |XP|  |  |  |   |  |  |  |  ]
+efi: memattr:  0x00003fae8000-0x00003faeafff [Runtime Code|RUN|  |  |  |  |  |  |  |  |RO|   |  |  |  |  ]
+efi: memattr:  0x00003faeb000-0x00003faecfff [Runtime Code|RUN|  |  |  |  |  |XP|  |  |  |   |  |  |  |  ]
+efi: memattr:  0x00003fef4000-0x00003ff77fff [Runtime Data|RUN|  |  |  |  |  |XP|  |  |  |   |  |  |  |  ]
+pid_max: default: 32768 minimum: 301
+landlock: Up and running.
+Yama: becoming mindful.
+AppArmor: AppArmor initialized
+VFS: Disk quotas dquot_6.6.0
+VFS: Dquot-cache hash table entries: 512 (4096 bytes)
+Mount-cache hash table entries: 2048 (order: 2, 16384 bytes, linear)
+Mountpoint-cache hash table entries: 2048 (order: 2, 16384 bytes, linear)
+VFS: Finished mounting rootfs on nullfs
+smpboot: CPU0: AMD QEMU TCG CPU version 2.5+ (family: 0x6, model: 0x6, stepping: 0x3)
+Performance Events: PMU not available due to virtualization, using software events only.
+signal: max sigframe size: 2032
+rcu: Hierarchical SRCU implementation.
+rcu: 	Max phase no-delay instances is 400.
+NMI watchdog: Perf NMI watchdog permanently disabled
+smp: Bringing up secondary CPUs ...
+smp: Brought up 1 node, 1 CPU
+smpboot: Total of 1 processors activated (2000.01 BogoMIPS)
+Memory: 911580K/1042184K available (15432K kernel code, 2125K rwdata, 11176K rodata, 2832K init, 2936K bss, 126376K reserved, 0K cma-reserved)
+devtmpfs: initialized
+x86/mm: Memory block size: 128MB
+ACPI: PM: Registering ACPI NVS region [mem 0x00800000-0x00807fff] (32768 bytes)
+ACPI: PM: Registering ACPI NVS region [mem 0x0080b000-0x0080bfff] (4096 bytes)
+ACPI: PM: Registering ACPI NVS region [mem 0x00811000-0x008fffff] (978944 bytes)
+ACPI: PM: Registering ACPI NVS region [mem 0x3fb7f000-0x3fbfefff] (524288 bytes)
+ACPI: PM: Registering ACPI NVS region [mem 0x3feb4000-0x3feb5fff] (8192 bytes)
+ACPI: PM: Registering ACPI NVS region [mem 0x3ff78000-0x3fffffff] (557056 bytes)
+posixtimers hash table entries: 512 (order: 1, 8192 bytes, linear)
+futex hash table entries: 256 (16384 bytes on 1 NUMA nodes, total 16 KiB, linear).
+NET: Registered PF_NETLINK/PF_ROUTE protocol family
+DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+audit: initializing netlink subsys (disabled)
+audit: type=2000 audit(1798372803.508:1): state=initialized audit_enabled=0 res=1
+thermal_sys: Registered thermal governor 'step_wise'
+cpuidle: using governor ladder
+cpuidle: using governor menu
+acpiphp: ACPI Hot Plug PCI Controller Driver version: 0.5
+PCI: ECAM [mem 0xe0000000-0xefffffff] (base 0xe0000000) for domain 0000 [bus 00-ff]
+PCI: Using configuration type 1 for base access
+kprobes: kprobe jump-optimization is enabled. All kprobes are optimized if possible.
+HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+HugeTLB: 16380 KiB vmemmap can be freed for a 1.00 GiB page
+HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+HugeTLB: 28 KiB vmemmap can be freed for a 2.00 MiB page
+ACPI: Added _OSI(Module Device)
+ACPI: Added _OSI(Processor Device)
+ACPI: Added _OSI(Processor Aggregator Device)
+ACPI: 1 ACPI AML tables successfully acquired and loaded
+ACPI: \_SB_: platform _OSC: OS support mask [000a7eef]
+ACPI: Interpreter enabled
+ACPI: PM: (supports S0 S3 S5)
+ACPI: Using IOAPIC for interrupt routing
+PCI: Using host bridge windows from ACPI; if necessary, use "pci=nocrs" and report a bug
+PCI: Ignoring E820 reservations for host bridge windows
+ACPI: Enabled 2 GPEs in block 00 to 3F
+ACPI: PCI Root Bridge [PCI0] (domain 0000 [bus 00-ff])
+acpi PNP0A08:00: _OSC: OS supports [ExtendedConfig ASPM ClockPM Segments MSI HPX-Type3]
+acpi PNP0A08:00: _OSC: platform does not support [PCIeHotplug LTR]
+acpi PNP0A08:00: _OSC: OS now controls [PME PCIeCapability]
+PCI host bridge to bus 0000:00
+pci_bus 0000:00: root bus resource [io  0x0000-0x0cf7 window]
+pci_bus 0000:00: root bus resource [io  0x0d00-0xffff window]
+pci_bus 0000:00: root bus resource [mem 0x000a0000-0x000bffff window]
+pci_bus 0000:00: root bus resource [mem 0x40000000-0xdfffffff window]
+pci_bus 0000:00: root bus resource [mem 0xf0000000-0xfebfffff window]
+pci_bus 0000:00: root bus resource [mem 0xc000000000-0xc7ffffffff window]
+pci_bus 0000:00: root bus resource [bus 00-ff]
+acpi PNP0A08:00: OS native features: SHPCHotplug- PCIeHotplug- PME+ AER- DPC- LTR-
+pci 0000:00:00.0: [8086:29c0] type 00 class 0x060000 conventional PCI endpoint
+pci 0000:00:01.0: [1234:1111] type 00 class 0x038000 PCIe Root Complex Integrated Endpoint
+pci 0000:00:01.0: BAR 0 [mem 0x80000000-0x80ffffff pref]
+pci 0000:00:01.0: BAR 2 [mem 0x8160b000-0x8160bfff]
+pci 0000:00:01.0: ROM [mem 0xffff8000-0xffffffff pref]
+pci 0000:00:01.0: enabling Extended Tags
+pci 0000:00:02.0: [1b36:000c] type 01 class 0x060400 PCIe Root Port
+pci 0000:00:02.0: BAR 0 [mem 0x8160a000-0x8160afff]
+pci 0000:00:02.0: PCI bridge to [bus 01-03]
+pci 0000:00:02.0:   bridge window [mem 0x81400000-0x815fffff]
+pci 0000:00:02.0:   bridge window [mem 0xc000000000-0xc01fffffff 64bit pref]
+pci 0000:00:02.0: enabling Extended Tags
+pci 0000:00:03.0: [1b36:000c] type 01 class 0x060400 PCIe Root Port
+pci 0000:00:03.0: BAR 0 [mem 0x81609000-0x81609fff]
+pci 0000:00:03.0: PCI bridge to [bus 04-05]
+pci 0000:00:03.0:   bridge window [io  0x6000-0x6fff]
+pci 0000:00:03.0:   bridge window [mem 0x81000000-0x812fffff]
+pci 0000:00:03.0:   bridge window [mem 0xc020000000-0xc03fffffff 64bit pref]
+pci 0000:00:03.0: enabling Extended Tags
+pci 0000:00:1f.0: [8086:2918] type 00 class 0x060100 conventional PCI endpoint
+pci 0000:00:1f.0: quirk: [io  0x0600-0x067f] claimed by ICH6 ACPI/GPIO/TCO
+pci 0000:00:1f.2: [8086:2922] type 00 class 0x010601 conventional PCI endpoint
+pci 0000:00:1f.2: BAR 4 [io  0x7040-0x705f]
+pci 0000:00:1f.2: BAR 5 [mem 0x81608000-0x81608fff]
+pci 0000:00:1f.3: [8086:2930] type 00 class 0x0c0500 conventional PCI endpoint
+pci 0000:00:1f.3: BAR 4 [io  0x7000-0x703f]
+pci 0000:01:00.0: [104c:8232] type 01 class 0x060400 PCIe Switch Upstream Port
+pci 0000:01:00.0: PCI bridge to [bus 02-03]
+pci 0000:01:00.0:   bridge window [mem 0x81400000-0x815fffff]
+pci 0000:01:00.0:   bridge window [mem 0xc000000000-0xc01fffffff 64bit pref]
+pci 0000:01:00.0: enabling Extended Tags
+pci 0000:00:02.0: PCI bridge to [bus 01-03]
+pci 0000:02:00.0: [104c:8233] type 01 class 0x060400 PCIe Switch Downstream Port
+pci 0000:02:00.0: PCI bridge to [bus 03]
+pci 0000:02:00.0:   bridge window [mem 0x81400000-0x815fffff]
+pci 0000:02:00.0:   bridge window [mem 0xc000000000-0xc01fffffff 64bit pref]
+pci 0000:02:00.0: enabling Extended Tags
+pci 0000:01:00.0: PCI bridge to [bus 02-03]
+acpiphp: Slot [0] registered
+pci 0000:03:00.0: [1234:11e8] type 00 class 0x00ff00 conventional PCI endpoint
+pci 0000:03:00.0: BAR 0 [mem 0x81400000-0x814fffff]
+pci 0000:02:00.0: PCI bridge to [bus 03]
+pci 0000:04:00.0: [1b36:000e] type 01 class 0x060400 PCIe to PCI/PCI-X bridge
+pci 0000:04:00.0: BAR 0 [mem 0x81200000-0x812000ff 64bit]
+pci 0000:04:00.0: PCI bridge to [bus 05]
+pci 0000:04:00.0:   bridge window [io  0x6000-0x6fff]
+pci 0000:04:00.0:   bridge window [mem 0x81000000-0x811fffff]
+pci 0000:04:00.0:   bridge window [mem 0xc020000000-0xc03fffffff 64bit pref]
+pci 0000:04:00.0: enabling Extended Tags
+pci 0000:00:03.0: PCI bridge to [bus 04-05]
+pci_bus 0000:05: extended config space not accessible
+acpiphp: Slot [3] registered
+acpiphp: Slot [0-2] registered
+acpiphp: Slot [1] registered
+acpiphp: Slot [2] registered
+acpiphp: Slot [4] registered
+acpiphp: Slot [5] registered
+acpiphp: Slot [6] registered
+acpiphp: Slot [7] registered
+acpiphp: Slot [8] registered
+acpiphp: Slot [9] registered
+acpiphp: Slot [10] registered
+acpiphp: Slot [11] registered
+acpiphp: Slot [12] registered
+acpiphp: Slot [13] registered
+acpiphp: Slot [14] registered
+acpiphp: Slot [15] registered
+acpiphp: Slot [16] registered
+acpiphp: Slot [17] registered
+acpiphp: Slot [18] registered
+acpiphp: Slot [19] registered
+acpiphp: Slot [20] registered
+acpiphp: Slot [21] registered
+acpiphp: Slot [22] registered
+acpiphp: Slot [23] registered
+acpiphp: Slot [24] registered
+acpiphp: Slot [25] registered
+acpiphp: Slot [26] registered
+acpiphp: Slot [27] registered
+acpiphp: Slot [28] registered
+acpiphp: Slot [29] registered
+acpiphp: Slot [30] registered
+acpiphp: Slot [31] registered
+pci 0000:05:03.0: [1b36:0005] type 00 class 0x00ff00 conventional PCI endpoint
+pci 0000:05:03.0: BAR 0 [mem 0x81000000-0x81000fff]
+pci 0000:05:03.0: BAR 1 [io  0x6000-0x60ff]
+pci 0000:04:00.0: PCI bridge to [bus 05]
+ACPI: PCI: Interrupt link LNKA configured for IRQ 10
+ACPI: PCI: Interrupt link LNKB configured for IRQ 10
+ACPI: PCI: Interrupt link LNKC configured for IRQ 11
+ACPI: PCI: Interrupt link LNKD configured for IRQ 11
+ACPI: PCI: Interrupt link LNKE configured for IRQ 10
+ACPI: PCI: Interrupt link LNKF configured for IRQ 10
+ACPI: PCI: Interrupt link LNKG configured for IRQ 11
+ACPI: PCI: Interrupt link LNKH configured for IRQ 11
+ACPI: PCI: Interrupt link GSIA configured for IRQ 16
+ACPI: PCI: Interrupt link GSIB configured for IRQ 17
+ACPI: PCI: Interrupt link GSIC configured for IRQ 18
+ACPI: PCI: Interrupt link GSID configured for IRQ 19
+ACPI: PCI: Interrupt link GSIE configured for IRQ 20
+ACPI: PCI: Interrupt link GSIF configured for IRQ 21
+ACPI: PCI: Interrupt link GSIG configured for IRQ 22
+ACPI: PCI: Interrupt link GSIH configured for IRQ 23
+iommu: Default domain type: Translated
+iommu: DMA domain TLB invalidation policy: lazy mode
+SCSI subsystem initialized
+pps_core: LinuxPPS API ver. 1 registered
+pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+PTP clock support registered
+efivars: Registered efivars operations
+efi: More then 32 EFI boot service segments, only showing first 32 in debugfs
+PCI: Using ACPI for IRQ routing
+e820: register RAM buffer resource [mem 0x0080b000-0x008fffff]
+e820: register RAM buffer resource [mem 0x00811000-0x008fffff]
+e820: register RAM buffer resource [mem 0x3d1e6000-0x3fffffff]
+e820: register RAM buffer resource [mem 0x3ee42000-0x3fffffff]
+e820: register RAM buffer resource [mem 0x3f8ed000-0x3fffffff]
+e820: register RAM buffer resource [mem 0x3feb0000-0x3fffffff]
+e820: register RAM buffer resource [mem 0x3fef4000-0x3fffffff]
+clocksource: Switched to clocksource tsc-early
+AppArmor: AppArmor Filesystem Enabled
+acpi PNP0C01:00: Reserved [mem 0xe0000000-0xefffffff]
+pnp: PnP ACPI init
+ACPI: IRQ 4 override to edge(!), high(!)
+pnp: PnP ACPI: found 3 devices
+clocksource: acpi_pm: mask: 0xffffff max_cycles: 0xffffff, max_idle_ns: 2085701024 ns
+NET: Registered PF_INET protocol family
+IP idents hash table entries: 16384 (order: 5, 131072 bytes, linear)
+tcp_listen_portaddr_hash hash table entries: 512 (order: 1, 8192 bytes, linear)
+TCP established hash table entries: 8192 (order: 4, 65536 bytes, linear)
+TCP bind hash table entries: 8192 (order: 6, 262144 bytes, linear)
+TCP: Hash tables configured (established 8192 bind 8192)
+MPTCP token hash table entries: 1024 (order: 3, 24576 bytes, linear)
+UDP hash table entries: 512 (order: 3, 32768 bytes, linear)
+NET: Registered PF_UNIX/PF_LOCAL protocol family
+NET: Registered PF_XDP protocol family
+pci 0000:00:01.0: ROM [mem 0xffff8000-0xffffffff pref]: can't claim; no compatible bridge window
+pci 0000:02:00.0: bridge window [io  0x1000-0x0fff] to [bus 03] add_size 1000
+pci 0000:01:00.0: bridge window [io  0x1000-0x0fff] to [bus 02-03] add_size 1000
+pci 0000:00:02.0: bridge window [io  0x1000-0x0fff] to [bus 01-03] add_size 2000
+pci 0000:00:01.0: ROM [mem 0x40000000-0x40007fff pref]: assigned
+pci 0000:00:02.0: bridge window [io  0x1000-0x2fff]: assigned
+pci 0000:01:00.0: bridge window [io  0x1000-0x1fff]: assigned
+pci 0000:02:00.0: bridge window [io  0x1000-0x1fff]: assigned
+pci 0000:02:00.0: PCI bridge to [bus 03]
+pci 0000:02:00.0:   bridge window [io  0x1000-0x1fff]
+pci 0000:02:00.0:   bridge window [mem 0x81400000-0x815fffff]
+pci 0000:02:00.0:   bridge window [mem 0xc000000000-0xc01fffffff 64bit pref]
+pci 0000:01:00.0: PCI bridge to [bus 02-03]
+pci 0000:01:00.0:   bridge window [io  0x1000-0x1fff]
+pci 0000:01:00.0:   bridge window [mem 0x81400000-0x815fffff]
+pci 0000:01:00.0:   bridge window [mem 0xc000000000-0xc01fffffff 64bit pref]
+pci 0000:00:02.0: PCI bridge to [bus 01-03]
+pci 0000:00:02.0:   bridge window [io  0x1000-0x2fff]
+pci 0000:00:02.0:   bridge window [mem 0x81400000-0x815fffff]
+pci 0000:00:02.0:   bridge window [mem 0xc000000000-0xc01fffffff 64bit pref]
+pci 0000:04:00.0: PCI bridge to [bus 05]
+pci 0000:04:00.0:   bridge window [io  0x6000-0x6fff]
+pci 0000:04:00.0:   bridge window [mem 0x81000000-0x811fffff]
+pci 0000:04:00.0:   bridge window [mem 0xc020000000-0xc03fffffff 64bit pref]
+pci 0000:00:03.0: PCI bridge to [bus 04-05]
+pci 0000:00:03.0:   bridge window [io  0x6000-0x6fff]
+pci 0000:00:03.0:   bridge window [mem 0x81000000-0x812fffff]
+pci 0000:00:03.0:   bridge window [mem 0xc020000000-0xc03fffffff 64bit pref]
+pci_bus 0000:00: resource 4 [io  0x0000-0x0cf7 window]
+pci_bus 0000:00: resource 5 [io  0x0d00-0xffff window]
+pci_bus 0000:00: resource 6 [mem 0x000a0000-0x000bffff window]
+pci_bus 0000:00: resource 7 [mem 0x40000000-0xdfffffff window]
+pci_bus 0000:00: resource 8 [mem 0xf0000000-0xfebfffff window]
+pci_bus 0000:00: resource 9 [mem 0xc000000000-0xc7ffffffff window]
+pci_bus 0000:01: resource 0 [io  0x1000-0x2fff]
+pci_bus 0000:01: resource 1 [mem 0x81400000-0x815fffff]
+pci_bus 0000:01: resource 2 [mem 0xc000000000-0xc01fffffff 64bit pref]
+pci_bus 0000:02: resource 0 [io  0x1000-0x1fff]
+pci_bus 0000:02: resource 1 [mem 0x81400000-0x815fffff]
+pci_bus 0000:02: resource 2 [mem 0xc000000000-0xc01fffffff 64bit pref]
+pci_bus 0000:03: resource 0 [io  0x1000-0x1fff]
+pci_bus 0000:03: resource 1 [mem 0x81400000-0x815fffff]
+pci_bus 0000:03: resource 2 [mem 0xc000000000-0xc01fffffff 64bit pref]
+pci_bus 0000:04: resource 0 [io  0x6000-0x6fff]
+pci_bus 0000:04: resource 1 [mem 0x81000000-0x812fffff]
+pci_bus 0000:04: resource 2 [mem 0xc020000000-0xc03fffffff 64bit pref]
+pci_bus 0000:05: resource 0 [io  0x6000-0x6fff]
+pci_bus 0000:05: resource 1 [mem 0x81000000-0x811fffff]
+pci_bus 0000:05: resource 2 [mem 0xc020000000-0xc03fffffff 64bit pref]
+PCI: CLS 0 bytes, default 64
+Unpacking initramfs...
+Freeing initrd memory: 7820K
+Initialise system trusted keyrings
+workingset: timestamp_bits=40 (anon: 35) max_order=18 bucket_order=0 (anon: 0)
+Key type asymmetric registered
+Asymmetric key parser 'x509' registered
+Block layer SCSI generic (bsg) driver version 0.4 loaded (major 247)
+io scheduler mq-deadline registered
+io scheduler kyber registered
+io scheduler bfq registered
+ACPI: \_SB_.GSIG: Enabled at IRQ 22
+pcieport 0000:00:02.0: PME: Signaling with IRQ 24
+ACPI: \_SB_.GSIH: Enabled at IRQ 23
+pcieport 0000:00:03.0: PME: Signaling with IRQ 25
+ERST DBG: ERST support is disabled.
+Serial: 8250/16550 driver, 4 ports, IRQ sharing enabled
+00:02: ttyS0 I/O:0x3f8 (irq = 4, base_baud = 115200) is a 16550A
+VMware PVSCSI driver - version 1.0.7.0-k
+ACPI: \_SB_.GSIA: Enabled at IRQ 16
+ahci 0000:00:1f.2: AHCI vers 0001.0000, 32 command slots, 1.5 Gbps, SATA mode
+ahci 0000:00:1f.2: 6/6 ports implemented (port mask 0x3f)
+ahci 0000:00:1f.2: flags: 64bit ncq only 
+scsi host0: ahci
+scsi host1: ahci
+scsi host2: ahci
+scsi host3: ahci
+scsi host4: ahci
+scsi host5: ahci
+ata1: SATA max UDMA/133 abar m4096@0x81608000 port 0x81608100 irq 26 lpm-pol 1
+ata2: SATA max UDMA/133 abar m4096@0x81608000 port 0x81608180 irq 26 lpm-pol 1
+ata3: SATA max UDMA/133 abar m4096@0x81608000 port 0x81608200 irq 26 lpm-pol 1
+ata4: SATA max UDMA/133 abar m4096@0x81608000 port 0x81608280 irq 26 lpm-pol 1
+ata5: SATA max UDMA/133 abar m4096@0x81608000 port 0x81608300 irq 26 lpm-pol 1
+ata6: SATA max UDMA/133 abar m4096@0x81608000 port 0x81608380 irq 26 lpm-pol 1
+i8042: PNP: PS/2 Controller [PNP0303:KBD,PNP0f13:MOU] at 0x60,0x64 irq 1,12
+serio: i8042 KBD port at 0x60,0x64 irq 1
+serio: i8042 AUX port at 0x60,0x64 irq 12
+rtc_cmos PNP0B00:00: RTC can wake from S4
+input: AT Translated Set 2 keyboard as /devices/platform/i8042/serio0/input/input0
+rtc_cmos PNP0B00:00: registered as rtc0
+rtc_cmos PNP0B00:00: setting system clock to 2026-12-27T12:00:03 UTC (1798372803)
+rtc_cmos PNP0B00:00: alarms up to one day, y3k, 242 bytes nvram
+gre: GRE over IPv4 demultiplexer driver
+NET: Registered PF_INET6 protocol family
+Segment Routing with IPv6
+In-situ OAM (IOAM) with IPv6
+Key type dns_resolver registered
+IPI shorthand broadcast: enabled
+sched_clock: Marking stable (1381004459, 12565756)->(1161294615, 232275600)
+registered taskstats version 1
+Loading compiled-in X.509 certificates
+Loaded X.509 cert 'alpinelinux.org: Build time autogenerated kernel key: 502e0abe12eec9946d7a17dfb12db9c37feab14a'
+Demotion targets for Node 0: null
+Key type .fscrypt registered
+Key type fscrypt-provisioning registered
+AppArmor: AppArmor sha256 policy hashing enabled
+ata1: SATA link up 1.5 Gbps (SStatus 113 SControl 300)
+ata1.00: Model 'QEMU HARDDISK', rev '2.5+', applying quirks: bridgeok
+ata1.00: ATA-7: QEMU HARDDISK, 2.5+, max UDMA/100
+ata1.00: 32768 sectors, multi 16: LBA48 NCQ (depth 32)
+ata1.00: configured for UDMA/100
+ata2: SATA link up 1.5 Gbps (SStatus 113 SControl 300)
+ata2.00: Model 'QEMU HARDDISK', rev '2.5+', applying quirks: bridgeok
+ata2.00: ATA-7: QEMU HARDDISK, 2.5+, max UDMA/100
+ata2.00: 32768 sectors, multi 16: LBA48 NCQ (depth 32)
+ata2.00: configured for UDMA/100
+ata3: SATA link up 1.5 Gbps (SStatus 113 SControl 300)
+ata3.00: ATAPI: QEMU DVD-ROM, 2.5+, max UDMA/100
+ata3.00: applying bridge limits
+ata3.00: configured for UDMA/100
+scsi 0:0:0:0: Direct-Access     ATA      QEMU HARDDISK    2.5+ PQ: 0 ANSI: 5
+scsi 1:0:0:0: Direct-Access     ATA      QEMU HARDDISK    2.5+ PQ: 0 ANSI: 5
+scsi 2:0:0:0: CD-ROM            QEMU     QEMU DVD-ROM     2.5+ PQ: 0 ANSI: 5
+ata6: SATA link down (SStatus 0 SControl 300)
+ata4: SATA link down (SStatus 0 SControl 300)
+ata5: SATA link down (SStatus 0 SControl 300)
+Freeing unused decrypted memory: 2028K
+Freeing unused kernel image (initmem) memory: 2832K
+Write protecting the kernel read-only data: 28672k
+Freeing unused kernel image (text/rodata gap) memory: 948K
+init: begins, process 1
+Freeing unused kernel image (rodata/data gap) memory: 1112K
+rodata_test: all tests were successful
+Run /init as init process
+init: /proc, /sys: 0 0
+init: part begin
+devtmpfs, tracefs, debugfs, pstore: 0 0 0 0
+/sys/kernel/tracing/events/dev: devres_log enable filter
+/sys/kernel/tracing/events/iommu: add_device_to_group attach_device_to_domain enable filter io_page_fault map remove_device_from_group unmap
+write 1 to /sys/kernel/tracing/events/dev/enable: through
+write 1 to /sys/kernel/tracing/events/iommu/enable: through
+/sys/module/devres/parameters/log: -2
+/sys/fs/pstore:
+/sys/fs/pstore/dmesg-erst-7: -2
+latency: files, none asked, 400, 90 too, 90 gone: 0 0 2000000000 400 90 400
+init: part begin: through
+init: part modules
+cdrom: module verification failed: signature and/or required key missing - tainting kernel
+module cdrom.ko: in
+sd 1:0:0:0: [sdb] 32768 512-byte logical blocks: (16.8 MB/16.0 MiB)
+sd 1:0:0:0: [sdb] Write Protect is off
+sd 1:0:0:0: [sdb] Write cache: enabled, read cache: enabled, doesn't support DPO or FUA
+sd 1:0:0:0: [sdb] Preferred minimum I/O size 512 bytes
+sd 0:0:0:0: [sda] 32768 512-byte logical blocks: (16.8 MB/16.0 MiB)
+sd 0:0:0:0: [sda] Write Protect is off
+sd 0:0:0:0: [sda] Write cache: enabled, read cache: enabled, doesn't support DPO or FUA
+sd 0:0:0:0: [sda] Preferred minimum I/O size 512 bytes
+ sda: sda1 sda2
+sd 0:0:0:0: [sda] Attached SCSI disk
+ sdb: sdb1 sdb2
+sd 1:0:0:0: [sdb] Attached SCSI disk
+module sd_mod.ko: in
+sr 2:0:0:0: [sr0] scsi3-mmc drive: 4x/4x cd/rw xa/form2 tray
+cdrom: Uniform CD-ROM driver Revision: 3.20
+module sr_mod.ko: in
+sd 0:0:0:0: Attached scsi generic sg0 type 0
+sd 1:0:0:0: Attached scsi generic sg1 type 0
+sr 2:0:0:0: Attached scsi generic sg2 type 5
+module sg.ko: in
+module virtio_scsi.ko: in
+module nvme-core.ko: in
+module nvme.ko: in
+module usb-common.ko: in
+ACPI: bus type USB registered
+usbcore: registered new interface driver usbfs
+usbcore: registered new interface driver hub
+module usbcore.ko: in
+usbcore: registered new device driver usb
+module xhci-hcd.ko: in
+module xhci-pci.ko: in
+module ehci-hcd.ko: in
+module ehci-pci.ko: in
+module uhci-hcd.ko: in
+usbcore: registered new interface driver usb-storage
+module usb-storage.ko: in
+usbcore: registered new interface driver uas
+module uas.ko: in
+hid: raw HID events driver (C) Jiri Kosina
+module hid.ko: in
+module hid-generic.ko: in
+module usbhid.ko: in
+usbcore: registered new interface driver usbhid
+usbhid: USB HID core driver
+module e1000e.ko: in
+e1000e: Intel(R) PRO/1000 Network Driver
+e1000e: Copyright(c) 1999 - 2015 Intel Corporation.
+module virtio_blk.ko: in
+module failover.ko: in
+module net_failover.ko: in
+module virtio_net.ko: in
+module virtio-iommu.ko: in
+module virtio_balloon.ko: in
+module rng-core.ko: in
+module virtio-rng.ko: in
+module nfit.ko: in
+module nd_btt.ko: in
+module nd_pmem.ko: in
+module efivarfs.ko: in
+module snd.ko: in
+module snd-timer.ko: in
+module snd-pcm.ko: in
+module snd-hwdep.ko: in
+module snd-hda-core.ko: in
+module snd-intel-dspcfg.ko: in
+module snd-hda-codec.ko: in
+module snd-hda-codec-generic.ko: in
+module snd-hda-intel.ko: in
+tsc: Refined TSC clocksource calibration: 1000.000 MHz
+clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x1cd42e4dffb, max_idle_ns: 881590591483 ns
+clocksource: Switched to clocksource tsc
+modules there: 41
+init: part modules: through
+init: part brought
+/sys/firmware/acpi/tables: APIC BGRT DSDT FACP FACS HPET MCFG WAET data dynamic
+/sys/bus/acpi/devices: ACPI0010:00 LNXCPU:00 LNXPWRBN:00 LNXSYBUS:00 LNXSYBUS:01 LNXSYSTM:00 PNP0103:00 PNP0303:00 PNP0501:00 PNP0A06:00 PNP0A06:01 PNP0A06:02 PNP0A08:00 PNP0B00:00 PNP0C01:00 PNP0C0F:00 PNP0C0F:01 PNP0C0F:02 PNP0C0F:03 PNP0C0F:04 PNP0C0F:05 PNP0C0F:06 PNP0C0F:07 PNP0C0F:08 PNP0C0F:09 PNP0C0F:0a PNP0C0F:0b PNP0C0F:0c PNP0C0F:0d PNP0C0F:0e PNP0C0F:0f PNP0F13:00 QEMU0002:00 device:00 device:01 device:02 device:03 device:04 device:05 device:06 device:07 device:08 device:09 device:0a device:0b device:0c device:0d device:0e device:0f device:10 device:11 device:12 device:13 device:14 device:15 device:16 device:17 device:18 device:19 device:1a device:1b device:1c device:1d device:1e device:1f device:20 device:21 device:22 device:23 device:24 device:25 device:26 device:27 device:28 device:29 device:2a
+devices on platform: 10
+  PNP0B00:00 rtc_cmos
+  alarmtimer.0.auto alarmtimer
+  i8042 i8042
+  serial8250 serial8250
+devices on pnp: 3
+  00:00 i8042 kbd
+  00:01 i8042 aux
+  00:02 serial
+devices on pci: 12
+  0000:00:02.0 pcieport
+  0000:00:03.0 pcieport
+  0000:00:1f.2 ahci
+  0000:01:00.0 pcieport
+  0000:02:00.0 pcieport
+devices on pci_express: 4
+  0000:00:02.0:pcie001 pcie_pme
+  0000:00:02.0:pcie010 pcie_bwctrl
+  0000:00:03.0:pcie001 pcie_pme
+  0000:00:03.0:pcie010 pcie_bwctrl
+devices on virtio: 0
+devices on serial: -2
+devices on serial-base: 6
+  00:02:0 ctrl
+  00:02:0.0 port
+  serial8250:0 ctrl
+  serial8250:0.1 port
+  serial8250:0.2 port
+  serial8250:0.3 port
+devices on nd: 0
+devices on acpi: 76
+devices on usb: 0
+devices on hid: 0
+devices on nvmem: 1
+devices on edac: -2
+devices on mei: 0
+devices on dax: 0
+devices on node: 1
+/sys/bus/pci/slots: 0 0-2 1 10 11 12 13 14 15 16 17 18 19 2 20 21 22 23 24 25 26 27 28 29 3 30 31 4 5 6 7 8 9
+/sys/class/tty: console ptmx tty tty0 tty1 tty10 tty11 tty12 tty13 tty14 tty15 tty16 tty17 tty18 tty19 tty2 tty20 tty21 tty22 tty23 tty24 tty25 tty26 tty27 tty28 tty29 tty3 tty30 tty31 tty32 tty33 tty34 tty35 tty36 tty37 tty38 tty39 tty4 tty40 tty41 tty42 tty43 tty44 tty45 tty46 tty47 tty48 tty49 tty5 tty50 tty51 tty52 tty53 tty54 tty55 tty56 tty57 tty58 tty59 tty6 tty60 tty61 tty62 tty63 tty7 tty8 tty9 ttyS0 ttyS1 ttyS2 ttyS3
+/sys/class/iommu:
+/sys/class/misc: cpu_dma_latency hw_random iommu
+/sys/class/edac: -2
+/sys/class/gpio: -2
+/sys/class/regulator: -2
+/sys/class/thermal: cooling_device0
+/sys/class/block: sda sda1 sda2 sdb sdb1 sdb2 sr0
+/sys/class/graphics: -2
+/sys/class/drm: -2
+/sys/class/rtc: rtc0
+/sys/class/watchdog:
+/sys/class/bdi: 11:0 8:0 8:16
+/sys/kernel/debug: acpi bdi block btt clear_warn_once device_component devices_deferred dma_buf dma_pools dmaengine dynamic_debug efi extfrag fault_around_bytes hid kfence kprobes lru_gen lru_gen_full mailbox mce modules multigrain_timestamps regmap rseq sched slab sleep_time split_huge_pages stackdepot suspend_stats swiotlb tracing usb virtio-ports wakeup_sources x86
+/sys/kernel/debug/apei: -2
+/sys/kernel/debug/clk: -2
+/sys/kernel/debug/clk/clk_summary: -2
+/sys/kernel/debug/pinctrl: -2
+/sys/kernel/debug/irq/domains: -2
+/sys/kernel/debug/regulator: -2
+/proc/mdstat: Personalities :  | unused devices: <none>
+/proc/fb: -2
+init: part brought: through
+init: part disks
+/sys/class/block: sda sda1 sda2 sdb sdb1 sdb2 sr0
+/sys/bus/scsi/devices: 0:0:0:0 1:0:0:0 2:0:0:0 host0 host1 host2 host3 host4 host5 target0:0:0 target1:0:0 target2:0:0
+devices on scsi: 12
+  0:0:0:0 sd
+  1:0:0:0 sd
+  2:0:0:0 sr
+/sys/class/scsi_host: host0 host1 host2 host3 host4 host5
+/sys/class/scsi_device: 0:0:0:0 1:0:0:0 2:0:0:0
+/sys/class/ata_port: ata1 ata2 ata3 ata4 ata5 ata6
+/sys/class/ata_link: link1 link2 link3 link4 link5 link6
+/sys/class/nvme:
+/proc/scsi/scsi: Attached devices: | Host: scsi0 Channel: 00 Id: 00 Lun: 00 |   Vendor: ATA      Model: QEMU HARDDISK    Rev: 2.5+ |   Type:   Direct-Access                    ANSI  SCSI revision: 05 | Host: scsi1 Channel: 00 Id: 00 Lun: 00 |   Vendor: ATA      Model: QEMU HARDDISK    Rev: 2.5+ |   Type:   Direct-Access                    ANSI  SCSI revision: 05 | Host: scsi2 Channel: 00 Id: 00 Lun: 00 |   Vendor: QEMU     Model: QEMU DVD-ROM     Rev: 2.5+ |   Type:   CD-ROM                           ANSI  SCSI revision: 05
+/sys/bus/scsi/devices/0:0:0:0/vendor: ATA     
+/sys/bus/scsi/devices/0:0:0:0/model: QEMU HARDDISK   
+/sys/bus/scsi/devices/0:0:0:0/rev: 2.5+
+/sys/bus/scsi/devices/0:0:0:0/type: 0
+/sys/bus/scsi/devices/0:0:0:0/state: running
+/sys/bus/scsi/devices/0:0:0:0/scsi_level: 6
+/sys/bus/scsi/devices/0:0:0:0/queue_depth: 32
+/sys/bus/scsi/devices/0:0:0:0/queue_type: simple
+/sys/bus/scsi/devices/0:0:0:0/timeout: 30
+write 1 to /sys/bus/scsi/devices/0:0:0:0/rescan: through
+/sys/bus/scsi/devices/1:0:0:0/vendor: ATA     
+/sys/bus/scsi/devices/1:0:0:0/model: QEMU HARDDISK   
+/sys/bus/scsi/devices/1:0:0:0/rev: 2.5+
+/sys/bus/scsi/devices/1:0:0:0/type: 0
+/sys/bus/scsi/devices/1:0:0:0/state: running
+/sys/bus/scsi/devices/1:0:0:0/scsi_level: 6
+/sys/bus/scsi/devices/1:0:0:0/queue_depth: 32
+/sys/bus/scsi/devices/1:0:0:0/queue_type: simple
+/sys/bus/scsi/devices/1:0:0:0/timeout: 30
+write 1 to /sys/bus/scsi/devices/1:0:0:0/rescan: through
+/sys/bus/scsi/devices/2:0:0:0/vendor: QEMU    
+/sys/bus/scsi/devices/2:0:0:0/model: QEMU DVD-ROM    
+/sys/bus/scsi/devices/2:0:0:0/rev: 2.5+
+/sys/bus/scsi/devices/2:0:0:0/type: 5
+/sys/bus/scsi/devices/2:0:0:0/state: running
+/sys/bus/scsi/devices/2:0:0:0/scsi_level: 6
+/sys/bus/scsi/devices/2:0:0:0/queue_depth: 1
+/sys/bus/scsi/devices/2:0:0:0/queue_type: none
+/sys/bus/scsi/devices/2:0:0:0/timeout: 30
+write 1 to /sys/bus/scsi/devices/2:0:0:0/rescan: through
+/sys/class/ata_link/link1/sata_spd: 1.5 Gbps
+/sys/class/ata_link/link1/hw_sata_spd_limit: <unknown>
+/sys/class/ata_link/link2/sata_spd: 1.5 Gbps
+/sys/class/ata_link/link2/hw_sata_spd_limit: <unknown>
+/sys/class/ata_link/link3/sata_spd: 1.5 Gbps
+/sys/class/ata_link/link3/hw_sata_spd_limit: <unknown>
+/sys/class/ata_link/link4/sata_spd: <unknown>
+/sys/class/ata_link/link4/hw_sata_spd_limit: <unknown>
+/sys/class/ata_link/link5/sata_spd: <unknown>
+/sys/class/ata_link/link5/hw_sata_spd_limit: <unknown>
+/sys/class/ata_link/link6/sata_spd: <unknown>
+/sys/class/ata_link/link6/hw_sata_spd_limit: <unknown>
+/sys/class/ata_device/dev1.0/class: ata
+/sys/class/ata_device/dev1.0/dma_mode: XFER_UDMA_5
+/sys/class/ata_device/dev1.0/pio_mode: XFER_PIO_4
+/sys/class/ata_device/dev1.0/xfer_mode: XFER_UDMA_5
+/sys/class/ata_device/dev1.0/spdn_cnt: 0
+/sys/class/ata_device/dev1.0/trim: unqueued
+/sys/class/ata_device/dev2.0/class: ata
+/sys/class/ata_device/dev2.0/dma_mode: XFER_UDMA_5
+/sys/class/ata_device/dev2.0/pio_mode: XFER_PIO_4
+/sys/class/ata_device/dev2.0/xfer_mode: XFER_UDMA_5
+/sys/class/ata_device/dev2.0/spdn_cnt: 0
+/sys/class/ata_device/dev2.0/trim: unqueued
+/sys/class/ata_device/dev3.0/class: atapi
+/sys/class/ata_device/dev3.0/dma_mode: XFER_UDMA_5
+/sys/class/ata_device/dev3.0/pio_mode: XFER_PIO_4
+/sys/class/ata_device/dev3.0/xfer_mode: XFER_UDMA_5
+/sys/class/ata_device/dev3.0/spdn_cnt: 0
+/sys/class/ata_device/dev3.0/trim: unsupported
+/sys/class/ata_device/dev4.0/class: unknown
+/sys/class/ata_device/dev4.0/dma_mode: 
+/sys/class/ata_device/dev4.0/pio_mode: XFER_PIO_0
+/sys/class/ata_device/dev4.0/xfer_mode: XFER_PIO_SLOW
+/sys/class/ata_device/dev4.0/spdn_cnt: 0
+/sys/class/ata_device/dev4.0/trim: unsupported
+/sys/class/ata_device/dev5.0/class: unknown
+/sys/class/ata_device/dev5.0/dma_mode: 
+/sys/class/ata_device/dev5.0/pio_mode: XFER_PIO_0
+/sys/class/ata_device/dev5.0/xfer_mode: XFER_PIO_SLOW
+/sys/class/ata_device/dev5.0/spdn_cnt: 0
+/sys/class/ata_device/dev5.0/trim: unsupported
+/sys/class/ata_device/dev6.0/class: unknown
+/sys/class/ata_device/dev6.0/dma_mode: 
+/sys/class/ata_device/dev6.0/pio_mode: XFER_PIO_0
+/sys/class/ata_device/dev6.0/xfer_mode: XFER_PIO_SLOW
+/sys/class/ata_device/dev6.0/spdn_cnt: 0
+/sys/class/ata_device/dev6.0/trim: unsupported
+disk 0:0:0:0: 0
+/disk/size: 32768
+/disk/ro: 0
+/disk/removable: 0
+/disk/queue/rotational: 1
+/disk/queue/logical_block_size: 512
+/disk/queue/write_cache: write back
+/disk/queue/scheduler: none [mq-deadline] kyber bfq 
+  its size, a sector: 0 16777216 512
+  a mebibyte read, a sum: 1048576 2591811072
+  its end: 4096 0
+  asked for its name: 0 0 ATA     QEMU HARDDISK   2.5+
+  a command nobody knows: 0 2 5 32
+  written, flushed, read again, the same: 8192 0 8192 1
+  given back: 0
+  its parts read again: 0
+disk 0:0:0:0, part 1: 0
+ sda: sda1 sda2
+/disk/size: 8192
+/disk/ro: 0
+/disk/removable: -2
+/disk/queue/rotational: -2
+/disk/queue/logical_block_size: -2
+/disk/queue/write_cache: -2
+/disk/queue/scheduler: -2
+  its size, a sector: 0 4194304 512
+  a mebibyte read, a sum: 1048576 2913518083
+  its end: 4096 0
+  asked for its name: 0 0 ATA     QEMU HARDDISK   2.5+
+  a command nobody knows: 0 2 5 32
+  written, flushed, read again, the same: 8192 0 0 0
+  given back: -22
+  its parts read again: -22
+disk 0:0:0:0, part 2: 0
+/disk/size: 8192
+/disk/ro: 0
+/disk/removable: -2
+/disk/queue/rotational: -2
+/disk/queue/logical_block_size: -2
+/disk/queue/write_cache: -2
+/disk/queue/scheduler: -2
+  its size, a sector: 0 4194304 512
+  a mebibyte read, a sum: 1048576 0
+  its end: 4096 0
+  asked for its name: 0 0 ATA     QEMU HARDDISK   2.5+
+  a command nobody knows: 0 2 5 32
+  written, flushed, read again, the same: 8192 0 0 0
+  given back: -22
+  its parts read again: -22
+disk 1:0:0:0: 0
+/disk/size: 32768
+/disk/ro: 0
+/disk/removable: 0
+/disk/queue/rotational: 0
+/disk/queue/logical_block_size: 512
+/disk/queue/write_cache: write back
+/disk/queue/scheduler: none [mq-deadline] kyber bfq 
+  its size, a sector: 0 16777216 512
+  a mebibyte read, a sum: 1048576 3624588957
+  its end: 4096 0
+  asked for its name: 0 0 ATA     QEMU HARDDISK   2.5+
+  a command nobody knows: 0 2 5 32
+  written, flushed, read again, the same: 8192 0 8192 1
+  given back: 0
+ sdb: sdb1 sdb2
+  its parts read again: 0
+disk 1:0:0:0, part 1: 0
+/disk/size: 8192
+/disk/ro: 0
+/disk/removable: -2
+/disk/queue/rotational: -2
+/disk/queue/logical_block_size: -2
+/disk/queue/write_cache: -2
+/disk/queue/scheduler: -2
+  its size, a sector: 0 4194304 512
+  a mebibyte read, a sum: 1048576 0
+  its end: 4096 0
+  asked for its name: 0 0 ATA     QEMU HARDDISK   2.5+
+  a command nobody knows: 0 2 5 32
+  written, flushed, read again, the same: 8192 0 0 0
+  given back: -22
+  its parts read again: -22
+disk 1:0:0:0, part 2: 0
+/disk/size: 10240
+/disk/ro: 0
+/disk/removable: -2
+/disk/queue/rotational: -2
+/disk/queue/logical_block_size: -2
+/disk/queue/write_cache: -2
+/disk/queue/scheduler: -2
+  its size, a sector: 0 5242880 512
+  a mebibyte read, a sum: 1048576 1865678848
+  its end: 4096 0
+  asked for its name: 0 0 ATA     QEMU HARDDISK   2.5+
+  a command nobody knows: 0 2 5 32
+  written, flushed, read again, the same: -28 0 0 0
+  given back: -22
+  its parts read again: -22
+disk 2:0:0:0: 0
+/disk/size: 1600
+/disk/ro: 1
+/disk/removable: 1
+/disk/queue/rotational: 1
+/disk/queue/logical_block_size: 2048
+/disk/queue/write_cache: write through
+/disk/queue/scheduler: none [mq-deadline] kyber bfq 
+  its size, a sector: 0 819200 2048
+  a mebibyte read, a sum: 819200 1372979715
+  its end: 4096 0
+  asked for its name: 0 0 QEMU    QEMU DVD-ROM    2.5+
+  a command nobody knows: 0 0 0 0sr 2:0:0:0: [sr0] tag#15 UNKNOWN(0x2003) Result: hostbyte=0x07 driverbyte=DRIVER_OK cmd_age=0s
+sr 2:0:0:0: [sr0] tag#15 CDB: opcode=0xfe (vendor) fe 00 00 00 00 00
+
+  written, flushed, read again, the same: -1 0 0 0
+  given back: -95
+  its parts read again: -22
+init: part disks: through
+init: part power
+power supplies: 0
+init: part power: through
+init: part speeds
+/sys/devices/system/cpu/cpu0/acpi_cppc: -2
+/sys/devices/system/cpu/cpu0/acpi_cppc/highest_perf: -2
+/sys/devices/system/cpu/cpu0/acpi_cppc/nominal_perf: -2
+/sys/devices/system/cpu/cpu0/acpi_cppc/lowest_perf: -2
+/sys/devices/system/cpu/cpu0/acpi_cppc/lowest_nonlinear_perf: -2
+/sys/devices/system/cpu/cpu0/acpi_cppc/lowest_freq: -2
+/sys/devices/system/cpu/cpu0/acpi_cppc/nominal_freq: -2
+/sys/devices/system/cpu/cpu0/acpi_cppc/reference_perf: -2
+/sys/devices/system/cpu/cpu0/acpi_cppc/wraparound_time: -2
+/sys/devices/system/cpu/cpu0/acpi_cppc/feedback_ctrs: -2
+/sys/devices/system/cpu/cpu0/cpufreq: -2
+/sys/devices/system/cpu/cpu0/cpufreq/scaling_driver: -2
+/sys/devices/system/cpu/cpu0/cpufreq/scaling_governor: -2
+/sys/devices/system/cpu/cpu0/cpufreq/scaling_available_governors: -2
+/sys/devices/system/cpu/cpu0/cpufreq/scaling_min_freq: -2
+/sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq: -2
+/sys/devices/system/cpu/cpu0/cpufreq/cpuinfo_min_freq: -2
+/sys/devices/system/cpu/cpu0/cpufreq/cpuinfo_max_freq: -2
+/sys/devices/system/cpu/cpu0/cpufreq/cpuinfo_transition_latency: -2
+/sys/devices/system/cpu/cpu0/cpufreq/freqdomain_cpus: -2
+/sys/devices/system/cpu/cpu0/cpufreq/related_cpus: -2
+/sys/devices/system/cpu/cpu0/cpufreq/auto_select: -2
+/sys/devices/system/cpu/cpufreq/boost: -2
+/sys/devices/system/cpu/cpu0/cpuidle: -2
+/sys/devices/system/cpu/cpuidle/current_driver: none
+/sys/devices/virtual/dmi/id/modalias: dmi:bvnEDKII:bvredk2-stable202408-prebuilt.qemu.org:bd08/13/2024:br0.0:svnQEMU:pnStandardPC(Q35+ICH9,2009):pvrpc-q35-11.1:cvnQEMU:ct1:cvrpc-q35-11.1:sku:pfa:
+/sys/class/dmi/id/product_name: Standard PC (Q35 + ICH9, 2009)
+/sys/class/dmi/id/chassis_type: 1
+init: part speeds: through
+init: part iommu
+open /dev/iommu: 0
+how pages are counted, asked: 0 0
+counted by process: 0
+counted by 7: -22
+a space: 0 1
+a space with flags: -95
+a second space: 0 2
+a space, struct too short: -22
+a space, more than it knows: -7
+a space, no memory: -14
+the way of counting, too late: -16
+an option nobody knows: -95
+ranges, no room: -90 1
+ranges: 0 1 1
+the first: 0x0 0xffffffffffffffff
+ranges of no space: -2
+a page mapped: 0, at 0x1000
+four pages: 0, at 0x2000
+eight at a place of ours: 0
+the same again: -17
+not at a page: -17
+part of a page: 0
+neither read nor written: -22
+a flag nobody knows: -95
+nothing: -22
+too much: -75
+beyond memory's end: -75
+in no space: -2
+the empty field not empty: -95
+two pages copied to the second: 0
+one more, anywhere: 0, at 0x1000
+copied from nothing: -2
+copied from no space: -2
+copied to no space: -2
+four pages of a file: 0
+of a file, beyond its end: 0
+of a file that is none: -17
+only these places in the second: 0
+in the first, which has others: 0
+places one over the other: -22
+in the second, where it may: 0, at 0x100000
+in the second, where it may not: 0
+large pages, asked: 0 1
+large pages off, with pages there: -98
+large pages on: 0
+large pages 3: -22
+a part taken out: -2
+the whole: 0 32768
+again: -2
+all of the first: 0 58248
+of no space: -2
+the pages to this process: -22
+a queue for faults: 0 3
+  read, too little room: -29
+  read: 0
+  asked if there's something: 1 4
+  an answer nobody waits for: -22
+  half an answer: -29
+  destroyed while open: -16
+  destroyed: 0
+a queue with flags: -95
+a device's hardware, of none: -2
+  with flags: -95
+  of a space: -2
+a page table for no device: -2
+  with flags: -2
+  with a type and no data: -22
+dirty pages followed in what is no page table: -2
+  with flags: -95
+  read: -2
+  read with flags: -95
+made invalid, of none: -2
+  of a space: -22
+a guest's own, no device: -2
+  with flags: -95
+  of no type: -95
+a guest's device, of none: -2
+  a number too large: -2
+a guest's events, of none: -2
+  of no type: -95
+a guest's queue, of none: -2
+  with nothing in it: -22
+where a page really lies: -95
+the file mapped: -6
+a call after the last: -25
+the wrong direction: -25
+read, write on it: -22 -22
+vfio: version: 0
+vfio: extension: 0 0
+vfio: extension: 1 1
+vfio: extension: 2 0
+vfio: extension: 3 1
+vfio: extension: 4 -19
+vfio: extension: 5 0
+vfio: extension: 6 0
+vfio: extension: 7 0
+vfio: extension: 8 0
+vfio: extension: 9 1
+vfio: extension: 10 0
+vfio: extension: 11 0
+vfio: a kind before there's a space: -19
+vfio: its space asked, none yet: -19
+vfio: the second is its space: 0
+vfio: no space: -2
+vfio: asked: 0 1
+vfio: a wish nobody knows: -95
+vfio: coherent: 1
+vfio: mapped: 0
+vfio: mapped again: -17
+vfio: mapped, a flag nobody knows: -22
+vfio: mapped, too short: -22
+vfio: mapped from nowhere: -14
+vfio: told, no room: 0 72 3 0
+  pages of 0xfffffffffffff000
+vfio: told: 0 72 3 24
+  a part: kind, version, first number: 3 1 4294967295
+  a part: kind, version, first number: 1 1 1
+vfio: the old kind: 0
+vfio: the second kind: 0
+vfio: kind 9: -22
+vfio: the middle taken out: 0 4096
+vfio: the rest: 0 12288
+vfio: all: 0 20480
+vfio: all, with a place: -22
+vfio: with dirty pages: -22
+vfio: dirty pages: -25
+vfio: a call nobody knows: -25
+vfio: its space forgotten: 0
+the first destroyed: 0
+again: -2
+the second: 0
+number 0: -2
+a third with a page, left open: 0
+closed: 0
+our pages after all that: 36
+init: part iommu: through
+init: part rom
+the net card: 
+init: part rom: through
+init: part again
+the balloon: 
+init: part again: through
+init: part serials
+the serial card:  none
+init: part serials: through
+init: part consoles
+/dev/hvc0: -2
+/dev/hvc1: -2
+/proc/consoles: ttyS0                -W- (EC Np a)    4:64
+init: part consoles: through
+init: part slots
+/sys/bus/pci/slots/1: adapter address attention cur_bus_speed latch max_bus_speed power
+/sys/bus/pci/slots/1/address: 0000:05:01
+/sys/bus/pci/slots/1/power: 0
+/sys/bus/pci/slots/1/attention: 
+/sys/bus/pci/slots/1/latch: 1
+/sys/bus/pci/slots/1/adapter: 0
+/sys/bus/pci/slots/1/max_bus_speed: 2.5 GT/s PCIe
+/sys/bus/pci/slots/1/cur_bus_speed: 2.5 GT/s PCIe
+the card in it: 
+/sys/bus/pci/devices/0000:00:02.0/current_link_speed: 2.5 GT/s PCIe
+/sys/bus/pci/devices/0000:00:02.0/max_link_speed: 16.0 GT/s PCIe
+/sys/bus/pci/devices/0000:00:02.0/current_link_width: 1
+/sys/bus/pci/devices/0000:00:02.0/secondary_bus_number: 1
+/sys/bus/pci/devices/0000:00:02.0/reset_method: -2
+/sys/bus/pci/devices/0000:00:02.0/power_state: D0
+write on to /sys/bus/pci/devices/0000:00:02.0/power/control: through
+write 1 to /sys/bus/pci/slots/1/attention: -19
+/sys/bus/pci/slots/1/attention: 
+write 0 to /sys/bus/pci/slots/1/attention: -19
+pci_hotplug: Illegal value specified for power
+write 7 to /sys/bus/pci/slots/1/power: -22
+write 1 to /sys/bus/pci/slots/1/power: through
+write 0 to /sys/bus/pci/slots/1/power: through
+the card is gone: 0
+/sys/bus/pci/slots/1/power: 0
+/sys/bus/pci/slots/1/adapter: 0
+write 0 to /sys/bus/pci/slots/1/power: through
+write 1 to /sys/bus/pci/slots/1/power: through
+/sys/bus/pci/slots/1/power: 0
+/sys/bus/pci/devices: 0000:00:00.0 0000:00:01.0 0000:00:02.0 0000:00:03.0 0000:00:1f.0 0000:00:1f.2 0000:00:1f.3 0000:01:00.0 0000:02:00.0 0000:03:00.0 0000:04:00.0 0000:05:03.0
+devices on virtio: 0
+init: part slots: through
+init: part memory
+pieces of memory: 8
+/sys/bus/memory/devices: memory0 memory1 memory2 memory3 memory4 memory5 memory6 memory7
+init: part memory: through
+init: part monitor
+a port called monitor: none
+init: part monitor: through
+init: part stays
+memory that stays: none
+init: part stays: through
+init: part more
+/sys/firmware: acpi dmi efi memmap
+/sys/firmware/efi: config_table efivars fw_platform_size fw_vendor runtime runtime-map systab
+/sys/firmware/efi/fw_platform_size: 64
+/sys/firmware/efi/runtime: 0x3f9ecb98
+/sys/firmware/efi/config_table_type: -2
+/sys/firmware/efi/runtime-map: 0 1 10 11 12 13 14 15 16 17 18 19 2 20 21 22 23 24 25 26 27 28 29 3 30 31 32 33 34 35 36 37 38 39 4 40 41 42 43 44 45 46 47 48 49 5 50 51 52 53 54 55 56 57 58 59 6 60 61 62 63 64 65 66 67 68 69 7 70 71 72 73 74 75 76 77 78 79 8 80 81 82 83 84 85 86 87 88 89 9 90 91
+/sys/firmware/acpi: bgrt hotplug interrupts pm_profile tables
+/sys/firmware/acpi/bgrt: image status type version xoffset yoffset
+/sys/firmware/acpi/bgrt/status: 1
+/sys/firmware/acpi/bgrt/type: 0
+/sys/firmware/acpi/bgrt/version: 1
+/sys/devices/system/node: has_cpu has_generic_initiator has_memory has_normal_memory node0 online possible power uevent
+/sys/devices/system/node/online: 0
+/sys/devices/system/node/has_cpu: 0
+/sys/devices/system/node/has_memory: 0
+/sys/devices/system/node/node0: compact cpu0 cpulist cpumap distance hugepages meminfo memory0 memory1 memory2 memory3 memory4 memory5 memory6 memory7 numastat power reclaim subsystem uevent vmstat
+/sys/devices/system/node/node0/distance: 10
+/sys/devices/system/node/node0/cpulist: 0
+/sys/devices/system/node/node1/distance: -2
+/sys/devices/system/node/node1/cpulist: -2
+/sys/devices/system/node/node0/access0/initiators: -2
+/sys/devices/system/node/node0/access0/initiators/read_latency: -2
+/sys/devices/system/node/node0/access0/initiators/read_bandwidth: -2
+/sys/devices/system/node/node0/access0/initiators/write_latency: -2
+/sys/devices/system/node/node1/access0/initiators/read_latency: -2
+/sys/devices/system/node/node1/access0/initiators/read_bandwidth: -2
+/sys/bus/pci/devices/0000:00:00.0/vendor: 0x8086
+/sys/bus/pci/devices/0000:00:00.0/device: 0x29c0
+/sys/bus/pci/devices/0000:00:00.0/class: 0x060000
+/sys/bus/pci/devices/0000:00:00.0/subsystem_device: 0x1100
+/sys/bus/pci/devices/0000:00:00.0/irq: 0
+/sys/bus/pci/devices/0000:00:00.0/msi_bus: 1
+/sys/bus/pci/devices/0000:00:00.0/enable: 0
+/sys/bus/pci/devices/0000:00:00.0/numa_node: -1
+/sys/bus/pci/devices/0000:00:00.0/broken_parity_status: 0
+/sys/bus/pci/devices/0000:00:00.0/d3cold_allowed: 0
+/sys/bus/pci/devices/0000:00:00.0/power_state: D0
+/sys/bus/pci/devices/0000:00:00.0/current_link_speed: -2
+/sys/bus/pci/devices/0000:00:00.0/current_link_width: -2
+/sys/bus/pci/devices/0000:00:00.0/reset_method: -2
+/sys/bus/pci/devices/0000:00:00.0/label: -2
+/sys/bus/pci/devices/0000:00:00.0/local_cpus: 1
+/sys/bus/pci/devices/0000:00:00.0: ari_enabled broken_parity_status class config consistent_dma_mask_bits d3cold_allowed device dma_mask_bits driver_override enable firmware_node irq link local_cpulist local_cpus modalias msi_bus numa_node power power_state remove rescan resource revision subsystem subsystem_device subsystem_vendor uevent vendor waiting_for_supplier wakeup
+/sys/bus/pci/devices/0000:00:00.0/msi_irqs: -2
+  its configuration, bytes: 256
+/sys/bus/pci/devices/0000:00:01.0/vendor: 0x1234
+/sys/bus/pci/devices/0000:00:01.0/device: 0x1111
+/sys/bus/pci/devices/0000:00:01.0/class: 0x038000
+/sys/bus/pci/devices/0000:00:01.0/subsystem_device: 0x1100
+/sys/bus/pci/devices/0000:00:01.0/irq: 0
+/sys/bus/pci/devices/0000:00:01.0/msi_bus: 1
+/sys/bus/pci/devices/0000:00:01.0/enable: 0
+/sys/bus/pci/devices/0000:00:01.0/numa_node: -1
+/sys/bus/pci/devices/0000:00:01.0/broken_parity_status: 0
+/sys/bus/pci/devices/0000:00:01.0/d3cold_allowed: 0
+/sys/bus/pci/devices/0000:00:01.0/power_state: D0
+/sys/bus/pci/devices/0000:00:01.0/current_link_speed: Unknown
+/sys/bus/pci/devices/0000:00:01.0/current_link_width: 0
+/sys/bus/pci/devices/0000:00:01.0/reset_method: -2
+/sys/bus/pci/devices/0000:00:01.0/label: -2
+/sys/bus/pci/devices/0000:00:01.0/local_cpus: 1
+/sys/bus/pci/devices/0000:00:01.0: ari_enabled broken_parity_status class config consistent_dma_mask_bits current_link_speed current_link_width d3cold_allowed device dma_mask_bits driver_override enable firmware_node irq link local_cpulist local_cpus max_link_speed max_link_width modalias msi_bus numa_node power power_state remove rescan resource resource0 resource0_wc resource2 revision rom simple-framebuffer.0 subsystem subsystem_device subsystem_vendor uevent vendor waiting_for_supplier wakeup
+/sys/bus/pci/devices/0000:00:01.0/msi_irqs: -2
+  its configuration, bytes: 4096
+/sys/bus/pci/devices/0000:00:02.0/vendor: 0x1b36
+/sys/bus/pci/devices/0000:00:02.0/device: 0x000c
+/sys/bus/pci/devices/0000:00:02.0/class: 0x060400
+/sys/bus/pci/devices/0000:00:02.0/subsystem_device: 0x0000
+/sys/bus/pci/devices/0000:00:02.0/irq: 22
+/sys/bus/pci/devices/0000:00:02.0/msi_bus: 1
+/sys/bus/pci/devices/0000:00:02.0/enable: 1
+/sys/bus/pci/devices/0000:00:02.0/numa_node: -1
+/sys/bus/pci/devices/0000:00:02.0/broken_parity_status: 0
+/sys/bus/pci/devices/0000:00:02.0/d3cold_allowed: 0
+/sys/bus/pci/devices/0000:00:02.0/power_state: D0
+/sys/bus/pci/devices/0000:00:02.0/current_link_speed: 2.5 GT/s PCIe
+/sys/bus/pci/devices/0000:00:02.0/current_link_width: 1
+/sys/bus/pci/devices/0000:00:02.0/reset_method: -2
+/sys/bus/pci/devices/0000:00:02.0/label: -2
+/sys/bus/pci/devices/0000:00:02.0/local_cpus: 1
+/sys/bus/pci/devices/0000:00:02.0: 0000:00:02.0:pcie001 0000:00:02.0:pcie010 0000:01:00.0 ari_enabled broken_parity_status class config consistent_dma_mask_bits current_link_speed current_link_width d3cold_allowed device dma_mask_bits driver driver_override enable firmware_node irq link local_cpulist local_cpus max_link_speed max_link_width modalias msi_bus msi_irqs numa_node pci_bus power power_state remove rescan reset_subordinate resource resource0 revision secondary_bus_number subordinate_bus_number subsystem subsystem_device subsystem_vendor uevent vendor wakeup
+/sys/bus/pci/devices/0000:00:02.0/msi_irqs: 24
+  its configuration, bytes: 4096
+/sys/bus/pci/devices/0000:00:03.0/vendor: 0x1b36
+/sys/bus/pci/devices/0000:00:03.0/device: 0x000c
+/sys/bus/pci/devices/0000:00:03.0/class: 0x060400
+/sys/bus/pci/devices/0000:00:03.0/subsystem_device: 0x0000
+/sys/bus/pci/devices/0000:00:03.0/irq: 23
+/sys/bus/pci/devices/0000:00:03.0/msi_bus: 1
+/sys/bus/pci/devices/0000:00:03.0/enable: 1
+/sys/bus/pci/devices/0000:00:03.0/numa_node: -1
+/sys/bus/pci/devices/0000:00:03.0/broken_parity_status: 0
+/sys/bus/pci/devices/0000:00:03.0/d3cold_allowed: 0
+/sys/bus/pci/devices/0000:00:03.0/power_state: D0
+/sys/bus/pci/devices/0000:00:03.0/current_link_speed: 2.5 GT/s PCIe
+/sys/bus/pci/devices/0000:00:03.0/current_link_width: 1
+/sys/bus/pci/devices/0000:00:03.0/reset_method: -2
+/sys/bus/pci/devices/0000:00:03.0/label: -2
+/sys/bus/pci/devices/0000:00:03.0/local_cpus: 1
+/sys/bus/pci/devices/0000:00:03.0: 0000:00:03.0:pcie001 0000:00:03.0:pcie010 0000:04:00.0 ari_enabled broken_parity_status class config consistent_dma_mask_bits current_link_speed current_link_width d3cold_allowed device dma_mask_bits driver driver_override enable firmware_node irq link local_cpulist local_cpus max_link_speed max_link_width modalias msi_bus msi_irqs numa_node pci_bus power power_state remove rescan reset_subordinate resource resource0 revision secondary_bus_number subordinate_bus_number subsystem subsystem_device subsystem_vendor uevent vendor wakeup
+/sys/bus/pci/devices/0000:00:03.0/msi_irqs: 25
+  its configuration, bytes: 4096
+/sys/bus/pci/devices/0000:00:1f.0/vendor: 0x8086
+/sys/bus/pci/devices/0000:00:1f.0/device: 0x2918
+/sys/bus/pci/devices/0000:00:1f.0/class: 0x060100
+/sys/bus/pci/devices/0000:00:1f.0/subsystem_device: 0x1100
+/sys/bus/pci/devices/0000:00:1f.0/irq: 0
+/sys/bus/pci/devices/0000:00:1f.0/msi_bus: 1
+/sys/bus/pci/devices/0000:00:1f.0/enable: 0
+/sys/bus/pci/devices/0000:00:1f.0/numa_node: -1
+/sys/bus/pci/devices/0000:00:1f.0/broken_parity_status: 0
+/sys/bus/pci/devices/0000:00:1f.0/d3cold_allowed: 0
+/sys/bus/pci/devices/0000:00:1f.0/power_state: D0
+/sys/bus/pci/devices/0000:00:1f.0/current_link_speed: -2
+/sys/bus/pci/devices/0000:00:1f.0/current_link_width: -2
+/sys/bus/pci/devices/0000:00:1f.0/reset_method: -2
+/sys/bus/pci/devices/0000:00:1f.0/label: -2
+/sys/bus/pci/devices/0000:00:1f.0/local_cpus: 1
+/sys/bus/pci/devices/0000:00:1f.0: PNP0B00:00 ari_enabled broken_parity_status class config consistent_dma_mask_bits d3cold_allowed device dma_mask_bits driver_override enable firmware_node irq link local_cpulist local_cpus modalias msi_bus numa_node power power_state remove rescan resource revision subsystem subsystem_device subsystem_vendor uevent vendor waiting_for_supplier wakeup
+/sys/bus/pci/devices/0000:00:1f.0/msi_irqs: -2
+  its configuration, bytes: 256
+/sys/bus/pci/devices/0000:00:1f.2/vendor: 0x8086
+/sys/bus/pci/devices/0000:00:1f.2/device: 0x2922
+/sys/bus/pci/devices/0000:00:1f.2/class: 0x010601
+/sys/bus/pci/devices/0000:00:1f.2/subsystem_device: 0x1100
+/sys/bus/pci/devices/0000:00:1f.2/irq: 26
+/sys/bus/pci/devices/0000:00:1f.2/msi_bus: 1
+/sys/bus/pci/devices/0000:00:1f.2/enable: 1
+/sys/bus/pci/devices/0000:00:1f.2/numa_node: -1
+/sys/bus/pci/devices/0000:00:1f.2/broken_parity_status: 0
+/sys/bus/pci/devices/0000:00:1f.2/d3cold_allowed: 0
+/sys/bus/pci/devices/0000:00:1f.2/power_state: D0
+/sys/bus/pci/devices/0000:00:1f.2/current_link_speed: -2
+/sys/bus/pci/devices/0000:00:1f.2/current_link_width: -2
+/sys/bus/pci/devices/0000:00:1f.2/reset_method: -2
+/sys/bus/pci/devices/0000:00:1f.2/label: -2
+/sys/bus/pci/devices/0000:00:1f.2/local_cpus: 1
+/sys/bus/pci/devices/0000:00:1f.2: ari_enabled ata1 ata2 ata3 ata4 ata5 ata6 broken_parity_status class config consistent_dma_mask_bits d3cold_allowed device dma_mask_bits driver driver_override enable firmware_node irq link local_cpulist local_cpus modalias msi_bus msi_irqs numa_node power power_state remapped_nvme remove rescan resource resource4 resource5 revision subsystem subsystem_device subsystem_vendor uevent vendor wakeup
+/sys/bus/pci/devices/0000:00:1f.2/msi_irqs: 26
+  its configuration, bytes: 256
+/sys/bus/pci/devices/0000:00:1f.3/vendor: 0x8086
+/sys/bus/pci/devices/0000:00:1f.3/device: 0x2930
+/sys/bus/pci/devices/0000:00:1f.3/class: 0x0c0500
+/sys/bus/pci/devices/0000:00:1f.3/subsystem_device: 0x1100
+/sys/bus/pci/devices/0000:00:1f.3/irq: 10
+/sys/bus/pci/devices/0000:00:1f.3/msi_bus: 1
+/sys/bus/pci/devices/0000:00:1f.3/enable: 0
+/sys/bus/pci/devices/0000:00:1f.3/numa_node: -1
+/sys/bus/pci/devices/0000:00:1f.3/broken_parity_status: 0
+/sys/bus/pci/devices/0000:00:1f.3/d3cold_allowed: 0
+/sys/bus/pci/devices/0000:00:1f.3/power_state: D0
+/sys/bus/pci/devices/0000:00:1f.3/current_link_speed: -2
+/sys/bus/pci/devices/0000:00:1f.3/current_link_width: -2
+/sys/bus/pci/devices/0000:00:1f.3/reset_method: -2
+/sys/bus/pci/devices/0000:00:1f.3/label: -2
+/sys/bus/pci/devices/0000:00:1f.3/local_cpus: 1
+/sys/bus/pci/devices/0000:00:1f.3: ari_enabled broken_parity_status class config consistent_dma_mask_bits d3cold_allowed device dma_mask_bits driver_override enable firmware_node irq link local_cpulist local_cpus modalias msi_bus numa_node power power_state remove rescan resource resource4 revision subsystem subsystem_device subsystem_vendor uevent vendor waiting_for_supplier wakeup
+/sys/bus/pci/devices/0000:00:1f.3/msi_irqs: -2
+  its configuration, bytes: 256
+/sys/bus/pci/devices/0000:01:00.0/vendor: 0x104c
+/sys/bus/pci/devices/0000:01:00.0/device: 0x8232
+/sys/bus/pci/devices/0000:01:00.0/class: 0x060400
+/sys/bus/pci/devices/0000:01:00.0/subsystem_device: 0x0000
+/sys/bus/pci/devices/0000:01:00.0/irq: 0
+/sys/bus/pci/devices/0000:01:00.0/msi_bus: 1
+/sys/bus/pci/devices/0000:01:00.0/enable: 1
+/sys/bus/pci/devices/0000:01:00.0/numa_node: -1
+/sys/bus/pci/devices/0000:01:00.0/broken_parity_status: 0
+/sys/bus/pci/devices/0000:01:00.0/d3cold_allowed: 0
+/sys/bus/pci/devices/0000:01:00.0/power_state: D0
+/sys/bus/pci/devices/0000:01:00.0/current_link_speed: 2.5 GT/s PCIe
+/sys/bus/pci/devices/0000:01:00.0/current_link_width: 1
+/sys/bus/pci/devices/0000:01:00.0/reset_method: flr bus
+/sys/bus/pci/devices/0000:01:00.0/label: -2
+/sys/bus/pci/devices/0000:01:00.0/local_cpus: 1
+/sys/bus/pci/devices/0000:01:00.0: 0000:02:00.0 ari_enabled broken_parity_status class config consistent_dma_mask_bits current_link_speed current_link_width d3cold_allowed device dma_mask_bits driver driver_override enable firmware_node irq link local_cpulist local_cpus max_link_speed max_link_width modalias msi_bus numa_node pci_bus power power_state remove rescan reset reset_method reset_subordinate resource revision secondary_bus_number subordinate_bus_number subsystem subsystem_device subsystem_vendor uevent vendor wakeup
+/sys/bus/pci/devices/0000:01:00.0/msi_irqs: -2
+  its configuration, bytes: 4096
+/sys/bus/pci/devices/0000:02:00.0/vendor: 0x104c
+/sys/bus/pci/devices/0000:02:00.0/device: 0x8233
+/sys/bus/pci/devices/0000:02:00.0/class: 0x060400
+/sys/bus/pci/devices/0000:02:00.0/subsystem_device: 0x0000
+/sys/bus/pci/devices/0000:02:00.0/irq: 0
+/sys/bus/pci/devices/0000:02:00.0/msi_bus: 1
+/sys/bus/pci/devices/0000:02:00.0/enable: 1
+/sys/bus/pci/devices/0000:02:00.0/numa_node: -1
+/sys/bus/pci/devices/0000:02:00.0/broken_parity_status: 0
+/sys/bus/pci/devices/0000:02:00.0/d3cold_allowed: 0
+/sys/bus/pci/devices/0000:02:00.0/power_state: D0
+/sys/bus/pci/devices/0000:02:00.0/current_link_speed: 2.5 GT/s PCIe
+/sys/bus/pci/devices/0000:02:00.0/current_link_width: 1
+/sys/bus/pci/devices/0000:02:00.0/reset_method: flr bus
+/sys/bus/pci/devices/0000:02:00.0/label: -2
+/sys/bus/pci/devices/0000:02:00.0/local_cpus: 1
+/sys/bus/pci/devices/0000:02:00.0: 0000:03:00.0 ari_enabled broken_parity_status class config consistent_dma_mask_bits current_link_speed current_link_width d3cold_allowed device dma_mask_bits driver driver_override enable firmware_node irq link local_cpulist local_cpus max_link_speed max_link_width modalias msi_bus numa_node pci_bus power power_state remove rescan reset reset_method reset_subordinate resource revision secondary_bus_number subordinate_bus_number subsystem subsystem_device subsystem_vendor uevent vendor wakeup
+/sys/bus/pci/devices/0000:02:00.0/msi_irqs: -2
+  its configuration, bytes: 4096
+/sys/bus/pci/devices/0000:03:00.0/vendor: 0x1234
+/sys/bus/pci/devices/0000:03:00.0/device: 0x11e8
+/sys/bus/pci/devices/0000:03:00.0/class: 0x00ff00
+/sys/bus/pci/devices/0000:03:00.0/subsystem_device: 0x1100
+/sys/bus/pci/devices/0000:03:00.0/irq: 11
+/sys/bus/pci/devices/0000:03:00.0/msi_bus: 1
+/sys/bus/pci/devices/0000:03:00.0/enable: 0
+/sys/bus/pci/devices/0000:03:00.0/numa_node: -1
+/sys/bus/pci/devices/0000:03:00.0/broken_parity_status: 0
+/sys/bus/pci/devices/0000:03:00.0/d3cold_allowed: 0
+/sys/bus/pci/devices/0000:03:00.0/power_state: D0
+/sys/bus/pci/devices/0000:03:00.0/current_link_speed: -2
+/sys/bus/pci/devices/0000:03:00.0/current_link_width: -2
+/sys/bus/pci/devices/0000:03:00.0/reset_method: bus
+/sys/bus/pci/devices/0000:03:00.0/label: -2
+/sys/bus/pci/devices/0000:03:00.0/local_cpus: 1
+/sys/bus/pci/devices/0000:03:00.0: ari_enabled broken_parity_status class config consistent_dma_mask_bits d3cold_allowed device dma_mask_bits driver_override enable firmware_node irq link local_cpulist local_cpus modalias msi_bus numa_node power power_state remove rescan reset reset_method resource resource0 revision subsystem subsystem_device subsystem_vendor uevent vendor waiting_for_supplier wakeup
+/sys/bus/pci/devices/0000:03:00.0/msi_irqs: -2
+  its configuration, bytes: 256
+/sys/bus/pci/devices/0000:04:00.0/vendor: 0x1b36
+/sys/bus/pci/devices/0000:04:00.0/device: 0x000e
+/sys/bus/pci/devices/0000:04:00.0/class: 0x060400
+/sys/bus/pci/devices/0000:04:00.0/subsystem_device: 0x0000
+/sys/bus/pci/devices/0000:04:00.0/irq: 11
+/sys/bus/pci/devices/0000:04:00.0/msi_bus: 1
+/sys/bus/pci/devices/0000:04:00.0/enable: 0
+/sys/bus/pci/devices/0000:04:00.0/numa_node: -1
+/sys/bus/pci/devices/0000:04:00.0/broken_parity_status: 0
+/sys/bus/pci/devices/0000:04:00.0/d3cold_allowed: 1
+/sys/bus/pci/devices/0000:04:00.0/power_state: D0
+/sys/bus/pci/devices/0000:04:00.0/current_link_speed: 2.5 GT/s PCIe
+/sys/bus/pci/devices/0000:04:00.0/current_link_width: 1
+/sys/bus/pci/devices/0000:04:00.0/reset_method: pm bus
+/sys/bus/pci/devices/0000:04:00.0/label: -2
+/sys/bus/pci/devices/0000:04:00.0/local_cpus: 1
+/sys/bus/pci/devices/0000:04:00.0: 0000:05:03.0 ari_enabled broken_parity_status class config consistent_dma_mask_bits current_link_speed current_link_width d3cold_allowed device dma_mask_bits driver_override enable firmware_node irq link local_cpulist local_cpus max_link_speed max_link_width modalias msi_bus numa_node pci_bus power power_state remove rescan reset reset_method reset_subordinate resource resource0 revision secondary_bus_number subordinate_bus_number subsystem subsystem_device subsystem_vendor uevent vendor waiting_for_supplier wakeup
+/sys/bus/pci/devices/0000:04:00.0/msi_irqs: -2
+  its configuration, bytes: 4096
+/sys/bus/pci/devices/0000:05:03.0/vendor: 0x1b36
+/sys/bus/pci/devices/0000:05:03.0/device: 0x0005
+/sys/bus/pci/devices/0000:05:03.0/class: 0x00ff00
+/sys/bus/pci/devices/0000:05:03.0/subsystem_device: 0x1100
+/sys/bus/pci/devices/0000:05:03.0/irq: 0
+/sys/bus/pci/devices/0000:05:03.0/msi_bus: 1
+/sys/bus/pci/devices/0000:05:03.0/enable: 0
+/sys/bus/pci/devices/0000:05:03.0/numa_node: -1
+/sys/bus/pci/devices/0000:05:03.0/broken_parity_status: 0
+/sys/bus/pci/devices/0000:05:03.0/d3cold_allowed: 0
+/sys/bus/pci/devices/0000:05:03.0/power_state: D0
+/sys/bus/pci/devices/0000:05:03.0/current_link_speed: -2
+/sys/bus/pci/devices/0000:05:03.0/current_link_width: -2
+/sys/bus/pci/devices/0000:05:03.0/reset_method: bus
+/sys/bus/pci/devices/0000:05:03.0/label: -2
+/sys/bus/pci/devices/0000:05:03.0/local_cpus: 1
+/sys/bus/pci/devices/0000:05:03.0: ari_enabled broken_parity_status class config consistent_dma_mask_bits d3cold_allowed device dma_mask_bits driver_override enable firmware_node irq link local_cpulist local_cpus modalias msi_bus numa_node power power_state remove rescan reset reset_method resource resource0 resource1 revision subsystem subsystem_device subsystem_vendor uevent vendor waiting_for_supplier wakeup
+/sys/bus/pci/devices/0000:05:03.0/msi_irqs: -2
+  its configuration, bytes: 256
+/proc/bus/pci/00: 00.0 01.0 02.0 03.0 1f.0 1f.2 1f.3
+devices under /proc, some: 1
+/sys/class/iommu/dmar0/intel-iommu/version: -2
+/sys/class/iommu/dmar0/intel-iommu/domains_supported: -2
+/sys/class/iommu/dmar0/intel-iommu/domains_used: -2
+/sys/kernel/iommu_groups:
+/sys/kernel/debug/iommu: -2
+/sys/kernel/debug/iommu/intel: -2
+iommu_regset can be read: -2
+dmar_translation_struct can be read: -2
+invalidation_queue can be read: -2
+ir_translation_struct can be read: -2
+dmar_perf_latency can be read: -2
+/sys/class/net: lo
+/sys/class/sound: timer
+/sys/class/input: input0
+/sys/class/hidraw:
+/sys/class/hwmon: -2
+/sys/class/ptp:
+/sys/class/tpm: -2
+/proc/bus/input/devices: I: Bus=0011 Vendor=0001 Product=0001 Version=ab41 | N: Name="AT Translated Set 2 keyboard" | P: Phys=isa0060/serio0/input0 | S: Sysfs=/devices/platform/i8042/serio0/input/input0 | U: Uniq= | H: Handlers=sysrq kbd  | B: PROP=0 | B: EV=120013 | B: KEY=402000007 ff803078f800d001 feffffdfffcfffff fffffffffffffffe | B: MSC=10 | B: LED=7 | 
+/proc/asound/cards: --- no soundcards ---
+/sys/kernel/debug/usb: devices ehci uhci xhci
+/sys/class/pci_bus/0000:00/cpulistaffinity: 0
+interrupts have PCI-MSI: yes
+interrupts have PCI-MSIX: yes
+interrupts have IO-APIC: yes
+interrupts have DMAR-MSI: no
+interrupts have IR-: no
+interrupts have ahci: yes
+interrupts have virtio: no
+interrupts have acpi: yes
+interrupts have pciehp: no
+interrupts have aerdrv: no
+erst_dbg: -2
+init: part more: through
+init: part ended
+traced devres_log: no
+traced add_device_to_group: no
+traced remove_device_from_group: no
+traced attach_device_to_domain: no
+traced  map: : no
+traced  unmap: : no
+traced io_page_fault: no
+interrupts under /proc that are gone, some there: 0 1
+devices on platform: 10
+  PNP0B00:00 rtc_cmos
+  alarmtimer.0.auto alarmtimer
+  i8042 i8042
+  serial8250 serial8250
+devices on pci: 12
+  0000:00:02.0 pcieport
+  0000:00:03.0 pcieport
+  0000:00:1f.2 ahci
+  0000:01:00.0 pcieport
+  0000:02:00.0 pcieport
+/sys/fs/pstore:
+init: part ended: through
+init: the kernel's complaints of itself in its log's end: 0
+init: ends
+sd 1:0:0:0: [sdb] Synchronizing SCSI cache
+sd 1:0:0:0: [sdb] Stopping disk
+sd 0:0:0:0: [sda] Synchronizing SCSI cache
+sd 0:0:0:0: [sda] Stopping disk
+ACPI: PM: Preparing to enter system sleep state S5
+reboot: Power down

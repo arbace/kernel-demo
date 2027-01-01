@@ -1,0 +1,15 @@
+#!/bin/bash
+# bin/print-units STEP [ARGS]: Alpine's x86-64 kernel, every C unit of vmlinux and of the modules, read by Arbace from gcc -E's text, printed back
+# to C from the forms, compiled by the unit's own command and compared with the original object (bin/lib/print_units.py's header lists the
+# steps: list, sizes, sample, run, source, control, faults, record). The texts and objects stay in PU_WORK and go once a unit is judged.
+# Environment: ARBACE (the checkout whose bin/repr-c reads), PU_WORK (default the store's work/VERSION/alp/print), PU_JOBS (units at a time, each
+# with a reading process of its own that lives on, 1), PU_GOMEMLIMIT (of each, 1800MiB), PU_GOMAXPROCS (of each, 2), PU_TIMEOUT (seconds a unit may
+# take to read, 1800), PU_HOST_EXE with PU_BASE (an executable of Arbace and the commit whose repr/c it has compiled in: what the
+# checkout changed since is loaded over it, the same code read about twice as fast), PU_MINUTES (no unit begins after so many).
+# The whole run belongs under one ticket of Arbace's bin/heavy-lock, taken around this command.
+set -euo pipefail
+repo=$(cd "$(dirname "$0")/.." && pwd)
+. "$repo/bin/lib/store.bash"
+kd_cc
+export PU_WORK=${PU_WORK:-$KERNEL_DEMO_WORK/alp/print}
+exec python3 -I "$repo/bin/lib/print_units.py" "$repo" "$@"

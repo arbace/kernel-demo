@@ -1,0 +1,23 @@
+;; bin/ladder batch alp-8: a unit, a function of it that is not in Rust, why (the class of c2r's refusal)
+arch__x86__entry__syscall_32	do_int80_emulation	c2r-vla
+arch__x86__entry__syscall_32	fred_int80_emulation	c2r-vla
+arch__x86__entry__syscall_32	__do_fast_syscall_32	c2r-vla
+arch__x86__entry__syscall_64	do_syscall_64	c2r-vla
+drivers__pnp__pnpacpi__rsparser	memcmp	c2r-symbol
+drivers__pnp__pnpacpi__rsparser	vendor_resource_matches	V, not yet
+drivers__pnp__pnpacpi__rsparser	pnpacpi_parse_allocated_vendor	V, not yet
+kernel__bpf__btf	btf_show	c2r-va
+kernel__bpf__btf	btf_type_seq_show_flags	c2r-va
+kernel__bpf__btf	btf_type_snprintf_show	c2r-va
+kernel__workqueue	copy_workqueue_attrs	c2r-symbol
+kernel__workqueue	wq_calc_pod_cpumask	c2r-symbol
+kernel__workqueue	apply_wqattrs_prepare	c2r-symbol
+kernel__workqueue	apply_workqueue_attrs_locked	V, not yet
+kernel__workqueue	workqueue_apply_unbound_cpumask	V, not yet
+kernel__workqueue	workqueue_unbound_housekeeping_update	V, not yet
+kernel__workqueue	workqueue_set_unbound_cpumask	V, not yet
+kernel__workqueue	cpumask_store	V, not yet
+kernel__workqueue	init_cpu_worker_pool	c2r-symbol
+lib__string_helpers	fortify_memset_chk	c2r-symbol
+lib__string_helpers	fortify_memcpy_chk	c2r-symbol
+lib__string_helpers	memcpy_and_pad	V, not yet

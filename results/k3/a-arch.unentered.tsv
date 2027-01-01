@@ -1,0 +1,6 @@
+;; bin/run-k3 unentered a-arch: a unit of which the boot of results/k3/a-arch.entered.tsv enters no Rust function, its Rust functions in the image, and what enters or would enter it.
+;; boot: these boots of the C kernels do, with the number of functions (bin/reach: k0, options: this kernel; b2, b3, b4, b4c: other configurations, each with a first program; alpine: Alpine's userspace;
+;; calls, line, oom: a first program's calls, words on the command line, memory run out; input: a keyboard; clock: no KVM clock, a CMOS one). The others by plan/unreached-117.tsv: cpu: another CPU than the
+;; host's; program, line, monitor: a call, a word or a device not there yet; harness: nothing in these images calls it, so a caller of our own.
+lib__ctype	0	no function	data alone, or nothing in this configuration
+lib__hexdump	5	boot	b2 2, b3 1, b4 1, alpine 1, calls 2, line 1, oom 1, b4c 1, input 1, clock 1

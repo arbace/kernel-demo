@@ -1,0 +1,6 @@
+#!/bin/bash
+# bin/judge-arm64-modules [--controls]: the boots of arm64 with 38 modules from Rust against the same boots with C's modules, ref/arm64-modules/ (bin/lib/judge_arm64_modules.py; plan/MODULES-ALP.md). Exit 0 when each is C's but the classes.
+# Light: reads ref/arm64-modules/ alone.
+set -euo pipefail
+repo=$(cd "$(dirname "$0")/.." && pwd)
+exec python3 -I "$repo/bin/lib/judge_arm64_modules.py" "$@"

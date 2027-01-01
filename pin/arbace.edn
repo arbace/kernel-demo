@@ -1,0 +1,22 @@
+;; Arbace's commits that printed the Rust of the current records, results/k3/r15*, r16*, a-*, b-1* to b-5*, results/k4/lib-1*, lib-1-37* and results/k4/k3-lib-1* (each build record
+;; names its units' own): Arbace's repository, its branches on the remote `mac`, not in Arbace's main when this was written (2026-12-26).
+{:c2r "2e04ffe0bb00e70f418afa5a86d2a652a252c377"   ; kernel-next as it stood; 21 of K3's 23 units and the 34 of lib-1 in results/k4/lib-1.tsv
+ :units {;; r15 and k3-lib-1: the head and two commits on it (sites.ae alone, cherry-picked from 9adf3df82d and 5e49db8797)
+         "11e118e8b3cf91a1a24a2440007f0e553c28b8b4" ["lib__kstrtox" "drivers__tty__serial__serial_core"]
+         ;; r16 and batch A's lots a-*: kernel-next after its join, with those cures; the two units printed again, and batch A (results/k3/build-a-*.edn)
+         "aff05b98132fe3185f2bcb1f5e9a8c8a6824ce8d" ["lib__kstrtox" "drivers__tty__serial__serial_core"
+                                                     "fs__namespace" "fs__namei" "fs__dcache" "drivers__base__core" "drivers__tty__tty_io"
+                                                     "arch__x86__mm__init_64" "arch__x86__kernel__cpu__common" "arch__x86__mm__pat__set_memory"
+                                                     "arch__x86__kernel__apic__apic" "kernel__kthread"
+                                                     ;; results/k4/lib-1-37.*, beside the 34 of lib-1
+                                                     "lib__maple_tree" "lib__xarray" "lib__rhashtable"
+                                                     ;; and the 110 smaller units of batch B that results/k3/build-b-1.edn names, the 113 of build-b-2.edn, 84 of build-b-3.edn and the 89 of build-b-4.edn and build-b-5.edn
+                                                     ]
+         ;; the other five of build-b-3.edn: a branch of kernel-next's, since then in it
+         "f93feb265edc3cf86d0fbe2c35622d44f102c486" ["drivers__hid__hid-generic" "drivers__input__keyboard__atkbd" "drivers__input__mouse__psmouse-base"
+                                                     "drivers__tty__serial__8250__8250_platform" "drivers__tty__vt__keyboard"]
+         ;; the memory allocators and the scheduler (results/k3/build-a-mm.edn, build-a-sched.edn): kernel-next's head of the evening of 2026-12-26
+         "ecd598ae53317b2570353094f8fefe2e4d2fc866" ["mm__memblock" "mm__percpu" "mm__vmalloc" "mm__page_alloc" "mm__slub"
+                                                     "kernel__workqueue" "kernel__sched__build_utility" "kernel__sched__core" "kernel__sched__build_policy"]
+         ;; the same with a comparison of string literals folded
+         "ba2b6a6885c2d43e6681f5d59b23c73b2820375b" ["kernel__sched__fair"]}}

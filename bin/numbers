@@ -1,0 +1,13 @@
+#!/bin/bash
+# bin/numbers [--check | --controls]: the numbers of README.md and plan/STATUS.md that move, written anew from ref/ and results/ between
+# their marks (<!-- numbers:NAME --> ... <!-- /numbers -->). Nothing else in the two pages is touched. Seconds; no build, no network, no KVM.
+#   (nothing)   write the blocks
+#   --check     write nothing; fail, with the block's name, where a page does not say what the records say
+#   --controls  on copies: a number changed in each block must be found, and a page without a mark refused
+# README.md has the few that a first reader needs (kernels, checks, limits), plan/STATUS.md all of them (totals, references, kernels, units). A wider kernel's records change both by
+# themselves; arm64's row is read from ref/arm64/, and says "of" how many files once ref/units-arm64.tsv is there, a row a unit as the other ref/units-*.tsv.
+# What stays C there it names from ref/arm64/left.tsv (kernel, unit, function or - for the whole file, why), where that has rows of the kernel.
+# A kernel counts when its build record names units in Rust and no planted fault, and every boot recorded of it passes bin/judge-boot's judge here, now.
+set -euo pipefail
+repo=$(cd "$(dirname "$0")/.." && pwd)
+exec python3 -IB "$repo/bin/lib/numbers.py" "$@"

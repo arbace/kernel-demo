@@ -1,0 +1,543 @@
+;; bin/ladder table: every C unit of the reference's vmlinux: its id, source, batch, state, how; the functions a boot of the reference runs (or the map's reading), those
+;; the harness ran on both sides; c2r's commit (+: with changes), the record that says it
+arch__x86__boot__startup__gdt_idt	arch/x86/boot/startup/gdt_idt.c	path	boots	8 functions in Rust, 0 in C	2 of 2	held 2 of 2; 4 of 4 blocks	281896d852f4	results/k4/c-one
+arch__x86__boot__startup__map_kernel	arch/x86/boot/startup/map_kernel.c	path	boots	13 functions in Rust, 0 in C	1 of 1	held 3 of 3; 27 of 29 blocks	281896d852f4	results/k4/c-one
+arch__x86__kernel__e820	arch/x86/kernel/e820.c	path	boots	52 functions in Rust, 0 in C	24 of 33	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__head64	arch/x86/kernel/head64.c	path	boots	36 functions in Rust, 0 in C	9 of 9	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__setup	arch/x86/kernel/setup.c	path	boots	76 functions in Rust, 0 in C	7 of 7	-	281896d852f4	results/k4/c-one
+drivers__tty__serial__8250__8250_core	drivers/tty/serial/8250/8250_core.c	path	boots	122 functions in Rust, 0 in C	15 of 35	-	281896d852f4	results/k4/c-one
+drivers__tty__serial__8250__8250_port	drivers/tty/serial/8250/8250_port.c	path	boots	285 functions in Rust, 0 in C	60 of 115	-	281896d852f4	results/k4/c-one
+drivers__tty__serial__serial_core	drivers/tty/serial/serial_core.c	path	boots	276 functions in Rust, 0 in C	48 of 101	-	281896d852f4	results/k4/c-one
+init__do_mounts	init/do_mounts.c	path	boots	39 functions in Rust, 0 in C	14 of 16	-	281896d852f4	results/k4/c-one
+init__main	init/main.c	path	boots	151 functions in Rust, 0 in C	28 of 29	-	281896d852f4	results/k4/c-one
+kernel__panic	kernel/panic.c	path	boots	107 functions in Rust, 0 in C	11 of 30	-	281896d852f4	results/k4/c-one
+kernel__params	kernel/params.c	path	boots	68 functions in Rust, 0 in C	4 of 37	-	281896d852f4	results/k4/c-one
+kernel__printk__nbcon	kernel/printk/nbcon.c	path	boots	139 functions in Rust, 0 in C	27 of 40	-	281896d852f4	results/k4/c-one
+kernel__printk__printk	kernel/printk/printk.c	path	boots	276 functions in Rust, 0 in C	52 of 99	-	281896d852f4	results/k4/c-one
+kernel__printk__printk_ringbuffer	kernel/printk/printk_ringbuffer.c	path	boots	91 functions in Rust, 0 in C	23 of 24	-	281896d852f4	results/k4/c-one
+lib__bitmap	lib/bitmap.c	path	boots	59 functions in Rust, 0 in C	3 of 34	-	281896d852f4	results/k4/c-one
+lib__cmdline	lib/cmdline.c	path	boots	7 functions in Rust, 0 in C	4 of 5	held 6 of 6; 79 of 91 blocks	281896d852f4	results/k4/c-one
+lib__ctype	lib/ctype.c	path	linked, not run	0 functions in Rust, 0 in C	0 of 0	-	281896d852f4	results/k4/c-one
+lib__hexdump	lib/hexdump.c	path	linked, not run	7 functions in Rust, 0 in C	0 of 5	-	281896d852f4	results/k4/c-one
+lib__kstrtox	lib/kstrtox.c	path	boots	36 functions in Rust, 0 in C	7 of 28	held 28 of 28; 157 of 165 blocks	281896d852f4	results/k4/c-one
+lib__sort	lib/sort.c	path	boots	14 functions in Rust, 0 in C	4 of 7	held 12 of 12; 38 of 46 blocks	281896d852f4	results/k4/c-one
+lib__string	lib/string.c	path	boots	35 functions in Rust, 0 in C	14 of 29	-	281896d852f4	results/k4/c-one
+lib__vsprintf	lib/vsprintf.c	path	boots	132 functions in Rust, 0 in C	25 of 76	-	281896d852f4	results/k4/c-one
+lib__find_bit	lib/find_bit.c	lib-1	boots	28 functions in Rust, 0 in C	4 of 17	-	281896d852f4	results/k4/c-one
+lib__rbtree	lib/rbtree.c	lib-1	boots	25 functions in Rust, 0 in C	8 of 12	-	281896d852f4+	results/k4/c-one
+lib__string_helpers	lib/string_helpers.c	lib-1	boots	42 functions in Rust, 0 in C	2 of 20	-	281896d852f4	results/k4/c-one
+lib__kasprintf	lib/kasprintf.c	lib-1	boots	4 functions in Rust, 0 in C	3 of 3	held 3 of 3; 12 of 13 blocks	281896d852f4	results/k4/c-one
+lib__lockref	lib/lockref.c	lib-1	boots	10 functions in Rust, 0 in C	4 of 6	-	281896d852f4	results/k4/c-one
+lib__errseq	lib/errseq.c	lib-1	boots	8 functions in Rust, 0 in C	1 of 4	held 4 of 4; 15 of 19 blocks	281896d852f4	results/k4/c-one
+lib__vdso__datastore	lib/vdso/datastore.c	lib-1	boots	37 functions in Rust, 0 in C	1 of 3	-	281896d852f4	results/k4/c-one
+lib__bust_spinlocks	lib/bust_spinlocks.c	lib-1	boots	1 functions in Rust, 0 in C	1 of 1	held 1 of 1; 5 of 5 blocks	281896d852f4	results/k4/c-one
+lib__debug_locks	lib/debug_locks.c	lib-1	boots	6 functions in Rust, 0 in C	1 of 1	held 1 of 1; 5 of 5 blocks	281896d852f4	results/k4/c-one
+lib__math__int_sqrt	lib/math/int_sqrt.c	lib-1	boots	2 functions in Rust, 0 in C	1 of 1	-	281896d852f4	results/k4/c-one
+lib__bsearch	lib/bsearch.c	lib-1	held, not run	2 functions in Rust, 0 in C	0 of 1	held 1 of 1; 8 of 8 blocks	281896d852f4	results/k4/c-one
+lib__buildid	lib/buildid.c	lib-1	linked, not run	54 functions in Rust, 0 in C	0 of 11	-	281896d852f4	results/k4/c-one
+lib__crypto__blake2s	lib/crypto/blake2s.c	lib-1	boots	31 functions in Rust, 0 in C	5 of 5	-	281896d852f4	results/k4/c-one
+lib__crypto__chacha-block-generic	lib/crypto/chacha-block-generic.c	lib-1	boots	7 functions in Rust, 0 in C	2 of 3	held 3 of 3; 8 of 8 blocks	281896d852f4	results/k4/c-one
+lib__crypto__sha256	lib/crypto/sha256.c	lib-1	boots	69 functions in Rust, 0 in C	1 of 35	-	281896d852f4	results/k4/c-one
+lib__extable	lib/extable.c	lib-1	held, not run	6 functions in Rust, 0 in C	0 of 5	held 6 of 6; 6 of 9 blocks	281896d852f4	results/k4/c-one
+lib__flex_proportions	lib/flex_proportions.c	lib-1	boots	49 functions in Rust, 0 in C	2 of 10	-	281896d852f4	results/k4/c-one
+lib__idr	lib/idr.c	lib-1	boots	71 functions in Rust, 0 in C	7 of 14	-	281896d852f4	results/k4/c-one
+lib__kfifo	lib/kfifo.c	lib-1	boots	51 functions in Rust, 0 in C	4 of 32	-	281896d852f4	results/k4/c-one
+lib__klist	lib/klist.c	lib-1	boots	89 functions in Rust, 0 in C	11 of 18	-	281896d852f4	results/k4/c-one
+lib__kobject	lib/kobject.c	lib-1	boots	120 functions in Rust, 0 in C	18 of 34	-	281896d852f4	results/k4/c-one
+lib__kobject_uevent	lib/kobject_uevent.c	lib-1	boots	23 functions in Rust, 0 in C	4 of 5	-	281896d852f4	results/k4/c-one
+lib__llist	lib/llist.c	lib-1	boots	8 functions in Rust, 0 in C	1 of 3	held 3 of 3; 12 of 15 blocks	281896d852f4	results/k4/c-one
+lib__maple_tree	lib/maple_tree.c	lib-1	boots	241 functions in Rust, 0 in C	45 of 108	-	281896d852f4	results/k4/c-one
+lib__math__reciprocal_div	lib/math/reciprocal_div.c	lib-1	boots	3 functions in Rust, 0 in C	1 of 2	-	281896d852f4	results/k4/c-one
+lib__once	lib/once.c	lib-1	boots	45 functions in Rust, 0 in C	4 of 6	-	281896d852f4	results/k4/c-one
+lib__plist	lib/plist.c	lib-1	held, not run	18 functions in Rust, 0 in C	0 of 3	held 3 of 3; 29 of 37 blocks	281896d852f4	results/k4/c-one
+lib__radix-tree	lib/radix-tree.c	lib-1	boots	106 functions in Rust, 0 in C	20 of 38	-	281896d852f4	results/k4/c-one
+lib__random32	lib/random32.c	lib-1	boots	5 functions in Rust, 0 in C	2 of 3	held 4 of 4; 17 of 17 blocks	281896d852f4	results/k4/c-one
+lib__ratelimit	lib/ratelimit.c	lib-1	linked, not run	38 functions in Rust, 0 in C	0 of 1	-	281896d852f4	results/k4/c-one
+lib__rcuref	lib/rcuref.c	lib-1	linked, not run	19 functions in Rust, 0 in C	0 of 2	-	281896d852f4	results/k4/c-one
+lib__refcount	lib/refcount.c	lib-1	boots	45 functions in Rust, 0 in C	2 of 7	-	281896d852f4	results/k4/c-one
+lib__rhashtable	lib/rhashtable.c	lib-1	boots	141 functions in Rust, 0 in C	12 of 32	-	281896d852f4	results/k4/c-one
+lib__siphash	lib/siphash.c	lib-1	held, not run	15 functions in Rust, 0 in C	0 of 12	held 12 of 12; 22 of 22 blocks	281896d852f4	results/k4/c-one
+lib__sys_info	lib/sys_info.c	lib-1	boots	13 functions in Rust, 0 in C	2 of 2	-	281896d852f4	results/k4/c-one
+lib__timerqueue	lib/timerqueue.c	lib-1	boots	13 functions in Rust, 0 in C	1 of 4	held 6 of 6; 29 of 29 blocks	281896d852f4	results/k4/c-one
+lib__xarray	lib/xarray.c	lib-1	boots	162 functions in Rust, 0 in C	19 of 48	-	281896d852f4	results/k4/c-one
+kernel__rcu__tiny	kernel/rcu/tiny.c	kernel-1	boots	46 functions in Rust, 0 in C	6 of 12	-	281896d852f4	results/k4/c-one
+kernel__user	kernel/user.c	kernel-1	boots	51 functions in Rust, 0 in C	2 of 5	-	281896d852f4	results/k4/c-one
+kernel__cpu	kernel/cpu.c	kernel-1	boots	74 functions in Rust, 0 in C	10 of 16	-	281896d852f4	results/k4/c-one
+kernel__extable	kernel/extable.c	kernel-1	boots	21 functions in Rust, 0 in C	3 of 7	-	281896d852f4	results/k4/c-one
+kernel__up	kernel/up.c	kernel-1	boots	27 functions in Rust, 0 in C	1 of 4	-	281896d852f4	results/k4/c-one
+kernel__printk__printk_safe	kernel/printk/printk_safe.c	kernel-1	boots	26 functions in Rust, 0 in C	7 of 9	held 9 of 9; 11 of 11 blocks	281896d852f4	results/k4/c-one
+kernel__rcu__update	kernel/rcu/update.c	kernel-1	boots	11 functions in Rust, 0 in C	2 of 6	-	281896d852f4	results/k4/c-one
+security__min_addr	security/min_addr.c	kernel-1	boots	5 functions in Rust, 0 in C	1 of 2	held 3 of 3; 1 of 2 blocks	281896d852f4	results/k4/c-one
+kernel__static_call_inline	kernel/static_call_inline.c	kernel-1	boots	34 functions in Rust, 0 in C	4 of 6	-	281896d852f4	results/k4/c-one
+kernel__exec_state	kernel/exec_state.c	kernel-1	boots	37 functions in Rust, 0 in C	2 of 9	-	281896d852f4	results/k4/c-one
+init__calibrate	init/calibrate.c	kernel-1	boots	7 functions in Rust, 0 in C	2 of 4	held 6 of 6; 16 of 75 blocks	281896d852f4	results/k4/c-one
+init__init_task	init/init_task.c	kernel-1	linked, not run	0 functions in Rust, 0 in C	0 of 0	-	281896d852f4	results/k4/c-one
+init__noinitramfs	init/noinitramfs.c	kernel-1	boots	3 functions in Rust, 0 in C	1 of 1	held 1 of 1; 0 of 6 blocks	281896d852f4	results/k4/c-one
+init__version	init/version.c	kernel-1	linked, not run	1 functions in Rust, 0 in C	0 of 1	-	281896d852f4	results/k4/c-one
+kernel__async	kernel/async.c	kernel-1	boots	61 functions in Rust, 0 in C	5 of 12	-	281896d852f4	results/k4/c-one
+kernel__capability	kernel/capability.c	kernel-1	linked, not run	25 functions in Rust, 0 in C	0 of 5	-	281896d852f4	results/k4/c-one
+kernel__cred	kernel/cred.c	kernel-1	boots	99 functions in Rust, 0 in C	9 of 20	-	281896d852f4	results/k4/c-one
+kernel__exec_domain	kernel/exec_domain.c	kernel-1	linked, not run	4 functions in Rust, 0 in C	0 of 1	-	281896d852f4	results/k4/c-one
+kernel__exit	kernel/exit.c	kernel-1	boots	254 functions in Rust, 0 in C	12 of 36	-	281896d852f4	results/k4/c-one
+kernel__fork	kernel/fork.c	kernel-1	boots	487 functions in Rust, 0 in C	28 of 62	-	281896d852f4	results/k4/c-one
+kernel__iomem	kernel/iomem.c	kernel-1	linked, not run	34 functions in Rust, 0 in C	0 of 6	-	281896d852f4	results/k4/c-one
+kernel__irq_work	kernel/irq_work.c	kernel-1	boots	65 functions in Rust, 0 in C	6 of 9	-	281896d852f4	results/k4/c-one
+kernel__ksyms_common	kernel/ksyms_common.c	kernel-1	linked, not run	3 functions in Rust, 0 in C	0 of 1	-	281896d852f4	results/k4/c-one
+kernel__ksysfs	kernel/ksysfs.c	kernel-1	boots	17 functions in Rust, 0 in C	1 of 1	-	281896d852f4	results/k4/c-one
+kernel__kthread	kernel/kthread.c	kernel-1	boots	186 functions in Rust, 0 in C	30 of 59	-	281896d852f4	results/k4/c-one
+kernel__locking__mutex	kernel/locking/mutex.c	kernel-1	boots	174 functions in Rust, 0 in C	5 of 35	-	281896d852f4	results/k4/c-one
+kernel__locking__percpu-rwsem	kernel/locking/percpu-rwsem.c	kernel-1	boots	89 functions in Rust, 0 in C	1 of 10	-	281896d852f4	results/k4/c-one
+kernel__locking__rwsem	kernel/locking/rwsem.c	kernel-1	boots	158 functions in Rust, 0 in C	7 of 19	-	281896d852f4	results/k4/c-one
+kernel__locking__semaphore	kernel/locking/semaphore.c	kernel-1	boots	62 functions in Rust, 0 in C	3 of 14	-	281896d852f4	results/k4/c-one
+kernel__notifier	kernel/notifier.c	kernel-1	boots	51 functions in Rust, 0 in C	13 of 26	-	281896d852f4	results/k4/c-one
+kernel__nscommon	kernel/nscommon.c	kernel-1	boots	36 functions in Rust, 0 in C	2 of 6	-	281896d852f4	results/k4/c-one
+kernel__nsproxy	kernel/nsproxy.c	kernel-1	boots	88 functions in Rust, 0 in C	9 of 17	-	281896d852f4	results/k4/c-one
+kernel__nstree	kernel/nstree.c	kernel-1	boots	127 functions in Rust, 0 in C	4 of 21	-	281896d852f4	results/k4/c-one
+kernel__pid	kernel/pid.c	kernel-1	boots	106 functions in Rust, 0 in C	20 of 37	-	281896d852f4	results/k4/c-one
+kernel__power__qos	kernel/power/qos.c	kernel-1	linked, not run	47 functions in Rust, 0 in C	0 of 12	-	281896d852f4	results/k4/c-one
+kernel__ptrace	kernel/ptrace.c	kernel-1	linked, not run	191 functions in Rust, 0 in C	0 of 23	-	281896d852f4	results/k4/c-one
+kernel__range	kernel/range.c	kernel-1	boots	6 functions in Rust, 0 in C	4 of 6	held 6 of 6; 56 of 56 blocks	281896d852f4	results/k4/c-one
+kernel__rcu__srcutiny	kernel/rcu/srcutiny.c	kernel-1	boots	47 functions in Rust, 0 in C	5 of 14	-	281896d852f4	results/k4/c-one
+kernel__rcu__sync	kernel/rcu/sync.c	kernel-1	boots	22 functions in Rust, 0 in C	1 of 5	held 6 of 6; 32 of 38 blocks	281896d852f4	results/k4/c-one
+kernel__reboot	kernel/reboot.c	kernel-1	boots	85 functions in Rust, 0 in C	1 of 41	-	281896d852f4	results/k4/c-one
+kernel__regset	kernel/regset.c	kernel-1	linked, not run	9 functions in Rust, 0 in C	0 of 4	-	281896d852f4	results/k4/c-one
+kernel__resource	kernel/resource.c	kernel-1	boots	104 functions in Rust, 0 in C	12 of 57	-	281896d852f4	results/k4/c-one
+kernel__signal	kernel/signal.c	kernel-1	boots	344 functions in Rust, 0 in C	16 of 119	-	281896d852f4	results/k4/c-one
+kernel__smpboot	kernel/smpboot.c	kernel-1	boots	47 functions in Rust, 0 in C	4 of 11	-	281896d852f4	results/k4/c-one
+kernel__softirq	kernel/softirq.c	kernel-1	boots	131 functions in Rust, 0 in C	18 of 34	-	281896d852f4	results/k4/c-one
+kernel__static_call	kernel/static_call.c	kernel-1	linked, not run	1 functions in Rust, 0 in C	0 of 1	-	281896d852f4	results/k4/c-one
+kernel__sys	kernel/sys.c	kernel-1	boots	273 functions in Rust, 0 in C	1 of 56	-	281896d852f4	results/k4/c-one
+kernel__sys_ni	kernel/sys_ni.c	kernel-1	linked, not run	237 functions in Rust, 0 in C	0 of 218	-	281896d852f4	results/k4/c-one
+kernel__sysctl	kernel/sysctl.c	kernel-1	linked, not run	15 functions in Rust, 0 in C	0 of 15	-	281896d852f4	results/k4/c-one
+kernel__task_work	kernel/task_work.c	kernel-1	boots	41 functions in Rust, 0 in C	4 of 9	-	281896d852f4	results/k4/c-one
+kernel__ucount	kernel/ucount.c	kernel-1	boots	99 functions in Rust, 0 in C	5 of 14	-	281896d852f4	results/k4/c-one
+kernel__umh	kernel/umh.c	kernel-1	boots	54 functions in Rust, 0 in C	1 of 12	-	281896d852f4	results/k4/c-one
+kernel__workqueue	kernel/workqueue.c	kernel-1	boots	440 functions in Rust, 0 in C	78 of 154	-	281896d852f4	results/k4/c-one
+security__commoncap	security/commoncap.c	kernel-1	linked, not run	82 functions in Rust, 0 in C	0 of 23	-	281896d852f4	results/k4/c-one
+mm__vmstat	mm/vmstat.c	mm-1	boots	12 functions in Rust, 0 in C	2 of 3	-	281896d852f4	results/k4/c-one
+mm__init-mm	mm/init-mm.c	mm-1	boots	1 functions in Rust, 0 in C	1 of 1	-	281896d852f4	results/k4/c-one
+mm__slab_common	mm/slab_common.c	mm-1	boots	88 functions in Rust, 0 in C	12 of 25	-	281896d852f4	results/k4/c-one
+mm__pgtable-generic	mm/pgtable-generic.c	mm-1	boots	73 functions in Rust, 0 in C	2 of 9	-	281896d852f4	results/k4/c-one
+mm__mmzone	mm/mmzone.c	mm-1	boots	17 functions in Rust, 0 in C	4 of 5	-	281896d852f4	results/k4/c-one
+mm__maccess	mm/maccess.c	mm-1	boots	31 functions in Rust, 0 in C	3 of 11	-	281896d852f4	results/k4/c-one
+mm__vma_init	mm/vma_init.c	mm-1	boots	58 functions in Rust, 0 in C	1 of 4	-	281896d852f4	results/k4/c-one
+mm__early_ioremap	mm/early_ioremap.c	mm-1	boots	14 functions in Rust, 0 in C	7 of 12	-	281896d852f4	results/k4/c-one
+mm__sparse	mm/sparse.c	mm-1	boots	39 functions in Rust, 0 in C	7 of 8	-	281896d852f4	results/k4/c-one
+mm__shmem	mm/shmem.c	mm-1	boots	57 functions in Rust, 0 in C	1 of 14	-	281896d852f4	results/k4/c-one
+mm__backing-dev	mm/backing-dev.c	mm-1	boots	117 functions in Rust, 0 in C	4 of 30	-	281896d852f4	results/k4/c-one
+mm__filemap	mm/filemap.c	mm-1	boots	487 functions in Rust, 0 in C	1 of 113	-	281896d852f4	results/k4/c-one
+mm__folio	mm/folio.c	mm-1	linked, not run	235 functions in Rust, 0 in C	0 of 37	-	281896d852f4	results/k4/c-one
+mm__list_lru	mm/list_lru.c	mm-1	boots	100 functions in Rust, 0 in C	1 of 24	-	281896d852f4	results/k4/c-one
+mm__memblock	mm/memblock.c	mm-1	boots	170 functions in Rust, 0 in C	43 of 79	-	281896d852f4	results/k4/c-one
+mm__memory	mm/memory.c	mm-1	boots	939 functions in Rust, 0 in C	21 of 140	-	281896d852f4	results/k4/c-one
+mm__mempool	mm/mempool.c	mm-1	boots	87 functions in Rust, 0 in C	4 of 24	-	281896d852f4	results/k4/c-one
+mm__mlock	mm/mlock.c	mm-1	linked, not run	265 functions in Rust, 0 in C	0 of 26	-	281896d852f4	results/k4/c-one
+mm__mm_init	mm/mm_init.c	mm-1	boots	197 functions in Rust, 0 in C	18 of 27	-	281896d852f4	results/k4/c-one
+mm__mmap	mm/mmap.c	mm-1	boots	274 functions in Rust, 0 in C	4 of 48	-	281896d852f4	results/k4/c-one
+mm__oom_kill	mm/oom_kill.c	mm-1	boots	201 functions in Rust, 0 in C	2 of 28	-	281896d852f4	results/k4/c-one
+mm__page-writeback	mm/page-writeback.c	mm-1	boots	271 functions in Rust, 0 in C	7 of 51	-	281896d852f4	results/k4/c-one
+mm__page_alloc	mm/page_alloc.c	mm-1	boots	538 functions in Rust, 0 in C	60 of 107	-	281896d852f4	results/k4/c-one
+mm__percpu	mm/percpu.c	mm-1	boots	178 functions in Rust, 0 in C	26 of 38	-	281896d852f4	results/k4/c-one
+mm__readahead	mm/readahead.c	mm-1	boots	124 functions in Rust, 0 in C	1 of 14	-	281896d852f4	results/k4/c-one
+mm__rmap	mm/rmap.c	mm-1	boots	482 functions in Rust, 0 in C	1 of 65	-	281896d852f4	results/k4/c-one
+mm__shrinker	mm/shrinker.c	mm-1	boots	84 functions in Rust, 0 in C	2 of 6	-	281896d852f4	results/k4/c-one
+mm__slub	mm/slub.c	mm-1	boots	440 functions in Rust, 0 in C	47 of 95	-	281896d852f4	results/k4/c-one
+mm__sparse-vmemmap	mm/sparse-vmemmap.c	mm-1	boots	143 functions in Rust, 0 in C	12 of 19	-	281896d852f4	results/k4/c-one
+mm__truncate	mm/truncate.c	mm-1	linked, not run	132 functions in Rust, 0 in C	0 of 28	-	281896d852f4	results/k4/c-one
+mm__util	mm/util.c	mm-1	boots	204 functions in Rust, 0 in C	6 of 50	-	281896d852f4	results/k4/c-one
+mm__vmalloc	mm/vmalloc.c	mm-1	boots	433 functions in Rust, 0 in C	37 of 105	-	281896d852f4	results/k4/c-one
+mm__vmscan	mm/vmscan.c	mm-1	boots	458 functions in Rust, 0 in C	5 of 47	-	281896d852f4	results/k4/c-one
+mm__workingset	mm/workingset.c	mm-1	boots	130 functions in Rust, 0 in C	1 of 10	-	281896d852f4	results/k4/c-one
+drivers__base__syscore	drivers/base/syscore.c	drivers-1	boots	11 functions in Rust, 0 in C	1 of 3	-	281896d852f4	results/k4/c-one
+drivers__base__driver	drivers/base/driver.c	drivers-1	boots	15 functions in Rust, 0 in C	3 of 8	-	281896d852f4	results/k4/c-one
+drivers__base__class	drivers/base/class.c	drivers-1	boots	69 functions in Rust, 0 in C	12 of 29	-	281896d852f4	results/k4/c-one
+drivers__base__init	drivers/base/init.c	drivers-1	boots	7 functions in Rust, 0 in C	1 of 1	-	281896d852f4	results/k4/c-one
+drivers__base__container	drivers/base/container.c	drivers-1	boots	4 functions in Rust, 0 in C	1 of 3	-	281896d852f4	results/k4/c-one
+drivers__base__faux	drivers/base/faux.c	drivers-1	boots	18 functions in Rust, 0 in C	1 of 8	-	281896d852f4	results/k4/c-one
+drivers__base__firmware	drivers/base/firmware.c	drivers-1	boots	1 functions in Rust, 0 in C	1 of 1	-	281896d852f4	results/k4/c-one
+drivers__base__property	drivers/base/property.c	drivers-1	boots	75 functions in Rust, 0 in C	2 of 61	-	281896d852f4	results/k4/c-one
+drivers__base__map	drivers/base/map.c	drivers-1	boots	13 functions in Rust, 0 in C	3 of 4	-	281896d852f4	results/k4/c-one
+drivers__base__cpu	drivers/base/cpu.c	drivers-1	boots	62 functions in Rust, 0 in C	8 of 19	-	281896d852f4	results/k4/c-one
+drivers__base__attribute_container	drivers/base/attribute_container.c	drivers-1	linked, not run	42 functions in Rust, 0 in C	0 of 16	-	281896d852f4	results/k4/c-one
+drivers__base__bus	drivers/base/bus.c	drivers-1	boots	120 functions in Rust, 0 in C	19 of 54	-	281896d852f4	results/k4/c-one
+drivers__base__cacheinfo	drivers/base/cacheinfo.c	drivers-1	boots	80 functions in Rust, 0 in C	10 of 32	-	281896d852f4	results/k4/c-one
+drivers__base__component	drivers/base/component.c	drivers-1	linked, not run	54 functions in Rust, 0 in C	0 of 24	-	281896d852f4	results/k4/c-one
+drivers__base__core	drivers/base/core.c	drivers-1	boots	406 functions in Rust, 0 in C	44 of 180	-	281896d852f4	results/k4/c-one
+drivers__base__dd	drivers/base/dd.c	drivers-1	boots	148 functions in Rust, 0 in C	19 of 45	-	281896d852f4	results/k4/c-one
+drivers__base__devres	drivers/base/devres.c	drivers-1	linked, not run	102 functions in Rust, 0 in C	0 of 54	-	281896d852f4	results/k4/c-one
+drivers__base__firmware_loader__builtin__main	drivers/base/firmware_loader/builtin/main.c	drivers-1	linked, not run	0 functions in Rust, 0 in C	0 of 0	-	281896d852f4	results/k4/c-one
+drivers__base__platform	drivers/base/platform.c	drivers-1	boots	112 functions in Rust, 0 in C	10 of 52	-	281896d852f4	results/k4/c-one
+drivers__base__swnode	drivers/base/swnode.c	drivers-1	boots	92 functions in Rust, 0 in C	3 of 44	-	281896d852f4	results/k4/c-one
+drivers__base__topology	drivers/base/topology.c	drivers-1	boots	32 functions in Rust, 0 in C	4 of 8	-	281896d852f4	results/k4/c-one
+drivers__base__transport_class	drivers/base/transport_class.c	drivers-1	linked, not run	18 functions in Rust, 0 in C	0 of 15	-	281896d852f4	results/k4/c-one
+drivers__char__mem	drivers/char/mem.c	drivers-1	boots	48 functions in Rust, 0 in C	2 of 17	-	281896d852f4	results/k4/c-one
+drivers__char__misc	drivers/char/misc.c	drivers-1	boots	23 functions in Rust, 0 in C	1 of 6	-	281896d852f4	results/k4/c-one
+drivers__char__random	drivers/char/random.c	drivers-1	boots	158 functions in Rust, 0 in C	22 of 47	-	281896d852f4	results/k4/c-one
+drivers__clocksource__i8253	drivers/clocksource/i8253.c	drivers-1	boots	26 functions in Rust, 0 in C	5 of 7	-	281896d852f4	results/k4/c-one
+drivers__rtc__lib	drivers/rtc/lib.c	drivers-1	linked, not run	10 functions in Rust, 0 in C	0 of 7	-	281896d852f4	results/k4/c-one
+drivers__rtc__rtc-mc146818-lib	drivers/rtc/rtc-mc146818-lib.c	drivers-1	linked, not run	20 functions in Rust, 0 in C	0 of 5	-	281896d852f4	results/k4/c-one
+kernel__time__sleep_timeout	kernel/time/sleep_timeout.c	kernel-2	boots	34 functions in Rust, 0 in C	4 of 12	-	281896d852f4	results/k4/c-one
+kernel__time__time	kernel/time/time.c	kernel-2	boots	60 functions in Rust, 0 in C	4 of 34	-	281896d852f4	results/k4/c-one
+kernel__entry__common	kernel/entry/common.c	kernel-2	boots	107 functions in Rust, 0 in C	5 of 7	-	281896d852f4	results/k4/c-one
+kernel__time__jiffies	kernel/time/jiffies.c	kernel-2	boots	14 functions in Rust, 0 in C	3 of 13	-	281896d852f4	results/k4/c-one
+kernel__time__vsyscall	kernel/time/vsyscall.c	kernel-2	boots	14 functions in Rust, 0 in C	1 of 4	-	281896d852f4	results/k4/c-one
+kernel__irq__handle	kernel/irq/handle.c	kernel-2	boots	50 functions in Rust, 0 in C	3 of 7	-	281896d852f4	results/k4/c-one
+kernel__time__tick-common	kernel/time/tick-common.c	kernel-2	boots	66 functions in Rust, 0 in C	7 of 15	-	281896d852f4	results/k4/c-one
+kernel__time__clockevents	kernel/time/clockevents.c	kernel-2	boots	61 functions in Rust, 0 in C	11 of 19	-	281896d852f4	results/k4/c-one
+kernel__irq__irqdesc	kernel/irq/irqdesc.c	kernel-2	boots	120 functions in Rust, 0 in C	8 of 29	-	281896d852f4	results/k4/c-one
+kernel__time__timer	kernel/time/timer.c	kernel-2	boots	115 functions in Rust, 0 in C	22 of 33	-	281896d852f4	results/k4/c-one
+kernel__dma__direct	kernel/dma/direct.c	kernel-2	linked, not run	98 functions in Rust, 0 in C	0 of 27	-	281896d852f4	results/k4/c-one
+kernel__dma__mapping	kernel/dma/mapping.c	kernel-2	linked, not run	139 functions in Rust, 0 in C	0 of 45	-	281896d852f4	results/k4/c-one
+kernel__dma__remap	kernel/dma/remap.c	kernel-2	linked, not run	7 functions in Rust, 0 in C	0 of 4	-	281896d852f4	results/k4/c-one
+kernel__dma__swiotlb	kernel/dma/swiotlb.c	kernel-2	boots	107 functions in Rust, 0 in C	4 of 27	-	281896d852f4	results/k4/c-one
+kernel__entry__syscall-common	kernel/entry/syscall-common.c	kernel-2	linked, not run	6 functions in Rust, 0 in C	0 of 2	-	281896d852f4	results/k4/c-one
+kernel__events__callchain	kernel/events/callchain.c	kernel-2	boots	46 functions in Rust, 0 in C	1 of 8	-	281896d852f4	results/k4/c-one
+kernel__events__core	kernel/events/core.c	kernel-2	boots	973 functions in Rust, 0 in C	24 of 325	-	281896d852f4	results/k4/c-one
+kernel__events__hw_breakpoint	kernel/events/hw_breakpoint.c	kernel-2	boots	130 functions in Rust, 0 in C	2 of 31	-	281896d852f4	results/k4/c-one
+kernel__events__ring_buffer	kernel/events/ring_buffer.c	kernel-2	linked, not run	117 functions in Rust, 0 in C	0 of 25	-	281896d852f4	results/k4/c-one
+kernel__irq__autoprobe	kernel/irq/autoprobe.c	kernel-2	linked, not run	13 functions in Rust, 0 in C	0 of 3	-	281896d852f4	results/k4/c-one
+kernel__irq__chip	kernel/irq/chip.c	kernel-2	boots	158 functions in Rust, 0 in C	20 of 62	-	281896d852f4	results/k4/c-one
+kernel__irq__devres	kernel/irq/devres.c	kernel-2	linked, not run	16 functions in Rust, 0 in C	0 of 9	-	281896d852f4	results/k4/c-one
+kernel__irq__dummychip	kernel/irq/dummychip.c	kernel-2	linked, not run	5 functions in Rust, 0 in C	0 of 3	-	281896d852f4	results/k4/c-one
+kernel__irq__irqdomain	kernel/irq/irqdomain.c	kernel-2	boots	156 functions in Rust, 0 in C	6 of 60	-	281896d852f4	results/k4/c-one
+kernel__irq__kexec	kernel/irq/kexec.c	kernel-2	linked, not run	4 functions in Rust, 0 in C	0 of 1	-	281896d852f4	results/k4/c-one
+kernel__irq__manage	kernel/irq/manage.c	kernel-2	boots	203 functions in Rust, 0 in C	16 of 66	-	281896d852f4	results/k4/c-one
+kernel__irq__matrix	kernel/irq/matrix.c	kernel-2	boots	58 functions in Rust, 0 in C	4 of 16	-	281896d852f4	results/k4/c-one
+kernel__irq__resend	kernel/irq/resend.c	kernel-2	boots	36 functions in Rust, 0 in C	2 of 4	-	281896d852f4	results/k4/c-one
+kernel__irq__spurious	kernel/irq/spurious.c	kernel-2	boots	50 functions in Rust, 0 in C	1 of 7	-	281896d852f4	results/k4/c-one
+kernel__sched__build_policy	kernel/sched/build_policy.c	kernel-2	boots	810 functions in Rust, 0 in C	64 of 236	-	281896d852f4	results/k4/c-one
+kernel__sched__build_utility	kernel/sched/build_utility.c	kernel-2	boots	514 functions in Rust, 0 in C	64 of 159	-	281896d852f4	results/k4/c-one
+kernel__sched__core	kernel/sched/core.c	kernel-2	boots	588 functions in Rust, 0 in C	64 of 135	-	281896d852f4	results/k4/c-one
+kernel__sched__fair	kernel/sched/fair.c	kernel-2	boots	515 functions in Rust, 0 in C	55 of 106	-	281896d852f4	results/k4/c-one
+kernel__time__alarmtimer	kernel/time/alarmtimer.c	kernel-2	boots	50 functions in Rust, 0 in C	1 of 15	-	281896d852f4	results/k4/c-one
+kernel__time__clocksource	kernel/time/clocksource.c	kernel-2	boots	141 functions in Rust, 0 in C	17 of 31	-	281896d852f4	results/k4/c-one
+kernel__time__hrtimer	kernel/time/hrtimer.c	kernel-2	boots	193 functions in Rust, 0 in C	18 of 43	-	281896d852f4	results/k4/c-one
+kernel__time__ntp	kernel/time/ntp.c	kernel-2	boots	49 functions in Rust, 0 in C	7 of 13	-	281896d852f4	results/k4/c-one
+kernel__time__posix-stubs	kernel/time/posix-stubs.c	kernel-2	linked, not run	22 functions in Rust, 0 in C	0 of 4	-	281896d852f4	results/k4/c-one
+kernel__time__tick-broadcast	kernel/time/tick-broadcast.c	kernel-2	boots	87 functions in Rust, 0 in C	5 of 19	-	281896d852f4	results/k4/c-one
+kernel__time__timeconv	kernel/time/timeconv.c	kernel-2	held, not run	3 functions in Rust, 0 in C	0 of 1	held 1 of 1; 10 of 11 blocks	281896d852f4	results/k4/c-one
+kernel__time__timecounter	kernel/time/timecounter.c	kernel-2	held, not run	4 functions in Rust, 0 in C	0 of 2	held 3 of 3; 2 of 2 blocks	281896d852f4	results/k4/c-one
+kernel__time__timekeeping	kernel/time/timekeeping.c	kernel-2	boots	212 functions in Rust, 0 in C	23 of 63	-	281896d852f4	results/k4/c-one
+kernel__time__timer_list	kernel/time/timer_list.c	kernel-2	linked, not run	28 functions in Rust, 0 in C	0 of 3	-	281896d852f4	results/k4/c-one
+kernel__unwind__deferred	kernel/unwind/deferred.c	kernel-2	boots	109 functions in Rust, 0 in C	4 of 9	-	281896d852f4	results/k4/c-one
+kernel__unwind__user	kernel/unwind/user.c	kernel-2	linked, not run	20 functions in Rust, 0 in C	0 of 1	-	281896d852f4	results/k4/c-one
+drivers__tty__tty_baudrate	drivers/tty/tty_baudrate.c	drivers-2	boots	4 functions in Rust, 0 in C	3 of 4	-	281896d852f4	results/k4/c-one
+drivers__tty__tty_mutex	drivers/tty/tty_mutex.c	drivers-2	boots	18 functions in Rust, 0 in C	3 of 7	-	281896d852f4	results/k4/c-one
+drivers__tty__serial__serial_ctrl	drivers/tty/serial/serial_ctrl.c	drivers-2	boots	9 functions in Rust, 0 in C	3 of 6	-	281896d852f4	results/k4/c-one
+drivers__tty__tty_buffer	drivers/tty/tty_buffer.c	drivers-2	boots	87 functions in Rust, 0 in C	8 of 21	-	281896d852f4	results/k4/c-one
+drivers__video__console__dummycon	drivers/video/console/dummycon.c	drivers-2	boots	11 functions in Rust, 0 in C	5 of 10	-	281896d852f4	results/k4/c-one
+drivers__tty__tty_ldisc	drivers/tty/tty_ldisc.c	drivers-2	boots	78 functions in Rust, 0 in C	10 of 27	-	281896d852f4	results/k4/c-one
+drivers__tty__serial__serial_port	drivers/tty/serial/serial_port.c	drivers-2	boots	57 functions in Rust, 0 in C	6 of 13	-	281896d852f4	results/k4/c-one
+drivers__tty__serial__serial_base_bus	drivers/tty/serial/serial_base_bus.c	drivers-2	boots	34 functions in Rust, 0 in C	7 of 12	-	281896d852f4	results/k4/c-one
+drivers__tty__tty_ioctl	drivers/tty/tty_ioctl.c	drivers-2	boots	73 functions in Rust, 0 in C	5 of 24	-	281896d852f4	results/k4/c-one
+drivers__tty__tty_jobctrl	drivers/tty/tty_jobctrl.c	drivers-2	boots	75 functions in Rust, 0 in C	3 of 13	-	281896d852f4	results/k4/c-one
+drivers__tty__n_null	drivers/tty/n_null.c	drivers-2	boots	4 functions in Rust, 0 in C	1 of 4	-	281896d852f4	results/k4/c-one
+drivers__tty__n_tty	drivers/tty/n_tty.c	drivers-2	boots	145 functions in Rust, 0 in C	23 of 46	-	281896d852f4	results/k4/c-one
+drivers__tty__pty	drivers/tty/pty.c	drivers-2	boots	104 functions in Rust, 0 in C	1 of 27	-	281896d852f4	results/k4/c-one
+drivers__tty__serial__8250__8250_early	drivers/tty/serial/8250/8250_early.c	drivers-2	boots	19 functions in Rust, 0 in C	5 of 7	-	281896d852f4	results/k4/c-one
+drivers__tty__serial__8250__8250_platform	drivers/tty/serial/8250/8250_platform.c	drivers-2	boots	34 functions in Rust, 0 in C	3 of 8	-	281896d852f4	results/k4/c-one
+drivers__tty__serial__earlycon	drivers/tty/serial/earlycon.c	drivers-2	boots	15 functions in Rust, 0 in C	3 of 3	-	281896d852f4	results/k4/c-one
+drivers__tty__tty_io	drivers/tty/tty_io.c	drivers-2	boots	270 functions in Rust, 0 in C	33 of 92	-	281896d852f4	results/k4/c-one
+drivers__tty__tty_ldsem	drivers/tty/tty_ldsem.c	drivers-2	boots	74 functions in Rust, 0 in C	5 of 10	-	281896d852f4	results/k4/c-one
+drivers__tty__tty_port	drivers/tty/tty_port.c	drivers-2	boots	117 functions in Rust, 0 in C	13 of 32	-	281896d852f4	results/k4/c-one
+drivers__tty__vt__consolemap	drivers/tty/vt/consolemap.c	drivers-2	boots	50 functions in Rust, 0 in C	10 of 24	-	281896d852f4	results/k4/c-one
+drivers__tty__vt__consolemap_deftbl	@out/drivers/tty/vt/consolemap_deftbl.c	drivers-2	linked, not run	0 functions in Rust, 0 in C	0 of 0	-	281896d852f4	results/k4/c-one
+drivers__tty__vt__defkeymap	@out/drivers/tty/vt/defkeymap.c	drivers-2	linked, not run	0 functions in Rust, 0 in C	0 of 0	-	281896d852f4	results/k4/c-one
+drivers__tty__vt__keyboard	drivers/tty/vt/keyboard.c	drivers-2	boots	207 functions in Rust, 0 in C	5 of 88	-	281896d852f4	results/k4/c-one
+drivers__tty__vt__selection	drivers/tty/vt/selection.c	drivers-2	boots	46 functions in Rust, 0 in C	1 of 9	-	281896d852f4	results/k4/c-one
+drivers__tty__vt__ucs	drivers/tty/vt/ucs.c	drivers-2	held, not run	9 functions in Rust, 0 in C	0 of 3	held 8 of 8; 53 of 57 blocks	281896d852f4	results/k4/c-one
+drivers__tty__vt__vc_screen	drivers/tty/vt/vc_screen.c	drivers-2	boots	54 functions in Rust, 0 in C	2 of 14	-	281896d852f4	results/k4/c-one
+drivers__tty__vt__vt	drivers/tty/vt/vt.c	drivers-2	boots	265 functions in Rust, 0 in C	26 of 122	-	281896d852f4	results/k4/c-one
+drivers__tty__vt__vt_ioctl	drivers/tty/vt/vt_ioctl.c	drivers-2	boots	84 functions in Rust, 0 in C	1 of 16	-	281896d852f4	results/k4/c-one
+drivers__video__console__vgacon	drivers/video/console/vgacon.c	drivers-2	boots	71 functions in Rust, 0 in C	2 of 29	-	281896d852f4	results/k4/c-one
+fs__file_table	fs/file_table.c	fs-1	boots	137 functions in Rust, 0 in C	8 of 24	-	281896d852f4	results/k4/c-one
+fs__mnt_idmapping	fs/mnt_idmapping.c	fs-1	boots	56 functions in Rust, 0 in C	5 of 13	-	281896d852f4	results/k4/c-one
+fs__fs_struct	fs/fs_struct.c	fs-1	boots	39 functions in Rust, 0 in C	10 of 13	-	281896d852f4	results/k4/c-one
+fs__failfs	fs/failfs.c	fs-1	boots	16 functions in Rust, 0 in C	4 of 13	-	281896d852f4	results/k4/c-one
+fs__filesystems	fs/filesystems.c	fs-1	boots	35 functions in Rust, 0 in C	5 of 7	-	281896d852f4	results/k4/c-one
+fs__fs_parser	fs/fs_parser.c	fs-1	boots	28 functions in Rust, 0 in C	2 of 15	-	281896d852f4	results/k4/c-one
+fs__char_dev	fs/char_dev.c	fs-1	boots	60 functions in Rust, 0 in C	11 of 24	-	281896d852f4	results/k4/c-one
+fs__anon_inodes	fs/anon_inodes.c	fs-1	boots	24 functions in Rust, 0 in C	2 of 13	-	281896d852f4	results/k4/c-one
+fs__nullfs	fs/nullfs.c	fs-1	boots	18 functions in Rust, 0 in C	4 of 13	-	281896d852f4	results/k4/c-one
+fs__fs_context	fs/fs_context.c	fs-1	boots	71 functions in Rust, 0 in C	10 of 17	-	281896d852f4	results/k4/c-one
+fs__bad_inode	fs/bad_inode.c	fs-1	linked, not run	30 functions in Rust, 0 in C	0 of 25	-	281896d852f4	results/k4/c-one
+fs__dcache	fs/dcache.c	fs-1	boots	296 functions in Rust, 0 in C	49 of 106	-	281896d852f4	results/k4/c-one
+fs__devpts__inode	fs/devpts/inode.c	fs-1	boots	78 functions in Rust, 0 in C	1 of 18	-	281896d852f4	results/k4/c-one
+fs__exec	fs/exec.c	fs-1	boots	298 functions in Rust, 0 in C	4 of 37	-	281896d852f4	results/k4/c-one
+fs__fcntl	fs/fcntl.c	fs-1	boots	102 functions in Rust, 0 in C	2 of 19	-	281896d852f4	results/k4/c-one
+fs__file	fs/file.c	fs-1	boots	177 functions in Rust, 0 in C	16 of 56	-	281896d852f4	results/k4/c-one
+fs__fs-writeback	fs/fs-writeback.c	fs-1	boots	217 functions in Rust, 0 in C	1 of 42	-	281896d852f4	results/k4/c-one
+fs__fs_pin	fs/fs_pin.c	fs-1	linked, not run	38 functions in Rust, 0 in C	0 of 8	-	281896d852f4	results/k4/c-one
+fs__fserror	fs/fserror.c	fs-1	boots	42 functions in Rust, 0 in C	2 of 7	-	281896d852f4	results/k4/c-one
+fs__init	fs/init.c	fs-1	boots	38 functions in Rust, 0 in C	8 of 17	-	281896d852f4	results/k4/c-one
+fs__inode	fs/inode.c	fs-1	boots	293 functions in Rust, 0 in C	17 of 92	-	281896d852f4	results/k4/c-one
+fs__libfs	fs/libfs.c	fs-1	boots	237 functions in Rust, 0 in C	9 of 94	-	281896d852f4	results/k4/c-one
+fs__namei	fs/namei.c	fs-1	boots	457 functions in Rust, 0 in C	56 of 165	-	281896d852f4	results/k4/c-one
+fs__namespace	fs/namespace.c	fs-1	boots	527 functions in Rust, 0 in C	74 of 180	-	281896d852f4	results/k4/c-one
+fs__nsfs	fs/nsfs.c	fs-1	boots	86 functions in Rust, 0 in C	2 of 29	-	281896d852f4	results/k4/c-one
+fs__open	fs/open.c	fs-1	boots	250 functions in Rust, 0 in C	7 of 63	-	281896d852f4	results/k4/c-one
+fs__pidfs	fs/pidfs.c	fs-1	boots	218 functions in Rust, 0 in C	10 of 36	-	281896d852f4	results/k4/c-one
+fs__pipe	fs/pipe.c	fs-1	boots	183 functions in Rust, 0 in C	2 of 50	-	281896d852f4	results/k4/c-one
+fs__ramfs__inode	fs/ramfs/inode.c	fs-1	boots	37 functions in Rust, 0 in C	9 of 14	-	281896d852f4	results/k4/c-one
+fs__seq_file	fs/seq_file.c	fs-1	boots	79 functions in Rust, 0 in C	1 of 50	-	281896d852f4	results/k4/c-one
+fs__super	fs/super.c	fs-1	boots	197 functions in Rust, 0 in C	10 of 64	-	281896d852f4	results/k4/c-one
+arch__x86__lib__cpu	arch/x86/lib/cpu.c	x86-1	boots	7 functions in Rust, 0 in C	2 of 5	-	281896d852f4	results/k4/c-one
+arch__x86__mm__cpu_entry_area	arch/x86/mm/cpu_entry_area.c	x86-1	boots	26 functions in Rust, 0 in C	4 of 4	-	281896d852f4	results/k4/c-one
+arch__x86__lib__cmdline	arch/x86/lib/cmdline.c	x86-1	boots	5 functions in Rust, 0 in C	2 of 2	held 5 of 5; 41 of 41 blocks	281896d852f4	results/k4/c-one
+arch__x86__mm__pgtable	arch/x86/mm/pgtable.c	x86-1	boots	188 functions in Rust, 0 in C	7 of 34	-	281896d852f4	results/k4/c-one
+arch__x86__lib__inat	arch/x86/lib/inat.c	x86-1	boots	12 functions in Rust, 0 in C	4 of 6	held 6 of 6; 27 of 27 blocks	281896d852f4	results/k4/c-one
+arch__x86__mm__maccess	arch/x86/mm/maccess.c	x86-1	boots	5 functions in Rust, 0 in C	1 of 1	-	281896d852f4	results/k4/c-one
+arch__x86__lib__insn	arch/x86/lib/insn.c	x86-1	boots	53 functions in Rust, 0 in C	12 of 12	held 17 of 17; 211 of 247 blocks	281896d852f4	results/k4/c-one
+arch__x86__mm__init_64	arch/x86/mm/init_64.c	x86-1	boots	166 functions in Rust, 0 in C	36 of 55	-	281896d852f4	results/k4/c-one
+arch__x86__mm__init	arch/x86/mm/init.c	x86-1	boots	82 functions in Rust, 0 in C	18 of 23	-	281896d852f4	results/k4/c-one
+arch__x86__realmode__init	arch/x86/realmode/init.c	x86-1	boots	31 functions in Rust, 0 in C	3 of 4	-	281896d852f4	results/k4/c-one
+arch__x86__lib__copy_mc	arch/x86/lib/copy_mc.c	x86-1	linked, not run	18 functions in Rust, 0 in C	0 of 3	-	281896d852f4	results/k4/c-one
+arch__x86__lib__csum-partial_64	arch/x86/lib/csum-partial_64.c	x86-1	linked, not run	7 functions in Rust, 0 in C	0 of 3	-	281896d852f4	results/k4/c-one
+arch__x86__lib__csum-wrappers_64	arch/x86/lib/csum-wrappers_64.c	x86-1	linked, not run	7 functions in Rust, 0 in C	0 of 4	-	281896d852f4	results/k4/c-one
+arch__x86__lib__delay	arch/x86/lib/delay.c	x86-1	boots	21 functions in Rust, 0 in C	4 of 13	-	281896d852f4	results/k4/c-one
+arch__x86__lib__insn-eval	arch/x86/lib/insn-eval.c	x86-1	boots	62 functions in Rust, 0 in C	1 of 25	-	281896d852f4	results/k4/c-one
+arch__x86__lib__iomem	arch/x86/lib/iomem.c	x86-1	held, not run	14 functions in Rust, 0 in C	0 of 3	held 9 of 9; 23 of 23 blocks	281896d852f4	results/k4/c-one
+arch__x86__lib__misc	arch/x86/lib/misc.c	x86-1	held, not run	1 functions in Rust, 0 in C	0 of 1	held 1 of 1; 6 of 6 blocks	281896d852f4	results/k4/c-one
+arch__x86__lib__msr	arch/x86/lib/msr.c	x86-1	held, not run	14 functions in Rust, 0 in C	0 of 5	held 7 of 7; 11 of 11 blocks	281896d852f4	results/k4/c-one
+arch__x86__lib__msr-reg-export	arch/x86/lib/msr-reg-export.c	x86-1	linked, not run	0 functions in Rust, 0 in C	0 of 0	-	281896d852f4	results/k4/c-one
+arch__x86__lib__pc-conf-reg	arch/x86/lib/pc-conf-reg.c	x86-1	linked, not run	0 functions in Rust, 0 in C	0 of 0	-	281896d852f4	results/k4/c-one
+arch__x86__lib__usercopy	arch/x86/lib/usercopy.c	x86-1	linked, not run	16 functions in Rust, 0 in C	0 of 1	-	281896d852f4	results/k4/c-one
+arch__x86__lib__usercopy_64	arch/x86/lib/usercopy_64.c	x86-1	linked, not run	8 functions in Rust, 0 in C	0 of 4	-	281896d852f4	results/k4/c-one
+arch__x86__mm__extable	arch/x86/mm/extable.c	x86-1	linked, not run	28 functions in Rust, 0 in C	0 of 6	-	281896d852f4	results/k4/c-one
+arch__x86__mm__fault	arch/x86/mm/fault.c	x86-1	linked, not run	151 functions in Rust, 0 in C	0 of 18	-	281896d852f4	results/k4/c-one
+arch__x86__mm__ioremap	arch/x86/mm/ioremap.c	x86-1	boots	94 functions in Rust, 0 in C	3 of 19	-	281896d852f4	results/k4/c-one
+arch__x86__mm__mmap	arch/x86/mm/mmap.c	x86-1	linked, not run	55 functions in Rust, 0 in C	0 of 10	-	281896d852f4	results/k4/c-one
+arch__x86__mm__pat__memtype	arch/x86/mm/pat/memtype.c	x86-1	boots	67 functions in Rust, 0 in C	2 of 26	-	281896d852f4	results/k4/c-one
+arch__x86__mm__pat__set_memory	arch/x86/mm/pat/set_memory.c	x86-1	boots	323 functions in Rust, 0 in C	32 of 92	-	281896d852f4	results/k4/c-one
+arch__x86__mm__pgprot	arch/x86/mm/pgprot.c	x86-1	held, not run	3 functions in Rust, 0 in C	0 of 2	held 2 of 2; 4 of 4 blocks	281896d852f4	results/k4/c-one
+arch__x86__mm__physaddr	arch/x86/mm/physaddr.c	x86-1	boots	23 functions in Rust, 0 in C	1 of 1	-	281896d852f4	results/k4/c-one
+arch__x86__mm__tlb	arch/x86/mm/tlb.c	x86-1	boots	184 functions in Rust, 0 in C	18 of 41	-	281896d852f4	results/k4/c-one
+arch__x86__platform__pvh__enlighten	arch/x86/platform/pvh/enlighten.c	x86-1	held, not run	12 functions in Rust, 0 in C	0 of 3	held 5 of 5; 8 of 24 blocks	281896d852f4	results/k4/c-one
+arch__x86__virt__svm__cmdline	arch/x86/virt/svm/cmdline.c	x86-1	linked, not run	6 functions in Rust, 0 in C	0 of 1	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__x86_init	arch/x86/kernel/x86_init.c	x86-2	boots	27 functions in Rust, 0 in C	4 of 23	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__irq	arch/x86/kernel/irq.c	x86-2	boots	34 functions in Rust, 0 in C	3 of 8	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__irq_64	arch/x86/kernel/irq_64.c	x86-2	boots	2 functions in Rust, 0 in C	1 of 1	held 2 of 2; 2 of 3 blocks	281896d852f4	results/k4/c-one
+arch__x86__kernel__rtc	arch/x86/kernel/rtc.c	x86-2	boots	10 functions in Rust, 0 in C	2 of 7	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__idt	arch/x86/kernel/idt.c	x86-2	boots	29 functions in Rust, 0 in C	9 of 10	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__paravirt	arch/x86/kernel/paravirt.c	x86-2	boots	9 functions in Rust, 0 in C	2 of 4	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__irqinit	arch/x86/kernel/irqinit.c	x86-2	boots	7 functions in Rust, 0 in C	3 of 3	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__i8253	arch/x86/kernel/i8253.c	x86-2	boots	13 functions in Rust, 0 in C	1 of 1	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__signal	arch/x86/kernel/signal.c	x86-2	boots	44 functions in Rust, 0 in C	1 of 8	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__time	arch/x86/kernel/time.c	x86-2	boots	13 functions in Rust, 0 in C	5 of 6	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__alternative	arch/x86/kernel/alternative.c	x86-2	boots	150 functions in Rust, 0 in C	24 of 37	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__bootflag	arch/x86/kernel/bootflag.c	x86-2	boots	18 functions in Rust, 0 in C	1 of 1	held 4 of 4; 0 of 17 blocks	281896d852f4	results/k4/c-one
+arch__x86__kernel__dumpstack	arch/x86/kernel/dumpstack.c	x86-2	linked, not run	51 functions in Rust, 0 in C	0 of 16	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__dumpstack_64	arch/x86/kernel/dumpstack_64.c	x86-2	linked, not run	7 functions in Rust, 0 in C	0 of 3	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__ebda	arch/x86/kernel/ebda.c	x86-2	boots	4 functions in Rust, 0 in C	1 of 1	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__hpet	arch/x86/kernel/hpet.c	x86-2	boots	57 functions in Rust, 0 in C	3 of 20	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__hw_breakpoint	arch/x86/kernel/hw_breakpoint.c	x86-2	boots	29 functions in Rust, 0 in C	2 of 11	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__i8259	arch/x86/kernel/i8259.c	x86-2	boots	41 functions in Rust, 0 in C	8 of 21	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__io_delay	arch/x86/kernel/io_delay.c	x86-2	boots	6 functions in Rust, 0 in C	1 of 3	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__ioport	arch/x86/kernel/ioport.c	x86-2	linked, not run	7 functions in Rust, 0 in C	0 of 3	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__irq_work	arch/x86/kernel/irq_work.c	x86-2	boots	17 functions in Rust, 0 in C	3 of 4	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__kdebugfs	arch/x86/kernel/kdebugfs.c	x86-2	boots	3 functions in Rust, 0 in C	1 of 1	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__kvm	arch/x86/kernel/kvm.c	x86-2	boots	134 functions in Rust, 0 in C	17 of 37	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__kvmclock	arch/x86/kernel/kvmclock.c	x86-2	boots	56 functions in Rust, 0 in C	10 of 20	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__mpparse	arch/x86/kernel/mpparse.c	x86-2	boots	43 functions in Rust, 0 in C	7 of 19	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__nmi	arch/x86/kernel/nmi.c	x86-2	boots	70 functions in Rust, 0 in C; panics of core's called from a section that nothing may leave, at 1 places: default_do_nmi unwrap_failed 1	5 of 11	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__paravirt-spinlocks	arch/x86/kernel/paravirt-spinlocks.c	x86-2	linked, not run	0 functions in Rust, 0 in C	0 of 0	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__pci-dma	arch/x86/kernel/pci-dma.c	x86-2	boots	11 functions in Rust, 0 in C	2 of 3	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__perf_regs	arch/x86/kernel/perf_regs.c	x86-2	linked, not run	9 functions in Rust, 0 in C	0 of 4	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__platform-quirks	arch/x86/kernel/platform-quirks.c	x86-2	boots	2 functions in Rust, 0 in C	1 of 2	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__probe_roms	arch/x86/kernel/probe_roms.c	x86-2	boots	11 functions in Rust, 0 in C	2 of 8	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__process	arch/x86/kernel/process.c	x86-2	boots	216 functions in Rust, 0 in C	11 of 34	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__process_64	arch/x86/kernel/process_64.c	x86-2	boots	115 functions in Rust, 0 in C	5 of 23	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__ptrace	arch/x86/kernel/ptrace.c	x86-2	boots	60 functions in Rust, 0 in C	1 of 19	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__pvclock	arch/x86/kernel/pvclock.c	x86-2	boots	31 functions in Rust, 0 in C	7 of 10	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__quirks	arch/x86/kernel/quirks.c	x86-2	boots	26 functions in Rust, 0 in C	1 of 11	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__reboot	arch/x86/kernel/reboot.c	x86-2	boots	38 functions in Rust, 0 in C	1 of 15	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__resource	arch/x86/kernel/resource.c	x86-2	held, not run	3 functions in Rust, 0 in C	0 of 1	held 3 of 3; 7 of 8 blocks	281896d852f4	results/k4/c-one
+arch__x86__kernel__signal_64	arch/x86/kernel/signal_64.c	x86-2	linked, not run	25 functions in Rust, 0 in C	0 of 4	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__stacktrace	arch/x86/kernel/stacktrace.c	x86-2	linked, not run	17 functions in Rust, 0 in C	0 of 3	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__static_call	arch/x86/kernel/static_call.c	x86-2	boots	19 functions in Rust, 0 in C	3 of 5	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__step	arch/x86/kernel/step.c	x86-2	boots	49 functions in Rust, 0 in C	2 of 7	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__sys_x86_64	arch/x86/kernel/sys_x86_64.c	x86-2	linked, not run	28 functions in Rust, 0 in C	0 of 5	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__trace_clock	arch/x86/kernel/trace_clock.c	x86-2	held, not run	2 functions in Rust, 0 in C	0 of 1	held 1 of 1; 1 of 1 blocks	281896d852f4	results/k4/c-one
+arch__x86__kernel__traps	arch/x86/kernel/traps.c	x86-2	boots	164 functions in Rust, 0 in C	2 of 36	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__tsc	arch/x86/kernel/tsc.c	x86-2	boots	112 functions in Rust, 0 in C	12 of 37	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__tsc_msr	arch/x86/kernel/tsc_msr.c	x86-2	linked, not run	13 functions in Rust, 0 in C	0 of 2	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__tsc_sync	arch/x86/kernel/tsc_sync.c	x86-2	boots	24 functions in Rust, 0 in C	4 of 6	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__unwind_guess	arch/x86/kernel/unwind_guess.c	x86-2	linked, not run	10 functions in Rust, 0 in C	0 of 4	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__vsmp_64	arch/x86/kernel/vsmp_64.c	x86-2	boots	5 functions in Rust, 0 in C	1 of 1	held 5 of 5; 1 of 1 blocks	281896d852f4	results/k4/c-one
+arch__x86__kernel__cpu__cpuid-deps	arch/x86/kernel/cpu/cpuid-deps.c	x86-3	boots	26 functions in Rust, 0 in C	5 of 6	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__cpu__match	arch/x86/kernel/cpu/match.c	x86-3	boots	4 functions in Rust, 0 in C	1 of 2	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__cpu__topology_common	arch/x86/kernel/cpu/topology_common.c	x86-3	boots	25 functions in Rust, 0 in C	5 of 7	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__cpu__hypervisor	arch/x86/kernel/cpu/hypervisor.c	x86-3	boots	4 functions in Rust, 0 in C	1 of 2	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__cpu__topology	arch/x86/kernel/cpu/topology.c	x86-3	boots	51 functions in Rust, 0 in C	7 of 11	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__cpu__microcode__core	arch/x86/kernel/cpu/microcode/core.c	x86-3	boots	25 functions in Rust, 0 in C	3 of 10	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__cpu__scattered	arch/x86/kernel/cpu/scattered.c	x86-3	boots	11 functions in Rust, 0 in C	1 of 1	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__cpu__cpuid_parser	arch/x86/kernel/cpu/cpuid_parser.c	x86-3	boots	16 functions in Rust, 0 in C	3 of 5	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__cpu__rdrand	arch/x86/kernel/cpu/rdrand.c	x86-3	boots	5 functions in Rust, 0 in C	1 of 1	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__cpu__tsx	arch/x86/kernel/cpu/tsx.c	x86-3	boots	25 functions in Rust, 0 in C	2 of 9	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__cpu__amd	arch/x86/kernel/cpu/amd.c	x86-3	boots	69 functions in Rust, 0 in C	8 of 17	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__cpu__aperfmperf	arch/x86/kernel/cpu/aperfmperf.c	x86-3	linked, not run	31 functions in Rust, 0 in C	0 of 6	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__cpu__bugs	arch/x86/kernel/cpu/bugs.c	x86-3	boots	173 functions in Rust, 0 in C	5 of 49	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__cpu__cacheinfo	arch/x86/kernel/cpu/cacheinfo.c	x86-3	boots	92 functions in Rust, 0 in C	7 of 23	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__cpu__capflags	@out/arch/x86/kernel/cpu/capflags.c	x86-3	linked, not run	0 functions in Rust, 0 in C	0 of 0	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__cpu__centaur	arch/x86/kernel/cpu/centaur.c	x86-3	linked, not run	20 functions in Rust, 0 in C	0 of 4	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__cpu__common	arch/x86/kernel/cpu/common.c	x86-3	boots	178 functions in Rust, 0 in C	31 of 48	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__cpu__cpuid_0x2_table	arch/x86/kernel/cpu/cpuid_0x2_table.c	x86-3	linked, not run	0 functions in Rust, 0 in C	0 of 0	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__cpu__feat_ctl	arch/x86/kernel/cpu/feat_ctl.c	x86-3	linked, not run	21 functions in Rust, 0 in C	0 of 4	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__cpu__hygon	arch/x86/kernel/cpu/hygon.c	x86-3	linked, not run	24 functions in Rust, 0 in C	0 of 6	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__cpu__intel	arch/x86/kernel/cpu/intel.c	x86-3	boots	45 functions in Rust, 0 in C	1 of 9	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__cpu__microcode__amd	arch/x86/kernel/cpu/microcode/amd.c	x86-3	boots	71 functions in Rust, 0 in C	1 of 25	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__cpu__microcode__intel	arch/x86/kernel/cpu/microcode/intel.c	x86-3	boots	76 functions in Rust, 0 in C	1 of 17	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__cpu__mshyperv	arch/x86/kernel/cpu/mshyperv.c	x86-3	boots	57 functions in Rust, 0 in C	1 of 9	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__cpu__perfctr-watchdog	arch/x86/kernel/cpu/perfctr-watchdog.c	x86-3	linked, not run	18 functions in Rust, 0 in C	0 of 6	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__cpu__powerflags	arch/x86/kernel/cpu/powerflags.c	x86-3	linked, not run	0 functions in Rust, 0 in C	0 of 0	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__cpu__topology_amd	arch/x86/kernel/cpu/topology_amd.c	x86-3	boots	30 functions in Rust, 0 in C	1 of 4	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__cpu__topology_ext	arch/x86/kernel/cpu/topology_ext.c	x86-3	linked, not run	14 functions in Rust, 0 in C	0 of 2	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__cpu__umwait	arch/x86/kernel/cpu/umwait.c	x86-3	boots	30 functions in Rust, 0 in C	1 of 5	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__cpu__vmware	arch/x86/kernel/cpu/vmware.c	x86-3	boots	54 functions in Rust, 0 in C	2 of 14	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__cpu__zhaoxin	arch/x86/kernel/cpu/zhaoxin.c	x86-3	linked, not run	20 functions in Rust, 0 in C	0 of 4	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__fpu__bugs	arch/x86/kernel/fpu/bugs.c	x86-3	linked, not run	8 functions in Rust, 0 in C	0 of 1	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__fpu__core	arch/x86/kernel/fpu/core.c	x86-3	boots	106 functions in Rust, 0 in C	12 of 27	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__fpu__init	arch/x86/kernel/fpu/init.c	x86-3	boots	33 functions in Rust, 0 in C	2 of 2	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__fpu__regset	arch/x86/kernel/fpu/regset.c	x86-3	linked, not run	34 functions in Rust, 0 in C	0 of 6	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__fpu__signal	arch/x86/kernel/fpu/signal.c	x86-3	boots	98 functions in Rust, 0 in C	1 of 10	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__fpu__xstate	arch/x86/kernel/fpu/xstate.c	x86-3	boots	134 functions in Rust, 0 in C	9 of 30	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__apic__apic_flat_64	arch/x86/kernel/apic/apic_flat_64.c	x86-4	boots	8 functions in Rust, 0 in C	5 of 6	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__apic__init	arch/x86/kernel/apic/init.c	x86-4	boots	4 functions in Rust, 0 in C	3 of 3	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__apic__probe_64	arch/x86/kernel/apic/probe_64.c	x86-4	boots	2 functions in Rust, 0 in C	1 of 2	-	281896d852f4	results/k4/c-one
+arch__x86__events__probe	arch/x86/events/probe.c	x86-4	boots	5 functions in Rust, 0 in C	1 of 2	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__apic__x2apic_phys	arch/x86/kernel/apic/x2apic_phys.c	x86-4	boots	48 functions in Rust, 0 in C	1 of 19	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__apic__hw_nmi	arch/x86/kernel/apic/hw_nmi.c	x86-4	boots	5 functions in Rust, 0 in C	1 of 4	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__apic__vector	arch/x86/kernel/apic/vector.c	x86-4	boots	142 functions in Rust, 0 in C	7 of 36	-	281896d852f4	results/k4/c-one
+arch__x86__events__intel__bts	arch/x86/events/intel/bts.c	x86-4	boots	54 functions in Rust, 0 in C	1 of 17	-	281896d852f4	results/k4/c-one
+arch__x86__events__msr	arch/x86/events/msr.c	x86-4	boots	41 functions in Rust, 0 in C	6 of 14	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__apic__x2apic_cluster	arch/x86/kernel/apic/x2apic_cluster.c	x86-4	boots	78 functions in Rust, 0 in C	1 of 17	-	281896d852f4	results/k4/c-one
+arch__x86__entry__common	arch/x86/entry/common.c	x86-4	linked, not run	0 functions in Rust, 0 in C	0 of 0	-	281896d852f4	results/k4/c-one
+arch__x86__entry__syscall_64	arch/x86/entry/syscall_64.c	x86-4	linked, not run	86 functions in Rust, 0 in C	0 of 3	-	281896d852f4	results/k4/c-one
+arch__x86__entry__vdso__extable	arch/x86/entry/vdso/extable.c	x86-4	linked, not run	2 functions in Rust, 0 in C	0 of 1	-	281896d852f4	results/k4/c-one
+arch__x86__entry__vdso__vdso64__vdso64-image	@out/arch/x86/entry/vdso/vdso64/vdso64-image.c	x86-4	boots	1 functions in Rust, 0 in C	1 of 1	held 1 of 1; 0 of 1 blocks	281896d852f4	results/k4/c-one
+arch__x86__entry__vdso__vma	arch/x86/entry/vdso/vma.c	x86-4	boots	64 functions in Rust, 0 in C	1 of 9	-	281896d852f4	results/k4/c-one
+arch__x86__events__amd__core	arch/x86/events/amd/core.c	x86-4	boots	138 functions in Rust, 0 in C	5 of 53	-	281896d852f4	results/k4/c-one
+arch__x86__events__amd__ibs	arch/x86/events/amd/ibs.c	x86-4	boots	131 functions in Rust, 0 in C	1 of 35	-	281896d852f4	results/k4/c-one
+arch__x86__events__amd__lbr	arch/x86/events/amd/lbr.c	x86-4	boots	33 functions in Rust, 0 in C	1 of 9	-	281896d852f4	results/k4/c-one
+arch__x86__events__core	arch/x86/events/core.c	x86-4	boots	270 functions in Rust, 0 in C	11 of 87	-	281896d852f4	results/k4/c-one
+arch__x86__events__intel__core	arch/x86/events/intel/core.c	x86-4	boots	371 functions in Rust, 0 in C	1 of 162	-	281896d852f4	results/k4/c-one
+arch__x86__events__intel__ds	arch/x86/events/intel/ds.c	x86-4	linked, not run	180 functions in Rust, 0 in C	0 of 76	-	281896d852f4	results/k4/c-one
+arch__x86__events__intel__knc	arch/x86/events/intel/knc.c	x86-4	linked, not run	33 functions in Rust, 0 in C	0 of 15	-	281896d852f4	results/k4/c-one
+arch__x86__events__intel__lbr	arch/x86/events/intel/lbr.c	x86-4	linked, not run	118 functions in Rust, 0 in C	0 of 51	-	281896d852f4	results/k4/c-one
+arch__x86__events__intel__p4	arch/x86/events/intel/p4.c	x86-4	linked, not run	68 functions in Rust, 0 in C	0 of 17	-	281896d852f4	results/k4/c-one
+arch__x86__events__intel__p6	arch/x86/events/intel/p6.c	x86-4	linked, not run	22 functions in Rust, 0 in C	0 of 16	-	281896d852f4	results/k4/c-one
+arch__x86__events__intel__pt	arch/x86/events/intel/pt.c	x86-4	boots	138 functions in Rust, 0 in C	1 of 55	-	281896d852f4	results/k4/c-one
+arch__x86__events__utils	arch/x86/events/utils.c	x86-4	linked, not run	13 functions in Rust, 0 in C	0 of 5	-	281896d852f4	results/k4/c-one
+arch__x86__events__zhaoxin__core	arch/x86/events/zhaoxin/core.c	x86-4	linked, not run	56 functions in Rust, 0 in C	0 of 18	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__apic__apic	arch/x86/kernel/apic/apic.c	x86-4	boots	176 functions in Rust, 0 in C	30 of 71	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__apic__apic_common	arch/x86/kernel/apic/apic_common.c	x86-4	linked, not run	7 functions in Rust, 0 in C	0 of 4	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__apic__apic_noop	arch/x86/kernel/apic/apic_noop.c	x86-4	linked, not run	16 functions in Rust, 0 in C	0 of 13	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__apic__io_apic	arch/x86/kernel/apic/io_apic.c	x86-4	boots	202 functions in Rust, 0 in C	6 of 81	-	281896d852f4	results/k4/c-one
+arch__x86__kernel__apic__ipi	arch/x86/kernel/apic/ipi.c	x86-4	boots	34 functions in Rust, 0 in C	2 of 10	-	281896d852f4	results/k4/c-one
+lib__usercopy	lib/usercopy.c	lib-2	linked, not run	22 functions in Rust, 0 in C	0 of 4	-	281896d852f4	results/k4/c-one
+lib__dump_stack	lib/dump_stack.c	lib-2	linked, not run	21 functions in Rust, 0 in C	0 of 5	-	281896d852f4	results/k4/c-one
+lib__strncpy_from_user	lib/strncpy_from_user.c	lib-2	linked, not run	16 functions in Rust, 0 in C	0 of 1	-	281896d852f4	results/k4/c-one
+lib__iomap	lib/iomap.c	lib-2	linked, not run	70 functions in Rust, 0 in C	0 of 27	-	281896d852f4	results/k4/c-one
+lib__uuid	lib/uuid.c	lib-2	held, not run	9 functions in Rust, 0 in C	0 of 8	held 9 of 9; 17 of 21 blocks	281896d852f4	results/k4/c-one
+lib__math__gcd	lib/math/gcd.c	lib-2	linked, not run	6 functions in Rust, 0 in C	0 of 1	-	281896d852f4	results/k4/c-one
+lib__strnlen_user	lib/strnlen_user.c	lib-2	linked, not run	11 functions in Rust, 0 in C	0 of 1	-	281896d852f4	results/k4/c-one
+lib__parser	lib/parser.c	lib-2	held, not run	11 functions in Rust, 0 in C	0 of 10	held 12 of 12; 61 of 69 blocks	281896d852f4	results/k4/c-one
+lib__bcd	lib/bcd.c	lib-2	linked, not run	2 functions in Rust, 0 in C	0 of 2	-	281896d852f4	results/k4/c-one
+lib__math__int_pow	lib/math/int_pow.c	lib-2	linked, not run	1 functions in Rust, 0 in C	0 of 1	-	281896d852f4	results/k4/c-one
+lib__argv_split	lib/argv_split.c	lib-2	held, not run	7 functions in Rust, 0 in C	0 of 2	held 3 of 3; 22 of 22 blocks	281896d852f4	results/k4/c-one
+lib__base64	lib/base64.c	lib-2	held, not run	2 functions in Rust, 0 in C	0 of 2	held 2 of 2; 29 of 31 blocks	281896d852f4	results/k4/c-one
+lib__bitmap-str	lib/bitmap-str.c	lib-2	held, not run	25 functions in Rust, 0 in C	0 of 9	held 17 of 17; 78 of 85 blocks	281896d852f4	results/k4/c-one
+lib__bucket_locks	lib/bucket_locks.c	lib-2	held, not run	2 functions in Rust, 0 in C	0 of 2	held 2 of 2; 4 of 4 blocks	281896d852f4	results/k4/c-one
+lib__clz_ctz	lib/clz_ctz.c	lib-2	linked, not run	8 functions in Rust, 0 in C	0 of 4	-	281896d852f4	results/k4/c-one
+lib__dec_and_lock	lib/dec_and_lock.c	lib-2	held, not run	33 functions in Rust, 0 in C	0 of 4	held 4 of 4; 14 of 22 blocks	281896d852f4	results/k4/c-one
+lib__decompress	lib/decompress.c	lib-2	held, not run	1 functions in Rust, 0 in C	0 of 1	held 1 of 1; 12 of 12 blocks	281896d852f4	results/k4/c-one
+lib__devres	lib/devres.c	lib-2	linked, not run	31 functions in Rust, 0 in C	0 of 19	-	281896d852f4	results/k4/c-one
+lib__earlycpio	lib/earlycpio.c	lib-2	linked, not run	1 functions in Rust, 0 in C	0 of 1	-	281896d852f4	results/k4/c-one
+lib__generic-radix-tree	lib/generic-radix-tree.c	lib-2	linked, not run	23 functions in Rust, 0 in C	0 of 8	-	281896d852f4	results/k4/c-one
+lib__group_cpus	lib/group_cpus.c	lib-2	held, not run	8 functions in Rust, 0 in C	0 of 1	held 1 of 1; 5 of 5 blocks	281896d852f4	results/k4/c-one
+lib__iomap_copy	lib/iomap_copy.c	lib-2	held, not run	4 functions in Rust, 0 in C	0 of 2	held 2 of 2; 8 of 8 blocks	281896d852f4	results/k4/c-one
+lib__iomem_copy	lib/iomem_copy.c	lib-2	linked, not run	0 functions in Rust, 0 in C	0 of 0	-	281896d852f4	results/k4/c-one
+lib__iov_iter	lib/iov_iter.c	lib-2	linked, not run	213 functions in Rust, 0 in C	0 of 48	-	281896d852f4	results/k4/c-one
+lib__irq_regs	lib/irq_regs.c	lib-2	linked, not run	0 functions in Rust, 0 in C	0 of 0	-	281896d852f4	results/k4/c-one
+lib__is_single_threaded	lib/is_single_threaded.c	lib-2	linked, not run	15 functions in Rust, 0 in C	0 of 1	-	281896d852f4	results/k4/c-one
+lib__list_sort	lib/list_sort.c	lib-2	held, not run	3 functions in Rust, 0 in C	0 of 2	held 3 of 3; 34 of 34 blocks	281896d852f4	results/k4/c-one
+lib__logic_pio	lib/logic_pio.c	lib-2	linked, not run	22 functions in Rust, 0 in C	0 of 7	-	281896d852f4	results/k4/c-one
+lib__lwq	lib/lwq.c	lib-2	held, not run	14 functions in Rust, 0 in C	0 of 2	held 2 of 2; 14 of 20 blocks	281896d852f4	results/k4/c-one
+lib__math__div64	lib/math/div64.c	lib-2	held, not run	2 functions in Rust, 0 in C	0 of 1	held 1 of 1; 4 of 4 blocks	281896d852f4	results/k4/c-one
+lib__math__int_log	lib/math/int_log.c	lib-2	linked, not run	3 functions in Rust, 0 in C	0 of 2	-	281896d852f4	results/k4/c-one
+lib__math__lcm	lib/math/lcm.c	lib-2	held, not run	2 functions in Rust, 0 in C	0 of 2	held 2 of 2; 7 of 7 blocks	281896d852f4	results/k4/c-one
+lib__memcat_p	lib/memcat_p.c	lib-2	held, not run	5 functions in Rust, 0 in C	0 of 1	held 1 of 1; 12 of 12 blocks	281896d852f4	results/k4/c-one
+lib__memweight	lib/memweight.c	lib-2	linked, not run	4 functions in Rust, 0 in C	0 of 1	-	281896d852f4	results/k4/c-one
+lib__nmi_backtrace	lib/nmi_backtrace.c	lib-2	linked, not run	46 functions in Rust, 0 in C	0 of 3	-	281896d852f4	results/k4/c-one
+lib__objpool	lib/objpool.c	lib-2	linked, not run	48 functions in Rust, 0 in C	0 of 5	-	281896d852f4	results/k4/c-one
+lib__percpu-refcount	lib/percpu-refcount.c	lib-2	linked, not run	77 functions in Rust, 0 in C	0 of 14	-	281896d852f4	results/k4/c-one
+lib__scatterlist	lib/scatterlist.c	lib-2	linked, not run	116 functions in Rust, 0 in C	0 of 33	-	281896d852f4	results/k4/c-one
+lib__seq_buf	lib/seq_buf.c	lib-2	linked, not run	24 functions in Rust, 0 in C	0 of 11	-	281896d852f4	results/k4/c-one
+lib__syscall	lib/syscall.c	lib-2	linked, not run	26 functions in Rust, 0 in C	0 of 2	-	281896d852f4	results/k4/c-one
+lib__win_minmax	lib/win_minmax.c	lib-2	held, not run	4 functions in Rust, 0 in C	0 of 2	held 3 of 3; 34 of 34 blocks	281896d852f4	results/k4/c-one
+mm__mmu_gather	mm/mmu_gather.c	mm-2	linked, not run	119 functions in Rust, 0 in C	0 of 20	-	281896d852f4	results/k4/c-one
+mm__interval_tree	mm/interval_tree.c	mm-2	linked, not run	47 functions in Rust, 0 in C	0 of 22	-	281896d852f4	results/k4/c-one
+mm__debug	mm/debug.c	mm-2	linked, not run	37 functions in Rust, 0 in C	0 of 2	-	281896d852f4	results/k4/c-one
+mm__show_mem	mm/show_mem.c	mm-2	linked, not run	55 functions in Rust, 0 in C	0 of 5	-	281896d852f4	results/k4/c-one
+mm__mmap_lock	mm/mmap_lock.c	mm-2	linked, not run	40 functions in Rust, 0 in C	0 of 3	-	281896d852f4	results/k4/c-one
+mm__folio-compat	mm/folio-compat.c	mm-2	linked, not run	31 functions in Rust, 0 in C	0 of 11	-	281896d852f4	results/k4/c-one
+mm__fadvise	mm/fadvise.c	mm-2	linked, not run	8 functions in Rust, 0 in C	0 of 2	-	281896d852f4	results/k4/c-one
+mm__vma_exec	mm/vma_exec.c	mm-2	linked, not run	44 functions in Rust, 0 in C	0 of 2	-	281896d852f4	results/k4/c-one
+mm__compaction	mm/compaction.c	mm-2	linked, not run	0 functions in Rust, 0 in C	0 of 0	-	281896d852f4	results/k4/c-one
+mm__pagewalk	mm/pagewalk.c	mm-2	linked, not run	117 functions in Rust, 0 in C	0 of 18	-	281896d852f4	results/k4/c-one
+mm__dmapool	mm/dmapool.c	mm-2	linked, not run	58 functions in Rust, 0 in C	0 of 9	-	281896d852f4	results/k4/c-one
+mm__gup	mm/gup.c	mm-2	linked, not run	400 functions in Rust, 0 in C	0 of 56	-	281896d852f4	results/k4/c-one
+mm__highmem	mm/highmem.c	mm-2	linked, not run	0 functions in Rust, 0 in C	0 of 0	-	281896d852f4	results/k4/c-one
+mm__mincore	mm/mincore.c	mm-2	linked, not run	101 functions in Rust, 0 in C	0 of 8	-	281896d852f4	results/k4/c-one
+mm__mprotect	mm/mprotect.c	mm-2	linked, not run	309 functions in Rust, 0 in C	0 of 20	-	281896d852f4	results/k4/c-one
+mm__mremap	mm/mremap.c	mm-2	linked, not run	317 functions in Rust, 0 in C	0 of 27	-	281896d852f4	results/k4/c-one
+mm__mseal	mm/mseal.c	mm-2	linked, not run	50 functions in Rust, 0 in C	0 of 4	-	281896d852f4	results/k4/c-one
+mm__msync	mm/msync.c	mm-2	linked, not run	23 functions in Rust, 0 in C	0 of 1	-	281896d852f4	results/k4/c-one
+mm__page_frag_cache	mm/page_frag_cache.c	mm-2	linked, not run	59 functions in Rust, 0 in C	0 of 6	-	281896d852f4	results/k4/c-one
+mm__page_vma_mapped	mm/page_vma_mapped.c	mm-2	linked, not run	93 functions in Rust, 0 in C	0 of 4	-	281896d852f4	results/k4/c-one
+mm__vma	mm/vma.c	mm-2	linked, not run	348 functions in Rust, 0 in C	0 of 71	-	281896d852f4	results/k4/c-one
+fs__ramfs__file-mmu	fs/ramfs/file-mmu.c	fs-2	linked, not run	1 functions in Rust, 0 in C	0 of 1	-	281896d852f4	results/k4/c-one
+fs__attr	fs/attr.c	fs-2	linked, not run	61 functions in Rust, 0 in C	0 of 9	-	281896d852f4	results/k4/c-one
+fs__d_path	fs/d_path.c	fs-2	linked, not run	57 functions in Rust, 0 in C	0 of 16	-	281896d852f4	results/k4/c-one
+fs__fs_dirent	fs/fs_dirent.c	fs-2	linked, not run	3 functions in Rust, 0 in C	0 of 3	-	281896d852f4	results/k4/c-one
+fs__sync	fs/sync.c	fs-2	linked, not run	55 functions in Rust, 0 in C	0 of 18	-	281896d852f4	results/k4/c-one
+fs__stack	fs/stack.c	fs-2	linked, not run	15 functions in Rust, 0 in C	0 of 2	-	281896d852f4	results/k4/c-one
+fs__pnode	fs/pnode.c	fs-2	boots	74 functions in Rust, 0 in C	7 of 15	-	281896d852f4	results/k4/c-one
+fs__utimes	fs/utimes.c	fs-2	linked, not run	37 functions in Rust, 0 in C	0 of 7	-	281896d852f4	results/k4/c-one
+fs__kernel_read_file	fs/kernel_read_file.c	fs-2	linked, not run	35 functions in Rust, 0 in C	0 of 4	-	281896d852f4	results/k4/c-one
+fs__stat	fs/stat.c	fs-2	linked, not run	129 functions in Rust, 0 in C	0 of 40	-	281896d852f4	results/k4/c-one
+fs__file_attr	fs/file_attr.c	fs-2	linked, not run	73 functions in Rust, 0 in C	0 of 12	-	281896d852f4	results/k4/c-one
+fs__fsopen	fs/fsopen.c	fs-2	linked, not run	50 functions in Rust, 0 in C	0 of 7	-	281896d852f4	results/k4/c-one
+fs__ioctl	fs/ioctl.c	fs-2	linked, not run	50 functions in Rust, 0 in C	0 of 6	-	281896d852f4	results/k4/c-one
+fs__read_write	fs/read_write.c	fs-2	linked, not run	177 functions in Rust, 0 in C	0 of 66	-	281896d852f4	results/k4/c-one
+fs__readdir	fs/readdir.c	fs-2	linked, not run	56 functions in Rust, 0 in C	0 of 11	-	281896d852f4	results/k4/c-one
+fs__remap_range	fs/remap_range.c	fs-2	linked, not run	110 functions in Rust, 0 in C	0 of 7	-	281896d852f4	results/k4/c-one
+fs__select	fs/select.c	fs-2	linked, not run	117 functions in Rust, 0 in C	0 of 19	-	281896d852f4	results/k4/c-one
+fs__splice	fs/splice.c	fs-2	linked, not run	164 functions in Rust, 0 in C	0 of 45	-	281896d852f4	results/k4/c-one
+fs__statfs	fs/statfs.c	fs-2	linked, not run	40 functions in Rust, 0 in C	0 of 17	-	281896d852f4	results/k4/c-one
+fs__xattr	fs/xattr.c	fs-2	linked, not run	269 functions in Rust, 0 in C	0 of 73	-	281896d852f4	results/k4/c-one
+drivers__hid__hid-generic	drivers/hid/hid-generic.c	drivers-3	boots	7 functions in Rust, 0 in C	1 of 6	-	281896d852f4	results/k4/c-one
+drivers__input__mouse__psmouse-base	drivers/input/mouse/psmouse-base.c	drivers-3	boots	105 functions in Rust, 0 in C	1 of 52	-	281896d852f4	results/k4/c-one
+drivers__input__serio__serport	drivers/input/serio/serport.c	drivers-3	boots	59 functions in Rust, 0 in C	1 of 12	-	281896d852f4	results/k4/c-one
+drivers__input__mouse__synaptics	drivers/input/mouse/synaptics.c	drivers-3	boots	94 functions in Rust, 0 in C	1 of 36	-	281896d852f4	results/k4/c-one
+drivers__input__serio__serio	drivers/input/serio/serio.c	drivers-3	boots	115 functions in Rust, 0 in C	6 of 44	-	281896d852f4	results/k4/c-one
+drivers__hid__hid-core	drivers/hid/hid-core.c	drivers-3	boots	184 functions in Rust, 0 in C	3 of 77	-	281896d852f4	results/k4/c-one
+drivers__input__keyboard__atkbd	drivers/input/keyboard/atkbd.c	drivers-3	boots	137 functions in Rust, 0 in C	1 of 54	-	281896d852f4	results/k4/c-one
+drivers__input__serio__i8042	drivers/input/serio/i8042.c	drivers-3	boots	97 functions in Rust, 0 in C	3 of 34	-	281896d852f4	results/k4/c-one
+drivers__input__input	drivers/input/input.c	drivers-3	boots	200 functions in Rust, 0 in C	4 of 82	-	281896d852f4	results/k4/c-one
+drivers__input__serio__libps2	drivers/input/serio/libps2.c	drivers-3	linked, not run	38 functions in Rust, 0 in C	0 of 14	-	281896d852f4	results/k4/c-one
+drivers__hid__hid-input	drivers/hid/hid-input.c	drivers-3	linked, not run	91 functions in Rust, 0 in C	0 of 26	-	281896d852f4	results/k4/c-one
+drivers__hid__hid-quirks	drivers/hid/hid-quirks.c	drivers-3	linked, not run	24 functions in Rust, 0 in C	0 of 4	-	281896d852f4	results/k4/c-one
+drivers__input__ff-core	drivers/input/ff-core.c	drivers-3	linked, not run	52 functions in Rust, 0 in C	0 of 9	-	281896d852f4	results/k4/c-one
+drivers__input__input-compat	drivers/input/input-compat.c	drivers-3	linked, not run	9 functions in Rust, 0 in C	0 of 4	-	281896d852f4	results/k4/c-one
+drivers__input__input-mt	drivers/input/input-mt.c	drivers-3	linked, not run	59 functions in Rust, 0 in C	0 of 14	-	281896d852f4	results/k4/c-one
+drivers__input__input-poller	drivers/input/input-poller.c	drivers-3	linked, not run	30 functions in Rust, 0 in C	0 of 16	-	281896d852f4	results/k4/c-one
+drivers__input__mouse__alps	drivers/input/mouse/alps.c	drivers-3	linked, not run	145 functions in Rust, 0 in C	0 of 65	-	281896d852f4	results/k4/c-one
+drivers__input__mouse__byd	drivers/input/mouse/byd.c	drivers-3	linked, not run	41 functions in Rust, 0 in C	0 of 8	-	281896d852f4	results/k4/c-one
+drivers__input__mouse__cypress_ps2	drivers/input/mouse/cypress_ps2.c	drivers-3	linked, not run	40 functions in Rust, 0 in C	0 of 13	-	281896d852f4	results/k4/c-one
+drivers__input__mouse__focaltech	drivers/input/mouse/focaltech.c	drivers-3	linked, not run	36 functions in Rust, 0 in C	0 of 10	-	281896d852f4	results/k4/c-one
+drivers__input__mouse__logips2pp	drivers/input/mouse/logips2pp.c	drivers-3	linked, not run	15 functions in Rust, 0 in C	0 of 9	-	281896d852f4	results/k4/c-one
+drivers__input__mouse__trackpoint	drivers/input/mouse/trackpoint.c	drivers-3	linked, not run	32 functions in Rust, 0 in C	0 of 11	-	281896d852f4	results/k4/c-one
+drivers__input__touch-overlay	drivers/input/touch-overlay.c	drivers-3	linked, not run	20 functions in Rust, 0 in C	0 of 6	-	281896d852f4	results/k4/c-one
+drivers__input__touchscreen	drivers/input/touchscreen.c	drivers-3	linked, not run	18 functions in Rust, 0 in C	0 of 6	-	281896d852f4	results/k4/c-one
+drivers__input__vivaldi-fmap	drivers/input/vivaldi-fmap.c	drivers-3	held, not run	2 functions in Rust, 0 in C	0 of 1	held 1 of 1; 1 of 1 blocks	281896d852f4	results/k4/c-one

@@ -1,0 +1,11 @@
+;; The record of a boot with a keyboard and a mouse (bin/ref-input boot): the VMM's run of the build ref/build-b3.edn.
+{:tree "a" :boot 1 :build "ref/build-b3.edn" :transcript "ref/input/none-1.txt"
+ :bzImage-sha256 "d72eb24ba9118ae942c3be0cd767964c5d205ac459c90f6ff6160c7c6bf8bd7c"
+ :vmm {:source "vmm/" :build "f03f9633ee3ba5cfbf756f813086b2c9fc61bf875dc55686460aae73d7ae307b go1.27.1"}
+ :cmdline "console=ttyS0 rdinit=/init initramfs_async=0" :mem-mib 128
+ :irq true :initrd {:source "init/" :source-sha256 "925c1ce61226cde64c20c45cabbead670a2fbd0afe3eeadb8cbcd751a79fd344"
+          :archive-sha256 "b4701ac80e3408857b71a169c6f4787721d5af8996e636cd565f9ceb89764e20"
+          :program-sha256 "2e1efa399973676a98d6ce13a560b0ce76a14a59a0030514231a72d8e1e5d038"}
+ :stop "system halted" :elapsed-ns 6417714136 :exits {2 15912}
+ :lines 115 :bytes 7875 :sha256 "e94899ca227c29c4cdc490502816a17533030624317c2868d391f0acb5e2d6ce"
+ :host {:cpu "AMD EPYC 7763 64-Core Processor" :kernel "7.3.11-0-virt"}}

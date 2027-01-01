@@ -1,0 +1,8 @@
+;; K0's boot record, tree a, boot 1 (bin/ref-k0 record): the VMM's run of the build ref/build-k0.edn.
+{:tree "a" :boot 1 :build "ref/build-k0.edn" :transcript "ref/boot-k0.txt"
+ :bzImage-sha256 "7c82de263b0481d2a438832ef049fc2c2b3b9ee262b56660b63569a3df253296"
+ :vmm {:source "vmm/" :build "9e1d4f933322c51b7b93623d50738deb65a955d0b59efad265f05fc0b1951359 go1.27.1"}
+ :cmdline "console=ttyS0" :mem-mib 128
+ :stop "panic end marker" :elapsed-ns 541471633 :exits {2 12350}
+ :lines 129 :bytes 6345 :sha256 "76c3a7f20745465023fc008994d50b38e2247aee597aceb1d8ff7c186818d4cd"
+ :host {:cpu "AMD EPYC 7763 64-Core Processor" :kernel "7.3.7-2-virt"}}

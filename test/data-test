@@ -1,0 +1,63 @@
+#!/usr/bin/env bash
+# The variables of gcc's objects beside the Rust's (bin/lib/data.py): each row of a record (results/k4/*.data.tsv) is of a kind that plan/data.tsv allows or is read there; and the comparison itself on two small
+# objects: a variable that is the same passes (a string of another number, zeros at the end, a value without a name), a byte, a target, an addend, a size, a section and a missing name are told, each alone
+set -euo pipefail
+cd "$(dirname "$0")/.."
+t=$(mktemp -d "${TMPDIR:-.tmp}/data.XXXXXX"); trap 'rm -rf "$t"' EXIT
+for f in results/k4/*.data.tsv; do
+  python3 -I bin/lib/data.py --unread "$f" plan/data.tsv > "$t/all" || { cat "$t/all"; exit 1; }
+  echo "$f: $(tail -1 "$t/all")"
+done
+r=results/k4/alp-11h.data.tsv
+{ cat "$r"; printf 'mm__folio\tdiffers\tplanted\t8\n'; } > "$t/rec"
+if python3 -I bin/lib/data.py --unread "$t/rec" plan/data.tsv > "$t/out"; then echo "CONTROL FAILED: a record with a row more passes"; exit 1; fi
+[ "$(grep '^NOT READ' "$t/out")" = 'NOT READ	mm__folio	differs	planted' ] || { echo "CONTROL FAILED: a record with a row more:"; cat "$t/out"; exit 1; }
+: > "$t/none"; if python3 -I bin/lib/data.py --unread "$t/none" plan/data.tsv > /dev/null; then echo "CONTROL FAILED: an empty record passes"; exit 1; fi
+
+unit() { # unit FILE BYTE TARGET ADDEND SECTION SIZE NAME END LITERAL
+  cat > "$t/$1.s" <<S
+ .text
+ .type f, @function
+f: ret
+ .size f, 1
+ .type g, @function
+g: ret
+ .size g, 1
+ .section .rodata.str1.1,"aMS",@progbits,1
+$( [ "$1" = c ] || echo ' .asciz "another"' )
+.Ls: .asciz "said"
+ .data
+ .balign 8
+ .type $9, @object
+$9: .quad 5, f
+ .size $9, 16
+ .section $5,"aw"
+ .balign 8
+ .type $7, @object
+$7: .byte $2, 2, 3, 4
+ .long 0
+ .quad $3+$4
+ .quad .Ls
+ .quad $9
+ .size $7, $6
+ .data
+ .type tail, @object
+tail: .long 7, 0
+ .size tail, $8
+S
+  as --64 -o "$t/$1.o" "$t/$1.s"
+}
+says() { # says WHAT ROW ARGUMENTS OF unit: the one row (kind, variable) of c.o beside this object; '' for none
+  unit o "${@:3}"; python3 -I bin/lib/data.py --one "$t/c.o" "$t/o.o" > "$t/out"
+  [ "$(grep -v '^{' "$t/out" | cut -f1,2 | tr '\t\n' ' ;')" = "$2" ] || { echo "CONTROL FAILED: $1: not '$2' but:"; cat "$t/out"; exit 1; }
+}
+unit c 1 f 0 .data 32 v 4 __compound_literal.0
+l='our literal c2r_literal_v;'; m='literal __compound_literal;'
+says 'the same, zeros at the end'  "${l}longer tail;$m"            1 f 0 .data 32 v 8 c2r_literal_v
+says 'a byte'                      "${l}differs v;$m"              9 f 0 .data 32 v 4 c2r_literal_v
+says 'a target'                    "${l}differs v;$m"              1 g 0 .data 32 v 4 c2r_literal_v
+says 'an addend'                   "${l}differs v;$m"              1 f 8 .data 32 v 4 c2r_literal_v
+says 'a size'                      "${l}differs v;$m"              1 f 0 .data 24 v 4 c2r_literal_v
+says 'a section'                   "${l}section v;$m"              1 f 0 .init.data 32 v 4 c2r_literal_v
+says 'a name'                      "${l}ours alone w;$m""not ours v;" 1 f 0 .data 32 w 4 c2r_literal_v
+echo "ok: a byte, a target, an addend, a size, a section and a missing name are told; a string by its text, zeros at the end and a value without a name pass; a record with a row more and an empty one are told"

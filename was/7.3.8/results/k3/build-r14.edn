@@ -1,0 +1,17 @@
+;; K3's build record (bin/run-k3 boot): the reference build with the units of :rust replaced by their Rust (c2r, rustc), relinked
+;; by Kbuild: the facts of the build, none of its products.
+{:tree "k3/r14" :rust ["lib__ctype" "lib__hexdump" "lib__cmdline" "lib__sort" "lib__string" "lib__kstrtox" "lib__bitmap" "kernel__printk__printk_ringbuffer" "init__do_mounts" "kernel__panic" "arch__x86__boot__startup__gdt_idt" "arch__x86__boot__startup__map_kernel" "arch__x86__kernel__e820" "kernel__params" "arch__x86__kernel__head64" "kernel__printk__nbcon" "kernel__printk__printk" "drivers__tty__serial__8250__8250_port" "drivers__tty__serial__8250__8250_core" "init__main" "arch__x86__kernel__setup" "lib__vsprintf"]
+ :kernel {:pin "pin/linux.edn" :version "7.3.8" :sha256 "92e118f37ec9971bb20f91144cc5907fac4af7899f60109681ce2462e0e22eec"}
+ :work "r14"  ;; a scratch outside the store
+ :reference "ref/out"
+ :config {:fragment "plan/k0.config" :fragment-sha256 "345090f8fe6ee89813fb7a785c6785363b776415305c7958a430ff305782706f"
+          :options-y 493 :dotconfig-sha256 "3776bc6b6b916cf812997c8c6c773baf82de976bdfe65cd6e593ffff9e39fe57"}
+ :toolchain {:gcc "gcc (Alpine 15.2.0) 15.2.0" :ld "GNU ld (GNU Binutils) 2.45.1" :make "GNU Make 4.4.1"
+             :pin "pin/toolchain.edn" :pin-sha256 "95a564a0b0f3d49aa51dc9e67c1f426376fe7ca2a0cc04af53ab24dc08aa856c"}
+ :knobs {:KBUILD_BUILD_TIMESTAMP "2026-12-06" :KBUILD_BUILD_USER "kd" :KBUILD_BUILD_HOST "kd" :KBUILD_BUILD_VERSION "1"}
+ :banner "Linux version 7.3.8 (kd@kd) (gcc (Alpine 15.2.0) 15.2.0, GNU ld (GNU Binutils) 2.45.1) #1 PREEMPT 2026-12-06"
+ :vmlinux {:bytes 8449560 :sha256 "0cb8651bdb03dab5870a5ab0a499416330a0e466119a722e7f9e06b15213e93c" :text 1684578 :data 1521760 :bss 335872
+           :objects 568}
+ :bzImage {:bytes 930816 :sha256 "90712abf39fc4e4e6e7c82d6e4c7e6fef5257aeb5557a5f652bf28dd84d4c4e0"}
+ :system-map-sha256 "e96547338c44aba075fe2a2486d0022b0709b6f2383389f3746f909c994b731f"
+ :symbols {"_text" "ffffffff81000000" "_stext" "ffffffff81000000" "_etext" "ffffffff8116f7b0" "_sinittext" "ffffffff814bd000" "_einittext" "ffffffff814e11b7" "__start_rodata" "ffffffff81200000" "__end_rodata" "ffffffff81252000" "__end_rodata_hpage_align" "ffffffff81400000" "_sdata" "ffffffff81400000" "_edata" "ffffffff814bcb40" "__init_begin" "ffffffff814bd000" "__init_end" "ffffffff81550000" "__bss_start" "ffffffff81550000" "__bss_stop" "ffffffff8158a000" "_brk_end" "ffffffff814305b8" "kvm_guest_apic_eoi_write" "ffffffff8102b0e0"}}

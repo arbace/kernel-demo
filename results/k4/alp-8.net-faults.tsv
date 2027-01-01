@@ -1,0 +1,25 @@
+; faults planted in alp-8 (init/net/tools/plant.py, seed 1228), one start each: number, unit, function, kind, instruction, place, noticed (yes, stops: the kernel complains or a part ends, no); the last column: what shows it in the part shown_, WRITTEN AFTERWARDS (one start each, all five seen, the control start not), or why no program sees it
+01	net__sched__sch_mq	mq_find	condition	je ffffffff81d10821	+0x29	yes	
+02	net__core__netdev-genl	netdev_stat_queue_sum	condition	je ffffffff81cdcb31	+0x166	no	unseen: one queue too many or too few is read: a simulated device has all its counts in queue 0, so the sum is the same
+03	net__ipv4__ip_tunnel_core	ip_tunnel_netlink_parms	number	movw $0x40,0x32(%rsi)	+0x6a	yes	
+04	net__devlink__trap	devl_trap_policers_unregister	condition	jne ffffffff81e984d0	+0x7f	no	afterwards: the order in which the policers go at a reload
+05	net__ethtool__coalesce	coalesce_put_u32	condition	jne ffffffff81d48129	+0x2	no	afterwards: coalescing of a tap, which knows one number
+06	net__devlink__health	devlink_fmsg_arr_pair_nest_end	number	cmpl $0x0,0x10(%r15)	+0x77	no	afterwards: the ends of a report's nests
+07	net__netlink__af_netlink	netlink_seq_stop	condition	jne ffffffff81d26006	+0x2b	no	afterwards: a walk over netlink sockets whose program writes at the end
+08	net__ipv4__ip_tunnel_core	ip_tunnel_netlink_encap_parms	condition	je ffffffff81dde659	+0x5c	stops	
+09	net__core__net-traces	__bpf_trace_neigh_update	number	mov $0x4,%edx	+0x2c	no	unseen: a byte more is copied into a place of four, then four are read
+10	net__core__net-traces	c2r_ra_perf_trace_sock_msg_length	condition	je ffffffff81cf2449	+0x5e	stops	
+11	net__devlink__param	devlink_nl_param_get_dump_one	condition	je ffffffff81e902fc	+0x43	yes	
+12	net__devlink__region	devlink_nl_region_snapshots_id_put.isra.0	number	mov $0x5b,%esi	+0x61	yes	
+13	net__core__netdev-genl	netdev_nl_read_rxq_bitmap	condition	jns ffffffff81cda50d	+0xa7	yes	
+14	net__ipv4__tcp_ipv4	tcp_seq_stop	condition	je ffffffff81da01f6	+0x17	stops	
+15	net__core__net-traces	__traceiter_napi_poll	number	cmpq $0x0,0x18(%r15)	+0x39	stops	
+16	net__sched__sch_generic	psched_ratecfg_precompute	condition	je ffffffff81d0f7a9	+0x56	no	afterwards: six datagrams through a slow bucket: not before 100 ms
+17	net__core__net-traces	__traceiter_qdisc_reset	condition	je ffffffff81cfcb1b	+0x26	stops	
+18	net__shaper__shaper	net_shaper_nl_get_doit	number	cmpb $0x0,0x3c(%rax)	+0xad	yes	
+19	net__core__filter	bpf_sk_release	condition	je ffffffff81cc8103	+0x29	stops	
+20	net__devlink__health	devl_health_reporter_destroy	condition	je ffffffff81e9444e	+0x51	stops	
+21	net__ipv4__ping	ping_v4_seq_show	number	mov $0xa,%esi	+0x134	yes	
+22	net__sched__cls_api	tcf_exts_num_actions	condition	je ffffffff81d1d370	+0x3f	no	unseen: a packet edit counts as one action: too small a table for a device's offload, written beyond; no answer tells it
+23	net__ipv4__tcp_ipv4	bpf_iter_fill_batch	condition	jne ffffffff81d9e119	+0xd3	no	unseen: only where two processors take the same socket at the same instant
+24	net__core__net-traces	__traceiter_neigh_update	number	cmpq $0x0,0x18(%r13)	+0x52	stops	

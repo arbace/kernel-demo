@@ -1,0 +1,2 @@
+;; bin/ladder batch alp-slub (2026-12-27 05:53 UTC), Linux 7.3.11, reference alp: a unit, what became of it, how, c2r's commit (+ the digest of what differed from it), its Rust's SHA-256
+mm__slub	boots	660 functions in Rust, 1 in C	67731f5860d9f081e5dcf39db31751b378d4d8b8	288303d15ba1e858adab3259161a985422795e8a029439225ca6618d9b17b2f9

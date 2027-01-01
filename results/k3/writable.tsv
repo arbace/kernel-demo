@@ -1,0 +1,9 @@
+;; bin/run-k3 writable: constants gcc keeps in .rodata and the Rust leaves writable: 7 in 4 units, of 494 units and 5865 data objects both have by name
+;; unit	object	bytes	gcc's section	the Rust's
+arch__x86__kernel__cpu__umwait	umwait_control_cached	4	.rodata	.data
+fs__pipe	pipe_max_size	4	.rodata	.data
+fs__pipe	pipe_user_pages_hard	8	.rodata	.bss
+fs__pipe	pipe_user_pages_soft	8	.rodata	.data
+kernel__exit	oops_limit	4	.rodata	.data
+kernel__sched__build_policy	sysctl_sched_dl_period_max	4	.rodata	.data
+kernel__sched__build_policy	sysctl_sched_dl_period_min	4	.rodata	.data

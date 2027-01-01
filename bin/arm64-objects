@@ -1,0 +1,59 @@
+#!/bin/bash
+# bin/arm64-objects TEXTS OBJECTS [UNIT...]: single C units of the arm64 kernel, compiled by Arbace's own back end into objects, judged beside clang's of the same text
+#   TEXTS      a directory of the units preprocessed, ID.i (ID the unit's path without .c, `/` as `__`) and list.tsv, a line a unit: ID, the text's path, the options. They stay
+#              under .tmp: nothing of a text goes to the output but names
+#   OBJECTS    what `bin/core-kernel native-obj TEXTS/list.tsv OBJECTS` of Arbace wrote: objects.tsv, ID.o, ID.s
+#   UNIT       the IDs; without one every unit that has a harness in harness/arm64/objects
+# A line a unit. The two objects define the same global functions and objects, each object of data of one size; our code has no vector register, no x18 and no access under sp; and each,
+# linked with the harness and Arbace's few library functions, gives the same output on a64i, Arbace's own processor. What an object leaves undefined and the harness never reaches is
+# linked as nothing. Exit 0 when all are equal.
+# What our object asks of others its text names (or it is memcpy, memmove, memset, memcmp): any other name nobody in a kernel has.
+# A unit without a harness is not run: its line says `names alone`, and which names our object asks of others that clang's does not (a call clang leaves out, or writes in place).
+# Where the runs differ and our object calls what the harness has not and clang's never asks, the line is LACK, no difference: nothing is said of our object, and the exit is 1.
+# A harness that says `bare.` runs where the kernel's code runs, at EL1 with nothing below, on a64m, Arbace's arm64 machine (harness/arm64/objects/bare.s): a call of what nobody
+# defines ends there by its fault.
+# ARBACE: Arbace's checkout (test/core/native-obj/a64, test/asm/a64m); A64I_EXE and A64M_EXE: its a64i and a64m; CLANG and LLVM_BIN: the pinned clang and the directory of ld.lld, llvm-nm and llvm-objdump.
+set -uo pipefail
+repo=$(cd "$(dirname "$0")/.." && pwd); [ $# -ge 2 ] || { sed -n 2p "$0" >&2; exit 2; }
+texts=$1 objs=$2; shift 2; h=$repo/harness/arm64/objects; : "${ARBACE:?}" "${A64I_EXE:?}" "${A64M_EXE:?}" "${CLANG:?}" "${LLVM_BIN:?}"
+[ $# -gt 0 ] || set -- $(cd "$h" && ls lib__*.c | sed 's/\.c$//')
+w=$objs/judge; mkdir -p "$w"; F=(--target=aarch64-linux-gnu -ffixed-x18 -std=gnu11 -mgeneral-regs-only -mno-outline-atomics -fno-pic -O1 -w); I=(-fno-builtin -nostdinc -I "$ARBACE/test/core/native-obj/a64")
+"$CLANG" "${F[@]}" -ffreestanding -c "$ARBACE/test/core/native-obj/a64/rt.c" -o "$w/rt.o" || exit 2
+"$CLANG" "${F[@]}" -ffreestanding -DRT_SYS -c "$ARBACE/test/core/native-obj/a64/rt.c" -o "$w/rt.bare.o" || exit 2
+for f in "$h/bare.s" "$ARBACE"/test/asm/a64m/lib/{virt,mmu}.s; do "$CLANG" --target=aarch64-linux-gnu -c "$f" -o "$w/$(basename "$f" .s).start.o" || exit 2; done
+# the harness of a unit, whatever its ID puts between a path's parts
+harness() { local f k=${1//[-_]/}; for f in "$h"/*.c; do f=${f##*/}; f=${f%.c}; [ "${f//[-_]/}" != "$k" ] || { echo "$h/$f.c"; return; }; done; }
+names() { "$LLVM_BIN/llvm-nm" -S --defined-only "$1" | awk 'NF == 4 && $3 ~ /[A-Z]/ { print $4, $3, ($3 ~ /[TW]/ ? "-" : $2) } NF == 3 && $2 ~ /[A-Z]/ { print $3, $2, "-" }' | sort; }
+# what our object asks of others and clang's doesn't: a call that a compiler leaves out, and the kernel may have nobody who answers it
+beyond() { comm -13 <(asks "$w/$1.c.o") <(asks "$objs/$1.o") | paste -sd' ' -; }
+# those of them that neither the harness nor what is linked beside it defines: a run that comes to one judges the harness, not our object
+lacks() { local x=$1; shift; comm -23 <(comm -13 <(asks "$w/$x.c.o") <(asks "$objs/$x.o")) <(for o; do case $o in *.o) "$LLVM_BIN/llvm-nm" --defined-only "$o" | awk '{ print $NF }' ;; esac; done | sort -u) | paste -sd' ' -; }
+asks() { "$LLVM_BIN/llvm-nm" -u "$1" | awk '{ print $NF }' | sort -u; }
+# the lines of code with a vector register, x18 or a place under sp: what clang's object has of them is the text's own asm
+odd() { "$LLVM_BIN/llvm-objdump" -d --no-show-raw-insn "$1" | sed -n 's/^ *[0-9a-f]*:[ \t]*//p' | grep -v '^b\|^adrp\|^cb\|^tb' | grep -E '\b[vqdsh][0-9]+(\.[0-9]*[bhsdq])?\b|\b[xw]18\b|\[sp, #-[0-9]+\]([^!]|$)' | sort -u; }
+rc=0 good=0 seen=0
+for u; do
+  bad() { echo "  FAIL $u: $*"; rc=1; }
+  [ -f "$objs/$u.o" ] || { bad "no object: $(awk -F'\t' -v i="$u" '$1 == i { print $2 ": " $7 }' "$objs/objects.tsv" | cut -c1-300)"; continue; }
+  # (clang has no __builtin_has_attribute, which the text asks in assertions alone)
+  opts=$(awk -F'\t' -v i="$u" '$1 == i { print $3 }' "$texts/list.tsv" | tr ' ' '\n' | grep -E '^-(fms-ext|fshort|funsigned|fno-(common|strict|delete)|ftrivial|mbranch)' | paste -sd' ' -)
+  "$CLANG" "${F[@]}" $opts -D'__builtin_has_attribute(x, y)=0' -D'__builtin_isdigit(c)=((unsigned)(c)-48<10)' -x c -c "$texts/$u.i" -o "$w/$u.c.o" 2> "$w/$u.err" || { bad "clang refuses the text: $(grep -m1 -o 'error: .*' "$w/$u.err" | cut -c1-120)"; continue; }
+  d=$(diff <(names "$w/$u.c.o") <(names "$objs/$u.o") | grep '^[<>]' | head -4 | paste -sd' ' -); [ -z "$d" ] || { bad "the names differ (< clang's, > ours): $d"; continue; }
+  d=$(comm -13 <(odd "$w/$u.c.o") <(odd "$objs/$u.o") | head -1); [ -z "$d" ] || { bad "a register or a place the kernel has not: $d"; continue; }
+  d=$(asks "$objs/$u.o" | grep -vx 'mem\(cpy\|move\|set\|cmp\)' | while read -r n; do grep -qwF -m1 -- "$n" "$texts/$u.i" || echo "$n"; done | head -4 | paste -sd' ' -); [ -z "$d" ] || { bad "it asks what its text never names: $d"; continue; }
+  hc=$(harness "$u"); [ -n "$hc" ] || { seen=$((seen + 1)); d=$(comm -13 <(asks "$w/$u.c.o") <(asks "$objs/$u.o")); echo "  same $u: names alone, $(names "$objs/$u.o" | wc -l); asked beyond clang's: $(wc -w <<< "$d") $(head -8 <<< "$d" | paste -sd' ' -)"; continue; }
+  "$CLANG" "${F[@]}" "${I[@]}" -I "$h" -c "$hc" -o "$w/$u.h.o" || { bad "its harness"; continue; }
+  rt=("$w/rt.o") run=("$A64I_EXE" run) ends='status 0'
+  ! head -1 "$hc" | grep -q '^/\* bare\.' || { rt=(-e _start -Ttext=0x40200000 "$w"/{bare,virt,mmu}.start.o "$w/rt.bare.o") run=("$A64M_EXE" run --idregs "$ARBACE/test/asm/a64m/idregs-cortex-a53.txt" --limit 4000000000) ends='exit 0000000000000000'; }
+  for e in c our; do
+    o=$w/$u.c.o; [ $e = c ] || o=$objs/$u.o
+    "$LLVM_BIN/ld.lld" -static --allow-multiple-definition --unresolved-symbols=ignore-all "$o" "$w/$u.h.o" "${rt[@]}" -o "$w/$u.$e" 2> "$w/$u.$e.err" || { bad "$e does not link: $(head -1 "$w/$u.$e.err" | cut -c1-200)"; continue 2; }
+    timeout 120 "${run[@]}" "$w/$u.$e" > "$w/$u.$e.out" 2> "$w/$u.$e.log"; echo "status $?" >> "$w/$u.$e.out"
+  done
+  tr -d '\r' < "$w/$u.c.out" | grep -qx "$ends" || { bad "clang's own ends otherwise: $(tail -2 "$w/$u.c.out" | cut -c1-200 | paste -sd' ' -)"; continue; }
+  cmp -s "$w/$u.c.out" "$w/$u.our.out" || { no=$(lacks "$u" "$objs/$u.o" "$w/$u.h.o" "${rt[@]}")
+    [ -z "$no" ] || { echo "  LACK $u: not judged, its harness has no $no, which ours calls and clang's doesn't"; rc=1; continue; }
+    bad "$(d=$(beyond "$u"); [ -z "$d" ] || echo "(asked beyond clang's: $d) ")the runs differ: $(diff -a "$w/$u.c.out" "$w/$u.our.out" | grep -a '^[<>]' | head -2 | cut -c1-120 | paste -sd' ' -)"; continue; }
+  good=$((good + 1)); echo "  ok   $u: $(names "$objs/$u.o" | wc -l) names, $(wc -c < "$w/$u.our.out") bytes of output, our code $("$LLVM_BIN/llvm-size" "$objs/$u.o" | awk 'NR == 2 { print $1 }') bytes, clang's $("$LLVM_BIN/llvm-size" "$w/$u.c.o" | awk 'NR == 2 { print $1 }')$(d=$(beyond "$u"); [ -z "$d" ] || echo "; asked beyond clang's: $d")"
+done
+echo "== arm64-objects: $good equal and $seen of the same names, of $#"; exit $rc

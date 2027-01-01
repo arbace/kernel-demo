@@ -1,0 +1,11 @@
+;; bin/ladder batch alp-1: what gcc gives the C of a unit against attacks and rustc has no option for: a unit, a function of it that is Rust, what it lacks
+lib__find_bit	all 28	registers zeroed at a return
+lib__rbtree	all 25	registers zeroed at a return
+lib__lockref	all 20	registers zeroed at a return
+lib__flex_proportions	all 44	registers zeroed at a return
+lib__extable	all 9	registers zeroed at a return
+lib__plist	all 18	registers zeroed at a return
+lib__siphash	all 15	registers zeroed at a return
+lib__refcount	all 35	registers zeroed at a return
+lib__once	all 16	registers zeroed at a return
+lib__timerqueue	all 13	registers zeroed at a return

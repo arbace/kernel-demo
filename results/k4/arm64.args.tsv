@@ -1,0 +1,827 @@
+;; bin/lib/args64.py: a unit of the arm64 kernel or its modules; changed (a static function whose arguments or result LLVM or Rust's convention has otherwise than C's prototype: NAME.isra.0 in the image) or unread (a function whose unread arguments a call of its unit gives nothing for); the function; what. 2223 units read
+arch-arm64-kernel-entry-common	changed	__arm64_exit_to_kernel_mode	regs gone
+arch-arm64-kernel-entry-common	changed	arm64_enter_el1_dbg	result gone; regs gone
+arch-arm64-kernel-entry-common	changed	arm64_enter_from_kernel_mode	regs gone
+arch-arm64-kernel-entry-common	changed	arm64_exit_el1_dbg	regs gone; state gone
+arch-arm64-kernel-machine-kexec	changed	_kexec_image_info	func gone
+arch-arm64-kernel-patching	changed	patch_map	fixmap gone
+arch-arm64-kernel-ptrace	changed	__fpr_set	regset gone
+arch-arm64-kernel-ptrace	changed	sve_set_common	regset gone
+arch-arm64-kernel-ptrace	unread	compat_vfp_set	regset
+arch-arm64-kernel-syscall	changed	el0_svc_common	sc_nr gone
+arch-arm64-kernel-syscall	changed	invoke_syscall	sc_nr gone
+arch-arm64-kernel-traps	unread	do_el0_undef	esr
+arch-arm64-kernel-vdso	changed	__vdso_init	abi gone
+arch-arm64-kvm-arch-timer	changed	kvm_arm_timer_read	vcpu gone
+arch-arm64-kvm-arch-timer	changed	kvm_arm_timer_write	vcpu gone
+arch-arm64-kvm-config	changed	compute_resx_bits	require gone
+arch-arm64-kvm-emulate-nested	unread	print_sys_reg_msg	fmt
+arch-arm64-kvm-guest	changed	folio_try_hugetlb_mte_tagging	result gone
+arch-arm64-kvm-guest	changed	try_page_mte_tagging	result gone
+arch-arm64-kvm-hyp-vhe-switch	unread	kvm_hyp_handle_fpsimd	exit_code
+arch-arm64-kvm-hyp-vhe-switch	unread	kvm_hyp_handle_memory_fault	exit_code
+arch-arm64-kvm-mmu	changed	kvm_mmu_split_huge_pages	result gone
+arch-arm64-kvm-mmu	changed	kvm_release_faultin_page	kvm gone
+arch-arm64-kvm-pkvm	changed	hyp_vmemmap_pages	vmemmap_entry_size gone
+arch-arm64-kvm-sys-regs	changed	kvm_emulate_cp15_id_reg	result gone
+arch-arm64-kvm-sys-regs	changed	kvm_handle_cp_32	result gone
+arch-arm64-kvm-sys-regs	changed	kvm_handle_cp_64	result gone
+arch-arm64-kvm-sys-regs	changed	locate_mapped_el2_register	reg gone
+arch-arm64-kvm-vgic-vgic-its	changed	update_affinity	result gone
+arch-arm64-kvm-vgic-vgic-its	changed	vgic_its_cmd_handle_mapi	result gone
+arch-arm64-kvm-vgic-vgic-its	changed	vgic_its_free_collection_list	kvm gone
+arch-arm64-kvm-vgic-vgic-mmio-v3	unread	vgic_mmio_write_v3_misc	len
+arch-arm64-kvm-vgic-vgic-v2	changed	vgic_v2_compute_lr	vcpu gone
+arch-arm64-mm-contpte	changed	__flush_tlb_range	stride gone; tlb_level gone
+arch-arm64-mm-contpte	changed	__set_ptes	mm gone; addr gone
+arch-arm64-mm-fixmap	changed	__p4d_populate	prot gone
+arch-arm64-mm-fixmap	changed	early_fixmap_init_pmd	addr gone; end gone
+arch-arm64-mm-fixmap	changed	early_fixmap_init_pud	addr gone; end gone
+arch-arm64-mm-hugetlbpage	changed	__set_ptes_anysz	ptep gone; nr gone
+arch-arm64-mm-init	changed	module_init_limits	result gone
+arch-arm64-mm-mmu	unread	modify_prot_commit_ptes	old_pte
+arch-arm64-net-bpf-jit-comp	changed	calc_arg_aux	result gone
+arch-arm64-net-bpf-jit-comp	changed	save_args	oargs_off gone
+block-bfq-cgroup	unread	bfq_io_set_weight_legacy	cftype
+block-bfq-wf2q	unread	bfq_deactivate_bfqq	bfqd
+block-bio	changed	bio_alloc_cache_prune	nr gone
+block-blk-mq	changed	blk_mq_rq_late_init	alloc_time_ns gone
+block-blk-mq	changed	blk_time_get_ns	result gone
+block-blk-throttle	changed	tg_conf_updated	global gone
+block-blk-throttle	changed	tg_set_conf	off gone
+block-genhd	unread	__alloc_disk_node	lkclass
+block-kyber-iosched	changed	kyber_dispatch_cur_domain	hctx gone
+block-kyber-iosched	changed	kyber_get_domain_token	hctx gone
+block-partitions-core	changed	xa_insert	gfp gone
+crypto-aes	changed	crypto_aes_xts_crypt_nonlinear	result gone
+crypto-af-alg	changed	alg_setkey	ukey, 16 bytes, by its place
+crypto-af-alg	changed	alg_setkey_by_key_serial	optval, 16 bytes, by its place
+crypto-algapi	changed	crypto_remove_instance	list gone
+crypto-algapi	unread	crypto_remove_spawns	list
+crypto-algif-hash	unread	hash_recvmsg	flags
+crypto-algif-hash	unread	hash_sendmsg	ignored
+crypto-algif-skcipher	unread	skcipher_recvmsg	ignored
+crypto-asymmetric-keys-restrict	unread	restrict_link_by_signature	dest_keyring
+crypto-asymmetric-keys-x509-cert-parser	changed	x509_fabricate_name	hdrlen gone; tag gone; vlen gone
+crypto-asymmetric-keys-x509-cert-parser	unread	x509_decode_time	hdrlen
+crypto-gcm	changed	gcm_add_auth_tag	result gone
+drivers-acpi-acpica-dsdebug	changed	acpi_ds_print_node_pathname	message gone
+drivers-acpi-acpica-dspkginit	unread	acpi_ds_init_package_element	object_type
+drivers-acpi-acpica-nsdump	unread	acpi_ns_dump_one_object	return_value
+drivers-acpi-acpica-utobject	unread	acpi_ut_allocate_object_desc_dbg	component_id
+drivers-acpi-apei-apei-base	changed	apei_resources_merge	resources1 gone
+drivers-acpi-apei-erst	changed	erst_get_erange	range gone
+drivers-acpi-apei-ghes	changed	ghes_print_estatus	pfx gone
+drivers-acpi-arm64-iort	changed	iort_set_fwnode	result gone
+drivers-acpi-battery	changed	acpi_battery_init_alarm	result gone
+drivers-acpi-bus	changed	acpi_osc_handshake	rev gone
+drivers-acpi-bus	changed	acpi_setup_sb_notify_handler	result gone
+drivers-acpi-device-pm	changed	__acpi_device_wakeup_enable	target_state gone
+drivers-acpi-device-pm	changed	acpi_dev_pm_low_power	system_state gone
+drivers-acpi-osi	changed	acpi_osi_dmi_linux	enable gone
+drivers-acpi-pci-link	changed	acpi_irq_penalty_update	result gone
+drivers-acpi-power	changed	acpi_power_off_list	result gone
+drivers-acpi-processor-thermal	changed	cpufreq_set_cur_state	result gone
+drivers-acpi-scan	unread	acpi_bus_offline	lvl
+drivers-acpi-scan	unread	acpi_bus_online	lvl data ret_p
+drivers-base-bus	changed	bus_find_device_by_name	start gone
+drivers-base-core	changed	device_check_offline	not_used gone
+drivers-base-core	changed	device_reorder_to_tail	result gone; not_used gone
+drivers-base-cpu	unread	print_cpu_modalias	dev attr
+drivers-base-devres	changed	remove_nodes	first gone
+drivers-base-power-main	changed	legacy_suspend	info gone
+drivers-base-power-wakeup	changed	print_wakeup_source_stats	result gone
+drivers-base-regmap-regmap	unread	__regmap_init	lock_name
+drivers-base-syscore	changed	trace_suspend_resume	val gone
+drivers-block-virtio-blk	changed	virtblk_freeze_priv	result gone
+drivers-block-virtio-blk	changed	virtblk_prep_rq	hctx gone; vblk gone
+drivers-char-random	changed	extract_entropy	len gone
+drivers-char-random	unread	crng_reseed	work
+drivers-char-virtio-console	changed	__send_control_msg	result gone
+drivers-char-virtio-console	changed	add_port	result gone
+drivers-char-virtio-console	changed	free_buf	can_sleep gone
+drivers-clk-clk	unread	__simple_attr_check_format	fmt
+drivers-clk-clk-divider	unread	__clk_hw_register_divider	np
+drivers-clk-clk-fractional-divider	unread	__simple_attr_check_format	fmt
+drivers-dax-bus	changed	free_dev_dax_id	result gone
+drivers-dma-dmaengine	changed	list_add_tail_rcu	head gone
+drivers-firmware-arm-sdei	unread	sdei_device_thaw	dev
+drivers-firmware-dmi-scan	changed	dmi_format_ids	buf gone; len gone
+drivers-firmware-dmi-scan	changed	dmi_save_type	slot gone; index gone
+drivers-firmware-dmi-scan	changed	dmi_save_uuid	slot gone; index gone
+drivers-firmware-efi-earlycon	changed	efi_earlycon_scroll_up	si gone
+drivers-firmware-efi-efi	changed	map_fw_vendor	size gone
+drivers-firmware-efi-sysfb-efi	changed	efifb_set_system	si gone
+drivers-firmware-qcom-qcom-scm	changed	__qcom_scm_pas_mss_reset	dev gone
+drivers-firmware-qcom-qcom-scm	changed	qcom_scm_disable_sdi	result gone
+drivers-firmware-sysfb	changed	screen_info_video_type	si gone
+drivers-gpio-gpiolib-acpi-core	changed	acpi_gpio_update_gpiod_flags	result gone
+drivers-hv-channel	changed	__vmbus_establish_gpadl	send_offset gone
+drivers-hv-hv	changed	__hv_synic_event_pending	sint gone
+drivers-input-input	changed	input_attach_handler	result gone
+drivers-iommu-arm-arm-smmu-v3-arm-smmu-v3	changed	arm_smmu_atc_inv_master	result gone
+drivers-iommu-arm-arm-smmu-v3-arm-smmu-v3	changed	arm_smmu_device_disable	result gone
+drivers-iommu-arm-arm-smmu-v3-arm-smmu-v3	unread	arm_smmu_evtq_thread	irq
+drivers-iommu-arm-arm-smmu-v3-arm-smmu-v3	unread	arm_smmu_gerror_handler	irq
+drivers-iommu-arm-arm-smmu-v3-arm-smmu-v3	unread	arm_smmu_priq_thread	irq
+drivers-iommu-iommu	changed	xa_insert	entry gone; gfp gone
+drivers-iommu-iommufd-device	changed	iommufd_ucmd_respond	cmd_len gone
+drivers-iommu-iommufd-vfio-compat	unread	iommufd_fill_cap_dma_avail	ioas
+drivers-iommu-iommufd-viommu	changed	xa_insert	entry gone; gfp gone
+drivers-irqchip-irq-gic	unread	gic_irq_domain_translate	d
+drivers-irqchip-irq-gic-v3	unread	gic_irq_domain_translate	d
+drivers-irqchip-irq-gic-v3-its	changed	its_of_probe	result gone
+drivers-irqchip-irq-gic-v5-irs	changed	gic_request_region	size gone; name gone
+drivers-irqchip-irq-gic-v5-irs	changed	gicv5_irs_acpi_init_affinity	result gone
+drivers-irqchip-irq-gic-v5-its	changed	gicv5_its_device_unregister	result gone
+drivers-irqchip-irq-gic-v5-its	changed	gicv5_its_init_bases	noncoherent gone
+drivers-irqchip-irq-gic-v5-its	changed	gicv5_its_itt_cache_inv	result gone
+drivers-irqchip-irq-gic-v5-iwb	changed	__gicv5_iwb_set_wire_enable	result gone
+drivers-md-md	changed	read_disk_sb	size gone
+drivers-md-md	unread	md_ioctl	mode
+drivers-md-md	unread	super_90_load	minor_version
+drivers-md-raid1	unread	raid1_free	mddev
+drivers-net-veth	changed	ptr_ring_cleanup	destroy gone
+drivers-net-veth	changed	veth_xdp_rcv_bulk_skb	bq gone
+drivers-net-virtio-net	changed	__virtio_net_hdr_to_skb	little_endian gone
+drivers-net-virtio-net	changed	virtio_net_tnl_offsets_ok	has_eth gone
+drivers-net-virtio-net	changed	virtnet_fail_on_feature	dname gone
+drivers-nvdimm-btt	changed	btt_map_write	z_flag gone
+drivers-nvdimm-pmem	changed	__devm_add_action_or_reset	action gone; name gone
+drivers-nvmem-core	changed	kref_put	result gone; release gone
+drivers-of-fdt	changed	of_flat_dt_match	node gone
+drivers-of-fdt-address	changed	fdt_translate_one	bus gone; pbus gone; rprop gone
+drivers-of-irq	unread	of_msi_get_domain	dev
+drivers-of-of-reserved-mem	changed	fdt_fixup_reserved_mem_node	result gone
+drivers-of-overlay	changed	list_add_tail	head gone
+drivers-of-platform	changed	of_platform_bus_create	result gone
+drivers-of-platform	unread	of_platform_device_destroy	data
+drivers-pci-pci	changed	pci_set_low_power_state	locked gone
+drivers-pci-pcie-aspm	changed	aspm_attr_store_common	attr gone
+drivers-pci-probe	unread	pci_configure_extended_tags	ign
+drivers-pci-quirks	changed	pci_create_device_link	supplier gone; class gone; class_shift gone
+drivers-pci-quirks	changed	quirk_io	name gone
+drivers-pinctrl-core	changed	pinctrl_gpio_direction	input gone
+drivers-pmdomain-core	changed	_genpd_set_parent_state	genpd gone
+drivers-pnp-card	changed	card_probe	result gone
+drivers-pnp-interface	changed	pnp_printf	result gone
+drivers-pnp-pnpacpi-core	changed	pnpacpi_add_device	result gone
+drivers-power-supply-power-supply-core	changed	power_supply_update_sysfs_and_hwmon	result gone
+drivers-pwm-core	changed	_inline_copy_to_user	n gone
+drivers-reset-core	changed	kref_put	release gone
+drivers-tty-serial-8250-8250-dma	changed	dma_map_single_attrs	size gone; dir gone; attrs gone
+drivers-tty-serial-8250-8250-early	unread	early_serial8250_setup	options
+drivers-tty-serial-8250-8250-exar	changed	cti_get_port_type_xr17c15x_xr17v25x	priv gone
+drivers-tty-serial-8250-8250-port	unread	serial8250_do_pm	oldstate
+drivers-tty-serial-amba-pl011	changed	pl011_fifo_to_tty	result gone
+drivers-tty-serial-earlycon	changed	earlycon_init	device gone
+drivers-tty-serial-earlycon	changed	earlycon_print_info	device gone
+drivers-tty-serial-earlycon	changed	parse_options	options gone
+drivers-tty-serial-serial-core	changed	uart_get_lsr_info	tty gone
+drivers-tty-serial-serial-core	changed	uart_rs485_config	result gone
+drivers-tty-tty-io	changed	file_tty_write	iocb gone
+drivers-tty-vt-keyboard	changed	k_brlcommit	up_flag gone
+drivers-tty-vt-vt	changed	do_bind_con_driver	result gone
+drivers-video-screen-info-pci	changed	screen_info_video_type	si gone
+drivers-virtio-virtio-pci-modern-dev	changed	virtio_pci_find_capability	ioresource_types gone
+drivers-virtio-virtio-ring	changed	vring_map_single	direction gone
+fs-attr	changed	try_break_deleg	flags gone
+fs-debugfs-file	unread	__simple_attr_check_format	fmt
+fs-exec	changed	copy_strings	argv, 16 bytes, by its place
+fs-exec	changed	count	argv, 16 bytes, by its place; max gone
+fs-exec	changed	do_execveat_common	argv, 16 bytes, by its place; envp, 16 bytes, by its place
+fs-ext4-extents	changed	ext4_split_convert_extents	allocated gone
+fs-ext4-extents	changed	ext4_update_inode_size	result gone
+fs-ext4-fast-commit	changed	__track_dentry_update	update gone
+fs-ext4-ialloc	changed	ext4_update_inode_fsync_trans	datasync gone
+fs-ext4-indirect	changed	ext4_update_inode_fsync_trans	datasync gone
+fs-ext4-inode	changed	ext4_journalled_zero_new_buffers	inode gone
+fs-ext4-inode	changed	write_end_fn	inode gone
+fs-ext4-inode	unread	ext4_getattr	query_flags
+fs-ext4-inode	unread	ext4_iomap_begin	srcmap
+fs-ext4-inode	unread	ext4_write_end	iocb
+fs-ext4-mballoc	changed	trace_ext4_mballoc_discard	inode gone
+fs-ext4-migrate	changed	free_ext_block	result gone
+fs-ext4-readpage	changed	ext4_mpage_readpages	result gone
+fs-ext4-super	changed	_ext4_show_options	result gone
+fs-ext4-super	changed	ext4_journal_destroy	result gone
+fs-ext4-super	changed	ext4_mark_recovery_complete	es gone
+fs-fat-dir	changed	fat_zeroed_cluster	nr_bhs gone
+fs-file	changed	__file_ref_put_badval	result gone
+fs-file-table	changed	runtime_const_fixup	fn gone
+fs-filesystems	changed	filesystems_proc_show_fallback	result gone; v gone
+fs-fuse-dev	changed	queue_interrupt	result gone
+fs-fuse-dev-uring	changed	fuse_uring_send	ret gone
+fs-fuse-dir	unread	fuse_lookup	flags
+fs-fuse-file	unread	fuse_fsync_common	start end
+fs-inode	changed	relatime_need_update	a part of now gone
+fs-libfs	changed	simple_attr_write_xsigned	ppos gone
+fs-locks	changed	percpu_down_read	sem gone
+fs-locks	changed	percpu_up_read	sem gone
+fs-namespace	changed	copy_mnt_id_req	c2r_os1_0 gone; c2r_os1_1 gone
+fs-notify-fanotify-fanotify-user	changed	fanotify_find_path	mask gone; obj_type gone
+fs-notify-mark	unread	fsnotify_add_mark_locked	add_flags
+fs-nsfs	changed	copy_ns_info_to_user	usize gone; c2r_os3_0 gone
+fs-overlayfs-dir	changed	ovl_do_create	dir gone
+fs-overlayfs-inode	unread	do_ovl_get_acl	idmap
+fs-overlayfs-namei	unread	ovl_verify_set_fh	is_upper
+fs-overlayfs-super	changed	ovl_removexattr	result gone; ox gone
+fs-overlayfs-util	changed	ovl_setxattr	c2r_ck4 gone
+fs-proc-base	unread	proc_pid_instantiate	ptr
+fs-proc-base	unread	proc_task_instantiate	ptr
+fs-proc-page	changed	kpage_read	file gone
+fs-proc-proc-sysctl	changed	sysctl_err	result gone
+fs-proc-task-mmu	changed	__flush_tlb_range	flags gone
+fs-proc-task-mmu	changed	__set_ptes_anysz	ptep gone; pte gone; nr gone
+fs-proc-vmcore	changed	merge_note_headers_elf32	elfsz gone; notes_buf gone; notes_sz gone
+fs-proc-vmcore	changed	merge_note_headers_elf64	elfsz gone; notes_buf gone; notes_sz gone
+fs-proc-vmcore	changed	process_ptload_program_headers_elf32	vc_list gone
+fs-proc-vmcore	changed	process_ptload_program_headers_elf64	vc_list gone
+fs-quota-netlink	changed	genlmsg_multicast	result gone; family gone; portid gone; group gone; flags gone
+fs-remap-range	unread	__generic_remap_file_range_prep	dax_read_ops
+fs-splice	unread	copy_splice_read	flags
+fs-super	changed	shrinker_debugfs_rename	result gone
+fs-super	unread	shrinker_debugfs_rename	shrinker fmt
+fs-tracefs-inode	changed	tracefs_apply_options	result gone
+fs-xattr	changed	rht_unlock	tbl gone
+init-do-mounts	changed	create_dev	name gone
+init-do-mounts	changed	parse_root_device	root_device_name gone
+init-do-mounts	changed	split_fs_names	size gone
+init-do-mounts	changed	wait_for_root	root_device_name gone
+init-initramfs	changed	unpack_initramfs	cookie gone
+init-initramfs	changed	xwrite	pos gone
+init-main	changed	get_boot_config_from_initrd	result gone; _size gone
+io-uring-bpf-filter	changed	_inline_copy_to_user	n gone
+io-uring-io-uring	changed	_inline_copy_to_user	n gone
+io-uring-io-uring	changed	io_uring_create	c2r_os0_0 gone
+io-uring-kbuf	changed	io_put_bl	ctx gone
+io-uring-napi	unread	io_napi_busy_loop_should_end	start_time
+io-uring-poll	changed	io_pollfree_wake	result gone
+io-uring-register	changed	io_probe	ctx gone
+io-uring-sqpoll	changed	resume_user_mode_work	regs gone
+io-uring-timeout	changed	io_uring_alloc_async_data	cache gone
+io-uring-tw	changed	__io_run_local_work	min_events gone
+io-uring-waitid	changed	__io_waitid_cancel	result gone
+io-uring-waitid	changed	io_uring_alloc_async_data	cache gone
+io-uring-zcrx	changed	import_zcrx	c2r_os2_0 gone
+io-uring-zcrx	changed	io_zcrx_ifq_alloc	ctx gone
+io-uring-zcrx	changed	xa_alloc	entry gone; limit gone; gfp gone
+io-uring-zcrx	changed	zcrx_arm_notif	ctx gone
+io-uring-zcrx	changed	zcrx_ctrl_add_area	ctx gone
+io-uring-zcrx	changed	zcrx_export	ctx gone; c2r_os2_0 gone
+io-uring-zcrx	changed	zcrx_flush_rq	ctx gone
+io-uring-zcrx	changed	zcrx_set_ring_ctx	result gone
+ipc-mqueue	changed	pipelined_send	info gone
+ipc-msg	changed	msgctl_info	msqid gone
+ipc-sem	changed	semctl_info	semid gone
+kernel-audit	changed	audit_replace	result gone
+kernel-audit	changed	audit_send_reply	done gone; multi gone
+kernel-auditsc	changed	audit_filter_rules	task_creation gone
+kernel-bpf-backtrack	changed	fmt_reg_mask	buf_sz gone
+kernel-bpf-bpf-iter	changed	copy_from_bpfptr	src, 16 bytes, by its place; c2r_os0_0 gone
+kernel-bpf-bpf-local-storage	changed	bpf_local_storage_lookup	cacheit_lockit gone
+kernel-bpf-bpf-lru-list	changed	__bpf_lru_list_shrink	result gone
+kernel-bpf-btf	changed	__btf_struct_show	bits_offset gone
+kernel-bpf-btf	changed	__print_cand_cache	cache_size gone
+kernel-bpf-btf	changed	btf_parse_graph_root	node_type_align gone
+kernel-bpf-btf	changed	btf_parse_struct_metas	log gone
+kernel-bpf-btf	changed	populate_cand_cache	cache_size gone
+kernel-bpf-check-btf	changed	copy_from_bpfptr	src, 16 bytes, by its place
+kernel-bpf-check-btf	changed	copy_to_bpfptr_offset	dst, 16 bytes, by its place; size gone; c2r_os2_0 gone; c2r_ck3 gone
+kernel-bpf-devmap	changed	get_upper_ifindexes	max gone
+kernel-bpf-diagnostics	changed	diag_record_mod	target, 12 bytes, by its place
+kernel-bpf-disasm	changed	__func_get_name	len gone
+kernel-bpf-disasm	changed	__func_imm_name	len gone
+kernel-bpf-hashtab	changed	rht_assign_unlock	tbl gone
+kernel-bpf-hashtab	changed	rht_unlock	tbl gone
+kernel-bpf-helpers	unread	bpf_percpu_obj_drop	meta
+kernel-bpf-helpers	unread	bpf_percpu_obj_new	meta
+kernel-bpf-inode	changed	find_bpffs_btf_enums	result gone
+kernel-bpf-liveness	changed	__arg_track_join	result, 10 bytes, by its place; a, 10 bytes, by its place; b, 10 bytes, by its place
+kernel-bpf-liveness	changed	arg_merge_offsets	result, 10 bytes, by its place; a, 10 bytes, by its place; b, 10 bytes, by its place
+kernel-bpf-liveness	changed	arg_or_none	result, 10 bytes, by its place; a, 10 bytes, by its place
+kernel-bpf-liveness	changed	arg_track_join	out, 10 bytes, by its place
+kernel-bpf-liveness	changed	clear_overlapping_stack_slots	nslots gone
+kernel-bpf-liveness	changed	clear_stack_for_all_offs	nslots gone
+kernel-bpf-liveness	changed	fill_from_stack	result, 10 bytes, by its place
+kernel-bpf-mprog	changed	bpf_mprog_delete	result gone
+kernel-bpf-mprog	changed	bpf_mprog_insert	result gone
+kernel-bpf-relo-core	changed	bpf_core_composites_match	behind_ptr gone
+kernel-bpf-rqspinlock	changed	decode_tail	qnodes gone
+kernel-bpf-stackmap	unread	bpf_get_stackid	__ur_1 __ur_2
+kernel-bpf-syscall	changed	__sys_bpf	uattr, 16 bytes, by its place; uattr_common, 16 bytes, by its place
+kernel-bpf-syscall	changed	bpf_btf_load	uattr, 16 bytes, by its place
+kernel-bpf-syscall	changed	bpf_mprog_detach_empty	type gone
+kernel-bpf-syscall	changed	bpf_prog_load	uattr, 16 bytes, by its place
+kernel-bpf-syscall	changed	copy_from_bpfptr	src, 16 bytes, by its place
+kernel-bpf-syscall	changed	kvmemdup_bpfptr_noprof	src, 16 bytes, by its place
+kernel-bpf-syscall	changed	link_create	uattr, 16 bytes, by its place
+kernel-bpf-syscall	changed	map_create	uattr, 16 bytes, by its place; uattr_common, 16 bytes, by its place
+kernel-bpf-syscall	changed	map_delete_elem	uattr, 16 bytes, by its place
+kernel-bpf-syscall	changed	map_update_elem	uattr, 16 bytes, by its place
+kernel-bpf-syscall	changed	strncpy_from_bpfptr	src, 16 bytes, by its place; count gone
+kernel-bpf-syscall	changed	token_get_info_by_fd	file gone
+kernel-bpf-trampoline	changed	__bpf_trampoline_link_prog	ops gone; data gone
+kernel-bpf-trampoline	changed	bpf_trampoline_lookup	ip gone
+kernel-bpf-trampoline	changed	bpf_trampoline_update	lock_direct_mutex gone; ops gone; data gone
+kernel-bpf-trampoline	unread	modify_fentry	orig_flags lock_direct_mutex data
+kernel-bpf-trampoline	unread	register_fentry	data
+kernel-bpf-verifier	changed	btf_id_allow_sleepable	addr gone
+kernel-bpf-verifier	changed	check_attach_modify_return	addr gone
+kernel-bpf-verifier	changed	check_buffer_access	zero_size_allowed gone
+kernel-bpf-verifier	changed	check_sock_access	t gone
+kernel-bpf-verifier	changed	copy_from_bpfptr_offset	src, 16 bytes, by its place
+kernel-bpf-verifier	changed	mark_fastcall_patterns	result gone
+kernel-bpf-verifier	changed	mark_ptr_or_null_reg	state gone
+kernel-bpf-verifier	changed	mark_reg_known_zero	env gone
+kernel-bpf-verifier	changed	process_kf_arg_ptr_to_btf_id	argno gone
+kernel-bpf-verifier	changed	ref_set_non_owning	result gone
+kernel-bpf-verifier	changed	retval_range_within	range, 12 bytes, by its place
+kernel-bpf-verifier	changed	verbose_invalid_scalar	range, 12 bytes, by its place
+kernel-bpf-verifier	changed	widen_imprecise_scalars	result gone
+kernel-cgroup-cgroup	changed	list_add_rcu	head gone
+kernel-cgroup-cgroup	changed	trace_cgroup_mkdir	path gone
+kernel-cgroup-cgroup-v1	changed	__cgroup1_procs_write	off gone
+kernel-cgroup-cgroup-v1	changed	trace_cgroup_rename	path gone
+kernel-cgroup-dmem	changed	dmemcg_limit_write	off gone
+kernel-cgroup-freezer	changed	trace_cgroup_notify_frozen	path gone
+kernel-context-tracking	changed	ct_kernel_enter	user gone
+kernel-context-tracking	changed	ct_kernel_exit	user gone
+kernel-cpu	changed	cpuhp_bringup_mask	mask gone; target gone
+kernel-crash-reserve	changed	get_last_crashkernel	name gone
+kernel-dma-direct	changed	__dma_direct_alloc_pages	allow_highmem gone
+kernel-dma-direct	changed	dma_set_encrypted	dev gone
+kernel-dma-mapping	changed	dma_direct_sync_single_for_cpu	flush gone
+kernel-dma-mapping	changed	trace_dma_alloc	dir gone
+kernel-dma-mapping	changed	trace_dma_alloc_pages	attrs gone
+kernel-dma-pool	changed	__dma_atomic_pool_init	result gone
+kernel-dma-swiotlb	changed	swiotlb_init_io_tlb_pool	mem gone
+kernel-dma-swiotlb	unread	__simple_attr_check_format	fmt
+kernel-dma-swiotlb	unread	swiotlb_tbl_map_single	dir
+kernel-events-core	changed	inherit_event	parent gone; parent_ctx gone
+kernel-events-core	changed	inherit_task_group	parent gone; parent_ctx gone
+kernel-events-core	changed	perf_cgroup_connect	attr gone
+kernel-events-core	changed	perf_copy_attr	c2r_os1_0 gone; c2r_os1_1 gone
+kernel-events-core	changed	perf_event_ctx_lock_nested	nesting gone
+kernel-events-core	changed	perf_event_exit_event	ctx gone
+kernel-events-core	changed	visit_groups_merge	result gone; func gone
+kernel-events-core	changed	vm_flags_set	flags gone
+kernel-events-core	unread	__perf_event_disable	cpuctx info
+kernel-events-core	unread	early_printk	s
+kernel-events-hw-breakpoint	changed	toggle_bp_slot	weight gone
+kernel-events-uprobes	changed	pre_ssout	result gone
+kernel-irq-msi	changed	__msi_domain_alloc_irq_at	result in 2 parts
+kernel-irq-proc	changed	write_irq_affinity	pos gone
+kernel-kallsyms	changed	__sprint_symbol	add_buildid gone
+kernel-kprobes	changed	populate_kprobe_blacklist	start gone; end gone
+kernel-kprobes	unread	__simple_attr_check_format	fmt
+kernel-locking-mutex	changed	__mutex_lock	subclass gone; nest_lock gone; ip gone
+kernel-locking-mutex	changed	__mutex_unlock_slowpath	ip gone
+kernel-locking-mutex	changed	__ww_mutex_lock	subclass gone; ip gone
+kernel-locking-percpu-rwsem	changed	trace_contention_end	ret gone
+kernel-locking-qrwlock	changed	trace_contention_end	ret gone
+kernel-locking-rtmutex-api	changed	rb_erase_cached	result gone
+kernel-locking-rtmutex-api	changed	rt_mutex_slowlock	ww_ctx gone
+kernel-locking-rtmutex-api	changed	rt_mutex_slowlock_block	ww_ctx gone
+kernel-locking-rtmutex-api	changed	task_blocks_on_rt_mutex	ww_ctx gone
+kernel-module-main	changed	find_module_sections	result gone
+kernel-module-main	changed	module_patient_check_exists	reason gone
+kernel-module-main	changed	try_stop_module	flags gone
+kernel-module-tree-lookup	changed	__mod_tree_insert	tree gone
+kernel-padata	changed	padata_work_init	flags gone
+kernel-panic	unread	__simple_attr_check_format	fmt
+kernel-power-hibernate	changed	trace_suspend_resume	val gone
+kernel-power-process	changed	trace_suspend_resume	val gone
+kernel-power-snapshot	changed	get_buffer	bm gone; ca gone
+kernel-printk-printk	changed	__add_preferred_console	result gone; brl_options gone
+kernel-printk-printk	changed	add_to_rb	rb gone
+kernel-printk-printk	changed	devkmsg_emit	result gone
+kernel-printk-printk	unread	devkmsg_emit	fmt
+kernel-rcu-srcutree	changed	init_srcu_struct_nodes	gfp_flags gone
+kernel-rcu-tree	changed	do_nocb_deferred_wakeup_common	rdp gone
+kernel-rcu-tree	changed	dump_blkd_tasks	ncheck gone
+kernel-rcu-tree	changed	rcu_nocb_flush_bypass	lazy gone
+kernel-rcu-tree	changed	rcu_nocb_rdp_deoffload	result gone
+kernel-rcu-tree	changed	rcu_spawn_core_kthreads	result gone
+kernel-rcu-tree	changed	wake_nocb_gp	result gone
+kernel-rcu-update	changed	rcu_spawn_tasks_kthread	result gone
+kernel-rcu-update	changed	rcu_spawn_tasks_kthread_generic	rtp gone
+kernel-sched-build-policy	changed	cpu_idle_poll	result gone
+kernel-sched-build-policy	changed	requeue_task_rt	rq gone
+kernel-sched-build-policy	unread	wakeup_preempt_dl	flags
+kernel-sched-build-utility	changed	__cpuacct_percpu_seq_show	result gone
+kernel-sched-build-utility	changed	alloc_sd_llc	result gone
+kernel-sched-build-utility	changed	wait_for_common_io	state gone
+kernel-sched-core	changed	trace_ipi_send_cpu	callback gone
+kernel-sched-core	unread	sched_move_task	for_autogroup
+kernel-sched-fair	changed	__active_load_balance_cpu_stop	result gone
+kernel-sched-fair	changed	asym_fits_cpu	util_min gone; util_max gone
+kernel-sched-fair	changed	cpu_util	dst_cpu gone
+kernel-seccomp	changed	seccomp_cache_prepare_bitmap	bitmap_size gone
+kernel-signal	changed	post_copy_siginfo_from_user32	result gone
+kernel-signal	changed	sigsuspend	result gone
+kernel-smp	changed	trace_ipi_send_cpu	callback gone
+kernel-stop-machine	changed	stop_cpus	fn gone
+kernel-sys	changed	do_sysinfo	result gone
+kernel-sysctl	changed	proc_get_long	perm_tr_len gone
+kernel-time-hrtimer	changed	hrtimer_rearm_event	deferred gone
+kernel-time-hrtimer	unread	retrigger_next_event	arg
+kernel-time-timekeeping	changed	__timekeeping_advance	tkd gone
+kernel-time-timekeeping	changed	__timekeeping_inject_offset	tkd gone
+kernel-time-timekeeping	changed	__timekeeping_inject_sleeptime	tk gone
+kernel-time-timekeeping	changed	accumulate_nsecs_to_secs	tk gone
+kernel-time-timekeeping	changed	timekeeping_update_from_shadow	tkd gone
+kernel-time-timekeeping	changed	tk_setup_internals	tk gone
+kernel-time-timer-migration	changed	tmigr_active_up	child gone
+kernel-trace-power-traces	changed	trace_event_get_offsets_device_pm_callback_start	event gone
+kernel-trace-ring-buffer	changed	__rb_validate_buffer	cpu gone
+kernel-trace-ring-buffer	changed	rb_irq_work_queue	result gone
+kernel-trace-trace	changed	create_trace_instances	d_tracer gone
+kernel-trace-trace	changed	tracer_alloc_buffers	result gone
+kernel-trace-trace	unread	__ftrace_trace_stack	tr
+kernel-trace-trace	unread	s_next	v
+kernel-trace-trace	unread	tracer_init_tracefs_work_func	work
+kernel-trace-trace	unread	tracing_release_file_tr	filp
+kernel-trace-trace-eprobe	changed	disable_eprobe	result gone
+kernel-trace-trace-eprobe	unread	process_fetch_insn	edata
+kernel-trace-trace-events	changed	early_event_add_tracer	parent gone
+kernel-trace-trace-events	changed	event_trace_enable	result gone
+kernel-trace-trace-events	changed	event_trace_init_fields	result gone
+kernel-trace-trace-events	changed	event_trace_memsetup	result gone
+kernel-trace-trace-events	changed	seq_buf_str	result gone; s gone
+kernel-trace-trace-events-trigger	changed	register_trigger_enable_disable_cmds	result gone
+kernel-trace-trace-events-trigger	changed	register_trigger_traceon_traceoff_cmds	result gone
+kernel-trace-trace-stat	changed	list_add_tail	head gone
+kernel-trace-trace-syscalls	changed	sys_enter_openat_print_fmt	entry gone
+kernel-trace-trace-uprobe	unread	process_fetch_insn	edata
+kernel-workqueue	changed	llc_count_cores	smt_pods gone
+kernel-workqueue	changed	llc_populate_cpu_shard_id	smt_pods gone
+lib-crypto-mpi-mpi-pow	changed	mpihelp_sub	result gone
+lib-crypto-mpi-mpih-mul	changed	mul_n_basecase	result gone
+lib-decompress-bunzip2	changed	read_bunzip	len gone
+lib-decompress-inflate	changed	__gunzip	out_len gone
+lib-decompress-unlzma	changed	process_bit0	pos_state gone
+lib-decompress-unzstd	changed	__unzstd	out_len gone
+lib-lzo-lzo1x-compress	changed	lzo1x_1_do_compress	result gone; op_end gone
+lib-lzo-lzo1x-compress	changed	lzogeneric1x_1_compress	result gone
+lib-maple-tree	changed	cp_data_write	mas gone
+lib-maple-tree	changed	mas_insert	result gone
+lib-maple-tree	changed	mt_destroy_walk	mt gone
+lib-maple-tree	changed	node_copy	mas gone
+lib-rhashtable	changed	rhashtable_rehash_alloc	ht gone
+lib-rhashtable	unread	__rhashtable_init_noprof	key
+lib-rhashtable	unread	rht_bucket_nested_insert	ht
+lib-vsprintf	changed	-	11 functions
+lib-zstd-common-entropy-common	unread	HUF_readStats_wksp	flags
+lib-zstd-compress-huf-compress	changed	HUF_compress1X_usingCTable_internal	flags gone
+lib-zstd-compress-huf-compress	changed	HUF_compress4X_usingCTable_internal	flags gone
+lib-zstd-compress-huf-compress	changed	HUF_compressCTable_internal	flags gone
+lib-zstd-compress-zstd-compress	changed	ZSTD_compressBegin_usingCDict_internal	fParams, 12 bytes, by its place
+lib-zstd-compress-zstd-compress	changed	ZSTD_loadDictionaryContent	result gone
+lib-zstd-compress-zstd-compress-literals	unread	ZSTD_compressRleLiteralsBlock	dstCapacity
+lib-zstd-compress-zstd-fast	changed	ZSTD_compressBlock_fast_extDict_generic	hasStep gone
+lib-zstd-decompress-huf-decompress	changed	HUF_decompress1X1_usingDTable_internal	flags gone
+lib-zstd-decompress-huf-decompress	changed	HUF_decompress1X2_usingDTable_internal	flags gone
+lib-zstd-decompress-zstd-decompress-block	changed	ZSTD_buildSeqTable	ddictIsCold gone; nbSeq gone; wkspSize gone; bmi2 gone
+lib-zstd-decompress-zstd-decompress-block	changed	ZSTD_decompressSequences	isLongOffset gone
+lib-zstd-decompress-zstd-decompress-block	changed	ZSTD_decompressSequencesSplitLitBuffer	isLongOffset gone
+lib-zstd-decompress-zstd-decompress-block	unread	ZSTD_buildFSETable	wkspSize bmi2
+mm-backing-dev	changed	percpu_ref_put_many	nr gone
+mm-compaction	changed	compact_node	result gone
+mm-compaction	changed	lru_gen_del_folio	reclaiming gone
+mm-folio	changed	lru_gen_del_folio	reclaiming gone
+mm-gup	changed	follow_pfn_pte	result gone
+mm-huge-memory	changed	__set_ptes_anysz	ptep gone; pte gone; nr gone
+mm-huge-memory	changed	insert_pmd	fop, 16 bytes, by its place
+mm-huge-memory	changed	pmdp_set_wrprotect	mm gone; address gone
+mm-huge-memory	changed	pte_free	mm gone
+mm-huge-memory	changed	set_huge_zero_folio	haddr gone
+mm-hugetlb	changed	__huge_pmd_unshare	check_locks gone
+mm-hugetlb	changed	hugetlb_folio_init_tail_vmemmap	h gone
+mm-hugetlb	changed	hugetlb_folio_init_vmemmap	nr_pages gone
+mm-hugetlb	changed	hugetlb_unmap_range	zap_flags gone
+mm-hugetlb	changed	update_and_free_hugetlb_folio	h gone
+mm-hugetlb	changed	update_and_free_pages_bulk	h gone
+mm-hugetlb	changed	vma_end_reservation	h gone; addr gone
+mm-hugetlb	unread	__unmap_hugepage_range	zap_flags
+mm-hugetlb	unread	unmap_hugepage_range	zap_flags
+mm-hugetlb-cgroup	changed	hugetlb_cgroup_write	off gone
+mm-hugetlb-sysfs	changed	nr_hugepages_show_common	attr gone
+mm-khugepaged	changed	__collapse_huge_page_copy	result gone; pmd gone; orig_pmd gone
+mm-khugepaged	changed	pmd_populate	mm gone
+mm-ksm	changed	__set_ptes	mm gone; addr gone; nr gone
+mm-ksm	changed	dec_mm_counter	member gone
+mm-madvise	changed	tlb_end_vma	vma gone
+mm-memcontrol	changed	peak_write	result gone; buf gone; nbytes gone; off gone
+mm-memcontrol	unread	drain_local_memcg_stock	dummy
+mm-memcontrol	unread	drain_local_obj_stock	dummy
+mm-memory	changed	__set_ptes_anysz	ptep gone; pte gone; nr gone
+mm-memory	changed	print_bad_page_map	entry_size gone
+mm-memory	unread	__pmd_alloc	address
+mm-memory	unread	__pud_alloc	address
+mm-memory	unread	__simple_attr_check_format	fmt
+mm-memory	unread	do_set_pmd	page
+mm-memory	unread	map_anon_folio_pte_nopf	uffd_wp
+mm-migrate	changed	__migrate_folio	mode gone
+mm-migrate	changed	__set_ptes	mm gone; addr gone; nr gone
+mm-mlock	changed	apply_mlockall_flags	result gone
+mm-mlock	changed	lru_gen_add_folio	reclaiming gone
+mm-mlock	changed	lru_gen_del_folio	reclaiming gone
+mm-mmap	unread	generic_get_unmapped_area	pgoff
+mm-mmap	unread	generic_get_unmapped_area_topdown	pgoff
+mm-mmu-gather	changed	__tlb_remove_folio_pages_size	page_size gone
+mm-numa-memblks	changed	numa_move_tail_memblk	dst gone
+mm-numa-memblks	changed	numa_register_meminfo	mi gone
+mm-page-alloc	changed	zone_watermark_fast	gfp_mask gone
+mm-page-reporting	changed	page_reporting_drain	prdev gone
+mm-page-vma-mapped	changed	not_found	result gone
+mm-page-vma-mapped	changed	sync_with_folio_pmd_zap	mm gone
+mm-page-writeback	changed	percpu_ref_put_many	nr gone
+mm-pgtable-generic	changed	__flush_tlb_range	flags gone
+mm-rmap	changed	__flush_tlb_range	stride gone; c2r_ck4 gone
+mm-rmap	changed	__set_ptes_anysz	ptep gone; pte gone; nr gone
+mm-shmem	changed	count_memcg_event_mm	idx gone
+mm-sparse	unread	sparse_init_early_section	nid
+mm-sparse-vmemmap	changed	section_deactivate	pgmap gone
+mm-sparse-vmemmap	changed	vmemmap_p4d_populate	addr gone
+mm-swapfile	changed	read_swap_header	si gone
+mm-swapfile	changed	swap_extend_table_alloc	si gone
+mm-truncate	changed	folio_split_or_unmap	result gone
+mm-vma	unread	do_vmi_align_munmap	mm
+mm-vmalloc	changed	__set_ptes	mm gone; addr gone; nr gone
+mm-vmalloc	changed	insert_vmap_area_augment	root gone; head gone
+mm-vmalloc	changed	vm_flags_set	flags gone
+mm-vmscan	changed	count_mthp_stat	item gone
+mm-vmscan	changed	folio_pte_batch_flags	ptep gone; flags gone
+mm-vmscan	changed	lru_gen_add_folio	reclaiming gone
+mm-zswap	changed	percpu_ref_get_many	nr gone
+mm-zswap	unread	__simple_attr_check_format	fmt
+net-core-dev	changed	__netdev_adjacent_dev_remove	ref_nr gone
+net-core-dev	changed	__netdev_upper_dev_unlink	priv gone
+net-core-dev	changed	__netdev_walk_all_lower_dev	result gone; fn gone; priv gone
+net-core-dev	changed	__netdev_walk_all_upper_dev	result gone
+net-core-dev	changed	call_netdevice_notifiers_mtu	val gone
+net-core-dev	changed	dev_prep_valid_name	dev gone
+net-core-dev	changed	validate_xmit_skb	again gone
+net-core-dev	unread	__netdev_update_lower_level	priv
+net-core-dev	unread	__netdev_update_upper_level	__unused
+net-core-dev	unread	netdev_put_lock	tracker
+net-core-dev-ioctl	changed	_inline_copy_to_user	n gone
+net-core-devmem	changed	xa_alloc_cyclic	xa gone; limit gone; next gone; gfp gone
+net-core-fib-rules	unread	fib_delrule	rtnl_held
+net-core-filter	changed	bpf_skb_is_valid_access	prog gone
+net-core-filter	changed	trace_xdp_redirect	err gone
+net-core-gen-stats	changed	___gnet_stats_copy_basic	running gone
+net-core-lwt-bpf	changed	run_lwt_bpf	dst gone
+net-core-neighbour	changed	__neigh_ifdown	result gone
+net-core-neighbour	changed	neigh_del_timer	result gone
+net-core-neighbour	changed	neigh_event_send	result gone
+net-core-neighbour	changed	nlmsg_parse_deprecated_strict	hdrlen gone; maxtype gone; policy gone
+net-core-neighbour	changed	pneigh_fill_info	type gone
+net-core-netdev-genl	changed	netdev_nl_queue_fill_lease	q_type gone
+net-core-netdev-genl	changed	netdev_put	tracker gone
+net-core-netdev-genl	changed	nla_parse_nested	maxtype gone
+net-core-rtnetlink	changed	do_setlink	skb gone
+net-core-rtnetlink	changed	nla_put_uint	attrtype gone
+net-core-rtnetlink	changed	nlmsg_populate_fdb_fill	flags gone
+net-core-rtnetlink	changed	rtnl_fill_dpll_pin	dev gone
+net-core-rtnetlink	changed	rtnl_fill_ifinfo	gfp gone
+net-core-rtnetlink	changed	rtnl_fill_link_netnsid	gfp gone
+net-core-rtnetlink	changed	rtnl_fill_statsinfo	type gone; change gone
+net-core-rtnetlink	changed	rtnl_group_changelink	skb gone
+net-core-rtnetlink	changed	rtnl_link_get_net_capable	cap gone
+net-core-rtnetlink	unread	ndo_dflt_fdb_del	tb vid
+net-core-rtnetlink	unread	ndo_dflt_fdb_dump	filter_dev
+net-core-scm	changed	__scm_recv_common	flags gone
+net-core-skbuff	changed	__skb_splice_bits	pipe gone
+net-core-skbuff	unread	msg_zerocopy_complete	skb
+net-core-sock	changed	copy_from_sockptr	src, 16 bytes, by its place
+net-core-sock	changed	copy_to_sockptr	dst, 16 bytes, by its place
+net-core-sock	changed	groups_to_user	dst, 16 bytes, by its place
+net-core-sock	changed	sock_devmem_dontneed	optval, 16 bytes, by its place
+net-core-sock	changed	sock_getbindtodevice	optval, 16 bytes, by its place; optlen, 16 bytes, by its place
+net-core-sock	changed	sock_set_timeout	optval, 16 bytes, by its place
+net-core-sock	unread	__sk_net_refcnt_upgrade	gfp
+net-core-sock	unread	lock_sock_nested	subclass
+net-core-sock	unread	sk_setsockopt	level
+net-devlink-core	changed	trace_event_get_offsets_devlink_health_recover_aborted	health_state gone; time_since_last_recover gone
+net-devlink-core	changed	trace_event_get_offsets_devlink_health_reporter_state_update	new_state gone
+net-devlink-core	changed	trace_event_get_offsets_devlink_hwerr	err gone
+net-devlink-core	changed	trace_event_get_offsets_devlink_hwmsg	incoming gone; type gone; buf gone
+net-devlink-core	changed	trace_event_get_offsets_devlink_trap_report	skb gone
+net-devlink-dev	changed	__devlink_flash_update_notify	cmd gone
+net-devlink-dev	changed	devlink_nl_info_fill	cmd gone
+net-devlink-dev	changed	devlink_nl_reload_actions_performed_snd	cmd gone
+net-devlink-dev	changed	devlink_selftest_result_put	id gone
+net-devlink-health	changed	devlink_recover_notify	cmd gone
+net-devlink-linecard	changed	devlink_nl_linecard_fill	extack gone
+net-devlink-param	changed	devlink_nl_param_fill	port_index gone
+net-devlink-param	changed	devlink_param_notify	port_index gone
+net-devlink-rate	changed	devlink_nl_rate_fill	extack gone
+net-devlink-region	changed	devlink_nl_region_fill	cmd gone
+net-devlink-region	changed	devlink_nl_region_snapshots_id_put	devlink gone
+net-devlink-resource	changed	__devl_resource_register	devlink gone
+net-devlink-resource	changed	devlink_resource_put	devlink gone
+net-devlink-sb	changed	devlink_nl_sb_fill	cmd gone
+net-devlink-sb	changed	devlink_nl_sb_pool_fill	cmd gone
+net-devlink-sb	changed	devlink_nl_sb_port_pool_fill	cmd gone
+net-devlink-sb	changed	devlink_nl_sb_tc_pool_bind_fill	cmd gone
+net-ethtool-cabletest	changed	ethnl_cable_test_started	result gone
+net-ethtool-ioctl	changed	ethtool_get_rxfh_fields	cmd gone
+net-ethtool-ioctl	changed	ethtool_get_rxrings	cmd gone
+net-ethtool-ioctl	changed	ethtool_rxnfc_copy_from_user	c2r_os0_0 gone
+net-ethtool-ioctl	changed	ethtool_rxnfc_copy_struct	c2r_os1_0 gone
+net-ethtool-ioctl	changed	ethtool_rxnfc_copy_to_user	c2r_os1_0 gone
+net-ethtool-ioctl	changed	ethtool_set_rxfh_fields	cmd gone
+net-ethtool-ioctl	changed	xa_alloc	a part of limit gone; gfp gone
+net-ethtool-netlink	changed	netdev_put	tracker gone
+net-ethtool-rss	changed	rss_prepare	info gone
+net-ethtool-tsconfig	unread	tsconfig_prepare_data	req_base info
+net-ipv4-af-inet	changed	ipv4_proc_init	result gone
+net-ipv4-af-inet	unread	__inet_bind	addr_len
+net-ipv4-arp	changed	__neigh_lookup	tbl gone
+net-ipv4-arp	changed	_inline_copy_to_user	n gone
+net-ipv4-arp	unread	arp_process	sk
+net-ipv4-devinet	changed	inet_insert_ifa	result gone
+net-ipv4-fib-frontend	changed	nlmsg_parse_deprecated_strict	hdrlen gone; maxtype gone; policy gone
+net-ipv4-fib-trie	changed	fib_insert_alias	tp gone
+net-ipv4-fib-trie	changed	fib_remove_alias	t gone
+net-ipv4-fib-trie	changed	replace	t gone
+net-ipv4-fib-trie	changed	resize	tn gone
+net-ipv4-gre-offload	changed	__skb_gro_checksum_validate_complete	psum gone
+net-ipv4-gre-offload	changed	__skb_gro_checksum_validate_needed	zero_okay gone; check gone
+net-ipv4-icmp	changed	__xfrm_policy_check2	sk gone; dir gone; family gone
+net-ipv4-icmp	changed	icmpv4_xrlim_allow	type gone; code gone
+net-ipv4-igmp	changed	copy_to_sockptr_offset	dst, 16 bytes, by its place
+net-ipv4-igmp	changed	igmp_send_report	result gone
+net-ipv4-igmp	changed	igmpv3_sendpack	result gone
+net-ipv4-igmp	changed	ip_mc_del_src	result gone
+net-ipv4-ip-forward	changed	ip_dst_mtu_maybe_forward	forwarding gone
+net-ipv4-ip-input	changed	dst_check	cookie gone
+net-ipv4-ip-input	changed	xfrm4_policy_check	sk gone; dir gone
+net-ipv4-ip-input	unread	ip_local_deliver_finish	sk
+net-ipv4-ip-input	unread	ip_rcv_finish	sk
+net-ipv4-ip-output	changed	ip_fragment	output gone
+net-ipv4-ip-output	unread	ip_finish_output2	sk
+net-ipv4-ip-sockglue	changed	compat_ip_get_mcast_msfilter	optval, 16 bytes, by its place; optlen, 16 bytes, by its place
+net-ipv4-ip-sockglue	changed	compat_ip_mcast_join_leave	optval, 16 bytes, by its place
+net-ipv4-ip-sockglue	changed	compat_ip_set_mcast_msfilter	optval, 16 bytes, by its place
+net-ipv4-ip-sockglue	changed	copy_from_sockptr	src, 16 bytes, by its place
+net-ipv4-ip-sockglue	changed	copy_to_sockptr	dst, 16 bytes, by its place
+net-ipv4-ip-sockglue	changed	copy_to_sockptr_offset	dst, 16 bytes, by its place
+net-ipv4-ip-sockglue	changed	do_mcast_group_source	optval, 16 bytes, by its place
+net-ipv4-ip-sockglue	changed	ip_get_mcast_msfilter	optval, 16 bytes, by its place; optlen, 16 bytes, by its place
+net-ipv4-ip-sockglue	changed	ip_mcast_join_leave	optval, 16 bytes, by its place
+net-ipv4-ip-tunnel-core	changed	ip_tun_fill_encap_opts	type gone
+net-ipv4-ipmr	changed	copy_from_sockptr	src, 16 bytes, by its place; c2r_ck2 gone
+net-ipv4-ipmr	changed	copy_to_sockptr	dst, 16 bytes, by its place; c2r_os1_0 gone
+net-ipv4-ipmr	changed	ipmr_queue_fwd_xmit	in_vifi gone
+net-ipv4-ipmr	changed	nlmsg_parse_deprecated_strict	hdrlen gone; maxtype gone; policy gone
+net-ipv4-nexthop	changed	nh_check_attr_group	net gone; tb_size gone
+net-ipv4-nexthop	changed	nh_fill_res_bucket	event gone; extack gone
+net-ipv4-route	changed	fib_lookup	flags gone
+net-ipv4-route	changed	neigh_event_send	result gone; skb gone
+net-ipv4-route	changed	nlmsg_parse_deprecated_strict	hdrlen gone; maxtype gone; policy gone
+net-ipv4-route	changed	rt_set_nexthop	type gone
+net-ipv4-tcp	changed	check_zeroed_sockptr	src, 16 bytes, by its place; offset gone
+net-ipv4-tcp	changed	copy_from_sockptr_offset	src, 16 bytes, by its place
+net-ipv4-tcp	changed	copy_to_sockptr	dst, 16 bytes, by its place
+net-ipv4-tcp	changed	tcp_repair_options_est	optbuf, 16 bytes, by its place
+net-ipv4-tcp	changed	tcp_repair_set_window	optbuf, 16 bytes, by its place
+net-ipv4-tcp	unread	do_tcp_setsockopt	level
+net-ipv4-tcp-ipv4	changed	tcp_md5_do_lookup	family gone
+net-ipv4-tcp-ipv4	changed	xfrm4_policy_check	dir gone
+net-ipv4-tcp-output	changed	skb_zcopy_set	have_ref gone
+net-ipv4-tcp-output	changed	tcp_call_bpf_3arg	result gone; op gone
+net-ipv4-tcp-output	changed	tcp_init_tso_segs	result gone
+net-ipv4-tcp-output	changed	tcp_options_write	tcprsk gone
+net-ipv4-tcp-timer	changed	tcp_rtx_probe0_timed_out	skb gone
+net-ipv4-udp	changed	udp_table_init	table gone; name gone
+net-ipv4-udp	changed	xfrm4_policy_check	dir gone
+net-ipv4-udp	unread	__udp_disconnect	flags
+net-ipv4-udp	unread	udp_lib_getsockopt	level
+net-ipv6-addrconf	changed	addrconf_ifdown	result gone
+net-ipv6-addrconf	changed	inet6_addr_del	ifa_flags gone
+net-ipv6-addrconf	changed	ipv6_create_tempaddr	result gone
+net-ipv6-addrconf	unread	addrconf_notify	this
+net-ipv6-addrlabel	changed	ip6addrlbl_fill	event gone
+net-ipv6-anycast	changed	ipv6_dev_ac_dec	result gone
+net-ipv6-anycast	changed	netdev_hold	tracker gone; gfp gone
+net-ipv6-icmp	changed	__xfrm_policy_check2	sk gone; dir gone; family gone
+net-ipv6-icmp	changed	icmp6_ext_append	room gone
+net-ipv6-icmp	changed	icmpv6_rt_has_prefsrc	type gone
+net-ipv6-icmp	changed	icmpv6_xrlim_allow	type gone
+net-ipv6-ip6-fib	changed	fib6_add_1	root gone
+net-ipv6-ip6-fib	changed	fib6_repair_tree	fn gone
+net-ipv6-ip6-flowlabel	changed	copy_to_sockptr_offset	result gone; dst, 16 bytes, by its place; offset gone; size gone; c2r_ck3 gone
+net-ipv6-ip6-input	changed	ip6_rcv_finish_core	sk gone
+net-ipv6-ip6-input	changed	xfrm6_policy_check	sk gone; dir gone
+net-ipv6-ip6-input	unread	ip6_input_finish	sk
+net-ipv6-ip6-input	unread	ip6_rcv_finish	sk
+net-ipv6-ip6-output	changed	ip6_dst_mtu_maybe_forward	forwarding gone
+net-ipv6-ip6-output	changed	xfrm6_policy_check	sk gone; dir gone
+net-ipv6-ip6mr	changed	copy_from_sockptr	src, 16 bytes, by its place; c2r_ck2 gone
+net-ipv6-ip6mr	changed	copy_to_sockptr	dst, 16 bytes, by its place; c2r_os1_0 gone
+net-ipv6-ipv6-sockglue	changed	compat_ipv6_get_msfilter	optval, 16 bytes, by its place; optlen, 16 bytes, by its place
+net-ipv6-ipv6-sockglue	changed	copy_from_sockptr	src, 16 bytes, by its place
+net-ipv6-ipv6-sockglue	changed	copy_to_sockptr_offset	dst, 16 bytes, by its place
+net-ipv6-ipv6-sockglue	changed	ipv6_get_msfilter	optval, 16 bytes, by its place; optlen, 16 bytes, by its place
+net-ipv6-ipv6-sockglue	changed	ipv6_getsockopt_sticky	sk gone; optval, 16 bytes, by its place
+net-ipv6-ipv6-sockglue	unread	do_ipv6_getsockopt	level
+net-ipv6-ipv6-sockglue	unread	do_ipv6_setsockopt	level
+net-ipv6-mcast	changed	ip6_mc_leave_src	result gone
+net-ipv6-netfilter-nf-conntrack-reasm	changed	jhash2	length gone
+net-ipv6-proc	changed	snmp6_seq_show_item64	itemlist gone; cnt gone; syncpoff gone
+net-ipv6-reassembly	changed	jhash2	length gone
+net-ipv6-route	changed	__neigh_lookup	tbl gone; creat gone
+net-ipv6-route	changed	ip6_pkt_drop	result gone
+net-ipv6-route	changed	ip6_route_get_saddr	prefs gone; l3mdev_index gone
+net-ipv6-route	changed	netdev_put	tracker gone
+net-ipv6-route	changed	nlmsg_parse_deprecated_strict	hdrlen gone; maxtype gone; policy gone
+net-ipv6-route	changed	rt6_multipath_nh_flags_set	nh_flags gone
+net-ipv6-route	unread	rt6_do_redirect	sk
+net-ipv6-tcp-ipv6	changed	ip6_dst_store	daddr_set gone; saddr_set gone
+net-ipv6-tcp-ipv6	changed	xfrm6_policy_check	dir gone
+net-ipv6-udp	changed	xfrm6_policy_check	dir gone
+net-mptcp-options	changed	mptcp_subflow_delegate	action gone
+net-mptcp-pm-kernel	changed	mptcp_nl_add_subflow_or_signal_addr	result gone
+net-mptcp-pm-userspace	changed	MPTCP_INC_STATS	field gone
+net-mptcp-pm-userspace	changed	mptcp_userspace_pm_delete_local_addr	result gone
+net-mptcp-protocol	changed	__mptcp_ofo_queue	result gone
+net-mptcp-protocol	changed	mptcp_dss_corruption	msk gone
+net-mptcp-protocol	unread	mptcp_disconnect	flags
+net-mptcp-sockopt	changed	__mptcp_setsockopt_set_val	max gone
+net-mptcp-sockopt	changed	__mptcp_setsockopt_sol_tcp_cork	result gone
+net-mptcp-sockopt	changed	__mptcp_setsockopt_sol_tcp_nodelay	result gone
+net-mptcp-sockopt	changed	mptcp_get_subflow_data	c2r_os0_0 gone
+net-mptcp-sockopt	changed	mptcp_put_int_option	msk gone
+net-mptcp-sockopt	changed	mptcp_put_subflow_data	c2r_os0_0 gone
+net-mptcp-sockopt	changed	mptcp_setsockopt_all_sf	level gone; optname gone; optval, 16 bytes, by its place
+net-netfilter-nf-bpf-link	changed	get_net_track	tracker gone; gfp gone
+net-netfilter-nf-conntrack-bpf	changed	__bpf_nf_ct_alloc_entry	timeout gone
+net-netfilter-nf-conntrack-core	changed	init_conntrack	dataoff gone
+net-netfilter-nf-conntrack-proto-udp	changed	nf_conntrack_event_cache	event gone
+net-netfilter-nf-tables-api	changed	nf_tables_set_notify	gfp_flags gone
+net-netfilter-nf-tables-api	changed	nft_chain_lookup	net gone
+net-netfilter-nf-tables-api	changed	nft_dump_basechain_hook	net gone
+net-netfilter-nf-tables-api	changed	nft_dump_basechain_hook_list	net gone
+net-netfilter-nf-tables-api	changed	nft_flowtable_update	nlh gone
+net-netfilter-nf-tables-api	changed	nft_object_dump	attr gone
+net-netfilter-nf-tables-api	changed	nft_set_lookup	net gone
+net-netfilter-nf-tables-api	changed	nft_validate_register_store	data gone
+net-netfilter-nf-tables-api	changed	rht_assign_unlock	tbl gone
+net-netfilter-nf-tables-api	changed	rht_lock	tbl gone
+net-netfilter-nf-tables-api	changed	rht_unlock	tbl gone
+net-netfilter-nf-tables-api	unread	nft_obj_lookup	net
+net-netfilter-nf-tables-api	unread	nft_objname_hash_obj	len
+net-netfilter-nf-tables-api	unread	nft_setelem_data_deactivate	net
+net-netfilter-nf-tables-offload	changed	nft_flow_offload_unbind	result gone
+net-netfilter-nft-exthdr	changed	nft_tcp_header_pointer	len gone
+net-netlink-af-netlink	changed	__netlink_sendskb	result gone
+net-netlink-genetlink	changed	genl_ctrl_event	result gone
+net-netlink-genetlink	changed	genl_family_rcv_msg_attrs_parse	family gone
+net-packet-af-packet	changed	copy_from_sockptr	src, 16 bytes, by its place
+net-packet-af-packet	changed	fanout_set_data	data, 16 bytes, by its place
+net-packet-af-packet	changed	packet_mc_drop	result gone
+net-packet-af-packet	changed	prb_retire_current_block	result gone
+net-packet-af-packet	changed	virtio_net_hdr_to_skb	little_endian gone
+net-sched-act-api	changed	tca_get_fill	bind gone
+net-sched-cls-api	changed	tfilter_notify_chain	event gone
+net-sched-cls-api	unread	tcf_classify	block
+net-sched-sch-api	changed	list_add_tail	head gone
+net-sched-sch-api	changed	qdisc_notify	result gone
+net-sched-sch-api	changed	tclass_notify	result gone; event gone
+net-sched-sch-generic	changed	dev_reset_queue	dev gone; _unused gone
+net-sched-sch-mq	unread	mq_dump_common	skb
+net-sched-sch-mq	unread	mq_init_common	opt
+net-socket	changed	call_trace_sock_send_length	flags gone
+net-socket	changed	move_addr_to_user	c2r_os0_0 gone
+net-xdp-xsk	changed	__xsk_tx_peek_release_desc_batch	result, 12 bytes, by its place
+net-xdp-xsk	changed	copy_from_sockptr	src, 16 bytes, by its place
+net-xfrm-xfrm-policy	changed	__xfrm_policy_unlink	result gone
+net-xfrm-xfrm-policy	changed	xfrm_policy_inexact_alloc_chain	dir gone
+net-xfrm-xfrm-policy	changed	xfrm_policy_inexact_insert_node	dir gone
+net-xfrm-xfrm-policy	changed	xfrm_secpath_reject	result gone
+net-xfrm-xfrm-state	changed	xfrm_state_look_at	pol gone
+net-xfrm-xfrm-state	unread	xfrm_state_migrate_create	net
+security-apparmor-af-unix	changed	aa_unix_label_sk_perm	path gone
+security-apparmor-af-unix	changed	match_to_local	p gone
+security-apparmor-apparmorfs	changed	__aafs_setup_d_inode	link gone
+security-apparmor-apparmorfs	changed	aafs_create	link gone
+security-apparmor-apparmorfs	changed	query_data	buf_len gone
+security-apparmor-apparmorfs	changed	query_label	buf_len gone
+security-apparmor-domain	changed	priv_restricted_transition	gfp gone
+security-apparmor-label	changed	kref_put	result gone
+security-apparmor-lsm	changed	set_init_ctx	result gone
+security-apparmor-policy-unpack	changed	aa_unpack_cap_high	name gone
+security-apparmor-policy-unpack	changed	aa_unpack_cap_low	name gone
+security-apparmor-policy-unpack	changed	rht_assign_unlock	tbl gone
+security-apparmor-policy-unpack	changed	rht_lock	tbl gone
+security-apparmor-policy-unpack	changed	rht_unlock	tbl gone
+security-commoncap	unread	cap_capable	opts
+security-keys-gc	changed	key_gc_unused_keys	keys gone
+security-keys-keyctl	changed	keyctl_change_reqkey_auth	result gone
+security-landlock-fs	changed	unmask_layers_fs	id, 16 bytes, by its place
+virt-kvm-kvm-main	changed	trace_ipi_send_cpu	callback gone
+virt-kvm-kvm-main	changed	xa_insert	gfp gone
+virt-kvm-kvm-main	unread	__simple_attr_check_format	fmt

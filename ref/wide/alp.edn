@@ -1,0 +1,10 @@
+;; bin/boot-wide's boot of alp's kernel.
+{:build "ref/build-alp.edn" :transcript "alp.txt" :bzImage-sha256 "3a8f82c3efb73f5a9b8bbfd43f705370cb30018ba1e5c0d3110614b19c14999b"
+ :vmm {:source "vmm/" :build "1ffa77a7630be37ded3fac9bfe0629c4933ef29e2bbeaf533c7ca490dc051831 go1.27.1"}
+ :cmdline "console=ttyS0 rdinit=/init initramfs_async=0 vsyscall=xonly slab_debug=FZPU,dentry nokaslr" :mem-mib 512
+ :started "1798309938.854644022"  ;; the host's clock, in seconds
+ :irq true :initrd {:source "init/wide/" :archive-sha256 "c13a2dd4e6a98967f2256be6ba7cfb85d164b5f1a9aa898bc126f1698fad7459" :program-sha256 "5c09212f2943920b7da5258b8080d411f18ff926e03cb052225b1d92d7a05228"}
+ :disk {:image-sha256 "6e08242097168dab8057feca5fb10784da1565182f0a1301f0c434cd59270665" :after "clean, by e2fsck -fn"}
+ :stop "system halted" :elapsed-ns 34690898837
+ :lines 992 :bytes 59699 :sha256 "2f24e4a327df34a5bda41a52168d2abb750aad1615c50bc3c084a3727fded9f6"
+ :host {:cpu "AMD EPYC 7763 64-Core Processor" :kernel "7.3.11-0-virt"}}

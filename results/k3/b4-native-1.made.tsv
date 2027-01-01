@@ -1,0 +1,1383 @@
+file	who	head	switches
+.vmlinux.export.c	with another file	8a1d3815ec..ac0aac3956	
+.vmlinux.export.o	our compiler	831ff3db30	made by the same compiler
+arch/x86/boot/a20.o	our compiler	babba5e2db	-m16, no --place; passes fold truth forward dead promote
+arch/x86/boot/bioscall.o	our assembler or linker	8a1d3815ec..ac0aac3956	
+arch/x86/boot/bzImage	our tools	8a1d3815ec..ac0aac3956	
+arch/x86/boot/cmdline.o	our compiler	babba5e2db	-m16, no --place; passes fold truth forward dead promote
+arch/x86/boot/compressed/cmdline.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/boot/compressed/cpuflags.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/boot/compressed/error.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/boot/compressed/head_64.o	our assembler or linker	8a1d3815ec..ac0aac3956	
+arch/x86/boot/compressed/ident_map_64.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/boot/compressed/idt_64.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/boot/compressed/idt_handlers_64.o	our assembler or linker	8a1d3815ec..ac0aac3956	
+arch/x86/boot/compressed/kernel_info.o	our assembler or linker	8a1d3815ec..ac0aac3956	
+arch/x86/boot/compressed/misc.o	our compiler, in the link	ac0aac3956	passes fold truth forward dead promote; the look as that head has it
+arch/x86/boot/compressed/mkpiggy	the build's own program, compiled and run by our ci	8a1d3815ec..ac0aac3956	
+arch/x86/boot/compressed/pgtable_64.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/boot/compressed/piggy.S	a program or script of the kernel's own build, run by the host's shell	8a1d3815ec..ac0aac3956	
+arch/x86/boot/compressed/piggy.o	our assembler or linker	8a1d3815ec..ac0aac3956	
+arch/x86/boot/compressed/string.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/boot/compressed/vmlinux	our tools	8a1d3815ec..ac0aac3956	
+arch/x86/boot/compressed/vmlinux.bin	our tools	8a1d3815ec..ac0aac3956	
+arch/x86/boot/compressed/vmlinux.bin.gz	our tools	8a1d3815ec..ac0aac3956	
+arch/x86/boot/compressed/vmlinux.lds	our tools	8a1d3815ec..ac0aac3956	
+arch/x86/boot/copy.o	our assembler or linker	8a1d3815ec..ac0aac3956	
+arch/x86/boot/cpu.o	our compiler	babba5e2db	-m16, no --place; passes fold truth forward dead promote
+arch/x86/boot/cpucheck.o	our compiler	babba5e2db	-m16, no --place; passes fold truth forward dead promote
+arch/x86/boot/cpuflags.o	our compiler	babba5e2db	-m16, no --place; passes fold truth forward dead promote
+arch/x86/boot/cpustr.h	a program or script of the kernel's own build, run by the host's shell	8a1d3815ec..ac0aac3956	
+arch/x86/boot/early_serial_console.o	our compiler	babba5e2db	-m16, no --place; passes fold truth forward dead promote
+arch/x86/boot/edd.o	our compiler	babba5e2db	-m16, no --place; passes fold truth forward dead promote
+arch/x86/boot/header.o	our assembler or linker	8a1d3815ec..ac0aac3956	
+arch/x86/boot/main.o	our compiler	babba5e2db	-m16, no --place; passes fold truth forward dead promote
+arch/x86/boot/memory.o	our compiler	babba5e2db	-m16, no --place; passes fold truth forward dead promote
+arch/x86/boot/mkcpustr	the build's own program, compiled and run by our ci	8a1d3815ec..ac0aac3956	
+arch/x86/boot/pm.o	our compiler	babba5e2db	-m16, no --place; passes fold truth forward dead promote
+arch/x86/boot/pmjump.o	our assembler or linker	8a1d3815ec..ac0aac3956	
+arch/x86/boot/printf.o	our compiler	babba5e2db	-m16, no --place; passes fold truth forward dead promote
+arch/x86/boot/regs.o	our compiler	babba5e2db	-m16, no --place; passes fold truth forward dead promote
+arch/x86/boot/setup.bin	our tools	8a1d3815ec..ac0aac3956	
+arch/x86/boot/setup.elf	our tools	8a1d3815ec..ac0aac3956	
+arch/x86/boot/startup/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+arch/x86/boot/startup/gdt_idt.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/boot/startup/gdt_idt.pi.o	our assembler or linker	8a1d3815ec..ac0aac3956	
+arch/x86/boot/startup/la57toggle.o	our assembler or linker	8a1d3815ec..ac0aac3956	
+arch/x86/boot/startup/lib.a	our ar	8a1d3815ec..ac0aac3956	
+arch/x86/boot/startup/map_kernel.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/boot/startup/map_kernel.pi.o	our assembler or linker	8a1d3815ec..ac0aac3956	
+arch/x86/boot/string.o	our compiler	babba5e2db	-m16, no --place; passes fold truth forward dead promote
+arch/x86/boot/tty.o	our compiler	babba5e2db	-m16, no --place; passes fold truth forward dead promote
+arch/x86/boot/version.o	our compiler	babba5e2db	-m16, no --place; passes fold truth forward dead promote
+arch/x86/boot/video-bios.o	our compiler	babba5e2db	-m16, no --place; passes fold truth forward dead promote
+arch/x86/boot/video-mode.o	our compiler	babba5e2db	-m16, no --place; passes fold truth forward dead promote
+arch/x86/boot/video-vesa.o	our compiler	babba5e2db	-m16, no --place; passes fold truth forward dead promote
+arch/x86/boot/video-vga.o	our compiler	babba5e2db	-m16, no --place; passes fold truth forward dead promote
+arch/x86/boot/video.o	our compiler	babba5e2db	-m16, no --place; passes fold truth forward dead promote
+arch/x86/boot/vmlinux.bin	our tools	8a1d3815ec..ac0aac3956	
+arch/x86/boot/voffset.h	our tools	8a1d3815ec..ac0aac3956	
+arch/x86/boot/zoffset.h	our tools	8a1d3815ec..ac0aac3956	
+arch/x86/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+arch/x86/crypto/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+arch/x86/entry/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+arch/x86/entry/common.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/entry/entry.o	our assembler or linker	8a1d3815ec..ac0aac3956	
+arch/x86/entry/entry_64.o	our assembler or linker	8a1d3815ec..ac0aac3956	
+arch/x86/entry/syscall_64.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/entry/thunk.o	our assembler or linker	8a1d3815ec..ac0aac3956	
+arch/x86/entry/vdso/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+arch/x86/entry/vdso/extable.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/entry/vdso/vdso64/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+arch/x86/entry/vdso/vdso64/note.o	our assembler or linker	8a1d3815ec..ac0aac3956	
+arch/x86/entry/vdso/vdso64/vclock_gettime.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/entry/vdso/vdso64/vdso64-image.c	a program or script of the kernel's own build, run by the host's shell	8a1d3815ec..ac0aac3956	
+arch/x86/entry/vdso/vdso64/vdso64-image.o	our compiler, in the link	8a1d3815ec..ac0aac3956	passes fold truth forward dead promote; the look as that head has it
+arch/x86/entry/vdso/vdso64/vdso64.lds	our tools	8a1d3815ec..ac0aac3956	
+arch/x86/entry/vdso/vdso64/vdso64.so	our tools	8a1d3815ec..ac0aac3956	
+arch/x86/entry/vdso/vdso64/vdso64.so.dbg	our tools	8a1d3815ec..ac0aac3956	
+arch/x86/entry/vdso/vdso64/vfutex.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/entry/vdso/vdso64/vgetcpu.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/entry/vdso/vdso64/vgetrandom-chacha.o	our assembler or linker	8a1d3815ec..ac0aac3956	
+arch/x86/entry/vdso/vdso64/vgetrandom.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/entry/vdso/vma.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/entry/vsyscall/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+arch/x86/entry/vsyscall/vsyscall_64.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/entry/vsyscall/vsyscall_emu_64.o	our assembler or linker	8a1d3815ec..ac0aac3956	
+arch/x86/events/amd/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+arch/x86/events/amd/core.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/events/amd/ibs.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/events/amd/lbr.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/events/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+arch/x86/events/core.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/events/intel/bts.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/events/intel/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+arch/x86/events/intel/core.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/events/intel/ds.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/events/intel/knc.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/events/intel/lbr.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/events/intel/p4.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/events/intel/p6.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/events/intel/pt.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/events/msr.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/events/probe.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/events/utils.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/events/zhaoxin/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+arch/x86/events/zhaoxin/core.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/include/generated/asm/cpufeaturemasks.h	our tools	8a1d3815ec..ac0aac3956	
+arch/x86/include/generated/asm/device.h	our tools	8a1d3815ec..ac0aac3956	
+arch/x86/include/generated/asm/early_ioremap.h	our tools	8a1d3815ec..ac0aac3956	
+arch/x86/include/generated/asm/irq_regs.h	our tools	8a1d3815ec..ac0aac3956	
+arch/x86/include/generated/asm/kmap_size.h	our tools	8a1d3815ec..ac0aac3956	
+arch/x86/include/generated/asm/local64.h	our tools	8a1d3815ec..ac0aac3956	
+arch/x86/include/generated/asm/mmiowb.h	our tools	8a1d3815ec..ac0aac3956	
+arch/x86/include/generated/asm/mmzone.h	our tools	8a1d3815ec..ac0aac3956	
+arch/x86/include/generated/asm/orc_hash.h	taken from gcc's build		
+arch/x86/include/generated/asm/rwonce.h	our tools	8a1d3815ec..ac0aac3956	
+arch/x86/include/generated/asm/syscalls_64.h	our tools	8a1d3815ec..ac0aac3956	
+arch/x86/include/generated/asm/unistd_32_ia32.h	our tools	8a1d3815ec..ac0aac3956	
+arch/x86/include/generated/asm/unistd_64_x32.h	our tools	8a1d3815ec..ac0aac3956	
+arch/x86/include/generated/uapi/asm/bpf_perf_event.h	our tools	8a1d3815ec..ac0aac3956	
+arch/x86/include/generated/uapi/asm/errno.h	our tools	8a1d3815ec..ac0aac3956	
+arch/x86/include/generated/uapi/asm/fcntl.h	our tools	8a1d3815ec..ac0aac3956	
+arch/x86/include/generated/uapi/asm/ioctl.h	our tools	8a1d3815ec..ac0aac3956	
+arch/x86/include/generated/uapi/asm/ioctls.h	our tools	8a1d3815ec..ac0aac3956	
+arch/x86/include/generated/uapi/asm/ipcbuf.h	our tools	8a1d3815ec..ac0aac3956	
+arch/x86/include/generated/uapi/asm/param.h	our tools	8a1d3815ec..ac0aac3956	
+arch/x86/include/generated/uapi/asm/poll.h	our tools	8a1d3815ec..ac0aac3956	
+arch/x86/include/generated/uapi/asm/resource.h	our tools	8a1d3815ec..ac0aac3956	
+arch/x86/include/generated/uapi/asm/socket.h	our tools	8a1d3815ec..ac0aac3956	
+arch/x86/include/generated/uapi/asm/sockios.h	our tools	8a1d3815ec..ac0aac3956	
+arch/x86/include/generated/uapi/asm/termbits.h	our tools	8a1d3815ec..ac0aac3956	
+arch/x86/include/generated/uapi/asm/termios.h	our tools	8a1d3815ec..ac0aac3956	
+arch/x86/include/generated/uapi/asm/types.h	our tools	8a1d3815ec..ac0aac3956	
+arch/x86/include/generated/uapi/asm/unistd_64.h	our tools	8a1d3815ec..ac0aac3956	
+arch/x86/kernel/acpi/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+arch/x86/kernel/alternative.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/apic/apic.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/apic/apic_common.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/apic/apic_flat_64.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/apic/apic_noop.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/apic/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+arch/x86/kernel/apic/hw_nmi.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/apic/init.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/apic/io_apic.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/apic/ipi.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/apic/probe_64.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/apic/vector.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/apic/x2apic_cluster.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/apic/x2apic_phys.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/asm-offsets.s	our compiler	831ff3db30	made by the same compiler
+arch/x86/kernel/bootflag.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+arch/x86/kernel/cpu/amd.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/cpu/aperfmperf.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/cpu/bugs.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/cpu/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+arch/x86/kernel/cpu/cacheinfo.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/cpu/capflags.c	our tools	8a1d3815ec..ac0aac3956	
+arch/x86/kernel/cpu/capflags.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/cpu/centaur.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/cpu/common.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/cpu/cpuid-deps.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/cpu/cpuid_0x2_table.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/cpu/cpuid_parser.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/cpu/feat_ctl.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/cpu/hygon.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/cpu/hypervisor.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/cpu/intel.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/cpu/match.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/cpu/microcode/amd.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/cpu/microcode/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+arch/x86/kernel/cpu/microcode/core.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/cpu/microcode/intel.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/cpu/mshyperv.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/cpu/perfctr-watchdog.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/cpu/powerflags.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/cpu/proc.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/cpu/rdrand.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/cpu/scattered.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/cpu/topology.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/cpu/topology_amd.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/cpu/topology_common.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/cpu/topology_ext.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/cpu/tsx.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/cpu/umwait.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/cpu/vmware.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/cpu/zhaoxin.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/dumpstack.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/dumpstack_64.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/e820.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/ebda.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/espfix_64.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/fpu/bugs.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/fpu/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+arch/x86/kernel/fpu/core.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/fpu/init.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/fpu/regset.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/fpu/signal.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/fpu/xstate.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/head64.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/head_64.o	our assembler or linker	8a1d3815ec..ac0aac3956	
+arch/x86/kernel/hpet.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/hw_breakpoint.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/i8253.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/i8259.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/idt.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/io_delay.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/ioport.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/irq.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/irq_64.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/irq_work.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/irqflags.o	our assembler or linker	8a1d3815ec..ac0aac3956	
+arch/x86/kernel/irqinit.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/kdebugfs.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/kprobes/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+arch/x86/kernel/ksysfs.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/kvm.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/kvmclock.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/ldt.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/mpparse.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/nmi.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/paravirt-spinlocks.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/paravirt.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/pci-dma.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/perf_regs.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/platform-quirks.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/probe_roms.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/process.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/process_64.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/ptrace.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/pvclock.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/quirks.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/reboot.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/resource.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/rtc.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/setup.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/signal.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/signal_64.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/stacktrace.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/static_call.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/step.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/sys_x86_64.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/time.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/trace_clock.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/traps.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/tsc.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/tsc_msr.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/tsc_sync.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/umip.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/unwind_orc.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/vmlinux.lds	our tools	8a1d3815ec..ac0aac3956	
+arch/x86/kernel/vsmp_64.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/kernel/x86_init.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/lib/bhi.o	our assembler or linker	8a1d3815ec..ac0aac3956	
+arch/x86/lib/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+arch/x86/lib/clear_page_64.o	our assembler or linker	8a1d3815ec..ac0aac3956	
+arch/x86/lib/cmdline.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/lib/cmpxchg16b_emu.o	our assembler or linker	8a1d3815ec..ac0aac3956	
+arch/x86/lib/copy_mc.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/lib/copy_mc_64.o	our assembler or linker	8a1d3815ec..ac0aac3956	
+arch/x86/lib/copy_page_64.o	our assembler or linker	8a1d3815ec..ac0aac3956	
+arch/x86/lib/copy_user_64.o	our assembler or linker	8a1d3815ec..ac0aac3956	
+arch/x86/lib/copy_user_uncached_64.o	our assembler or linker	8a1d3815ec..ac0aac3956	
+arch/x86/lib/cpu.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/lib/csum-copy_64.o	our assembler or linker	8a1d3815ec..ac0aac3956	
+arch/x86/lib/csum-partial_64.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/lib/csum-wrappers_64.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/lib/delay.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/lib/getuser.o	our assembler or linker	8a1d3815ec..ac0aac3956	
+arch/x86/lib/hweight.o	our assembler or linker	8a1d3815ec..ac0aac3956	
+arch/x86/lib/inat-tables.c	our tools	8a1d3815ec..ac0aac3956	
+arch/x86/lib/inat.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/lib/insn-eval.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/lib/insn.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/lib/iomem.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/lib/lib.a	our ar	8a1d3815ec..ac0aac3956	
+arch/x86/lib/memcpy_64.o	our assembler or linker	8a1d3815ec..ac0aac3956	
+arch/x86/lib/memmove_64.o	our assembler or linker	8a1d3815ec..ac0aac3956	
+arch/x86/lib/memset_64.o	our assembler or linker	8a1d3815ec..ac0aac3956	
+arch/x86/lib/misc.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/lib/msr-reg-export.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/lib/msr-reg.o	our assembler or linker	8a1d3815ec..ac0aac3956	
+arch/x86/lib/msr.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/lib/pc-conf-reg.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/lib/putuser.o	our assembler or linker	8a1d3815ec..ac0aac3956	
+arch/x86/lib/usercopy.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/lib/usercopy_64.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/mm/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+arch/x86/mm/cpu_entry_area.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/mm/extable.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/mm/fault.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/mm/init.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/mm/init_64.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/mm/ioremap.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/mm/maccess.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/mm/mmap.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/mm/pat/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+arch/x86/mm/pat/memtype.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/mm/pat/set_memory.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/mm/pgprot.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/mm/pgtable.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/mm/physaddr.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/mm/tlb.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/net/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+arch/x86/platform/atom/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+arch/x86/platform/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+arch/x86/platform/ce4100/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+arch/x86/platform/efi/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+arch/x86/platform/geode/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+arch/x86/platform/intel-mid/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+arch/x86/platform/intel-quark/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+arch/x86/platform/intel/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+arch/x86/platform/iris/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+arch/x86/platform/olpc/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+arch/x86/platform/pvh/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+arch/x86/platform/pvh/enlighten.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/platform/pvh/head.o	our assembler or linker	8a1d3815ec..ac0aac3956	
+arch/x86/platform/scx200/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+arch/x86/platform/ts5500/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+arch/x86/platform/uv/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+arch/x86/realmode/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+arch/x86/realmode/init.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/realmode/rm/header.o	our assembler or linker	8a1d3815ec..ac0aac3956	
+arch/x86/realmode/rm/pasyms.h	our tools	8a1d3815ec..ac0aac3956	
+arch/x86/realmode/rm/realmode.bin	our tools	8a1d3815ec..ac0aac3956	
+arch/x86/realmode/rm/realmode.elf	our tools	8a1d3815ec..ac0aac3956	
+arch/x86/realmode/rm/realmode.lds	our tools	8a1d3815ec..ac0aac3956	
+arch/x86/realmode/rm/realmode.relocs	our tools	8a1d3815ec..ac0aac3956	
+arch/x86/realmode/rm/reboot.o	our assembler or linker	8a1d3815ec..ac0aac3956	
+arch/x86/realmode/rm/stack.o	our assembler or linker	8a1d3815ec..ac0aac3956	
+arch/x86/realmode/rm/trampoline_64.o	our assembler or linker	8a1d3815ec..ac0aac3956	
+arch/x86/realmode/rmpiggy.o	our assembler or linker	8a1d3815ec..ac0aac3956	
+arch/x86/tools/relocs	the build's own program, compiled and run by our ci	8a1d3815ec..ac0aac3956	
+arch/x86/tools/vdso2c	the build's own program, compiled and run by our ci	8a1d3815ec..ac0aac3956	
+arch/x86/virt/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+arch/x86/virt/svm/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+arch/x86/virt/svm/cmdline.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+arch/x86/virt/vmx/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+block/badblocks.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+block/bdev.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+block/bio.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+block/blk-core.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+block/blk-flush.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+block/blk-ia-ranges.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+block/blk-ioc.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+block/blk-lib.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+block/blk-map.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+block/blk-merge.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+block/blk-mq-cpumap.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+block/blk-mq-dma.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+block/blk-mq-sched.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+block/blk-mq-sysfs.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+block/blk-mq-tag.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+block/blk-mq.o	our compiler	7ee64e3b26	--regs body --place; passes fold truth forward dead promote; no look
+block/blk-rq-qos.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+block/blk-settings.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+block/blk-stat.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+block/blk-sysfs.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+block/blk-timeout.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+block/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+block/disk-events.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+block/early-lookup.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+block/elevator.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+block/fops.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+block/genhd.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+block/ioctl.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+block/ioprio.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+block/kyber-iosched.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+block/mq-deadline.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+block/partitions/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+block/partitions/core.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+block/partitions/efi.o	our compiler	12b650920b	--regs body --place; passes fold truth forward dead promote; no look
+block/partitions/msdos.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+built-in-fixup.a	our ar	8a1d3815ec..ac0aac3956	
+built-in.a	our ar	8a1d3815ec..ac0aac3956	
+certs/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+crypto/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/amba/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/android/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/auxdisplay/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/base/attribute_container.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/base/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/base/bus.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/base/cacheinfo.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/base/class.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/base/component.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/base/container.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/base/core.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/base/cpu.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/base/dd.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/base/devres.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/base/devtmpfs.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/base/driver.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/base/faux.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/base/firmware.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/base/firmware_loader/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/base/firmware_loader/builtin/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/base/firmware_loader/builtin/main.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/base/init.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/base/map.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/base/platform.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/base/power/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/base/property.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/base/swnode.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/base/syscore.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/base/test/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/base/topology.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/base/transport_class.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/block/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/block/virtio_blk.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/bus/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/bus/mhi/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/cache/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/cdrom/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/char/agp/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/char/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/char/ipmi/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/char/mem.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/char/misc.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/char/random.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/clk/actions/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/clk/analogbits/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/clk/aspeed/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/clk/bcm/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/clk/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/clk/cix/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/clk/imgtec/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/clk/imx/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/clk/ingenic/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/clk/keystone/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/clk/mediatek/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/clk/microchip/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/clk/mstar/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/clk/mvebu/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/clk/ralink/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/clk/renesas/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/clk/socfpga/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/clk/sophgo/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/clk/spacemit/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/clk/sprd/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/clk/starfive/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/clk/sunxi-ng/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/clk/tenstorrent/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/clk/thead/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/clk/ti/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/clk/ultrarisc/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/clk/versatile/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/clk/xilinx/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/clocksource/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/clocksource/i8253.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/cxl/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/cxl/core/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/dax/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/dax/hmem/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/firewire/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/firmware/arm_ffa/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/firmware/arm_scmi/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/firmware/broadcom/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/firmware/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/firmware/cirrus/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/firmware/cirrus/test/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/firmware/efi/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/firmware/imx/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/firmware/meson/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/firmware/microchip/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/firmware/psci/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/firmware/qcom/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/firmware/samsung/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/firmware/smccc/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/firmware/tegra/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/firmware/xilinx/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/gpu/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/gpu/drm/arm/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/gpu/drm/bridge/analogix/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/gpu/drm/bridge/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/gpu/drm/bridge/cadence/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/gpu/drm/bridge/imx/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/gpu/drm/bridge/synopsys/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/gpu/drm/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/gpu/drm/clients/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/gpu/drm/display/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/gpu/drm/gud/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/gpu/drm/hisilicon/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/gpu/drm/imx/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/gpu/drm/mxsfb/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/gpu/drm/omapdrm/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/gpu/drm/panel/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/gpu/drm/renesas/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/gpu/drm/renesas/rcar-du/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/gpu/drm/renesas/rz-du/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/gpu/drm/sitronix/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/gpu/drm/solomon/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/gpu/drm/sysfb/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/gpu/drm/tests/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/gpu/drm/tilcdc/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/gpu/drm/tiny/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/gpu/drm/xlnx/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/gpu/host1x/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/gpu/tests/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/gpu/vga/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/hid/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/hid/hid-core.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/hid/hid-generic.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/hid/hid-input.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/hid/hid-quirks.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/hwtracing/intel_th/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/i2c/algos/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/i2c/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/i2c/busses/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/i2c/muxes/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/i3c/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/idle/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/input/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/input/ff-core.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/input/input-compat.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/input/input-mt.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/input/input-poller.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/input/input.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/input/keyboard/atkbd.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/input/keyboard/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/input/mouse/alps.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/input/mouse/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/input/mouse/byd.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/input/mouse/cypress_ps2.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/input/mouse/focaltech.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/input/mouse/logips2pp.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/input/mouse/psmouse-base.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/input/mouse/synaptics.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/input/mouse/trackpoint.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/input/serio/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/input/serio/i8042.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/input/serio/libps2.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/input/serio/serio.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/input/serio/serport.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/input/touch-overlay.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/input/touchscreen.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/input/vivaldi-fmap.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/iommu/arm/arm-smmu-v3/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/iommu/arm/arm-smmu/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/iommu/arm/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/iommu/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/iommu/iommufd/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/irqchip/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/leds/blink/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/leds/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/leds/simatic/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/macintosh/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/common/b2c2/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/common/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/common/saa7146/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/common/siano/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/common/v4l2-tpg/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/common/videobuf2/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/firewire/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/i2c/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/mmc/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/mmc/siano/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/pci/b2c2/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/pci/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/pci/ddbridge/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/pci/dm1105/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/pci/intel/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/pci/intel/ipu3/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/pci/intel/ivsc/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/pci/mantis/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/pci/netup_unidvb/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/pci/ngene/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/pci/pluto2/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/pci/pt1/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/pci/pt3/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/pci/saa7146/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/pci/smipcie/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/pci/ttpci/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/allegro-dvt/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/amd/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/amd/isp4/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/amlogic/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/amlogic/c3/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/amlogic/c3/isp/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/amlogic/c3/mipi-adapter/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/amlogic/c3/mipi-csi2/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/amlogic/meson-ge2d/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/amphion/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/arm/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/arm/mali-c55/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/aspeed/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/atmel/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/broadcom/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/cadence/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/chips-media/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/chips-media/coda/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/chips-media/wave5/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/dreamchip/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/dreamchip/rppx1/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/imagination/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/intel/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/marvell/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/mediatek/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/mediatek/jpeg/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/mediatek/mdp/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/mediatek/mdp3/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/mediatek/vcodec/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/mediatek/vcodec/common/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/mediatek/vcodec/decoder/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/mediatek/vcodec/encoder/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/mediatek/vpu/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/microchip/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/nuvoton/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/nvidia/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/nvidia/tegra-vde/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/nxp/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/nxp/dw100/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/nxp/imx-jpeg/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/nxp/imx8-isi/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/qcom/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/qcom/camss/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/qcom/iris/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/qcom/venus/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/raspberrypi/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/raspberrypi/pisp_be/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/raspberrypi/rp1-cfe/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/renesas/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/renesas/rcar-isp/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/renesas/rcar-vin/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/renesas/rzg2l-cru/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/renesas/rzv2h-ivc/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/renesas/vsp1/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/rockchip/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/rockchip/rga/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/rockchip/rkcif/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/rockchip/rkisp1/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/rockchip/rkvdec/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/samsung/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/samsung/exynos-gsc/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/samsung/exynos4-is/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/samsung/s3c-camif/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/samsung/s5p-g2d/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/samsung/s5p-jpeg/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/samsung/s5p-mfc/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/st/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/st/sti/bdisp/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/st/sti/delta/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/st/sti/hva/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/st/stm32/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/sunxi/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/sunxi/sun4i-csi/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/sunxi/sun6i-csi/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/sunxi/sun6i-mipi-csi2/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/sunxi/sun8i-a83t-mipi-csi2/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/sunxi/sun8i-di/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/sunxi/sun8i-rotate/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/synopsys/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/synopsys/hdmirx/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/ti/am437x/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/ti/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/ti/cal/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/ti/davinci/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/ti/j721e-csi2rx/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/ti/omap/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/ti/omap3isp/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/ti/vpe/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/verisilicon/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/via/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/platform/xilinx/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/rc/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/rc/keymaps/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/spi/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/test-drivers/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/tuners/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/usb/b2c2/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/usb/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/usb/dvb-usb-v2/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/usb/dvb-usb/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/usb/s2255/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/usb/siano/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/usb/ttusb-budget/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/media/usb/ttusb-dec/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/mfd/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/misc/amd-sbi/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/misc/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/misc/cardreader/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/misc/cb710/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/misc/eeprom/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/misc/keba/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/misc/lis3lv02d/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/mmc/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/net/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/net/mdio/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/net/pcs/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/net/phy/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/net/phy/mediatek/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/net/phy/qcom/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/net/pse-pd/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/nfc/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/nvme/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/nvme/common/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/nvme/host/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/nvme/target/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/pci/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/pci/controller/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/pci/controller/dwc/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/pci/controller/mobiveil/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/pci/controller/plda/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/pci/switch/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/perf/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/phy/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/platform/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/platform/x86/amd/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/platform/x86/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/platform/x86/intel/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/platform/x86/lenovo/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/platform/x86/tuxedo/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/platform/x86/tuxedo/nb04/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/platform/x86/uniwill/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/power/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/ptp/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/pwm/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/resctrl/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/rtc/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/rtc/lib.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/rtc/rtc-mc146818-lib.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/scsi/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/soc/amlogic/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/soc/apple/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/soc/aspeed/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/soc/bcm/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/soc/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/soc/fsl/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/soc/fujitsu/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/soc/hisilicon/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/soc/imx/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/soc/ixp4xx/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/soc/loongson/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/soc/mediatek/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/soc/microchip/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/soc/nuvoton/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/soc/pxa/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/soc/qcom/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/soc/renesas/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/soc/rockchip/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/soc/sophgo/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/soc/sunxi/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/soc/ti/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/soc/versatile/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/soc/vt8500/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/soc/xilinx/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/tty/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/tty/n_null.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/tty/n_tty.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/tty/pty.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/tty/serial/8250/8250_core.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/tty/serial/8250/8250_early.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/tty/serial/8250/8250_platform.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/tty/serial/8250/8250_port.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/tty/serial/8250/8250_rsa.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/tty/serial/8250/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/tty/serial/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/tty/serial/earlycon.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/tty/serial/serial_base_bus.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/tty/serial/serial_core.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/tty/serial/serial_ctrl.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/tty/serial/serial_port.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/tty/sysrq.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/tty/tty_baudrate.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/tty/tty_buffer.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/tty/tty_io.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/tty/tty_ioctl.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/tty/tty_jobctrl.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/tty/tty_ldisc.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/tty/tty_ldsem.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/tty/tty_mutex.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/tty/tty_port.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/tty/vt/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/tty/vt/consolemap.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/tty/vt/consolemap_deftbl.c	our tools	8a1d3815ec..ac0aac3956	
+drivers/tty/vt/consolemap_deftbl.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/tty/vt/defkeymap.c	our tools	8a1d3815ec..ac0aac3956	
+drivers/tty/vt/defkeymap.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/tty/vt/keyboard.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/tty/vt/selection.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/tty/vt/ucs.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/tty/vt/ucs_fallback_table.h	our tools	8a1d3815ec..ac0aac3956	
+drivers/tty/vt/ucs_recompose_table.h	our tools	8a1d3815ec..ac0aac3956	
+drivers/tty/vt/ucs_width_table.h	our tools	8a1d3815ec..ac0aac3956	
+drivers/tty/vt/vc_screen.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/tty/vt/vt.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/tty/vt/vt_ioctl.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/ufs/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/video/backlight/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/video/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/video/console/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/video/console/dummycon.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/video/console/vgacon.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/video/fbdev/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/video/fbdev/core/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/video/fbdev/omap/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/video/fbdev/omap2/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/video/fbdev/omap2/omapfb/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/video/fbdev/omap2/omapfb/displays/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/video/fbdev/omap2/omapfb/dss/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/virt/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/virt/coco/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/virt/vboxguest/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/virtio/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+drivers/virtio/virtio.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/virtio/virtio_anchor.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/virtio/virtio_mmio.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+drivers/virtio/virtio_ring.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/aio.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/anon_inodes.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/attr.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/bad_inode.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/binfmt_elf.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/binfmt_script.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/buffer.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+fs/char_dev.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/coredump.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/d_path.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/dcache.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/devpts/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+fs/devpts/inode.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/drop_caches.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/eventfd.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/eventpoll.o	our compiler	7ee64e3b26	--regs body --place; passes fold truth forward dead promote; no look
+fs/exec.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/exportfs/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+fs/exportfs/expfs.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/ext2/acl.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/ext2/balloc.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/ext2/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+fs/ext2/dir.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/ext2/file.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/ext2/ialloc.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/ext2/inode.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/ext2/ioctl.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/ext2/namei.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/ext2/super.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/ext2/symlink.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/ext2/trace.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/ext2/xattr.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/ext2/xattr_security.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/ext2/xattr_trusted.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/ext2/xattr_user.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/failfs.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/fcntl.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/fhandle.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/file.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/file_attr.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/file_table.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/filesystems.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/fs-writeback.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/fs_context.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/fs_dirent.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/fs_parser.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/fs_pin.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/fs_struct.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/fserror.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/fsopen.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/hostfs/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+fs/init.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/inode.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/ioctl.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/iomap/bio.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/iomap/buffered-io.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/iomap/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+fs/iomap/direct-io.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/iomap/fiemap.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/iomap/ioend.o	our compiler	7ee64e3b26	--regs body --place; passes fold truth forward dead promote; no look
+fs/iomap/iter.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/iomap/seek.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/iomap/swapfile.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/iomap/trace.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/kernel_read_file.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/kernfs/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+fs/kernfs/dir.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/kernfs/file.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/kernfs/inode.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/kernfs/mount.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/kernfs/symlink.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/libfs.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/locks.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/mbcache.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/mnt_idmapping.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/mpage.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/namei.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/namespace.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/notify/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+fs/notify/dnotify/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+fs/notify/fanotify/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+fs/notify/fanotify/fanotify.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/notify/fanotify/fanotify_user.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/notify/fdinfo.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/notify/fsnotify.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/notify/group.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/notify/inotify/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+fs/notify/inotify/inotify_fsnotify.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/notify/inotify/inotify_user.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/notify/mark.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/notify/notification.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/nsfs.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/nullfs.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/open.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/pidfs.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/pipe.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/pnode.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/posix_acl.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/proc/array.o	our compiler	ac0aac3956	--regs body --place; passes fold truth forward dead promote; no look
+fs/proc/base.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/proc/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+fs/proc/cmdline.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/proc/consoles.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/proc/cpuinfo.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/proc/devices.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/proc/fd.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/proc/generic.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/proc/inode.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/proc/kmsg.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/proc/loadavg.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/proc/meminfo.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/proc/namespaces.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/proc/page.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/proc/proc_sysctl.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/proc/proc_tty.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/proc/root.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/proc/self.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/proc/softirqs.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/proc/stat.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/proc/task_mmu.o	our compiler	babba5e2db	--regs body --place; passes fold truth forward dead promote; no look
+fs/proc/thread_self.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/proc/uptime.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/proc/util.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/proc/version.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/proc_namespace.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/quota/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+fs/ramfs/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+fs/ramfs/file-mmu.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/ramfs/inode.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/read_write.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/readdir.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/remap_range.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/select.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/seq_file.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/signalfd.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/splice.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/stack.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/stat.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/statfs.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/super.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/sync.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/sysctls.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/sysfs/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+fs/sysfs/dir.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/sysfs/file.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/sysfs/group.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/sysfs/mount.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/sysfs/symlink.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/timerfd.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/unicode/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+fs/utimes.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+fs/xattr.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+include/config/auto.conf	our tools	8a1d3815ec..ac0aac3956	
+include/config/kernel.release	our tools	8a1d3815ec..ac0aac3956	
+include/generated/asm-offsets.h	our tools	8a1d3815ec..ac0aac3956	
+include/generated/autoconf.h	our tools	8a1d3815ec..ac0aac3956	
+include/generated/bounds.h	our tools	8a1d3815ec..ac0aac3956	
+include/generated/rq-offsets.h	our tools	8a1d3815ec..ac0aac3956	
+include/generated/timeconst.h	our tools	8a1d3815ec..ac0aac3956	
+include/generated/uapi/linux/version.h	our tools	8a1d3815ec..ac0aac3956	
+include/generated/utsrelease.h	our tools	8a1d3815ec..ac0aac3956	
+init/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+init/calibrate.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+init/do_mounts.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+init/do_mounts_initrd.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+init/init_task.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+init/initramfs.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+init/main.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+init/version-timestamp.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+init/version.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+ipc/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+ipc/ipc_sysctl.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+ipc/msg.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+ipc/msgutil.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+ipc/namespace.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+ipc/sem.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+ipc/shm.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+ipc/syscall.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+ipc/util.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/acct.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/async.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/bounds.s	our compiler	831ff3db30	made by the same compiler
+kernel/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+kernel/capability.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/context_tracking.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/cpu.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/cred.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/dma/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+kernel/dma/direct.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/dma/mapping.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/dma/remap.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/dma/swiotlb.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/entry/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+kernel/entry/common.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/entry/syscall-common.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/events/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+kernel/events/callchain.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/events/core.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/events/hw_breakpoint.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/events/ring_buffer.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/exec_domain.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/exec_state.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/exit.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/extable.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/fork.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/futex/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+kernel/futex/core.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/futex/pi.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/futex/requeue.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/futex/syscalls.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/futex/waitwake.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/groups.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/iomem.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/irq/autoprobe.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/irq/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+kernel/irq/chip.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/irq/devres.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/irq/dummychip.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/irq/handle.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/irq/irqdesc.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/irq/irqdomain.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/irq/kexec.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/irq/manage.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/irq/matrix.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/irq/proc.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/irq/resend.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/irq/spurious.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/irq_work.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/kallsyms.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/kcmp.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/ksyms_common.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/ksysfs.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/kthread.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/latencytop.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/livepatch/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+kernel/liveupdate/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+kernel/locking/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+kernel/locking/mutex.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/locking/percpu-rwsem.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/locking/rtmutex_api.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/locking/rwsem.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/locking/semaphore.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/notifier.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/nscommon.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/nsproxy.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/nstree.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/panic.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/params.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/pid.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/pid_namespace.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/power/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+kernel/power/poweroff.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/power/qos.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/printk/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+kernel/printk/nbcon.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/printk/printk.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/printk/printk_ringbuffer.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/printk/printk_safe.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/printk/sysctl.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/ptrace.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/range.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/rcu/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+kernel/rcu/srcutiny.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/rcu/sync.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/rcu/tiny.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/rcu/update.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/reboot.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/regset.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/resource.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/rseq.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/sched/build_policy.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/sched/build_utility.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/sched/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+kernel/sched/core.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/sched/fair.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/sched/rq-offsets.s	our compiler	831ff3db30	made by the same compiler
+kernel/signal.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/smpboot.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/softirq.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/stacktrace.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/static_call.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/static_call_inline.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/sys.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/sys_ni.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/sysctl.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/task_work.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/time/alarmtimer.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/time/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+kernel/time/clockevents.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/time/clocksource.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/time/hrtimer.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/time/itimer.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/time/jiffies.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/time/namespace.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/time/namespace_vdso.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/time/ntp.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/time/posix-clock.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/time/posix-cpu-timers.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/time/posix-timers.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/time/sleep_timeout.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/time/tick-broadcast-hrtimer.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/time/tick-broadcast.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/time/tick-common.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/time/tick-oneshot.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/time/tick-sched.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/time/time.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/time/timeconv.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/time/timecounter.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/time/timekeeping.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/time/timer.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/time/timer_list.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/time/vsyscall.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/ucount.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/umh.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/unwind/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+kernel/unwind/deferred.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/unwind/user.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/up.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/user.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/user_namespace.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/utsname.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/utsname_sysctl.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+kernel/workqueue.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/argv_split.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/base64.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/bcd.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/bitmap-str.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/bitmap.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/bitrev.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/bsearch.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/bucket_locks.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/bug.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/buildid.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+lib/bust_spinlocks.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/clz_ctz.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/cmdline.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/crc/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+lib/crc/crc32-main.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/crc/tests/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+lib/crypto/blake2s.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/crypto/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+lib/crypto/chacha-block-generic.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/crypto/sha256.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/crypto/x86/blake2s-core.o	our assembler or linker	8a1d3815ec..ac0aac3956	
+lib/crypto/x86/sha256-avx-asm.o	our assembler or linker	8a1d3815ec..ac0aac3956	
+lib/crypto/x86/sha256-avx2-asm.o	our assembler or linker	8a1d3815ec..ac0aac3956	
+lib/crypto/x86/sha256-ni-asm.o	our assembler or linker	8a1d3815ec..ac0aac3956	
+lib/crypto/x86/sha256-ssse3-asm.o	our assembler or linker	8a1d3815ec..ac0aac3956	
+lib/ctype.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/debug_locks.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/dec_and_lock.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/decompress.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/decompress_bunzip2.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/decompress_inflate.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/decompress_unlz4.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/decompress_unlzma.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/decompress_unlzo.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/decompress_unxz.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/decompress_unzstd.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/devres.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/dump_stack.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/dynamic_debug.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/earlycpio.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/errname.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/errseq.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/extable.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/find_bit.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/flex_proportions.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/generic-radix-tree.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/group_cpus.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/hexdump.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/idr.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/iomap.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/iomap_copy.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/iomem_copy.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/iov_iter.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/irq_regs.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/is_single_threaded.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/kasprintf.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/kfifo.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/klist.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/kobject.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/kobject_uevent.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/kstrtox.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/kunit/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+lib/lib.a	our ar	8a1d3815ec..ac0aac3956	
+lib/list_sort.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/llist.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/lockref.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/logic_pio.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/lwq.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/lz4/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+lib/lz4/lz4_decompress.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/lzo/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+lib/lzo/lzo1x_decompress_safe.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/maple_tree.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/math/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+lib/math/div64.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/math/gcd.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/math/int_log.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/math/int_pow.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/math/int_sqrt.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/math/lcm.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/math/reciprocal_div.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/math/tests/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+lib/memcat_p.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/memweight.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/nmi_backtrace.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/objpool.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/once.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/parser.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/percpu-refcount.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/plist.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/radix-tree.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/raid/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+lib/raid/raid6/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+lib/raid/xor/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+lib/raid/xor/tests/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+lib/random32.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/ratelimit.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/rbtree.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/rcuref.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/refcount.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/rhashtable.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/sbitmap.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/scatterlist.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/seq_buf.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/sg_pool.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/siphash.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/sort.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/stackdepot.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/string.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/string_helpers.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/strncpy_from_user.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/strnlen_user.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/sys_info.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/syscall.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/tests/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+lib/timerqueue.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/usercopy.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/uuid.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/vdso/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+lib/vdso/datastore.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/vsprintf.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/win_minmax.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/xarray.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/xxhash.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/xz/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+lib/xz/xz_dec_bcj.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/xz/xz_dec_lzma2.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/xz/xz_dec_stream.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/xz/xz_dec_syms.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/zlib_inflate/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+lib/zlib_inflate/inffast.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/zlib_inflate/inflate.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/zlib_inflate/inflate_syms.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/zlib_inflate/inftrees.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/zlib_inflate/infutil.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/zstd/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+lib/zstd/common/debug.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/zstd/common/entropy_common.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/zstd/common/error_private.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/zstd/common/fse_decompress.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/zstd/common/zstd_common.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/zstd/decompress/huf_decompress.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/zstd/decompress/zstd_ddict.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/zstd/decompress/zstd_decompress.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/zstd/decompress/zstd_decompress_block.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/zstd/zstd_common_module.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+lib/zstd/zstd_decompress_module.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+mm/backing-dev.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+mm/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+mm/compaction.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+mm/debug.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+mm/dmapool.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+mm/early_ioremap.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+mm/fadvise.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+mm/filemap.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+mm/folio-compat.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+mm/folio.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+mm/gup.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+mm/highmem.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+mm/init-mm.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+mm/interval_tree.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+mm/list_lru.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+mm/maccess.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+mm/madvise.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+mm/memblock.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+mm/memfd.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+mm/memory.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+mm/mempool.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+mm/mincore.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+mm/mlock.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+mm/mm_init.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+mm/mmap.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+mm/mmap_lock.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+mm/mmu_gather.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+mm/mmzone.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+mm/mprotect.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+mm/mremap.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+mm/mseal.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+mm/msync.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+mm/oom_kill.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+mm/page-writeback.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+mm/page_alloc.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+mm/page_frag_cache.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+mm/page_io.o	our compiler	831ff3db30	--regs body --place; passes fold truth forward dead promote; no look
+mm/page_vma_mapped.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+mm/pagewalk.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+mm/percpu.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+mm/pgtable-generic.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+mm/process_vm_access.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+mm/readahead.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+mm/rmap.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+mm/secretmem.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+mm/shmem.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+mm/show_mem.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+mm/shrinker.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+mm/slab_common.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+mm/slub.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+mm/sparse-vmemmap.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+mm/sparse.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+mm/swap_state.o	our compiler	ac0aac3956	--regs body --place; passes fold truth forward dead promote; no look
+mm/swapfile.o	our compiler	831ff3db30	--regs body --place; passes fold truth forward dead promote; no look
+mm/truncate.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+mm/util.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+mm/vma.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+mm/vma_exec.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+mm/vma_init.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+mm/vmalloc.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+mm/vmscan.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+mm/vmstat.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+mm/workingset.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+scripts/kallsyms	the build's own program, compiled and run by our ci	8a1d3815ec..ac0aac3956	
+scripts/mod/modpost	the build's own program, compiled and run by our ci	8a1d3815ec..ac0aac3956	
+security/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+security/commoncap.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+security/integrity/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+security/integrity/iint.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+security/landlock/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+security/landlock/cred.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+security/landlock/domain.o	our compiler	831ff3db30	--regs body --place; passes fold truth forward dead promote; no look
+security/landlock/fs.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+security/landlock/object.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+security/landlock/ruleset.o	our compiler	831ff3db30	--regs body --place; passes fold truth forward dead promote; no look
+security/landlock/setup.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+security/landlock/syscalls.o	our compiler	9460c10cef	--regs body --place; passes fold truth forward dead promote; no look
+security/landlock/task.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+security/landlock/tsync.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+security/lockdown/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+security/lockdown/lockdown.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+security/lsm_init.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+security/lsm_notifier.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+security/lsm_syscalls.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+security/min_addr.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+security/security.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+security/yama/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+security/yama/yama_lsm.o	our compiler	8a1d3815ec	--regs body --place; passes fold truth forward dead promote; no look
+sound/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+usr/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+usr/initramfs_data.cpio	our tools	8a1d3815ec..ac0aac3956	
+usr/initramfs_data.o	our assembler or linker	8a1d3815ec..ac0aac3956	
+usr/initramfs_inc_data	our tools	8a1d3815ec..ac0aac3956	
+virt/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+virt/lib/built-in.a	our ar	8a1d3815ec..ac0aac3956	
+vmlinux	our tools	8a1d3815ec..ac0aac3956	
+vmlinux.a	our ar	8a1d3815ec..ac0aac3956	
+vmlinux.o	our assembler or linker	8a1d3815ec..ac0aac3956	
+vmlinux.symvers	a program or script of the kernel's own build, run by the host's shell	8a1d3815ec..ac0aac3956	
+vmlinux.unstripped	our tools	8a1d3815ec..ac0aac3956	

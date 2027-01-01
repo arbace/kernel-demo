@@ -1,0 +1,12 @@
+;; bin/ladder batch lib-1: a unit, a name gcc's object of it asks the kernel for and its Rust does not, the cause (plan/names-known.tsv)
+lib__once	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+lib__once	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+lib__buildid	memcmp	four bytes compared in place by LLVM, a call in gcc's -Os (read in the object: the ELF magic's comparison)
+lib__kobject_uevent	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+lib__kobject_uevent	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+lib__idr	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+lib__idr	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+lib__string_helpers	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+lib__string_helpers	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+lib__kobject	__kmalloc_cache_noprof	a size gcc knows for constant (__builtin_constant_p) and c2r does not
+lib__kobject	kmalloc_caches	a size gcc knows for constant (__builtin_constant_p) and c2r does not

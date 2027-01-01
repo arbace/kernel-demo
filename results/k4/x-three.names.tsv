@@ -1,0 +1,32 @@
+;; bin/ladder batch x-three: a unit, a name gcc's object of it asks the kernel for and its Rust does not, the cause (plan/names-known.tsv)
+fs__mbcache	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__mbcache	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext2__balloc	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext2__balloc	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext2__dir	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext2__dir	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext2__dir	__x86_indirect_thunk_r10	a call through another register
+fs__ext2__ialloc	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext2__ialloc	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext2__inode	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext2__inode	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext2__namei	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext2__namei	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext2__super	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext2__super	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext2__trace	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext2__trace	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext2__trace	__x86_indirect_thunk_rax	a call through another register
+fs__ext2__xattr	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext2__xattr	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext2__xattr	__x86_indirect_thunk_rax	a call through another register
+fs__ext2__xattr	fewer:memmove	the text's three, all in one function, which gcc has four times and the Rust three; the memcpys beside them are the C's own (read in the text and in both objects)
+fs__ext2__xattr_trusted	more:__x86_return_thunk	a bool that a function hands on from its last call: gcc jumps to that function, the Rust calls it, makes the byte 0 or 1 and returns (read in both objects)
+fs__ext2__acl	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+fs__ext2__acl	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+drivers__block__virtio_blk	__SCT__WARN_trap	A CHECK LESS: the warning that a copy runs past the field it names, where gcc knows the field's rest when the kernel runs and c2r doesn't (NAME.lost.tsv has the function); one a unit (read in both objects)
+drivers__block__virtio_blk	__ref_stack_chk_guard	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+drivers__block__virtio_blk	__stack_chk_fail	the stack protector, which the Rust goes without (results/k4/NAME.unhardened.tsv)
+drivers__block__virtio_blk	__x86_indirect_thunk_r8	a call through another register
+drivers__block__virtio_blk	__x86_indirect_thunk_rax	a call through another register
+drivers__block__virtio_blk	__x86_indirect_thunk_rdx	a call through another register

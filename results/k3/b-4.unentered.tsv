@@ -1,0 +1,18 @@
+;; bin/run-k3 unentered b-4: a unit of which the boot of results/k3/b-4.entered.tsv enters no Rust function, its Rust functions in the image, and what enters or would enter it.
+;; boot: these boots of the C kernels do, with the number of functions (bin/reach: k0, options: this kernel; b2, b3, b4, b4c: other configurations, each with a first program; alpine: Alpine's userspace;
+;; calls, line, oom: a first program's calls, words on the command line, memory run out; input: a keyboard; clock: no KVM clock, a CMOS one). The others by plan/unreached-117.tsv: cpu: another CPU than the
+;; host's; program, line, monitor: a call, a word or a device not there yet; harness: nothing in these images calls it, so a caller of our own.
+lib__ctype	0	no function	data alone, or nothing in this configuration
+lib__hexdump	5	boot	b2 2, b3 1, b4 1, alpine 1, calls 2, line 1, oom 1, b4c 1, input 1, clock 1
+arch__x86__events__intel__p6	13	cpu	an Intel model with its PMU: one model for each
+arch__x86__kernel__dumpstack_64	3	boot	b3 2, oom 3
+fs__d_path	15	boot	b2 10, b3 5, b4 3, alpine 7, calls 4, line 3, clock 3
+init__init_task	0	no function	data alone, or nothing in this configuration
+kernel__dma__direct	24	boot	b4 1, alpine 1, calls 1, line 1, oom 1, clock 1
+kernel__dma__remap	4	harness	nothing in the C images names it: only its exports
+lib__dump_stack	5	boot	oom 3
+lib__iov_iter	45	boot	b2 13, b3 14, b4 6, alpine 14, calls 14, line 6, oom 6, b4c 13, input 6, clock 6
+mm__dmapool	11	harness	nothing in the C images names it: only its exports
+mm__mmu_gather	20	boot	b2 15, b3 12, b4 6, alpine 9, calls 12, line 6, oom 11, b4c 9, input 6, clock 6
+mm__mprotect	7	boot	b2 13, b3 6, b4 4, alpine 6, calls 6, line 4, oom 4, b4c 4, input 4, clock 4
+mm__vma	62	boot	b2 58, b3 39, b4 25, alpine 37, calls 35, line 25, oom 30, b4c 30, input 25, clock 25

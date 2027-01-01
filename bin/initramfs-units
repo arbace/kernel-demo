@@ -1,0 +1,54 @@
+#!/bin/bash
+# bin/initramfs-units OUT DIR: what bin/boot-units boots alp's kernel with (plan/PROGRAMS.md). DIR/units, init/units.c's program;
+# DIR/initramfs.cpio as bin/initramfs-alp makes it from Alpine's disk and the build OUT's three modules, but with init/init-units.sh as the first
+# program, the program beside it, and behind the archive seven small ones, each compressed another way (init/segments.py); DIR/disk.img, an ext2
+# of 16 MiB with one file, `swap`: a file that the kernel makes lies where the writer's process number says, so the host's mke2fs makes it.
+# DIR/ext4.img is the same file in an ext4 of 64 MiB that knows keys, seals and names without case, for the boot `modules`; its modules come from
+# the tree modules of bin/ref-alp. The same bytes at each run. Prints the SHA-256 of each.
+set -euo pipefail
+export LC_ALL=C
+repo=$(cd "$(dirname "$0")/.." && pwd)
+. "$repo/bin/lib/store.bash"
+[ $# = 2 ] && [ -n "$1" ] && [ -n "$2" ] || { sed -n '2,7s/^# \{0,1\}//p' "$0" >&2; exit 2; }
+out=$1 dir=$2 img=$KERNEL_DEMO_WORK/b4/alpine/alpine.img
+kd_disktools; kd_cc
+[ -f "$img" ] || "$repo/bin/alpineimage" b4 > /dev/null
+mkdir -p "$dir"
+(cd "$repo/init" && "$KERNEL_DEMO_CC" -Wall -Wextra -Werror -O1 -ffreestanding -fno-pic -fno-pie -fno-stack-protector -fcf-protection=none \
+  -fno-asynchronous-unwind-tables -fno-ident -mgeneral-regs-only -c -o "$dir/units.o" units.c)
+ld -static -nostdlib --build-id=none -z noexecstack -s -e units_start -o "$dir/units" "$dir/units.o"
+rm -f "$dir/units.o"
+t=$(mktemp -d "$dir/tree.XXXXXX")
+debugfs -R "rdump / $t" "$img" 2> "$dir/debugfs.err"
+rmdir "${t:?}/lost+found"; mkdir "$t/mod"
+for m in fs/mbcache fs/ext2/ext2 drivers/block/virtio_blk; do strip -g -o "$t/mod/${m##*/}.ko" "$out/$m.ko"; done
+mods=$out/../../modules/mod     # the tree modules' (bin/ref-alp --tree modules build)
+for m in $(sed 's/#.*//' "$repo/plan/alp.modules"); do
+  m=${m##*/}; [ -f "$mods/$m" ] || { echo "initramfs-units: no $mods/$m (bin/ref-alp --tree modules build)" >&2; exit 1; }
+  [ -f "$t/mod/$m" ] || { cp "$mods/$m" "$t/mod/"; echo "${m%.ko}" >> "$t/mod/more"; }
+done
+# for the boot `more`: a module signed with the key of the build, whose certificate the kernel holds, the same with one byte changed, and that
+# certificate; and one that a stranger signed, made once and kept with its key in DIR's place in the store
+mkdir "$t/mod/signed" "$t/mod/changed"
+"$out/scripts/sign-file" sha256 "$KERNEL_DEMO_WORK/alp/signing_key.pem" "$out/certs/signing_key.x509" "$t/mod/tun.ko" "$t/mod/signed/tun.ko"
+python3 -I -c 'import sys; b = bytearray(open(sys.argv[1], "rb").read()); i = b.index(b"Universal TUN/TAP"); b[i] ^= 32; open(sys.argv[2], "wb").write(b)' "$t/mod/signed/tun.ko" "$t/mod/changed/tun.ko"
+cp "$out/certs/signing_key.x509" "$t/mod/key.x509"
+s=$KERNEL_DEMO_WORK/alp/stranger.x509
+[ -f "$s" ] || { openssl req -x509 -newkey rsa:2048 -nodes -keyout "$s.key" -outform DER -out "$s.new" -days 36500 -subj '/CN=a stranger' 2> "$dir/openssl.err"; mv "$s.new" "$s"; }
+cp "$s" "$t/mod/stranger.x509"
+install -m 755 "$repo/init/init-units.sh" "$t/init"
+install -m 755 "$dir/units" "$t/units"
+chmod 755 "$t"
+python3 -I "$repo/init/mktree.py" "$t" "$dir/tree.cpio"
+python3 -I "$repo/init/segments.py" "$dir/tree.cpio" "$dir/initramfs.cpio"
+rm -rf "${t:?}" "$dir/tree.cpio" "$dir/disk.img"
+mkdir "$t"
+python3 -I -c 'import sys; open(sys.argv[1], "wb").write(b"to be swapped to\n" * 262144)' "$t/swap"   # no block of zeros, which mke2fs would leave out
+truncate -s 4194304 "$t/swap"; chmod 600 "$t/swap"; chmod 755 "$t"; touch -d @0 "$t/swap" "$t"
+SOURCE_DATE_EPOCH=0 mke2fs -q -t ext2 -b 1024 -I 256 -m 0 -L units -U 6b64656d-6f00-4000-8000-000000000006 \
+  -E hash_seed=6b64656d-6f00-4000-8000-000000000007,root_owner=0:0,lazy_itable_init=0 -d "$t" "$dir/disk.img" 16384
+rm -f "$dir/ext4.img"
+SOURCE_DATE_EPOCH=0 mke2fs -q -t ext4 -O encrypt,verity,casefold,^metadata_csum_seed -b 4096 -I 256 -m 0 -L modules -U 6b64656d-6f00-4000-8000-000000000008 \
+  -E hash_seed=6b64656d-6f00-4000-8000-000000000009,root_owner=0:0,lazy_itable_init=0,lazy_journal_init=0,encoding=utf8 -d "$t" "$dir/ext4.img" 65536k
+rm -rf "${t:?}"
+(cd "$dir" && sha256sum units initramfs.cpio disk.img ext4.img)

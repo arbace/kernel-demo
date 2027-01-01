@@ -1,25 +1,24 @@
-;; The pin of the subject: Linux 7.3.8, kernel.org's latest stable on 2026-12-07 (releases.json's latest_stable; released
-;; 2026-12-06), its release tarball. bin/fetch fetches it into the store's src/, refuses any byte that differs, and extracts it.
-;; Measured by the survey (Arbace's doc/KERNEL-DEMO-SURVEY.md §1.1, P1, on branch kernel-demo-survey-1207): the SHA-256 equal
-;; to the tarball's line in kernel.org's sha256sums.asc. Frozen for the quest (KDS2 (a), the user, 2026-12-07); a re-pin to a
-;; newer stable only between milestones, by decision.
+;; The pin of the subject: Linux 7.3.11 (kernel.org's stable release of 2026-12-23), the version of the Alpine kernel that the host of the records runs,
+;; linux-virt 7.3.11-r0 (pin/alpine.edn). Re-pinned from 7.3.8 on 2026-12-25 by the user's decision (plan/DECISIONS.md, KDS2's note). bin/fetch
+;; fetches it into the store's src/, refuses any byte that differs, and extracts it. Its SHA-256 is equal to the tarball's line in kernel.org's
+;; sha256sums.asc as fetched on 2026-12-25. Everything recorded in ref/ and results/ is of 7.3.8 (its pin: was/7.3.8/pin/linux.edn) until K0 is made again (made on 2026-12-25: ref/, and was/7.3.8/ keeps the old).
 ;;
-;; The signature is NOT checked yet. KDS2 (a) asks for kernel.org's PGP signature (linux-7.3.8.tar.sign, over the
+;; The signature is NOT checked yet. KDS2 (a) asks for kernel.org's PGP signature (linux-7.3.11.tar.sign, over the
 ;; uncompressed tar) checked by a pinned keyring: Greg Kroah-Hartman's and Linus Torvalds's keys fetched once and pinned by
 ;; fingerprint. The host has no gpg or gpgv and no keyring, so until the keyring is approved and pinned the pin is the SHA-256
 ;; alone (KDS2 (b)'s fallback), which :signature says. bin/fetch prints that it did not check one.
 {:name "linux"
- :version "7.3.8"
- :released "2026-12-06"
+ :version "7.3.11"
+ :released "2026-12-23"
  :license "GPL-2.0 WITH Linux-syscall-note"
- :url "https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-7.3.8.tar.xz"
- :file "linux-7.3.8.tar.xz"
- :size 162697748
- :sha256 "92e118f37ec9971bb20f91144cc5907fac4af7899f60109681ce2462e0e22eec"
+ :url "https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-7.3.11.tar.xz"
+ :file "linux-7.3.11.tar.xz"
+ :size 162726684
+ :sha256 "8113b22d40f3b971283e134e5c666b3ad7f3874d9c1e9bbc0356ca3ff6cfc65e"
  :sums-url "https://cdn.kernel.org/pub/linux/kernel/v7.x/sha256sums.asc"
- :top "linux-7.3.8"
+ :top "linux-7.3.11"
  ;; the extracted tree, for a quick check that it is whole: regular files
- :tree {:files 96006}
+ :tree {:files 96007}
  :signature {:checked false
-             :url "https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-7.3.8.tar.sign"
+             :url "https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-7.3.11.tar.sign"
              :needs "a pinned keyring (gregkh's and torvalds's keys by fingerprint) and gpgv: KDS2 (a), not done"}}

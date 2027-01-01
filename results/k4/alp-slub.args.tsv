@@ -1,0 +1,5 @@
+;; bin/ladder batch alp-slub: a unit; changed (a static function whose arguments or result LLVM or Rust's convention has otherwise than C's prototype: NAME.isra.0 in the image) or unread (a function whose unread arguments a call of its unit gives nothing for); the function; what (bin/lib/llvm_args.py)
+mm__slub	changed	__fill_map	c2r_os0_1 gone
+mm__slub	changed	bootstrap	c2r_os0_0 gone; c2r_os0_1 gone
+mm__slub	changed	slab_update_freelist	n gone
+mm__slub	unread	__WARN_validate_printf	fmt

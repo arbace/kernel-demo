@@ -1,0 +1,8 @@
+;; K3's boot record (bin/run-k3 boot): the VMM's run of the build results/k3/build-native-7-sort-mutant.edn.
+{:tree "k3/native-7-sort-mutant" :boot 1 :build "results/k3/build-native-7-sort-mutant.edn" :transcript "results/k3/native-7-sort-mutant.txt"
+ :bzImage-sha256 "8d32fc2440bd4691ce542a2d4fbdf04dec531ded833ccd5347771ad9cbd79dcf"
+ :vmm {:source "vmm/" :build "6f33861dcf736c4f175e84b82443f298fa95b70e8c930363d274d7eef4266d8b go1.27.1"}
+ :cmdline "console=ttyS0 ignore_loglevel" :mem-mib 128
+ :stop "timeout at rip 0xffffffff8109e65a, stack [0xffffffff81803a68 0xffffffff81908ce5 0xffffffff81803a58 0xffffffff81636e50 0xffffffff81803a00 0xffffffff81803a08 0xffffffff81803a10 0xffffffff81803a18 0xffffffff818039f0 0xffffffff81803aa8 0xffffffff818d3672 0xffffffff81803bf8 0xffffffff81803a80 0xffffffff81803ab8 0xffffffff81803a80 0xffffffff81803bc8 0xffffffff818d30ef 0xffffffff8198e978 0xffffffff81803bc8 0xffffffff8198e958 0xffffffff8198e978 0xffffffff8198e958 0xffffffff81803b60 0xffffffff813ce71b]" :elapsed-ns 60062005069 :exits {}
+ :lines 0 :bytes 0 :sha256 "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ :host {:cpu "AMD EPYC 7763 64-Core Processor" :kernel "7.3.11-0-virt"}}

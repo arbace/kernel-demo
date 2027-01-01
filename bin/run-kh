@@ -1,0 +1,17 @@
+#!/bin/bash
+# bin/run-kh STEP [ARGS...]: the generated harness, gcc's object of a kernel unit against c2r's Rust, function by function on drawn inputs,
+# without a boot (bin/lib/kh.py's header lists the steps; plan/KHARNESS.md). Environment: K3 as bin/run-k3 (the units' texts and Rust,
+# work/{i,rs}); KH_ONLY, names of functions: cases for these alone (never with -r); KH_REF, a reference (k0; alp: Alpine's kernel); KH, this harness's own scratch (default $K3/work/kh). The oracle tier: gcc at its pin, binutils, the pinned rustc.
+set -euo pipefail
+repo=$(cd "$(dirname "$0")/.." && pwd)
+if [ "$*" = since ]; then            # the control alone: it calls no compiler and makes nothing, so it runs where neither Arbace nor its gcc is
+  export KERNEL_DEMO_RESOLVE_ONLY=1 KERNEL_DEMO_CC=no-compiler KERNEL_DEMO_MAKEVARS=
+  export K3=${K3:-$repo/.tmp/kh-since}
+fi
+. "$repo/bin/lib/store.bash"
+[ "${KERNEL_DEMO_RESOLVE_ONLY:-}" = 1 ] || kd_cc
+export KH_REF=${KH_REF:-k0} # the reference whose C it is: its build, and its records under results/kh (k0's) or results/kh/NAME
+[ "$KH_REF" = k0 ] || export K1_REF=$KERNEL_DEMO_WORK/$KH_REF/a/out
+export K3=${K3:-$KERNEL_DEMO_WORK/k3}
+export KH=${KH:-$K3/work/kh}
+exec python3 -I "$repo/bin/lib/kh.py" "$@"

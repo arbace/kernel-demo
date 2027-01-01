@@ -1,0 +1,41 @@
+#!/bin/bash
+# bin/rust-harden: bin/rust-sysroot's options and sysroot for units with the stack guard and cleared registers of the C (plan/HARDENING.md, R7). A script of its own, since that one's text is part of
+# every object's key: nothing is compiled again until a rung asks for this (RUST_HARDEN=1, bin/lib/harden.py).
+#   --flags    rust-sysroot's, but: the target rust/x86_64-kernel.json, which is x86_64-unknown-none under an LLVM name whose guard is a word behind %gs, and the guard's
+#              place there, a number that nothing else has (MARK), until Arbace's objcopy --stack-guard puts the kernel's own name in its place (bin/lib/harden.py)
+#   --mark     that number
+#   (nothing)  the sysroot's path, core and the stub built for these options when they aren't there; core itself has neither hardening: what a unit takes of it are its panics (rt.rs)
+# RUST_CONFIG as there; a configuration that asks for neither hardening, or for the guard without SMP (a plain global), is refused.
+set -euo pipefail
+repo=$(cd "$(dirname "$0")/.." && pwd)
+. "$repo/bin/lib/store.bash"
+mark=1370245901
+[ "${1:-}" != --mark ] || { echo $mark; exit 0; }
+on() { grep -qxE "CONFIG_$1=y" "${RUST_CONFIG:?}"; }
+for x in STACKPROTECTOR_STRONG SMP ZERO_CALL_USED_REGS; do on $x || { echo "rust-harden: $RUST_CONFIG has no CONFIG_$x=y" >&2; exit 2; }; done
+mapfile -t base < <("$repo/bin/rust-sysroot" --flags); [ ${#base[@]} -gt 20 ] || { echo "rust-harden: no options of rust-sysroot's" >&2; exit 2; }
+# the target's file is named from the store, by its content: its path is in every object's key, which must be the same from each checkout
+json=$repo/rust/x86_64-kernel.json; to=$KERNEL_DEMO_STORE/rust/k3h/target-$(sha256sum "$json" | cut -c1-16)
+[ -f "$to/x86_64-kernel.json" ] || { mkdir -p "$to"; cp "$json" "$to/new.$$"; mv "$to/new.$$" "$to/x86_64-kernel.json"; }
+flags=(); for f in "${base[@]}"; do [ "$f" = --target=x86_64-unknown-none ] && f=--target=$to/x86_64-kernel.json; flags+=("$f"); done
+flags+=(-Zunstable-options "-Zllvm_module_flag=stack-protector-guard-offset:u32:$mark:max")
+[ "${1:-}" != --flags ] || { printf '%s\n' "${flags[@]}"; exit 0; }
+[ $# = 0 ] || { echo "usage: rust-harden [--flags | --mark]" >&2; exit 2; }
+rustc=$("$repo/bin/rust-sysroot" --rustc) src=$("$repo/bin/rust-sysroot")/src
+[ -d "$src/usr/src/rust/library/core" ] || { echo "rust-harden: no source of core in $src" >&2; exit 2; }
+key=$( (cat "$0" "$repo/rust/x86_64-kernel.json"; printf '%s\n' "${flags[@]#--target=*}"; "$rustc" -vV) | sha256sum | cut -c1-16)
+out=$KERNEL_DEMO_STORE/rust/k3h/$key
+# (many ask at once: each works in a place of its own, and the first one's stands)
+if [ ! -f "$out/done" ]; then
+  RUSTC_BOOTSTRAP=1 "$rustc" -Zunstable-options --print target-spec-json --target x86_64-unknown-none > "$to/rustc.$$"
+  n=$(diff "$to/rustc.$$" "$json" | grep -c '^>') || true; rm -f "$to/rustc.$$"
+  [ "$n" = 2 ] || { echo "rust-harden: rust/x86_64-kernel.json is not rustc's own x86_64-unknown-none but for its LLVM name" >&2; exit 1; }
+  o=$out.$$ L=$out.$$/lib/rustlib/x86_64-kernel/lib; mkdir -p "$L"
+  printf '#![feature(compiler_builtins)]\n#![compiler_builtins]\n#![no_builtins]\n#![no_std]\n' > "$o/cb.rs"
+  RUSTC_BOOTSTRAP=1 "$rustc" "${flags[@]}" --sysroot "$o" --crate-type rlib --crate-name core -Awarnings -Zfunction-sections=y -o "$L/libcore.rlib" "$src/usr/src/rust/library/core/src/lib.rs" >&2
+  RUSTC_BOOTSTRAP=1 "$rustc" "${flags[@]}" --sysroot "$o" --crate-type rlib --crate-name compiler_builtins -Awarnings -o "$L/libcompiler_builtins.rlib" "$o/cb.rs" >&2
+  ln -s x86_64-kernel "$o/lib/rustlib/x86_64-unknown-none"      # (k3.rt takes core's functions by this name)
+  touch "$o/done"; mv -T "$o" "$out" 2> /dev/null || rm -rf "${o:?}"
+  [ -f "$out/done" ] || { echo "rust-harden: $out isn't whole" >&2; exit 1; }
+fi
+echo "$out"

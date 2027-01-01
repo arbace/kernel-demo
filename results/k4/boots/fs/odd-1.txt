@@ -1,0 +1,220 @@
+f: mounted: nodelalloc,user_xattr
+many names: mkdir 0 mkdir 0 made 2000 names 2002 their sum 438204194 there already 286 not there -2 unlinked 667 moved 334 put over another 67 names 934 their sum 1656767413 names 336 their sum 2553443581 a directory moved 0 into itself -22 its links 3 full -39 exchanged 0 whiteout 0 back 0 not over -17 names 935 their sum 1562186675 names 337 their sum 3311335144
+links: hard 500 links 501 of a directory -1 then 251 1:0  3943445553 59:0  3695249198 60:0  2788895523 61:0  3352194178 200:0  566087908 1000:0  1922687878 4000:0  170628972 followed 0  25 round 0  -40 a pipe 0 a device 0  0x12345678
+words: 0:0  2166136261 4:0  854150779 60:0  1814026537 90:0  4172462567 200:0  1371319494 900:0  203644251 3000:-28 4000:-28 16000:-28 60000:-28 list 48  184551503
+the same words in many files: set 600 changed 100 their sum 3800058346 not there -61 there -17 a long name 0 too long -34
+rights: default 0 own 0 get 60  3564988267 default -61 mode 416 get 60  3290159033 default 60 mode 504 chmod 0 then 3564988267 away 0 bad -22
+a file with holes: every other block 1500: size 12283904 pieces 1500 where 3191575493 sum 36481103
+ranges: reserve 0 past the end 0 punch 0: size 12283904 pieces 1025 where 1829427490 sum 3526021248
+  zero 0 zero past the end 0: size 12492800 pieces 1004 where 3213573474 sum 4058567319
+  collapse 0 not by blocks -22: size 10395648 pieces 909 where 2031587655 sum 1933200579
+  insert 0: size 11444224 pieces 909 where 3283143815 sum 1786399939
+written into what's reserved:  14: size 11444224 pieces 924 where 1662401972 sum 1036730124
+cut and longer: cut 0 longer 0: size 6144001 pieces 57 where 1355024944 sum 2023340084 cut 0 longer 0: size 5000 pieces 1 where 605243733 sum 3520069428
+far apart: 1:5000 3:5000 9:5000 27:5000 81:5000 243:5000 729:5000 size 764414404 sum 3841898448 too far -27 cut 0: size 1048576 pieces 1 where 3066013778 sum 2504919207
+small files:  1 1:3289118412  59 60:2826038772  1 61:442076989  39 100:1848921946  50 150:1784028555  6 156:507002163  1 157:4001929172  3 160:2727346322  40 200:2867128383  800 1000:2337632892  3095 4095:3304782696  1 4096:1075405195  1 4097:2129961141  4903 9000:4105014352
+ cut: 8999:1327051853 4095:3304782696 999:2125808063 159:1078927592 155:375560647 99:2610426645 longer 0  4189626479 read again 1364821751 after changes 1075448266 names 14 their sum 1547698666 names 8 their sum 3350975258 full -39
+many files: written 900 read 3572195839 deleted 771 a directory -39
+four at once: ended well 4 names 1318 their sum 1328261890
+marks: at first 0x10000000 set 0x8  0  0x10000008  0 set 0x40  0  0x10000040  0 set 0x80  0  0x10000080  0 set 0x10  0  0x10000010 open -1  0 set 0x20  0  0x10000020 open -1  0 set 0x4000  0  0x10004000  0 set 0x1000  0  0x10000000  0 set 0x20000000  -95  0x10000000  0 set 0x100  0  0x10000000  0 set 0x800000  -95  0x10000000  0 dir 0  0x10010000  0x10000000
+journaled data: set 0 written 30 cut 0 sum 1756827623 sync 0 off 0 sum 1756827623
+a project: get 0 set -95  0
+asked of the file system: version -25 get 0 state 0 label 0 odd set 0 a day uuid 0  6b64656d6f0040008000000000000015 trim -95 window -25 get -25 tuned 0 freeze 0 thaw 0 checkpoint 0  0 zeroed 0 no such -25
+a map of the whole:  0 entries yes
+extents moved and turned: moved 0  5  402831454  268755544 precached 0 known 0  1 where 0  1 the words 0 forgotten 0 reserved 0 migrate -22  402831454  0x80000 to blocks -95  0x80000  402831454 sync 0 to extents 0  402831454 boot 0 size 0 boot 0 size 65536  402831454 shared -95 copied 30000  1536215846
+without a name: open 0 named 0  118290317
+a large file: written 24 sync 0 sum 2724679783
+ changed: by writes 600 mapped 0 past the cache 0  40 longer 65536 not a sector -22 read 1048576  3250815922 sync 0 sum 2966463271
+ full: too much -28 then -28 sync 0 filled no away 0 back yes
+a larger file system: blocks 26381 resize 0 blocks 30477 smaller -22
+f: kernel: EXT4-fs (vda): mounted filesystem 6b64656d-6f00-4000-8000-000000000015 r/w with ordered data mode. Quota mode: none.
+f: kernel: EXT4-fs warning (device vda): __ext4_ioctl:1566: Setting inode version is not supported with metadata_csum enabled.
+f: kernel: warning: checkpointing journal with EXT4_IOC_CHECKPOINT_FLAG_ZEROOUT can be slow
+f: kernel: EXT4-fs (vda): resizing filesystem from 28672 to 32768 blocks
+f: kernel: EXT4-fs (vda): resized filesystem to 32768
+f: kernel: EXT4-fs (vda): resizing filesystem from 32768 to 32668 blocks
+f: kernel: EXT4-fs warning (device vda): ext4_resize_fs:2041: can't shrink FS - resize aborted
+f: both: b3cd7666a63361ef 65aa7a683ba3659f e3b0c44298fc1c14
+f: donor: 4856077277214bf7 18a95c6b700b8928 e3b0c44298fc1c14
+f: far: 2bad0ea0d1d83a97 903aceb1d06d8804 e3b0c44298fc1c14
+f: files: 5926f1f2178521da beb23fffe5f7da81 e3b0c44298fc1c14
+f: from: a44050bfb418d562 60a06b2496edcea6 e3b0c44298fc1c14
+f: holes: 69369ec368aa41b3 60bbb3234ce24c6f e3b0c44298fc1c14
+f: jdata: f27994051262ecdf 1432ec2ab64d7488 e3b0c44298fc1c14
+f: large: 10c57e77ba2a5f2e f5349dd341f803da e3b0c44298fc1c14
+f: links: 29ec737626f2676a 72354044f05decd6 efb3d0a33e163c4f
+f: lost+found: 9b0d412f3d9572b9 e3b0c44298fc1c14 e3b0c44298fc1c14
+f: many: ed6c9123c6debf9b 3590ede3a341b080 e3b0c44298fc1c14
+f: marked: 46ea4ca1789f22c0 03768e7e5bf73aaa e3b0c44298fc1c14
+f: marks: e284a36464bde5c3 bd90d40985c40aba e3b0c44298fc1c14
+f: named: 2045bd5d28be51dd d5cf4590362b93d2 e3b0c44298fc1c14
+f: other: 8b58e58a7bc3810c 2c4b3fe7bd41aa1d e3b0c44298fc1c14
+f: small: 49d2d36024d097c1 10e8192158fc96dd e3b0c44298fc1c14
+f: words: df6dcbc6d044753f 09465998c51c1277 e3b0c44298fc1c14
+f: now ro: /dev/vda /new ext4 ro,relatime,nodelalloc,stripe=16 0 0
+f: now rw,commit=1: /dev/vda /new ext4 rw,relatime,nodelalloc,commit=1,stripe=16 0 0
+f: now nobarrier: /dev/vda /new ext4 rw,relatime,nodelalloc,nobarrier,commit=1,stripe=16 0 0
+f: now barrier=1: /dev/vda /new ext4 rw,relatime,nodelalloc,commit=1,stripe=16 0 0
+f: now noauto_da_alloc,auto_da_alloc=0: /dev/vda /new ext4 rw,relatime,nodelalloc,noauto_da_alloc,commit=1,stripe=16 0 0
+f: now stripe=16: /dev/vda /new ext4 rw,relatime,nodelalloc,noauto_da_alloc,commit=1,stripe=16 0 0
+f: now max_batch_time=1,min_batch_time=0: /dev/vda /new ext4 rw,relatime,nodelalloc,noauto_da_alloc,commit=1,max_batch_time=1,stripe=16 0 0
+f: now delalloc: /dev/vda /new ext4 rw,relatime,noauto_da_alloc,commit=1,max_batch_time=1,stripe=16 0 0
+f: refused: nodelalloc
+f: now dioread_lock: /dev/vda /new ext4 rw,relatime,nodioread_nolock,noauto_da_alloc,commit=1,max_batch_time=1,stripe=16 0 0
+f: now dioread_nolock: /dev/vda /new ext4 rw,relatime,noauto_da_alloc,commit=1,max_batch_time=1,stripe=16 0 0
+f: now data=ordered: /dev/vda /new ext4 rw,relatime,noauto_da_alloc,commit=1,max_batch_time=1,stripe=16 0 0
+f: refused: data=journal
+f: now journal_ioprio=2: /dev/vda /new ext4 rw,relatime,noauto_da_alloc,commit=1,max_batch_time=1,stripe=16 0 0
+f: now inode_readahead_blks=8: /dev/vda /new ext4 rw,relatime,noauto_da_alloc,commit=1,max_batch_time=1,stripe=16,inode_readahead_blks=8 0 0
+f: refused: inode_readahead_blks=7
+f: now errors=continue: /dev/vda /new ext4 rw,relatime,noauto_da_alloc,commit=1,max_batch_time=1,stripe=16,inode_readahead_blks=8 0 0
+f: now errors=remount-ro: /dev/vda /new ext4 rw,relatime,noauto_da_alloc,errors=remount-ro,commit=1,max_batch_time=1,stripe=16,inode_readahead_blks=8 0 0
+f: now nodiscard: /dev/vda /new ext4 rw,relatime,noauto_da_alloc,errors=remount-ro,commit=1,max_batch_time=1,stripe=16,inode_readahead_blks=8 0 0
+f: now discard: /dev/vda /new ext4 rw,relatime,discard,noauto_da_alloc,errors=remount-ro,commit=1,max_batch_time=1,stripe=16,inode_readahead_blks=8 0 0
+f: now block_validity: /dev/vda /new ext4 rw,relatime,discard,noauto_da_alloc,errors=remount-ro,commit=1,max_batch_time=1,stripe=16,inode_readahead_blks=8 0 0
+f: now noblock_validity: /dev/vda /new ext4 rw,relatime,noblock_validity,discard,noauto_da_alloc,errors=remount-ro,commit=1,max_batch_time=1,stripe=16,inode_readahead_blks=8 0 0
+f: now grpid: /dev/vda /new ext4 rw,relatime,grpid,noblock_validity,discard,noauto_da_alloc,errors=remount-ro,commit=1,max_batch_time=1,stripe=16,inode_readahead_blks=8 0 0
+f: now nogrpid: /dev/vda /new ext4 rw,relatime,noblock_validity,discard,noauto_da_alloc,errors=remount-ro,commit=1,max_batch_time=1,stripe=16,inode_readahead_blks=8 0 0
+f: now debug: /dev/vda /new ext4 rw,relatime,noblock_validity,discard,noauto_da_alloc,debug,errors=remount-ro,commit=1,max_batch_time=1,stripe=16,inode_readahead_blks=8 0 0
+f: now usrquota: /dev/vda /new ext4 rw,relatime,noblock_validity,discard,noauto_da_alloc,debug,quota,usrquota,errors=remount-ro,commit=1,max_batch_time=1,stripe=16,inode_readahead_blks=8 0 0
+f: now resuid=5: /dev/vda /new ext4 rw,relatime,noblock_validity,discard,noauto_da_alloc,debug,quota,usrquota,resuid=5,errors=remount-ro,commit=1,max_batch_time=1,stripe=16,inode_readahead_blks=8 0 0
+f: refused: no_mbcache
+f: now i_version: /dev/vda /new ext4 rw,relatime,noblock_validity,discard,noauto_da_alloc,debug,quota,usrquota,resuid=5,errors=remount-ro,commit=1,max_batch_time=1,stripe=16,inode_readahead_blks=8 0 0
+f: refused: nosuch=1
+fcd36a2848310c12
+f: mb_max_to_scan=100
+f: mb_group_prealloc=64
+f: inode_goal=20
+f: reserved_clusters=100
+f: refused: max_writeback_mb_bump=64
+f: msg_ratelimit_burst=11
+f: refused: nosuch=1
+f: kernel: EXT4-fs (vda): re-mounted 6b64656d-6f00-4000-8000-000000000015 ro.
+f: kernel: EXT4-fs (vda): re-mounted 6b64656d-6f00-4000-8000-000000000015 r/w.
+f: kernel: EXT4-fs (vda): re-mounted 6b64656d-6f00-4000-8000-000000000015.
+f: kernel: EXT4-fs (vda): re-mounted 6b64656d-6f00-4000-8000-000000000015.
+f: kernel: EXT4-fs (vda): re-mounted 6b64656d-6f00-4000-8000-000000000015.
+f: kernel: EXT4-fs (vda): re-mounted 6b64656d-6f00-4000-8000-000000000015.
+f: kernel: EXT4-fs (vda): re-mounted 6b64656d-6f00-4000-8000-000000000015.
+f: kernel: EXT4-fs (vda): re-mounted 6b64656d-6f00-4000-8000-000000000015.
+f: kernel: EXT4-fs (vda): can't disable delalloc during remount
+f: kernel: EXT4-fs (vda): re-mounted 6b64656d-6f00-4000-8000-000000000015.
+f: kernel: EXT4-fs (vda): re-mounted 6b64656d-6f00-4000-8000-000000000015.
+f: kernel: EXT4-fs (vda): re-mounted 6b64656d-6f00-4000-8000-000000000015.
+f: kernel: EXT4-fs: Cannot change data mode on remount
+f: kernel: EXT4-fs (vda): re-mounted 6b64656d-6f00-4000-8000-000000000015.
+f: kernel: EXT4-fs (vda): re-mounted 6b64656d-6f00-4000-8000-000000000015.
+f: kernel: EXT4-fs: EXT4-fs: inode_readahead_blks must be 0 or a power of 2 smaller than 2^31
+f: kernel: EXT4-fs (vda): re-mounted 6b64656d-6f00-4000-8000-000000000015.
+f: kernel: EXT4-fs (vda): re-mounted 6b64656d-6f00-4000-8000-000000000015.
+f: kernel: EXT4-fs (vda): re-mounted 6b64656d-6f00-4000-8000-000000000015.
+f: kernel: EXT4-fs (vda): re-mounted 6b64656d-6f00-4000-8000-000000000015.
+f: kernel: EXT4-fs (vda): re-mounted 6b64656d-6f00-4000-8000-000000000015.
+f: kernel: EXT4-fs (vda): re-mounted 6b64656d-6f00-4000-8000-000000000015.
+f: kernel: EXT4-fs (vda): re-mounted 6b64656d-6f00-4000-8000-000000000015.
+f: kernel: EXT4-fs (vda): re-mounted 6b64656d-6f00-4000-8000-000000000015.
+f: kernel: EXT4-fs (vda): re-mounted 6b64656d-6f00-4000-8000-000000000015.
+f: kernel: EXT4-fs (vda): re-mounted 6b64656d-6f00-4000-8000-000000000015.
+f: kernel: EXT4-fs (vda): re-mounted 6b64656d-6f00-4000-8000-000000000015.
+f: kernel: EXT4-fs (vda): can't enable nombcache during remount
+f: kernel: EXT4-fs: Ignoring removed i_version option
+f: kernel: EXT4-fs (vda): re-mounted 6b64656d-6f00-4000-8000-000000000015.
+f: kernel: ext4: Unknown parameter 'nosuch'
+f: away
+f: mounted: ro,noload
+f: both: b3cd7666a63361ef 65aa7a683ba3659f e3b0c44298fc1c14
+f: donor: 4856077277214bf7 34f62878f4bcf427 e3b0c44298fc1c14
+f: far: 2bad0ea0d1d83a97 903aceb1d06d8804 e3b0c44298fc1c14
+f: files: 5926f1f2178521da beb23fffe5f7da81 e3b0c44298fc1c14
+f: from: a44050bfb418d562 60a06b2496edcea6 e3b0c44298fc1c14
+f: holes: 69369ec368aa41b3 60bbb3234ce24c6f e3b0c44298fc1c14
+f: jdata: f27994051262ecdf 1432ec2ab64d7488 e3b0c44298fc1c14
+f: large: 10c57e77ba2a5f2e f5349dd341f803da e3b0c44298fc1c14
+f: links: 29ec737626f2676a 72354044f05decd6 efb3d0a33e163c4f
+f: lost+found: 9b0d412f3d9572b9 e3b0c44298fc1c14 e3b0c44298fc1c14
+f: many: ed6c9123c6debf9b 3590ede3a341b080 e3b0c44298fc1c14
+f: marked: 46ea4ca1789f22c0 03768e7e5bf73aaa e3b0c44298fc1c14
+f: marks: e284a36464bde5c3 bd90d40985c40aba e3b0c44298fc1c14
+f: named: 2045bd5d28be51dd d5cf4590362b93d2 e3b0c44298fc1c14
+f: other: 8b58e58a7bc3810c 2c4b3fe7bd41aa1d e3b0c44298fc1c14
+f: small: 49d2d36024d097c1 dd79153e5ab74133 e3b0c44298fc1c14
+f: words: df6dcbc6d044753f 09465998c51c1277 e3b0c44298fc1c14
+f: mounted: nodelalloc,user_xattr,data_err=abort
+f: both: b3cd7666a63361ef 65aa7a683ba3659f e3b0c44298fc1c14
+f: donor: 4856077277214bf7 34f62878f4bcf427 e3b0c44298fc1c14
+f: far: 2bad0ea0d1d83a97 903aceb1d06d8804 e3b0c44298fc1c14
+f: files: 5926f1f2178521da beb23fffe5f7da81 e3b0c44298fc1c14
+f: from: a44050bfb418d562 60a06b2496edcea6 e3b0c44298fc1c14
+f: holes: 69369ec368aa41b3 60bbb3234ce24c6f e3b0c44298fc1c14
+f: jdata: f27994051262ecdf 1432ec2ab64d7488 e3b0c44298fc1c14
+f: large: 10c57e77ba2a5f2e f5349dd341f803da e3b0c44298fc1c14
+f: links: 29ec737626f2676a 72354044f05decd6 efb3d0a33e163c4f
+f: lost+found: 9b0d412f3d9572b9 e3b0c44298fc1c14 e3b0c44298fc1c14
+f: many: ed6c9123c6debf9b 3590ede3a341b080 e3b0c44298fc1c14
+f: marked: 46ea4ca1789f22c0 03768e7e5bf73aaa e3b0c44298fc1c14
+f: marks: e284a36464bde5c3 bd90d40985c40aba e3b0c44298fc1c14
+f: named: 2045bd5d28be51dd d5cf4590362b93d2 e3b0c44298fc1c14
+f: other: 8b58e58a7bc3810c 2c4b3fe7bd41aa1d e3b0c44298fc1c14
+f: small: 49d2d36024d097c1 dd79153e5ab74133 e3b0c44298fc1c14
+f: words: df6dcbc6d044753f 09465998c51c1277 e3b0c44298fc1c14
+f: kernel: EXT4-fs (vda): unmounting filesystem 6b64656d-6f00-4000-8000-000000000015.
+f: kernel: EXT4-fs (vda): mounted filesystem 6b64656d-6f00-4000-8000-000000000015 ro without journal. Quota mode: none.
+f: kernel: EXT4-fs (vda): unmounting filesystem 6b64656d-6f00-4000-8000-000000000015.
+f: kernel: EXT4-fs (vda): mounted filesystem 6b64656d-6f00-4000-8000-000000000015 r/w with ordered data mode. Quota mode: none.
+rights from the disk:  3564988267  3290159033 chmod 0  47310803 trusted 1 security 0 get 3
+handles:  0  8  0  8  0  8 open 0  2583043910 open 0 open 0 another -116 none -116
+places in a directory:  3 back 0 to yes more yes end yes bad -22
+where small ones lie:  0  1  0x301 words 0  1 turned -22 words 0  1
+of the whole: extend -1 add -22 tune 0
+sealed files: 0:0  0  4c6bcdafe644dc5e 1:0  0  560e66dc31c209d0 4096:0  0  fb5c5762fdf1ff2e 5000:0  0  a4cc7c38ee54ca6e 700000:0  0  2da2ffea540f2c24 read 2166136261 again -17 write -1 read 3305896031 again -17 write -1 read 1224958918 again -17 write -1 read 936745971 again -17 write -1 read 4280034585 again -17 write -1 tree 4096  4163261604
+locked files: key 0  eaf7d847e0b4b0f8302dbc6c3af93922 policy 0 again 0 get 0  0201040300000000eaf7d847e0b4b0f8302dbc6c3af93922 link 0 short 0 moved 0 from outside -18 dir 0  4
+ names 35 their sum 3271561878 sums 3191411146 link 88  1045898666  2 its size 88 key away 0  0 names 35 open -2 make -126 link no
+  key again 0 names 35 their sum 3271561878 sums 3191411146 link 88  1045898666  2 its size 88 key away 0  0 names 35 open -2 make -126 link no
+swapon: swap1: file has holes
+f: no swap on 1
+1
+f: swapped on 0
+shut down:  0  0 write -5 make -5 sync -5 again 0
+f: mounted: nodelalloc,user_xattr
+synced
+shut down:  0  0 write -5 make -5 sync -5 again 0
+f: mounted: nodelalloc,user_xattr
+synced
+shut down:  0  0 write -5 make -5 sync -5 again 0
+f: mounted: nodelalloc,user_xattr
+synced
+f: kernel: EXT4-fs warning (device vda): ext4_group_extend:1869: need to use ext2online to resize further
+f: kernel: EXT4-fs warning (device vda): verify_group_input:136: Cannot add at group 77 (only 1 groups)
+f: kernel: EXT4-fs (vda): shut down requested (1)
+f: kernel: Aborting journal on device vda-8.
+f: kernel: EXT4-fs (vda): unmounting filesystem 6b64656d-6f00-4000-8000-000000000015.
+f: kernel: EXT4-fs (vda): recovery complete
+f: kernel: EXT4-fs (vda): mounted filesystem 6b64656d-6f00-4000-8000-000000000015 r/w with ordered data mode. Quota mode: none.
+f: kernel: EXT4-fs (vda): shut down requested (0)
+f: kernel: EXT4-fs (vda): unmounting filesystem 6b64656d-6f00-4000-8000-000000000015.
+f: kernel: EXT4-fs (vda): mounted filesystem 6b64656d-6f00-4000-8000-000000000015 r/w with ordered data mode. Quota mode: none.
+f: kernel: EXT4-fs (vda): shut down requested (2)
+f: kernel: Aborting journal on device vda-8.
+f: kernel: EXT4-fs (vda): unmounting filesystem 6b64656d-6f00-4000-8000-000000000015.
+f: kernel: EXT4-fs (vda): recovery complete
+f: kernel: EXT4-fs (vda): mounted filesystem 6b64656d-6f00-4000-8000-000000000015 r/w with ordered data mode. Quota mode: none.
+f: mounted: nodelalloc,user_xattr
+f: both: b3cd7666a63361ef 65aa7a683ba3659f e3b0c44298fc1c14
+f: donor: 4856077277214bf7 34f62878f4bcf427 e3b0c44298fc1c14
+f: far: 2bad0ea0d1d83a97 903aceb1d06d8804 e3b0c44298fc1c14
+f: files: 5926f1f2178521da beb23fffe5f7da81 e3b0c44298fc1c14
+f: from: a44050bfb418d562 60a06b2496edcea6 e3b0c44298fc1c14
+f: holes: 69369ec368aa41b3 60bbb3234ce24c6f e3b0c44298fc1c14
+f: jdata: f27994051262ecdf 1432ec2ab64d7488 e3b0c44298fc1c14
+f: large: 10c57e77ba2a5f2e f5349dd341f803da e3b0c44298fc1c14
+f: links: 29ec737626f2676a 72354044f05decd6 efb3d0a33e163c4f
+f: lost+found: 9b0d412f3d9572b9 e3b0c44298fc1c14 e3b0c44298fc1c14
+f: many: ed6c9123c6debf9b 3590ede3a341b080 e3b0c44298fc1c14
+f: marked: 46ea4ca1789f22c0 03768e7e5bf73aaa e3b0c44298fc1c14
+f: marks: e284a36464bde5c3 bd90d40985c40aba e3b0c44298fc1c14
+f: named: 2045bd5d28be51dd d5cf4590362b93d2 e3b0c44298fc1c14
+f: other: 8b58e58a7bc3810c 2c4b3fe7bd41aa1d e3b0c44298fc1c14
+f: sealed: 66288eefc8f83155 9dbb26debcecdb86 e3b0c44298fc1c14
+f: small: 49d2d36024d097c1 dd79153e5ab74133 e3b0c44298fc1c14
+f: words: fcd3dbfec22ef451 09465998c51c1277 e3b0c44298fc1c14
+held without a name:  0  0  0 last 25 sync 0 read 100  4015040208

@@ -1,0 +1,14 @@
+;; bin/ladder batch x-mods: a unit, functions of gcc's object of it, a run-time check of a size they make, at how many places there and in the Rust's object, and: less (the unit is in part: a run-time size check fewer than gcc's), narrower, same, not read; the size that is missing or the cause (plan/checks-less.tsv)
+drivers__md__dm-ioctl	__find_device_hash_cell list_devices retrieve_status	strnlen read	4	3	same	list_devices' checks of a name and of an id share one call (read in both objects)
+drivers__md__dm-table	dm_table_create	memset write	1	0	same	the first 8 bytes for each of a table's targets, in a block of 88 for each: it stands in the Rust and LLVM proves it, gcc keeps it (read in the text and in gcc's object)
+fs__ext4__ioctl	__ext4_ioctl	memset write	1	0	same	the label's rest, at most 16 less its length, in an array of 17 from that length on: LLVM proves it by the condition before, gcc keeps it (read in the text)
+fs__ext4__ioctl	__ext4_ioctl ext4_ioctl_get_tune_sb ext4_ioctl_set_tune_sb ext4_sb_setparams	strnlen read	5	4	same	the checks of the mount options read and written share one call
+net__bridge__br_netlink	br_changelink	memcpy write	1	0	less	the target: the bridge's own address at the end of its net_device, whose length priv_len says (counted_by), through netdev_priv; c2r says it lost
+net__ipv4__esp4	esp_init_authenc	memcpy write	2	1	same	the checks of the two keys share one call
+net__ipv6__esp6	esp_init_authenc	memcpy write	2	1	same	the checks of the two keys share one call
+net__xfrm__xfrm_user	-	field c1197d2a at net/xfrm/xfrm_user.c:3190	1	0	less	the warning alone, no check of the object: the target is one of the six in xfrm_do_migrate's own frame, whose rest gcc knows; the field and the copy have 16 bytes each, and the loop ends at six
+net__xfrm__xfrm_user	-	field 13fcc7bf at net/xfrm/xfrm_user.c:3191	1	0	less	the warning alone, no check of the object: the target is one of the six in xfrm_do_migrate's own frame, whose rest gcc knows; the field and the copy have 16 bytes each, and the loop ends at six
+net__xfrm__xfrm_user	-	field ad9cd169 at net/xfrm/xfrm_user.c:3188	1	0	less	the warning alone, no check of the object: the target is one of the six in xfrm_do_migrate's own frame, whose rest gcc knows; the field and the copy have 16 bytes each, and the loop ends at six
+net__xfrm__xfrm_user	-	field 12abddee at net/xfrm/xfrm_user.c:3189	1	0	less	the warning alone, no check of the object: the target is one of the six in xfrm_do_migrate's own frame, whose rest gcc knows; the field and the copy have 16 bytes each, and the loop ends at six
+net__xfrm__xfrm_user	copy_to_user_state_extra xfrm_add_sa	strnlen read	6	3	less	a part of the same checks, of the target's size
+net__xfrm__xfrm_user	xfrm_add_sa	strscpy write	5	2	less	the target: the name in an algorithm's block just copied (attach_one_algo, attach_crypt, attach_aead and the two of authentication), whose length gcc has from kmemdup; c2r says it lost it

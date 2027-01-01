@@ -1,0 +1,8 @@
+;; bin/boot-user next with KERNEL=alp RUST=alp-9 (2026-12-28 14:00 UTC): the first kernel is alp-9, 2229 units in Rust; judged against the session from Alpine's C kernel. What the step said, its lines of time and verdict
+;; bzImage-sha256 62f157d4c174b5fc79d92b4fc7a372356f20fa69821566ff7ba627dec0b4d549
+ok: next: the machine halted, and e2fsck finds the disk clean
+;; arch/x86/boot/bzImage: 1369 files in 454232 ms
+;; fs/proc/version: compiled in 167614 ms
+;; arch/x86/boot/bzImage: 25 files in 1133520 ms
+ok: next: the vmlinux made in the machine, before the change, is the host's, gcc's and ld's, byte for byte
+ok: next: the session is results/user/next.txt, 61 lines

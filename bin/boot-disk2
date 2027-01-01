@@ -1,0 +1,32 @@
+#!/bin/bash
+# bin/boot-disk2 [DIR]: a boot of B4's kernel with two disks, the second only read (kdvmm -disk2, vmm/disk.go), with init/init-disk2.sh on Alpine's
+# busybox as the first program. The guest finds the second as /dev/vdb behind the first, reads the bytes that the file has (the digest is the
+# host's), and is refused each write; the first is written as ever; the file is the same afterwards. A line for each, `ok` or `WRONG`.
+# What it makes goes to DIR (the store's work/VERSION/b4/disk2). Needs /dev/kvm and the host's e2fsprogs; a few seconds.
+set -euo pipefail
+export LC_ALL=C
+repo=$(cd "$(dirname "$0")/.." && pwd)
+. "$repo/bin/lib/store.bash"
+case ${1:-} in -*) sed -n '2,6s/^# \{0,1\}//p' "$0"; exit ;; esac
+dir=${1:-$KERNEL_DEMO_WORK/b4/disk2} img=$KERNEL_DEMO_WORK/b4/a/out/arch/x86/boot/bzImage alpine=$KERNEL_DEMO_WORK/b4/alpine/alpine.img
+kd_disktools
+[ -f "$img" ] || { echo "boot-disk2: no $img (bin/ref-b4 config build)" >&2; exit 1; }
+[ -f "$alpine" ] || "$repo/bin/alpineimage" b4 > /dev/null
+mkdir -p "$dir"; t=$(mktemp -d "$dir/tree.XXXXXX"); trap 'rm -rf "${t:?}"' EXIT
+debugfs -R "rdump / $t" "$alpine" 2> "$dir/debugfs.err"; rmdir "${t:?}/lost+found"
+install -m 755 "$repo/init/init-disk2.sh" "$t/init"; chmod 755 "$t"
+python3 -I "$repo/init/mktree.py" "$t" "$dir/initramfs.cpio"
+mkdir "$t/one" "$t/two.d"; echo "the second disk's word" > "$t/two.d/word"
+rm -f "$dir/one.img" "$dir/two.img"
+mke2fs -q -t ext2 -b 1024 -d "$t/one" "$dir/one.img" 2048; mke2fs -q -t ext2 -b 1024 -d "$t/two.d" "$dir/two.img" 4096
+was=$(sha256sum < "$dir/two.img" | cut -d' ' -f1)
+"$repo/bin/kdvmm" -timeout 60s -mem 256 -irq -cmdline 'console=ttyS0 rdinit=/init initramfs_async=0' -initrd "$dir/initramfs.cpio" -disk "$dir/one.img" -disk-out "$dir/after.img" \
+  -disk2 "$dir/two.img" "$img" > "$dir/boot.txt" 2> "$dir/boot.err" || { cat "$dir/boot.err" >&2; exit 1; }
+bad=0
+is() { if tr -d '\r' < "$2" | grep -qF -- "$1"; then echo "ok: $1"; else echo "WRONG: not there: $1"; bad=1; fi; }
+for w in 'd: vda sectors 4096 only read 0' 'd: vdb sectors 8192 only read 1' "d: digest $was" "d: asked for writing, mounted ro, the second disk's word" 'd: a file is refused' 'd: the device is refused' \
+  "d: digest again $was" 'd: the first is written' 'd: the end'; do is "$w" "$dir/boot.txt"; done
+is 'kdvmm: system halted' "$dir/boot.err"
+if [ "$(sha256sum < "$dir/two.img" | cut -d' ' -f1)" = "$was" ]; then echo 'ok: the file is as before'; else echo 'WRONG: the file changed'; bad=1; fi
+e2fsck -fn "$dir/after.img" > "$dir/after.fsck" 2>&1 && debugfs -R 'cat /new' "$dir/after.img" 2>> "$dir/debugfs.err" | grep -qx word && echo 'ok: the first disk kept its new file' || { echo 'WRONG: the first disk'; bad=1; }
+exit $bad

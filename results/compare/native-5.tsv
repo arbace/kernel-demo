@@ -1,0 +1,543 @@
+# run: {"arbace": "8114a7f5282c5bc3584030cc0c5a13d58a801fe5", "build": "", "build_is_of_this_image": false, "bytes": 24186801, "c_vmlinux": "e2113e39985639c7953fab92316138e775ac22a69f559d9a92e3e7642d56a9cb", "calls": 346769, "cmdline": "console=ttyS0", "date": "2026-12-27T10:27Z", "differences": 27, "filled": ".altinstr_aux 497, .bss 4096, .notes 240, .exit.text 8433", "functions": 1582, "native": "78dcac4d28e0953ae20e7fcb0b56e568ea0a93acc9cbb0784c3d30cf4aaf16d0", "order_differences": 0, "order_held": 258320, "order_same": 811240, "reference": "k0", "rust_held_to_build": false, "version": "7.3.11", "vmlinux": "772b81bf091109e38463e2f5110131152ddebbe4be38f5aec16283d75954a9fa"}
+unit	rust_sha256	functions	shared	rust	entered	calls	bytes	differences	left_out	verdict
+arch__x86__boot__startup__gdt_idt	b10756a8a602a33e52c55f8f771d11a5de8aaa7db1fb04e0a9c0a32fff964b76	2	0	7	1	1	0	0	0	same
+arch__x86__boot__startup__map_kernel	c7aab1783f8320b976af966b24c7a9f35874be26f486d61d62d1f8b0e82d2fc6	1	0	6	0	0	0	0	0	not compared
+arch__x86__entry__common	747430fbec7f6578280967d218faba5cb501c3f281f051809ea507653e0b4909	0	0	0	0	0	0	0	0	no function
+arch__x86__entry__syscall_64	6e8b1b89afe7bce34314dc8c1420cded3e57f53cfd32b21f3e6e32f7f245b8ee	1	0	8	0	0	0	0	0	not entered
+arch__x86__entry__vdso__extable	cb02eb2fac377ef11d5c3e7da4b5a9f3a6f73f6776fc0fd0f08ee4f3e3045337	1	163	1	0	0	0	0	0	not entered
+arch__x86__entry__vdso__vdso64__vdso64-image	b47c8a04b3bd5f406ebe40a14ce630a028ec1589f5b90a761b06020cff5a319b	1	0	1	1	1	0	0	0	same
+arch__x86__entry__vdso__vma	3f0c0c78b17265ddffcbd8224d4c5c760484242233d060158750edfc2c6182c3	8	85	11	1	1	0	0	0	same
+arch__x86__events__amd__core	239784475fd90e4c6273af59b96aabc295985d3ade611c66b1a30bacb8c52577	37	269	63	4	10	91	0	1	same
+arch__x86__events__amd__ibs	d107769f6234a7d4fe3b8dd31aa8daac67510b54d6ac55361378c89a81656bf5	25	275	70	1	1	0	0	0	same
+arch__x86__events__amd__lbr	e424ea92a58b6b0ebc599410c181ebc3aa6d31884ced3fa78680406b5dac58e4	9	308	16	1	1	0	0	0	same
+arch__x86__events__core	02b5d6068078c958976386f1ba72cacdb360e6b453f876515aedb43234948be0	71	363	107	7	8	123	0	2	same
+arch__x86__events__intel__bts	0ab4a5b50bfe49e43d1f53e4f52259fbf1bc83ab3fba3178e08a9e86e71a327b	13	315	22	1	1	0	0	0	same
+arch__x86__events__intel__core	a45c3ca0a83f167685b257fa7986838d18f02532503a56fa570461a3022ef2b9	116	415	217	1	1	0	0	0	same
+arch__x86__events__intel__ds	8cc5401b0699ee96bcd09521849ce0eeaa329c8779fd90dd8d9cdb6dfa0d18b8	47	363	106	0	0	0	0	0	not entered
+arch__x86__events__intel__knc	f37e6ee9dfb00f1cec25ab89019013127bb96384be39d64bb4f1085d66c3f2c8	7	230	9	0	0	0	0	0	not entered
+arch__x86__events__intel__lbr	37b0c472f43e9a5874a95abbde06f95950940f7dfea6419d1292be34a0523d74	37	335	70	0	0	0	0	0	not entered
+arch__x86__events__intel__p4	0437a59c7c9aacf1e83393bea72b8cf34eba3abd325c91f1f947062fa953ee24	13	323	30	0	0	0	0	0	not entered
+arch__x86__events__intel__p6	05f2c069c4473f7debdcf926a62ac351dcd91b479f82dc54c85a8adcf5fc3060	7	303	7	0	0	0	0	0	not entered
+arch__x86__events__intel__pt	a1b4ab10bccf4ca7a719bf7cbdbd1044ff1b03fff7012e499c96b1820e99cf88	34	304	70	1	1	0	0	0	same
+arch__x86__events__msr	ce5f8f63f13cb5e093501691d34f45748c92a7999066dfaa9fe19e82a071ae77	12	270	14	6	8	565	0	0	same
+arch__x86__events__probe	ad8c02ca6263617ae976bc62403ad1a067f04e86cf0ff0f80e5f0ac54415da81	2	3	2	1	1	56	0	0	same
+arch__x86__events__utils	40453ed59d6991594b2773a36f285e02cfb2a7165a7aad0620f3c851396d687a	3	169	5	0	0	0	0	0	not entered
+arch__x86__events__zhaoxin__core	fb0ce04d31de6a0f4118f4acb614258cf7ffc26a988ddd8ff8e0e8c9a7771562	10	360	15	0	0	0	0	0	not entered
+arch__x86__kernel__alternative	3b6ff15c0acdc9c2eb7d3d4256d4df0ad9db359e2df1746455265ad4cc5e9e55	26	289	67	13	322	6222	1	399	differs
+arch__x86__kernel__apic__apic	c3bfe52de9e834c67dd3091dd312c888a872a3b41736c252a4aa76036fdae157	57	295	97	17	18	1820	0	1	same
+arch__x86__kernel__apic__apic_common	266ad6606c437ce152a70aae7f5ec7d922acbe33b1905aa1a47013805ff5b534	4	8	4	0	0	0	0	0	not entered
+arch__x86__kernel__apic__apic_flat_64	1d59f6e53a3d4d5464c8de097243ff91f09dee8d12c9a7c38e7c768cd45a4c37	4	7	4	2	3	0	0	0	same
+arch__x86__kernel__apic__apic_noop	93897e47c1aea6cc6c1960ca41cfa4def52397186384a7b6a25d1b2263c5ab0a	13	89	13	0	0	0	0	0	not entered
+arch__x86__kernel__apic__hw_nmi	ab117a6d4b7c5bbeda4bd2b96b0bb1cc48b995079e337f959a7aa5ccc70a68e4	4	55	4	1	1	40	0	0	same
+arch__x86__kernel__apic__init	54c2d43f4330e2754e950c9040f9718ea76cb5fd0f08e43218df75eeb648b355	2	10	4	2	2	337	0	13	same
+arch__x86__kernel__apic__io_apic	77405ac41f28149ddaf12ed2cf11559d284f74456ac8964a19a26d0dc83b701f	50	240	121	6	6	45	0	0	same
+arch__x86__kernel__apic__ipi	21310c2267d1bdec715746fe78987de81e22c5877f09aeec8184108423850a36	10	27	12	0	0	0	0	0	not entered
+arch__x86__kernel__apic__probe_64	1a8917a137a021b0c376b8e9a3b0a9de959855908cb0afcb8399430b8aad9048	2	4	2	1	1	322	0	0	same
+arch__x86__kernel__apic__vector	526e94e43a04a025901f7a756170b7590d3a9d842a70551c0b28d1121e7c65a6	25	298	73	6	21	1894	0	0	same
+arch__x86__kernel__apic__x2apic_cluster	5997279f3b444cc90f8d7a56dc30be5c7120f26ba92b64bec0370a7aa5240129	5	145	7	1	1	0	0	0	same
+arch__x86__kernel__apic__x2apic_phys	a39c516f32dd54f590aecba14acafc8131382fed842dd415a84035903af4798f	7	131	9	1	1	0	0	0	same
+arch__x86__kernel__bootflag	f45ffdc3dda563f56fac40d3084e88baa5aaafc19b85b868c7e3514174a74cd4	1	11	5	1	1	0	0	0	same
+arch__x86__kernel__cpu__amd	7402a76d033e216e3c53199b6aa4efc7838e7e1139bdf0a08f46820cfc81e4ca	13	109	36	6	7	62	0	0	same
+arch__x86__kernel__cpu__aperfmperf	19fc3970060505ba0e942374dac87eeea274187f80fa51b83fcd10c9d7f35254	4	97	6	1	1	0	0	0	same
+arch__x86__kernel__cpu__bugs	6bdaecd81d1119ea6092b0a82fad4280624aee09d6832fbcff51377e541fc912	39	197	122	3	3	8	0	1	same
+arch__x86__kernel__cpu__cacheinfo	d0c60f6bb3acbdf2a6e46715fbe281f002e0362e297c74809eebd7a31c90b673	18	243	38	5	5	718	0	0	same
+arch__x86__kernel__cpu__capflags	b1b78e39ddf454e4083a54466d381aa2d74f66d4f95e9da82534abe060d5b46b	0	0	0	0	0	0	0	0	no function
+arch__x86__kernel__cpu__centaur	2c4213f7366cd68cd13feaac13b900e4484cb56469b5d4eddf7d974a359c4e88	2	99	3	0	0	0	0	0	not entered
+arch__x86__kernel__cpu__common	3d7aa80ef25b76f18dbb6016cc996988d2f0699d191a1714bd49a84e6b868c87	35	300	82	21	167	959	0	2	same
+arch__x86__kernel__cpu__cpuid-deps	7c985d2940f2712c6bc145473997b2f85c1c0a4dd348e7dd19a13a10dd568aaa	3	100	6	3	7	56	0	0	same
+arch__x86__kernel__cpu__cpuid_0x2_table	8f684a74b25d727a320cce5c281cb3eb3e5d72c79c28e992344430a09590cb47	0	0	0	0	0	0	0	0	no function
+arch__x86__kernel__cpu__cpuid_parser	6dfd6b223ab920fa3ddb278b5098f05a4c3d57ef8660e10701bf46a90906292e	4	84	14	2	6	160	0	0	same
+arch__x86__kernel__cpu__feat_ctl	4acbe585643b3e7691ea6c679fbfd00b28a3af60d9bc2da3a9cbdb6900d93e74	2	100	3	0	0	0	0	0	not entered
+arch__x86__kernel__cpu__hygon	8690cbc4823ba63c725f7ce8c8689000629c184e141ef8ed21fcc6076bcdfb52	4	102	4	0	0	0	0	0	not entered
+arch__x86__kernel__cpu__hypervisor	c2f64f517cf7cf421a4245355e547a1412b68766872e9a8d93d0a7692a6cbd2a	2	13	4	1	1	1263	0	1	same
+arch__x86__kernel__cpu__intel	a37db121ae6f8af6a9e3d949784619a43100344002fb1c4136bc95f366872d40	7	108	15	1	2	0	0	0	same
+arch__x86__kernel__cpu__match	34143321f7bc9e4920125dbc1ab4b34eccb51ab09de5b352761b611bd202de68	2	84	2	1	19	0	0	0	same
+arch__x86__kernel__cpu__microcode__amd	b703e0a6bf3116ed7c0993de8d0261c3c110af365a668065c1fe40faff7f7dd2	12	163	43	1	1	0	0	0	same
+arch__x86__kernel__cpu__microcode__core	8c2074cf017224097b2952678a7d06c92d70eb6e61fcff12ffe3c45b4dfa2ffd	9	145	17	3	5	3	0	0	same
+arch__x86__kernel__cpu__microcode__intel	154bbe0d2be4bd5d8f5a95170ef1ebad56acc1f6a018cfcfc3917c57fd51d6e8	13	166	42	1	1	8	0	0	same
+arch__x86__kernel__cpu__mshyperv	302cfcff6d4eaad10a6b272f0480cbc94e940871ded9b732d94866f703c087ca	10	316	9	1	1	0	0	0	same
+arch__x86__kernel__cpu__perfctr-watchdog	a674fa52ad2805b804e496370d5eb983a908d0cba9e8cc03cea70e1708680fa6	4	94	6	0	0	0	0	0	not entered
+arch__x86__kernel__cpu__powerflags	99a2ea4574ba1ed06b568f6038d1b5bc7ffd9113d141621203cf4aba5fd0a9a7	0	0	0	0	0	0	0	0	no function
+arch__x86__kernel__cpu__rdrand	6e526192b99c94c528b2c8bc1ba049d9830fff805a9ff6ce639894615c783a65	1	85	1	1	1	0	0	0	same
+arch__x86__kernel__cpu__scattered	860f16984ab3ab6b615228c0d5bad3ea89d0e6fa58a984921a56d2099f5b8191	1	92	1	1	2	0	0	0	same
+arch__x86__kernel__cpu__topology	388487469d6e246e0a1d8bf0d98078ce349d22f45290f89b67240c1489717893	9	111	22	5	8	88	0	1	same
+arch__x86__kernel__cpu__topology_amd	aca8aeaaada898c7daa4689fe17801044b0be1b51999c75f6523601813eb95bd	2	102	9	1	2	0	0	0	same
+arch__x86__kernel__cpu__topology_common	147a28ec54a9cdbeaa2e69357756f400574725aeb4f6a6b7d242c90e47de9eb3	5	105	12	3	6	380	0	0	same
+arch__x86__kernel__cpu__topology_ext	91783e6427c8d9fbdd546171309e7fa7b2f4bc52edc428a2c86134c03d14bd7a	1	93	3	0	0	0	0	0	not entered
+arch__x86__kernel__cpu__tsx	d93a592090a9a3d55ac65eef20765721a19a6574c8e89c5e78ab5779a5e19bcb	3	98	8	1	1	4	0	0	same
+arch__x86__kernel__cpu__umwait	75ff8f6aada0dfe4f15ddce9e0c444921e4e84ce7cf6a0d0de8bb2d00c3789aa	9	160	12	1	1	0	0	0	same
+arch__x86__kernel__cpu__vmware	87b3557d1d4539eb3930abd143b713580ac541e76302ff2b826458d37c026fc8	10	165	25	1	1	0	0	0	same
+arch__x86__kernel__cpu__zhaoxin	8eb2a4fa869a0e0a6370aac4e87b842ddc2cef6b8e96a6b4329d485903aed645	2	99	3	0	0	0	0	0	not entered
+arch__x86__kernel__dumpstack	bd9c545e8368b040942dc4c7c8f5016059f295b201a8d0872409bf60544ac902	16	73	22	0	0	0	0	0	not entered
+arch__x86__kernel__dumpstack_64	06983f2b35544ef84c5ac8def5e0f93d4f6f7bc727c701f86117d2b98bd6cbbf	3	57	5	0	0	0	0	0	not entered
+arch__x86__kernel__e820	a82a1f9c3269fb7be33810e2962791d8b8afca50a8b59c383c23840af1edf589	26	86	45	17	8124	3298	0	1	same
+arch__x86__kernel__ebda	799ace2d749adbf5f4fb6d6d1eda939be0ff016690cab56219be3f1d13ab44ad	1	15	1	1	1	60	0	0	same
+arch__x86__kernel__fpu__bugs	d304807c3aa20698ce16ca140e4ebadef4056ac2fd1993d9a31e1c380ef7e756	1	88	1	0	0	0	0	0	not entered
+arch__x86__kernel__fpu__core	37ac7c82cecc41757886bda4b37ff0123823b4acfe3675bee3060c662598e424	19	289	30	7	60	12427	0	0	same
+arch__x86__kernel__fpu__init	b38cb06e2034c3c9c1a9899769e965c13611797b181430902b1137d37105e258	2	156	8	2	3	10	0	1	same
+arch__x86__kernel__fpu__regset	bb775ae76c992f7dfcf1be8e25075fad044c0311b4b905710a708751fb9b3c31	4	153	9	0	0	0	0	0	not entered
+arch__x86__kernel__fpu__signal	8bc1764f95da1657b78a175da92751022bfd0dc7df016cf313800a534d54c2f9	4	208	23	1	1	0	0	0	same
+arch__x86__kernel__fpu__xstate	9dd223711e4fc6746d4f397c05c8b97ec75eb5324825cca4c79b78201041646a	18	216	57	4	25	168	0	1	same
+arch__x86__kernel__head64	e5800192eff31b9131bcec043a2bb565b8cd3d7646f821c1376a459a2ae3992e	6	54	13	6	10	16440	0	1	same
+arch__x86__kernel__hpet	6c51fdf2bcadde4850c9872b39b6ea336f4519b3d60144dfe2d692da4f42aaf0	14	110	32	2	2	0	0	0	same
+arch__x86__kernel__hw_breakpoint	c1c60999b0383b97728a8ab4641b93c32dabf13ce82612928df9439ec48ce3d3	11	254	17	1	1	0	0	0	same
+arch__x86__kernel__i8253	970d67762471d435aca51926a90ad47b2d7fc659491ae5af09fff58633efbd3f	1	97	2	1	1	164	0	0	same
+arch__x86__kernel__i8259	5b4cdb6941305726bacedc1ce9db68ba1e0511c3034f555a4f15903d60a73ae0	21	55	25	7	13	188	0	0	same
+arch__x86__kernel__idt	9104efbb9f9b00608024f86eee274369932382cc8e460e12d541304180f265f0	8	12	15	7	7	880	0	1	same
+arch__x86__kernel__io_delay	754863360206f9d19e22013231cd49a6d7c9f1a9882ba6f548767c5f3ca832ef	4	4	4	1	1	0	0	0	same
+arch__x86__kernel__ioport	bb8306c66925b7b466a30a3a825571b9bca9a1d731ee57aadff5bf790bc4ac38	3	13	7	0	0	0	0	0	not entered
+arch__x86__kernel__irq	d0a38f8f9b77837f7c0a9c07464d22e3be5137ab277e39d09f1ae46da5e286af	8	181	14	1	1	8	0	0	same
+arch__x86__kernel__irq_64	0035cb53b5f9a54907413df9d60a5a8de41f19e1d77e566c1e90512e544ab230	1	0	2	1	1	8	0	0	same
+arch__x86__kernel__irq_work	ed77722f3dbef93c08b0700b3c96d0795089eb1e34b2f97e25473262c4e27f3c	4	252	6	0	0	0	0	0	not entered
+arch__x86__kernel__irqinit	d5c9e739700dae5840bc2b068b39d99ae6a56954704ae25da1a1395fb86d022f	3	165	3	3	3	0	0	3	same
+arch__x86__kernel__kdebugfs	37dc290c7058646b2627a7c3310773ac23f032616a19365d90bd00fd787ba740	1	37	1	1	1	8	0	0	same
+arch__x86__kernel__kvm	0afd6841f45e7e352b7133abc4231ff16da1bc08e73d41b86fde7a89c3efa3c4	27	321	46	6	15	1470	0	4	same
+arch__x86__kernel__kvmclock	6e952e9570a75e9bae4bfcc658228dd6970d6a3480e71a5894a4e7b3468fd876	17	163	24	7	341	3669	0	1	same
+arch__x86__kernel__mpparse	cfdd8f6793afecf58073585122fb9d6f30187d1ead42a93615efae485729edd1	7	148	31	5	5	0	0	1	same
+arch__x86__kernel__nmi	152f3d2fdd679fe3acae8d6a6ebae1f7d2e34060a81530f6789452986c40dc2a	9	281	17	4	5	88	0	0	same
+arch__x86__kernel__paravirt-spinlocks	2e89fbd75d03c9fcef8139970f375ad98648725410282a1c283afea8675ebcb4	0	0	0	0	0	0	0	0	no function
+arch__x86__kernel__paravirt	621f010ae92dfb0e96bf0dd048c36f5fbf631354dd223fe3e3e2bfe575c82408	2	65	3	1	1	210	0	0	same
+arch__x86__kernel__pci-dma	d600ec70919ecc0d5bc103cba193b32d42a6d7cc305ab22481128eadcd8d50c0	3	83	6	2	2	0	0	0	same
+arch__x86__kernel__perf_regs	346b50459169f890da643deffce2f9cf346edd3c43453c5af263d54cdad24d9c	4	166	4	0	0	0	0	0	not entered
+arch__x86__kernel__platform-quirks	500dc8fea5bdcd4fb8a0ec0718fa8235b74321fa354de4be282503205057b65a	2	13	2	1	1	20	0	0	same
+arch__x86__kernel__probe_roms	c849e74ba2d6437be21a1a2a9d4a775a053768e7919303990c6c24a190e276e5	4	123	9	1	1	36	0	0	same
+arch__x86__kernel__process	4254918d74f71fd15bff853d921648e4fbfb54a9ab0a75bf4de2c19340940459	29	381	55	6	54	67312	0	1	same
+arch__x86__kernel__process_64	1bd67d67be78b49b2e16228abee01641d4dfb9d28ce9b2c6cb55f10e3aed3fd0	15	311	44	2	87	4820	0	0	same
+arch__x86__kernel__ptrace	8997ba578a56a12a1d3ea49db46012643710975e13602120c4ce645934319862	11	191	31	1	1	12	0	0	same
+arch__x86__kernel__pvclock	3887c84b685958643e4f8a21e68210e09cd5cbd4de4fc0838267e234e49a593d	10	18	11	7	344	2721	0	0	same
+arch__x86__kernel__quirks	4a583e37c8da8def5063e14d984527962f244e38ce8359facbee70c67a41326e	10	128	19	1	1	1	0	0	same
+arch__x86__kernel__reboot	4a2ca381f32c70b10ecfe2cd862706ff47a00a402ab4c99ca25f3bcb77bfdf05	20	24	21	1	1	0	0	0	same
+arch__x86__kernel__resource	ac106c08f04f396bd2cb1c9d84af85efb01480bef4fe3e9040528c2c9ab1ebbd	1	0	2	0	0	0	0	0	not entered
+arch__x86__kernel__rtc	38dee2e69e10c0ad79a7db1a3d37575fe3e2a1eaaac3637810bbdde5e60cfcde	6	67	7	2	2	5290	0	0	same
+arch__x86__kernel__setup	525c14ba837ad1e3880467a735ac8d10c267c57775d0542aa3de9f94e1b81c5b	7	164	25	7	7	462	0	2	same
+arch__x86__kernel__signal	73f67d0145b7ab08f0e48ebcb172f98e45229155d318c9b8642072b3ee351493	7	184	14	1	1	282	0	0	same
+arch__x86__kernel__signal_64	f7d1af5c253a1e92a5db03f75a11bd9c217d5e00ab5f2c43064c6d96225eb18d	2	259	8	0	0	0	0	0	not entered
+arch__x86__kernel__stacktrace	79b1842ce55ed23c5c8ea47e827a076efe05a85a0cd06f1a3742154bc953a821	5	67	5	0	0	0	0	0	not entered
+arch__x86__kernel__static_call	539e9f565cae4cf46da0f4bed65d6b801a05c67f20d7ac389739231ededeb030	2	90	8	1	37	1658	0	114	same
+arch__x86__kernel__step	0d34c707d1ae701daa4645270fcd55f4f11ef4e3d0d05e856c739837a9da74a7	5	96	8	1	17	153	0	0	same
+arch__x86__kernel__sys_x86_64	a805c5ff28bda6f5cfc9492e66118eba3e94e2f3ff544077c9b11bf64b92b6ea	4	173	11	0	0	0	0	0	not entered
+arch__x86__kernel__time	003e866929919bc3b69c2a19ec82c6e4d0c673fedaefa2b89a25fdec56f0f353	6	166	7	4	8	355	0	1	same
+arch__x86__kernel__trace_clock	7592d86399bb4b400601af5b6976b6043b188fd4dabde69a03df69988ce0e1e0	1	1	1	0	0	0	0	0	not entered
+arch__x86__kernel__traps	1ba118afd9580e8d91aa9f61cd8b974afe6beabbbd2ab92b55870c403656a9ca	25	331	71	2	2	13122	1	0	differs
+arch__x86__kernel__tsc	622b962a2d72c56f6becb0aab130d67ada51add292177c6d569c2d6750ca81f6	30	223	56	9	378	3426	0	2	same
+arch__x86__kernel__tsc_msr	d13088f7a0736a642a717e1462f9d76678515c936a4623dcf7318c7212f622c7	1	95	1	0	0	0	0	0	not entered
+arch__x86__kernel__tsc_sync	8866a61ab29b8dfd923165ce4bab88d02ab80aad251f8b90e51f884d2e26ef9d	5	98	6	2	2	84	0	0	same
+arch__x86__kernel__unwind_guess	0552059ac42abf4ccd51378c4cf1e7e491bfd5565b47e93f6cb05f4e8d7a47c2	4	59	6	0	0	0	0	0	not entered
+arch__x86__kernel__vsmp_64	274bd9b7e0879b36aeb24b77e20531c57f560dab5cb1a302faaeacc9c0ad61df	1	0	1	1	1	0	0	0	same
+arch__x86__kernel__x86_init	88c53134808a51288e7ee43772211d6d8fb6890e360f2812e76a15600605fe07	23	178	26	4	6	0	0	0	same
+arch__x86__lib__cmdline	19a52456ff4b236748dab7467521dd2d64bcbad39152987ce222363949d4c848	2	0	5	2	9	4	0	0	same
+arch__x86__lib__copy_mc	64e24121a7595416afeb8c00d553a8143dd93eab26397eb93a3d6f52b3f830f1	3	93	5	0	0	0	0	0	not entered
+arch__x86__lib__cpu	8468743e480e1ffafe5e61ef2bf56c2849e51e0e55c177001d82ed15ecc988d0	5	71	7	2	6	0	0	0	same
+arch__x86__lib__csum-partial_64	5256c243683606b69700b9f6bf198949e67583c7dd04d3c89851a57b31d73cef	2	0	6	0	0	0	0	0	not entered
+arch__x86__lib__csum-wrappers_64	e67b7fd95eecbce76242d66ea6a6cf2c8484777574af93aa01cfa087992807f4	3	4	3	0	0	0	0	0	not entered
+arch__x86__lib__delay	d02125e44132c2466908bc7ce7053fa50e1df420b8e84325a255c4d5adc32bda	13	87	16	4	82	656	0	0	same
+arch__x86__lib__inat	16a1e6f0c8a01bc530f73793bc969fb2b73dca22a097ab82df137e7fb8c4485f	6	0	11	1	60	0	0	0	same
+arch__x86__lib__insn-eval	c4af37c69e394097ea79b5dd67808705fda1bda222b8a41674cc475a70c82a99	14	51	34	0	0	0	0	0	not compared
+arch__x86__lib__insn	7f49d0ece169c2c32b67b3ff301da8698fdbf3bd64dfdad9c5d6b7f83f964a42	10	1	52	9	180	7095	0	165	same
+arch__x86__lib__iomem	de2439352d10f78815ae757cf5151b57d4f4855e76dc1be38a6f8ebebf11bcc1	3	2	6	0	0	0	0	0	not entered
+arch__x86__lib__misc	217f7dccd5a977f84ec7e53bb6caa08c79732cec93463c5c5e47f30fbde58ea6	1	0	1	0	0	0	0	0	not entered
+arch__x86__lib__msr-reg-export	b4c4cdcf4751b43e0705bcbc326227abc2debe4ac33182213b3a320182d77212	0	0	0	0	0	0	0	0	no function
+arch__x86__lib__msr	63b602974eecf4f43dee0fc42835879cadfeba67bf5650ade9ac3d140a7072a6	4	7	7	0	0	0	0	0	not entered
+arch__x86__lib__pc-conf-reg	c4464530bd398f455d43647e92d22eb635972053e1a365ed2a0471d1c996551d	0	0	0	0	0	0	0	0	no function
+arch__x86__lib__usercopy	113268fcc31fce99d2b4f74c566585cb87763779f5d729cf0a5e8f617d797811	1	47	1	0	0	0	0	0	not entered
+arch__x86__lib__usercopy_64	81d94cf7f7872f6d863e0f1fcc12c07f4d16df613a3d6c65ac12d94dc3ab4f6b	3	84	5	0	0	0	0	0	not entered
+arch__x86__mm__cpu_entry_area	980f566b3c0afca2e7d1c7a77b2c504f87c912d05a3fa3feeb5405ae13676491	2	107	11	2	7	12636	0	0	same
+arch__x86__mm__extable	81f1fbd837699bf8705463c245af1717ea02ad46ff8b4c938b6729ad9614e3c5	3	252	19	0	0	0	0	0	not entered
+arch__x86__mm__fault	8996913a23d59b9e597403b097baa9d543456632b0d9419aa9494c110f020fcc	2	305	47	0	0	0	0	0	not entered
+arch__x86__mm__init	be2a08bbb309aa20c7589679ffa086ae858d508d845a23c4f4dbc1844178c8eb	15	185	30	11	1909	30209	0	8	same
+arch__x86__mm__init_64	4463345e4a4f148c3a5cd2ed126f1bd920fdd7a31b405d9a01aa05884f5c0ba5	21	197	77	10	10	10384	0	2	same
+arch__x86__mm__ioremap	049052acb882b9a07525dffb343e057d19d771667880cb8896522906b635ff39	20	206	24	1	1	4180	0	0	same
+arch__x86__mm__maccess	1c805264e8c9aac3e87a8a6655c82cd4a4e3d7d9dab3cb59704cd7c7ef1692f1	1	86	1	1	97	0	0	0	same
+arch__x86__mm__mmap	091e3b685a7db0dead43cef0e6b69e8049b0dc48d0aa7eafd78fe3aec470523f	8	150	15	0	0	0	0	0	not entered
+arch__x86__mm__pat__memtype	383dc7480236eeb02acde6269e2a3bbc611feca92f17087e9416d90a7c4d2de2	16	155	37	1	1	463	0	0	same
+arch__x86__mm__pat__set_memory	225b904b6f0250f8fe54c1518092a5faebbc64ac435cedffdd6d36a1fc9a1b78	47	265	131	9	5152	27963	0	7	same
+arch__x86__mm__pgprot	20eed6d2bc41594d53cfe33e0da85d9004aae3c8a8b4bf43d2ab3d11f3b4995c	1	1	2	0	0	0	0	0	not entered
+arch__x86__mm__pgtable	2ae874dc0aab86d5f52b70ae204cf2a64b042d7341687f0628b5ca6685578ce0	17	262	51	2	2	8468	0	0	same
+arch__x86__mm__physaddr	2d74a3297b64c0a208b60dc37a8de4db6d8ebfcfbce9315c9d92d9416059f984	1	103	1	1	6	48	0	0	same
+arch__x86__mm__tlb	86111db2eb4d0e5237e8fef06d45159a9de5a3562738a36d095faa61df4573c7	31	229	84	12	140156	5457	0	171	same
+arch__x86__platform__pvh__enlighten	258341634431563435d9e925f5e92202a1413d4ca25583609838a9f4de39d547	4	5	5	0	0	0	0	0	not entered
+arch__x86__realmode__init	22facd3183b672355227c1c867e6196dd4d4e7801222f938ab8fb44e35711d7c	4	117	8	3	3	49446	0	0	same
+arch__x86__virt__svm__cmdline	617649e626ecfbe4cb4bfbe747f59c38a38c233ceab2d2be9572d9b2cd41d2f9	1	85	1	0	0	0	0	0	not entered
+drivers__base__attribute_container	7c4633b97e3b941b91bd7c4c71b262ccad8cf1cd05f263bb9cd0e45cf36166ed	15	39	17	0	0	0	0	0	not entered
+drivers__base__bus	a98ae2788976f4308d8a92495b1f41884752ffed426c8a629841806e46f4caf2	49	45	64	16	3952	114683	0	0	same
+drivers__base__cacheinfo	7ef12c31a228ced76717f05219b45822128f65fef8cfd3764979bc2ff466c75d	26	55	35	5	15	9668	0	0	same
+drivers__base__class	b825ecb95955bcbc0b7c397290eee1c29f6fbe03425d6e0c8787ccb345824551	28	94	29	11	3067	78554	0	1	same
+drivers__base__component	df3230246347c8146bcbca2e7640a9d343aa37e0b995ff89b3a820acee6ff1b8	15	74	28	0	0	0	0	0	not entered
+drivers__base__container	6405d162203069f06c3dc7520dbbc9072d02e0da2217303c7c33efed53847093	3	19	4	1	1	6287	0	0	same
+drivers__base__core	baf2b6a4463b98d727a23d50b7fb35a9fefc747657d0b564dbf5ad1ca9516b17	137	233	259	31	9200	970744	0	0	same
+drivers__base__cpu	8be98fec012f96959f8756431fb569c39f666019ffc52723e168a2be00f40d59	18	130	25	6	12	17907	0	1	same
+drivers__base__dd	8d16e7e1959c6ca4a745c452e0e60a322b1ec51704cdf05d9b75cf2bb17e2b64	35	130	60	11	67	55154	0	1	same
+drivers__base__devres	a89d7a35454088c2e0637377a0c1d04881aa406196c38f747711ec859a06787e	48	54	60	0	0	0	0	0	not entered
+drivers__base__driver	87f22f424aa215bd7a73cc526ea4db28ca54647556da0235c61bda1792bbb303	8	26	8	3	34	37660	0	0	same
+drivers__base__faux	d7ac5461d6287b48759b01187699975f8c42e27fda07ab3e9dda91a486e8901d	8	27	8	1	1	6379	0	0	same
+drivers__base__firmware	07411df3f827c9774b7cbc9c368dd667f9a7aedc1648535b0323d6aed7a548dc	1	6	1	1	1	91	0	0	same
+drivers__base__firmware_loader__builtin__main	747430fbec7f6578280967d218faba5cb501c3f281f051809ea507653e0b4909	0	0	0	0	0	0	0	0	no function
+drivers__base__init	a7e33e59c8faa8d2354097c477d42f84e608398fc0f3eb35be9bfe7fe9683fce	1	62	4	1	1	0	0	1	same
+drivers__base__map	8f73d729158762aa1d2fa21a0903013bcc4b04081b3b1539c91d59b76207078a	4	11	4	3	80	10379	0	0	same
+drivers__base__platform	49ec59abbacd12b16e1364bd6bbfc6104529d89c2ba14f049dfcdee7b0a109f9	49	86	64	9	16	31102	0	0	same
+drivers__base__property	53d21965791d58c9738db3ef4e839c6732db8cbc74758deb423adef8662834c8	57	72	63	2	629	0	0	0	same
+drivers__base__swnode	e547d10d1c4ba19faed54052e640b231916697e9739b483eea9d2e2e0ac1da19	35	53	52	2	618	127	0	0	same
+drivers__base__syscore	0e3acb895c3cac11acb2d13c74b87bfbc8b4bde0869bb2804d288f6891e6e3ae	3	8	3	1	5	200	0	0	same
+drivers__base__topology	fb0c57fdcbd218483097382b866d276370e46b882282274af6d5f1bf9b094514	20	145	23	4	4	82	0	0	same
+drivers__base__transport_class	e68418d5dc38553d2c3cbce2f2a5d254851d2908ac9733da044725df81a35e4b	15	20	16	0	0	0	0	0	not entered
+drivers__char__mem	9712512796d6edee05f3a75f520ca157ce918d7e640a744ceb2ac82a3832e732	17	86	17	2	7	12	0	1	same
+drivers__char__misc	4ace543488c4ab7ba74a68b2ed3a05782bef919138a382cbeb77bdb6c44d91cc	5	69	7	1	1	5240	0	0	same
+drivers__char__random	ab114e8b68b4b5a9a9686585ce756282577b8f1c89a46b45af845b3038db23db	31	329	57	7	140	4405	0	1	same
+drivers__clocksource__i8253	1e3d5aa082bd419652d70be79b13a2665826483ecb1445f10994a62532cd7c77	6	23	6	4	6	180	0	0	same
+drivers__hid__hid-core	3e0a56de78766118fbdc8baf5c5100addf11b9ba67ccc799cab028750a6a2574	56	119	124	3	3	9738	0	0	same
+drivers__hid__hid-generic	c3a4bbd78ae97bc0c456d21ea957dc22a6763632c146a4ea2461969be6571d53	5	61	7	1	1	4627	0	0	same
+drivers__hid__hid-input	ec76f04497083f45947aee5a0ea56a7a971dee04bb5729b70c8fa58d72a978ae	17	106	42	0	0	0	0	0	not entered
+drivers__hid__hid-quirks	0ce97ba31ad5ffd0d7336a8f2fcf8b44bc0241348fd051a05aed8d9ab1dfd00f	4	75	8	0	0	0	0	0	not entered
+drivers__input__ff-core	b637dc0c0339f44184556a0944d9166586cd461b794a1784f6f44faed6d02228	6	90	10	0	0	0	0	0	not entered
+drivers__input__input-compat	e5006afd944ecc348f9735545593b2e6bbdae1d80e36e3009bf13879fed9b000	4	4	4	0	0	0	0	0	not entered
+drivers__input__input-mt	613a252e17eff82f610b1e6b2bc736ae90d9f4bd4a005186d850a358b94bf9c4	10	91	21	0	0	0	0	0	not entered
+drivers__input__input-poller	8aae209d48360b8526faafb478c66138ab3d2fd7db506ec9420f58896cd7324a	14	65	16	0	0	0	0	0	not entered
+drivers__input__input	3c9213fcb87738aa7c3cc0ba596cde981b109c09bc8f1b611ea92cd045431062	66	139	104	3	3	5094	0	0	same
+drivers__input__keyboard__atkbd	33007dec348bebd989802586f0e19b46fae4443851499f5ae40ec9df3032e3bd	43	115	67	1	1	5074	0	0	same
+drivers__input__mouse__alps	3dd19c52d87f0755037680a24ffd1bc9209815f2798bec32370540d3e03d7a43	32	109	88	0	0	0	0	0	not entered
+drivers__input__mouse__byd	043f8edaee4feac991fa9696887780925ebc342877d4f367d6e03d7aa14fc9d6	6	83	8	0	0	0	0	0	not entered
+drivers__input__mouse__cypress_ps2	1e77a39c1dab9e40aefec7679db76c6f2d9661f8b60b73e161dd796862a32c44	7	70	21	0	0	0	0	0	not entered
+drivers__input__mouse__focaltech	cd3a0eddd206f43fb714b9bc37bdc24fcd8c221bf4b0c8a7e64d2d87a454af72	9	68	17	0	0	0	0	0	not entered
+drivers__input__mouse__logips2pp	978f4c2f42885fb2f1c8d6fd86124b8c39b6fe69f1f27095e3e85322b48d19c9	6	56	11	0	0	0	0	0	not entered
+drivers__input__mouse__psmouse-base	32a009dc9e06f26fa78076c3e53097c68b35973a49134bfe86270b75d6ac43c9	39	95	60	1	1	4678	0	0	same
+drivers__input__mouse__synaptics	224ee019ae4d8abe2b1d846c82eb61048dd5d4d512dd9df3c75939c373344d93	19	98	58	1	1	3	0	0	same
+drivers__input__mouse__trackpoint	0a65333e133718cab806abc33ea6d520d5b958418e57c5baa5aec79f689e5514	7	65	17	0	0	0	0	0	not entered
+drivers__input__serio__i8042	b169aecfbbe6a82c7fc1adce10313969b0ddc53882a89b02c9bb9d0245722264	21	111	57	2	3	0	0	1	same
+drivers__input__serio__libps2	c881a243b4900ae038889e6fe074c62a214842e016621b129c7d6760aeff4438	10	75	16	0	0	0	0	0	not entered
+drivers__input__serio__serio	f8bb4ae0363620501590312fedff4ad3189ee59f9009805df9ce1d340cbe0b9a	28	83	50	3	4	14938	0	0	same
+drivers__input__serio__serport	680acd8ffe074c6831f1925b77331a5b7bd9be08a8520c74afd87760e172fd2b	11	97	14	1	1	16	0	0	same
+drivers__input__touch-overlay	fd92c05ddfe08892384e30a1f347f2883fee80fcf42b5cb1edced80ab1297a88	5	63	10	0	0	0	0	0	not entered
+drivers__input__touchscreen	8959bfa153451763f972ef5a9da3b806d4a69a48e37c84abe675334e1bfcc4e5	3	60	9	0	0	0	0	0	not entered
+drivers__input__vivaldi-fmap	8727ef13395582a2f937a4830220dff41c385631bdbdf8fc22ce7bb573cb3252	1	1	1	0	0	0	0	0	not entered
+drivers__rtc__lib	566a0eb940ebaef08a98daf3984c479a55ff74af993e4686bbd9183da30e9cae	5	2	8	0	0	0	0	0	not entered
+drivers__rtc__rtc-mc146818-lib	ad07d9ca8c4716003d0345d763208d958d4e60283719abc7afeee14ba72bf4ba	5	96	6	0	0	0	0	0	not entered
+drivers__tty__n_null	b3f7742528a83afe0286bbed0522c68582f2f5fa72ad632aa0c61d6a01e29fa0	3	53	4	1	1	16	0	0	same
+drivers__tty__n_tty	55ad2dee89563f53bc5a3fd0809f134d4df30d626e15ad811f70887d77d5e96d	14	109	84	3	3	22471	0	3	same
+drivers__tty__pty	8429240f5b038e2db61be184de06bdcd6325218a76987a9a0e1aa1c39b8442ef	23	120	32	1	1	0	0	1	same
+drivers__tty__serial__8250__8250_core	35d6ed3d4f7e09a4275ec310c0d6a354a9b515b544101e8d520730a86563f351	23	113	33	11	145	1586	0	13	same
+drivers__tty__serial__8250__8250_early	3e14af16180545a0b8d0010037ad5a2f95cfc2b5da5d8cf034d2d285815aef97	5	64	8	0	0	0	0	0	not entered
+drivers__tty__serial__8250__8250_platform	0ccdf2cf1aac3cdacb9b3f040f7841223d1be97e30f472d98041ed970687836a	6	72	13	3	4	880	0	1	same
+drivers__tty__serial__8250__8250_port	7647af6f95f88d7f204a07ba28553277ecd05790469c87644ccac4ba9aafafbf	78	144	182	21	22063	27881	0	11	same
+drivers__tty__serial__earlycon	3e255791fa4d5247fc053c571dee81659116b0de1d8f1c1a4c5c44d21d7a742c	3	61	9	3	3	24	0	0	same
+drivers__tty__serial__serial_base_bus	822de9131251ee15ceb649e56513c5dfa740ee2fa4fc4e6b3c923d68ea83ad8d	11	78	12	6	21	42784	0	0	same
+drivers__tty__serial__serial_core	1066e8acec5a754b1e641195df4433050960743fc505b7916816c5ab491f2c13	67	200	127	15	4790	29115	0	4	same
+drivers__tty__serial__serial_ctrl	366ccfd4d886312cca5af5f5b6702f494d15284ec901a142e1a8a5693b4964d8	6	56	6	3	6	4847	0	4	same
+drivers__tty__serial__serial_port	c397b422b32efd283606da08dcb0f05ec32d00b1fec97958cd8cd5b1617be42a	10	85	18	4	10	4902	0	4	same
+drivers__tty__tty_baudrate	c4810aebc023d46f039c334e3ef899924e32e278e1c02b5352d75eb6734a4861	4	53	4	3	10	36	0	0	same
+drivers__tty__tty_buffer	a5bc9a2a36c8cc0a9c99d7e513c34576f55527f47aec1ec192425c0a0ad90b51	18	101	26	1	5	565	0	0	same
+drivers__tty__tty_io	e407669e146b64fb5905c865165c3027336e1459f44ca772557d1fe61331235f	71	175	122	19	1764	6150190	0	9	same
+drivers__tty__tty_ioctl	a223c7dc8181f9e69c82c942d61440da333e2ca03a5dc31cff6e5aaeff8dbda7	21	98	22	3	7	36	0	0	same
+drivers__tty__tty_jobctrl	5021cb084d9a4848cf7ac87dba594a57f50eec77edcab5e97a4c15cf41c66ea2	11	108	19	0	0	0	0	0	not entered
+drivers__tty__tty_ldisc	78582526a4787c9a2e18e564d9c17d1027448e63975d0e9ed4d75d9dcc7a15b5	19	95	36	5	7	21995	0	3	same
+drivers__tty__tty_ldsem	6b47504ceb841add3aca5a9db71b9cda3107c1c7c72dd7e45689651782a53da8	6	108	15	3	3	60	0	1	same
+drivers__tty__tty_mutex	6dd8337db71d36c0b733347b4da4abe7a05b0ec48cb6e377e78863ede8261bc9	6	67	6	2	2	24	0	0	same
+drivers__tty__tty_port	bc2492c5a92714f62c08d7040912abc677a4a1892035d08f2a4a778ad9568663	30	135	36	7	21	29900	0	0	same
+drivers__tty__vt__consolemap	64c5ba01b53a34fb5456fc5563f266242f44d02b57b3b9081def22e79be729cc	15	77	24	4	1027	4	0	2	same
+drivers__tty__vt__consolemap_deftbl	d883ab1740ded03a133518efa654e1637f51f6123c21274b64a3964ff9bb77fb	0	0	0	0	0	0	0	0	no function
+drivers__tty__vt__defkeymap	075bfc132814d7c6a2be78a2426b215080b902c300d442e3e3aa2dbc18174f23	0	0	0	0	0	0	0	0	no function
+drivers__tty__vt__keyboard	6cb4623093ef03a6d045876eb9ff07dac61ba1b9cb692ee2170d736895387eca	76	167	115	4	4	773	0	0	same
+drivers__tty__vt__selection	94007d44ead1ab23487fd761897dc474f9d7afb8c0e1b0c0730167e7669ff531	6	101	15	1	2	0	0	0	same
+drivers__tty__vt__ucs	e3ff8b38074ae6fc92ef1a421c425b5fe7e9ef1f611c3f7823919d20f618a679	8	1	8	0	0	0	0	0	not entered
+drivers__tty__vt__vc_screen	ffc2a2ea197668bac9c1c8c10a38bcadba7dd1d432c5b12dfb3e59b532f0d8f7	11	104	21	2	2	0	0	2	same
+drivers__tty__vt__vt	032663932b9b75097986dc3d7a0c9c78d2332daf8d7a796b6d99072ad265793d	80	151	171	9	139	12490	0	1	same
+drivers__tty__vt__vt_ioctl	ccd95849da7a34ae2aa9f46507162afd7897ab7708f5fe0e36abae9cd9a67cdb	8	137	25	1	1	78	0	0	same
+drivers__video__console__dummycon	a8656e9313979971f409e753e5f588af4ade610da3b707ae0421885659f095f0	10	69	10	5	30	9	0	0	same
+drivers__video__console__vgacon	a7108b457d31e2bc0cc432ab86179d3473af0bba87262f2174f398720ee053ba	20	99	44	2	2	24	0	0	same
+fs__anon_inodes	030289d4622815d01680d66e86380fe73e7fbe8991f515e4f5ae7b553e4b9569	11	78	14	2	2	4346	0	0	same
+fs__attr	eb0e867057e9b912467ffa59529b26576b985c0d0cf7cce56e6913b016f9206f	7	77	17	0	0	0	0	0	not entered
+fs__bad_inode	1aa1e3b83e64745f62ca6e7d1d27acb49ed3968720f085d4159d206f64172dd8	25	36	25	0	0	0	0	0	not entered
+fs__char_dev	b8ecda5608f8bc548097cc82199228e91561f4effb19dbe60ca3d0da595f08e2	21	93	28	10	175	25617	0	1	same
+fs__d_path	167d9c19e9d6300d7080fb467bf57750a640f014f7b82e0a9cb37fdff96164c9	8	188	20	0	0	0	0	0	not entered
+fs__dcache	1b12ddf721e1a77889b574dfec44dcb1cfa0d87b89694dd5c1ea577bde93865e	73	174	155	20	140	8171	0	3	same
+fs__devpts__inode	244250d41fa2fc9c953923f7127dd3d4bf550780122a2a3398154400fd62ee5c	17	113	23	1	1	32	0	0	same
+fs__exec	298dd00f57fd24cf97ae81d0151fb415f3d89f9b23139ac31939d126a73076ac	22	314	72	2	5	1908	0	0	same
+fs__failfs	ce34a80da5262ebcab39110493bc3ff97f4db675d0086439d19c924a2defc9fa	13	71	13	4	4	7576	0	0	same
+fs__fcntl	bc9a81986a8317a021276886c51288d3bfde05eaf81b1552852d0c11534c7967	16	209	47	2	2	685	0	0	same
+fs__file	3494fd02c7e2683d39336129e1fd034926c2eed5fe3006a773d89138338fbc56	32	302	85	4	10	1086	0	0	same
+fs__file_attr	823eb4ae8a258bdf5060d0b77d52b7e1a708264be00d5234a536efbcc23520a2	11	202	27	0	0	0	0	0	not entered
+fs__file_table	477e9409e7d7c6eb5debdcbefc67bda84fbf1f7cef401b527dc661bcddcaf5d7	18	130	36	5	12	1944	0	0	same
+fs__filesystems	a87d305e28c289183d93f4937a760bfa70b383436656e5b5bf424097974967d2	6	192	10	3	34	128	0	0	same
+fs__fs-writeback	867efcba0f8b1850836582656942bc7f5e9473bd66ef2b9017bee48f7e7a8df3	21	162	68	1	1	72	0	0	same
+fs__fs_context	a464493e21866343cd65ea69e5765d8d7aa75b796561b2fbc2363f21cc8f2076	16	176	24	8	80	4140	0	0	same
+fs__fs_dirent	58b04f6a07286ad6bafdc18663c89eab1453a332decccc5f1b02c637626a5525	3	0	3	0	0	0	0	0	not entered
+fs__fs_parser	2fb48c0c938555b3f6e8b23d430401bb7c54ef1a604157127af84b2b91e77518	14	75	18	2	22	18	0	0	same
+fs__fs_pin	198a99d179c7c475e56a641ea69cc3e26b82337b51f81e1923202c27dbc4b824	6	64	6	0	0	0	0	0	not entered
+fs__fs_struct	6d1e61a71612ec4d354dd73323ad5f4cc4421fa6ac0c6db8e249bb01e2c5041f	9	115	12	4	6	307	0	0	same
+fs__fserror	145389361568c174fd81c8aa364a4a54caf7e8b6282fa81ba579b871a3e4e29a	5	70	8	2	11	964	0	0	same
+fs__fsopen	45f74e2a776d018329b6053fccb6487d104cc36f28974bddef522adc7b188ff7	5	198	17	0	0	0	0	0	not entered
+fs__init	7b04a11e41ebe22657064c96c0b1f092dec3e1f3438dcfdb4bccd55cf1e07bbb	17	81	17	5	8	2868	0	0	same
+fs__inode	79ed18c67993b601ee83061bd4fe237da01d64d65071e1c1d29b7290c5ed54a9	71	192	127	14	119	44168	0	1	same
+fs__ioctl	cedc56bcfeeb7f43714c685cf0717364c6a0fa54cf3e36f5e7c419dbe9fddebf	3	191	23	0	0	0	0	0	not entered
+fs__kernel_read_file	930d7a506830d01e58af454319cf6613a8abcc8e273b56e0f2846f7b0f6b35e5	4	87	10	0	0	0	0	0	not entered
+fs__libfs	d467e35288ab8ba4a0e80f04b50311c2786e686e1e1582b416d267a9aaffe0d3	82	172	100	8	33	34368	0	0	same
+fs__mnt_idmapping	cbf1d54ea75a19a13673e32a71438e55fae7d3f3ce539cf1f8bc1475c8db66b0	5	69	17	1	1	0	0	0	same
+fs__namei	7d786d40c37fe43deb334b26a857038e326ab7d90001b62ca640be93b619be23	104	377	269	19	97	8483	0	1	same
+fs__namespace	0965080d0202ab5c9d8f7461e6a5790a5f927ff0bd59371d0f5f54cf3deaf066	93	359	297	17	107	116319	0	1	same
+fs__nsfs	d7513a93b4c3cecbc1762eee1512289dd0d41f501bbae9503b29e5bc828c4127	26	187	29	2	2	3790	0	0	same
+fs__nullfs	ed29b1cde41ec24f6c2a15ad59d6943c82aa14acae1d47a8d1060b72b7896d78	13	73	13	4	7	7572	0	0	same
+fs__open	142816fe79cbaf0f6905aa09615e31588ae9b825598a6e2dee90b4ddd2b7a510	53	280	128	5	5	22	0	3	same
+fs__pidfs	010b9c3467d5007489a5f6da963ddae09285db591f3b042b4a8e6bb90cdb3f9c	31	270	46	4	36	6380	0	0	same
+fs__pipe	ce99d575db372a1262ac9de81ca1dbdb7c0a40f32e06a4cd927787878e7b1ea9	36	270	64	2	2	3825	0	0	same
+fs__pnode	d3dab32b00dd4607f632d380915d136fad750a84b93fc2ddf7b92430fc0c5dfc	8	74	35	0	0	0	0	0	not entered
+fs__ramfs__file-mmu	609281a70cdaf84e4f601f4c7210f2e58b438af21fb57341ba44507310d9633f	1	68	1	0	0	0	0	0	not entered
+fs__ramfs__inode	123169958ea7ee6e577dd777b8a0d37195e44445090b8bb034147b12239c0078	14	86	17	9	21	22404	0	0	same
+fs__read_write	727ddadc29cb21e312051f0c08ae07674fd9bc3a75f2c4cc847bf4f70b4d5756	46	223	99	0	0	0	0	0	not entered
+fs__readdir	19faded65e97ce368487402b5ae6a32c388395e4d1e06c60ee04b72edc72eed2	8	203	16	0	0	0	0	0	not entered
+fs__remap_range	181fe46287e00da94b1775db51e4d222c592eaa34d283bfcb54112289c0bb417	6	256	13	0	0	0	0	0	not entered
+fs__select	fdfb8f750af7715cadfa994a425010da1a393bb5f4328b60c56228ae05a412f1	12	309	46	0	0	0	0	0	not entered
+fs__seq_file	6fd2d93f46a972fdea3d7421ac92f269a8259add06b30cd7e8b126901f7c87bf	45	64	50	1	1	355	0	0	same
+fs__splice	a49e5513c69cf4ce14cbb8622e388fa12fc0ebb0e40c3ca045345f4c4f92575e	27	269	54	0	0	0	0	0	not entered
+fs__stack	3737b894ed75c00635643fc15cf77296243fadbbd0f7b5b0c954b68f7d544883	2	47	2	0	0	0	0	0	not entered
+fs__stat	6ce3f6bb0b45067b026d9ab0f3965a8040cd0d411a07b03184740f36e4ad7df8	26	228	61	0	0	0	0	0	not entered
+fs__statfs	ef756167ef61d76f52ab7deb294e9ed8bbabad47e3bc722183360f2ff4e954ba	9	177	26	0	0	0	0	0	not entered
+fs__super	9ae3f9fa9d5715eb2208e567e24e00f58b0101c4d83905b8b22fcac01b3af042	48	170	95	8	70	137850	0	0	same
+fs__sync	590e3c82423feae8cd62d9342c42f8c2d66ae2cdaa6b973b05163c86db0f3f5b	16	186	29	0	0	0	0	0	not entered
+fs__utimes	ca8d2f19766ba58da531f09b36586a91345cfb58ee5a4e17946d64960d98912c	6	182	18	0	0	0	0	0	not entered
+fs__xattr	c4f7bdc433dc4c1eabc35615cdbd1226d164f7c53aae1098f402e0636075157d	54	295	128	0	0	0	0	0	not entered
+init__calibrate	c470bdc1162c4e97bfe63f1916a5945ba614e367a4caccb1725296e2e833c468	4	2	4	1	1	0	0	1	same
+init__do_mounts	f7e9553f226ab4218f5f13a843a44acc2fe9695b9caa4f022773dcbe27fd09e9	14	259	23	4	4	438	0	0	same
+init__init_task	b9f7961aeaf49abca110f18dc4d3474144033faf78f13693e227f30ce973e172	0	89	0	0	0	0	0	0	no function
+init__main	a82dd7ba4d1754a532419c063d1db29c34a56460487436a472e30120fe2fd5fa	28	269	97	9	129	128482	1	32	differs
+init__noinitramfs	4e74af93c597bf2a13d8c3adf8cc353810eff88128237980c911e2042cc9eaf2	1	1	2	1	1	1961	0	0	same
+init__version	2946e2adb609f08fe99828d83f447b477b0cc106a248b5c978f61e49af0a25fc	1	36	1	0	0	0	0	0	not entered
+kernel__async	5265af77b777d51e0143decbc0b030048bd3a4d4774e2400aa83523305ffbb42	10	96	12	4	7	2070	0	0	same
+kernel__capability	87cb29b238cc14f0fdef64bc1b534be10182e2c5381300799de2583a78f4484d	5	181	5	0	0	0	0	0	not entered
+kernel__cpu	c3af6a9b2b98daea28e8d72731b2b18071985ef91c10bdc62aab8cb1096af78d	14	47	27	8	41	10812	0	0	same
+kernel__cred	600ff2fc4fabd66baf9a462036f568c9cb593b0655f16cab26a15b783d4eccce	16	190	22	3	35	6746	0	0	same
+kernel__dma__direct	e975d2af5bc5156f616cd2cfa3f3cd51b66aa5690ef46169a774ddf1bf2178a5	21	68	39	0	0	0	0	0	not entered
+kernel__dma__mapping	0831f7c81119c0bdd2593809d6baf906d7d64fff092ef9ec77c23c9a934f2a2d	40	188	59	0	0	0	0	0	not entered
+kernel__dma__remap	d1a5216ca3227e70f502b3a44e5164663b18f3e1d72baba8bf072a211a9a1801	2	45	4	0	0	0	0	0	not entered
+kernel__dma__swiotlb	4519cd0189eefc0cb07ba8521dd2ecad2fd3c6e0c1f4021fc4b1730f2f3e5603	20	114	46	4	620	4936	0	0	same
+kernel__entry__common	7f3c4a59691e08cbd469a19315610e11ce1d353e182809457e1eb635b6d7baa4	3	309	19	0	0	0	0	0	not compared
+kernel__entry__syscall-common	42b8c57a3e7a6861680ed95020ede52293507c4318276f776cb8d0a033994041	2	164	3	0	0	0	0	0	not entered
+kernel__events__callchain	02135ab87c2aa16520e032f7b3c8412507affc8ec5eddfc381a5f8f88259c783	10	194	12	1	1	0	0	0	same
+kernel__events__core	ee2e40a6e37cea6329ece5a56ea14512f6edac617042f4fc6f338d697e9ea68f	220	646	569	10	82	4242	0	2	same
+kernel__events__hw_breakpoint	c27ad33b4cd0c36ed7d669d5238662f75063997813c2c3b351fa06ee95e3829d	19	238	52	1	1	1885	0	0	same
+kernel__events__ring_buffer	13bfa3747bb131e9b4b231d71af1c3838d0c8b7a758f33a4e1457ce2c7b9824c	17	250	33	0	0	0	0	0	not entered
+kernel__exec_domain	3f8acb7cd7961748a3ec84aade54c3cca9f93a6ba0637a52652e870262858613	1	163	3	0	0	0	0	0	not entered
+kernel__exec_state	22f21f63e3bd8fd2c902ede482ea448c8fafc87f4b361d50fda1e90b921dc37c	9	62	9	1	1	28	0	0	same
+kernel__exit	1ecf508e1a935c640e8a5de8b4ba483995fc3b790f2865eb64e44232869f8bd2	22	361	68	1	2	16	0	0	same
+kernel__extable	e70d177f664652ce05d941f16b83351a6c7e19ae2fd13b05a9e3660bff5a7f40	7	4	17	2	61	0	0	0	same
+kernel__fork	d682ac43af98ddeb3796848883c18b6fbea28b9576c22495d085e218a48b079c	50	548	133	10	74	1129107	0	2	same
+kernel__iomem	09aa6a9ab622c919ebb4488d3779feffbadafbd2a1e7446d9585c114e6ae8f93	6	161	8	0	0	0	0	0	not entered
+kernel__irq__autoprobe	3d31ae1d3cf1fd0955d00e41979882c45301f1b61d33fcb85f1180188fda129f	3	46	4	0	0	0	0	0	not entered
+kernel__irq__chip	a4093d8e7f890c4b95f160d1d0680194c3c69e1fda0ace125b1a56d88d2bfb65	53	128	80	9	79	1596	0	0	same
+kernel__irq__devres	ca1fb0323440b2ce86761450b3e605b8c75c0bbeff1cbd3efe740bd1288cb814	9	56	12	0	0	0	0	0	not entered
+kernel__irq__dummychip	bfe7c64b5074e312a1f907c09d707819d635d720ad0423be4c3bc8edd4afcd20	3	40	3	0	0	0	0	0	not entered
+kernel__irq__handle	70719d7ad87bf9908fa1cbcf0557aec7dfaf7ad74acbc2b541847098a1eb1f9d	7	81	9	0	0	0	0	0	not entered
+kernel__irq__irqdesc	19c2242a3688b93cae84b6dcace7fcf8ab9c07b63e87633acb9457efe48b6a63	26	111	41	6	175	1768	0	1	same
+kernel__irq__irqdomain	b5fe0370804999fa27fe53a4d4d489c5e1f4dfc47c39d3a2aa43fc3ecaea7e66	44	115	91	4	6	1177	0	0	same
+kernel__irq__kexec	fd87c7dc92530461e69a1a403ab3d2464bf9d195341edec54f7ca64871d9fb69	1	41	1	0	0	0	0	0	not entered
+kernel__irq__manage	06ec59c93ad5750d6d9f6d1f364cc19e15e84313bb8ad878fe30391d3ddb4138	46	155	91	6	8	669	0	0	same
+kernel__irq__matrix	ce9bd121ed4f77f28ccd20961203c91426bd2b37a87ebb7ddfe2f89a096d5c08	15	27	19	4	58	1309	0	0	same
+kernel__irq__resend	e408e535f385a5f3036fa59874b1364e21b6862a1ce2f9673bf1bde8c7477216	4	70	6	2	20	272	0	0	same
+kernel__irq__spurious	04ddfcb7a0668de1fc34e30e57146123a746bca65a6ae321c4f544c061293d0c	5	78	12	0	0	0	0	0	not entered
+kernel__irq_work	d3810c22384aaba33d7349c2953ba74cf6ed484ab9b11ad430d434d32cfbf904	9	156	13	2	37	168	0	0	same
+kernel__ksyms_common	0138a2b585d781654b4f6314fbf02f5524d98ce6518d53d4fd6728aa15d23334	1	62	2	0	0	0	0	0	not entered
+kernel__ksysfs	ad20ba3a072dcecc88af492931d1d98cfe013574ad24d990bc0d10d69c0948bc	6	53	6	1	1	91	0	0	same
+kernel__kthread	4a6cca496d1c126b13692d9bdd9e2ee0a7c76e3eaf23505657a7728c242e94e2	46	158	72	20	190	6246	0	17	same
+kernel__locking__mutex	fc5a16fcb26457f5e81ef29c83113f61d69c06735fd1e7bf48c9e58f79518235	26	121	62	5	5545	50480	0	0	same
+kernel__locking__percpu-rwsem	e6db34471c450fdc4ce82ce46f169d17a181db65aa1fde55cf64ea751111e7eb	8	103	13	1	30	4368	0	6	same
+kernel__locking__rwsem	7777ee8798f88aa8d334a01f4bfc7c03b2f649602eade42cf236022d8f5685fa	11	128	54	5	179	4112	0	59	same
+kernel__locking__semaphore	2e75fb92a3d408bf97002cab9c141273897646947f9caf3b43c5fb84e1b54ffd	7	84	16	2	10	120	0	0	same
+kernel__notifier	003b6a573c59362e35f97de1db2fc8312f398c5df079e2ec3ae99c6c660d94c0	21	77	26	9	39	494	2	0	differs
+kernel__nscommon	8dff0e235e16f8c8b4dc05deda3ae38b4e1f73dd79aaf01f7a3fe08c11d063d7	6	61	10	1	34	0	0	0	same
+kernel__nsproxy	a714276f4c8eb845aac18497dcff9268dd12062548abcd6309dd554de3f60558	12	263	35	3	35	232	0	0	same
+kernel__nstree	0dabcba9c988a2d0fd6e0f045580b2bf1564d17bfd037d1a6e75b1f65695cdcb	16	241	49	3	5	404	0	0	same
+kernel__panic	a5778dde63f6dd0d83eb8f53e92a244a9d9e2e98e2e91d723458407eeceb4616	27	122	34	6	970	547	0	0	same
+kernel__params	92cefb6493f5b0beed39437a68f3dacfd5ae7c90ec21ecb3a107a223cc626c51	36	84	42	3	1654	47	0	0	same
+kernel__pid	b7025a9ee74ac0efc8260b97f5e22f2e5f29da87ff97e0caafc19cdee877c3d8	33	300	47	11	177	14394	0	0	same
+kernel__power__qos	23d0e7d52ad55e306cd6d89c1b2b33a467a37fb2ad8e0f3984b6b5fc360afc1d	11	24	16	0	0	0	0	0	not entered
+kernel__printk__nbcon	65c5fd9170d88d6ebac52bd0da676fd6ae873991e004ec4228c4e223fb4cc38d	28	114	51	13	14118	59606	0	10	same
+kernel__printk__printk	afecf53c72e5697fcb574543811f05167d2837f1c03b512e598d68341685ad9d	72	275	157	25	1299	43372	0	13	same
+kernel__printk__printk_ringbuffer	21cdc91e0061111b7722bcba80c93cb1b8c825475239b186a89f737e6e078535	12	43	50	8	743	47347	0	0	same
+kernel__printk__printk_safe	4c6167f8f2a02d03d1c37c2eb13213e7fd4d67a810417d580e70f83194abedbd	8	16	10	5	175	48	0	0	same
+kernel__ptrace	03f357053616753bed8433388b396d82baaafede4d7d100cd49b73acda9e229d	22	281	55	0	0	0	0	0	not entered
+kernel__range	ca409080aef80433357a11f4fff8508e1a2f5afaef1ae15cf8c1e168c159eda9	6	0	6	4	10	144	0	0	same
+kernel__rcu__srcutiny	790ac7aa640cc85cd8203ffe13efa3412919b02877ba921451cd50a181edb845	12	62	15	4	100	1093	0	0	same
+kernel__rcu__sync	6083b69c2d23ace6a7fda54b64758369e95702c3d93ff1cf2d282fc22b7e51a7	5	15	6	1	30	1200	0	0	same
+kernel__rcu__tiny	f545c098590d6525ff1e1748651ed3e408bc93e08012c76c5f1ab1ea5dfa1df0	11	68	14	5	97	2006	0	0	same
+kernel__rcu__update	9169af2cdebb53db77280f4bc79c308df1c6f0ef369e7784263b823c684ea5d3	6	47	6	1	1	0	0	0	same
+kernel__reboot	176debed8dbea1b9fafb45ef4b60227340e0101782019e5d52e915af825599b1	37	191	51	1	2	32	0	0	same
+kernel__regset	0a609ff6b01f2c1dac7c88009a50335ecbfa9334a2ea960250dfa073974f62db	3	37	4	0	0	0	0	0	not entered
+kernel__resource	cc4ec800ce5a5137fb6f9eb36f09278b169a9437e6891f3ed2d16416d26f41f0	45	95	72	8	53	9512	0	0	same
+kernel__sched__build_policy	3756dfd9fc0641c6ba918c98bf0dcdbd90f96a4caa6f8b5d99fa9de430b3823a	173	396	420	28	875	29265	0	0	same
+kernel__sched__build_utility	138610f7809863b3975ca09dac2b02f7e4550f17454031af56088366640b3ed8	155	400	241	36	1133	49133	0	153	same
+kernel__sched__core	f236430d1e4f45dc837441c44bae0bbd7e19aee6d9d8e9dacf3ab73e42a741a6	113	499	208	43	1461	180861	0	91	same
+kernel__sched__fair	0f28f3a34f3518e8f1f33f07e27882ff920b9ab286f17839a39dac26c5d24cb7	58	339	286	29	1928	68045	0	0	same
+kernel__signal	d266c12108475957e585f42c54f6117f5d5ac2d2e5b875e6b2772debb4185775	82	303	210	6	56	1062	0	0	same
+kernel__smpboot	5263712757a404e693ca99decaf98c986594a06378c4e8d36d26c3aa63a6b943	9	65	14	3	3	8	0	1	same
+kernel__softirq	ebd34f7c36d27bad5e1b94b105340acdf579f34beedf0325f1796c3f09a132dd	33	93	58	8	20	1622	0	1	same
+kernel__static_call	7f2cd28f928880f7b22cf7b3b67fe2d2a104a2aba9129a51ca404426eb4e90f9	1	0	1	0	0	0	0	0	not entered
+kernel__static_call_inline	87afc68e266ee4a86ecb9527db12890e03eecd58c753d7aa928c4daaa721e46f	6	15	23	2	55	562	21	18	differs
+kernel__sys	4688248c88803362bb0d7ca0947e9239ddf213a33b112a28b65b2388b4ae1bf7	42	305	120	1	1	0	0	0	same
+kernel__sys_ni	6c4917a32b9743b39ca0e1de6cdd759bff077da9f7c6802f83ff8109013262e8	237	13	1	0	0	0	0	0	not entered
+kernel__sysctl	0e96672d96a4a7879a7d58783884694286ba2f504b6409e898e7177ffbe1ef77	15	0	15	0	0	0	0	0	not entered
+kernel__task_work	591fcb48654b3de828e4021ccbda7fafd703bf26bbeb39c26849da9881850d11	8	90	11	0	0	0	0	0	not entered
+kernel__time__alarmtimer	6972a58acf1eb2a4baf53528b6cb57ea00e823c7d530c19034a3485d0146a578	12	80	21	1	1	4763	0	0	same
+kernel__time__clockevents	e6b123cfdc22118644563616d5eedc6d5788e1a4c7e8413a05342ff34e0866ba	16	37	30	7	20	900	0	0	same
+kernel__time__clocksource	ab4309539f9a09733492b7c609c2a42ba067f72a5de33fc824a7ccdf6e918ec3	19	129	63	5	18	2848	0	1	same
+kernel__time__hrtimer	2b0449e25b41a61d0bf31adccd12136bb7b2eb4c9c18bf12e835a16b0f1bb864	30	242	108	4	48	4144	0	0	same
+kernel__time__jiffies	407399b5f278282afc69569ba6094029a62784b13f34327bbd5a1d4e073d9410	13	8	13	2	38	516	0	0	same
+kernel__time__ntp	2f47f3273d8dce110940d9a74750c73e53898c2ef135a7783a73fcd27fe0ca04	12	13	32	3	5	300	0	0	same
+kernel__time__posix-stubs	6effd171d9ce87daf48b452c64fde461def36ce4b54ecdae752591855e0e5817	4	169	14	0	0	0	0	0	not entered
+kernel__time__sleep_timeout	b72096e0a87623ae8a64d3f879f76daaa84882a9503771fa5448ed1fe47d3c61	12	52	13	1	19	9284	0	15	same
+kernel__time__tick-broadcast	1109042768c654fd6231376aa5d5c352c2739f79e03307253a08be52647815fc	17	64	24	5	8	104	0	0	same
+kernel__time__tick-common	5aa0a368f9e7009d83cd602ac8ab8a043fd4b9918d8712c7d69970096998281f	13	202	24	4	9	280	0	0	same
+kernel__time__time	7832ae3a47c812345c56d66e9d3dea1793929de4df9b317716ae333c1a19d0c0	28	28	45	2	24	368	0	0	same
+kernel__time__timeconv	9fe07255caa69fb17ff3aa105cfae433ffa28c0d6b4e2d5c2ca8cbe2b3da97a2	1	5	1	0	0	0	0	0	not entered
+kernel__time__timecounter	17acc25c1f94fe18af97250bd7112baad5aa80bbff745d60250c2c50f4860441	2	0	4	0	0	0	0	0	not entered
+kernel__time__timekeeping	4c0070391646a58616e782a46bc2212fd052729a345e8a2556e29ef4718ba0ff	52	159	106	8	66	2741	0	0	same
+kernel__time__timer	d10b7c3417c6c976b7d13aed081e0b97d36bf4d63208f0dc7796983a528979e6	22	201	76	9	32	896	0	0	same
+kernel__time__timer_list	05f9d0cd74378b3b6134dccd3cb4f30fceddec1dc60eb59e6541b67a31565291	2	62	8	0	0	0	0	0	not entered
+kernel__time__vsyscall	56283be33a765cbc65e17a59a8441b7071330e865db856225273132948d5ca77	4	1	12	1	2	136	0	0	same
+kernel__ucount	7c34607852d9afd1c806057568c3e353c9d990898d597eb0b093598b2811c1de	10	73	25	3	36	174	0	18	same
+kernel__umh	37f128348f33ae48575c8de7ed2dfc7fcbf5da821e620f64d9b2e1d5d845f837	10	204	15	1	1	28	0	0	same
+kernel__unwind__deferred	3a2a5b7b02df3a11c8b32f232df963d5e60b59267e8abc88a8718d9b535cc9b1	8	138	19	2	18	744	0	0	same
+kernel__unwind__user	5dfddc87423d0ae6efc4b2f444858eecdf1cc32a28784708dec7dfc78d770633	1	56	9	0	0	0	0	0	not entered
+kernel__up	7ba93688f83e97021ace5d5822f034ca4853d8ff12a7656022dd9a8610f7ff44	4	35	5	1	74	592	0	0	same
+kernel__user	1ff27d1c85a20810339b2646389c1321114bd0dbc33d8c446694c2f21366e22b	2	83	8	1	1	1076	0	0	same
+kernel__workqueue	bc3bcdad25b1f20b90e3ff3f33fea74b29d95d03d00a21d253a6efc2530b0dec	75	255	221	16	116	35753	0	7	same
+lib__argv_split	468bf4749b2c60bc738e93ff701d9dd948f0733eb01b65d9d063ea146e7440e4	2	4	3	0	0	0	0	0	not entered
+lib__base64	cdef8cd57d2313b02fe2ee5b70810e75f12c3c1cc668dee91ee6232c324f4dc6	2	0	2	0	0	0	0	0	not entered
+lib__bcd	0bf0d80d7872c7b561d42079f6d6dbb8f1d0d43b7f7fca9a3debf0f9c8136913	2	0	2	0	0	0	0	0	not entered
+lib__bitmap-str	1ecb81f80b5bb88f1ffa5d6dddb907458b1b456d85417254da3d377612206df2	6	8	17	0	0	0	0	0	not entered
+lib__bitmap	fe24b38ae85d369aaee4fde9ea3b80af919d0cf3aec697034e8eeccbf68d93ff	33	44	34	3	242	1528	0	0	same
+lib__bsearch	7c0d0ccefc2561d043f0bd3b458d3cff3f2f184d2b23d69b47d479a914875f8f	1	1	1	0	0	0	0	0	not entered
+lib__bucket_locks	96eba20f702875ddad7ea4db45fd69ac0c4a9db5cf84ff0117e1f208b034d763	2	0	2	0	0	0	0	0	not entered
+lib__buildid	62e86aa7f1001b32b33cc1fdccc897ed51bfa4ce1083e5c4222301d63268e750	8	74	14	0	0	0	0	0	not entered
+lib__bust_spinlocks	69eabe8b69ce1d95005f8ffa65b7032c30bb736cf8565ba7302008f9c4a23361	1	0	1	1	1	4	0	0	same
+lib__clz_ctz	6edacdbdb1ca7d93de481fa4bb999e19481ce4e075ded9ab4f772a52017da981	4	3	1	0	0	0	0	0	not entered
+lib__cmdline	f946419c32a1129d4af96d10cacb86517d02829ade69adf231d51692cb474569	5	1	6	2	15	170	0	0	same
+lib__crypto__blake2s	f3c09a7c898249997fc1eea2f7b76adff6d8d3fac8fc8720d253a1d8689ed39c	3	101	11	3	285	3803	0	0	same
+lib__crypto__chacha-block-generic	5d5e2cdeaf09babd69f225668899bc9d4ae3428a2f1dcc5db4034592962e7e33	2	3	4	1	5	340	0	0	same
+lib__crypto__sha256	1d7e6d90788e4b6c93376e698b0a5888c21a7196413abd7b65e16fb1e11aea59	27	109	48	1	1	0	1	0	differs
+lib__ctype	0d7d1a0c37f2e409e1449ceaaeab135de4c789cf738293f49932df342bc5fc04	0	0	0	0	0	0	0	0	no function
+lib__debug_locks	499414a672711ea572ae01ea41d1c628a79961d87eff457a1c3121ac90d82090	1	5	1	1	1	8	0	0	same
+lib__dec_and_lock	e1230cb4929b544f760e4ff694a05e8f11d9abb45b6dd97bf211da1a4ea2a89f	4	29	4	0	0	0	0	0	not entered
+lib__decompress	f9b16a5df43acfa59eed0b792aea1f08fb79e59f60dc652377c31f412d4e9ed8	1	0	1	0	0	0	0	0	not entered
+lib__devres	90942eee203c787a692e76f12fe1d28623c932fb5cd0b2b3d2dd641ac75de070	17	24	24	0	0	0	0	0	not entered
+lib__dump_stack	d859e9480720254028e62d82870e1a02970178b557ba726842320fe3ad6d5fe9	5	56	7	0	0	0	0	0	not entered
+lib__earlycpio	38e397c2a3cebf41a638edbdab4f5b9d978e5638f9d526d4bac4da0a76961676	0	0	1	0	0	0	0	0	no function
+lib__errseq	379f510090dd4224ad992426e982052d27ac3123031a6655914b3f7d98f3f0f1	4	4	4	1	2	0	0	0	same
+lib__extable	c1b7c292bc20b3b9f72c401de924b2db4e6150a4a03b4f596b9ec6e6c8bec35a	5	0	6	0	0	0	0	0	not entered
+lib__find_bit	41fd4baa2c577d056b28605017166ad2fae58a8b030605848eb598e34221affe	16	11	18	4	1365	0	0	0	same
+lib__flex_proportions	1ee2d852ff8c8eb5b61721018b3b6e89fd573c0b4570c8fd2a3ed86416e50083	9	38	12	2	2	28	0	0	same
+lib__generic-radix-tree	ca2da6abf52b0633906b514d85bfadabb776d8cb2deb493f4581874b4af97958	5	10	13	0	0	0	0	0	not entered
+lib__group_cpus	b590f57c0c039ba669d5cd283f08c96ad5548febd2f7fba2d5a9aed3ad380c00	1	7	1	0	0	0	0	0	not entered
+lib__hexdump	99f32c5aad91b1c3fb5d21acc8e4dfdee4dd3edb520964a85b8e1df540bf4de3	5	4	5	0	0	0	0	0	not entered
+lib__idr	e5849bce2830cb0ed6aa7ef07c9abefc36a0dfa99472855aceedbbb17688e8f8	13	43	14	6	110	35154	0	0	same
+lib__iomap	1b8b394c48bf17e69fc18a0082b33ff0722b99cf77c39a1bccb110bf544e4c10	26	12	57	0	0	0	0	0	not entered
+lib__iomap_copy	f9728d955d36c1b058f1ddf329e0a37518e8d3163da29955ab761daa4d46b9e5	2	1	3	0	0	0	0	0	not entered
+lib__iomem_copy	747430fbec7f6578280967d218faba5cb501c3f281f051809ea507653e0b4909	0	0	0	0	0	0	0	0	no function
+lib__iov_iter	8926523c8a60fce8578455d556285bd6ced1e7f53e27772858933d01341e4607	46	132	105	0	0	0	0	0	not entered
+lib__irq_regs	d1fc468a88a42a1af90be441913876b8d223c3b30d4794a6abd71c209408ce3c	0	13	0	0	0	0	0	0	no function
+lib__is_single_threaded	344f62f15417c9c43cd2f30805bd47cce8f8aa1dab2a08d32baa6cf55246d470	1	47	1	0	0	0	0	0	not entered
+lib__kasprintf	9090e3dd53efb85adfe0fb705e8501953f5740d025eed8c013589b5c95c9afe8	1	1	3	1	10	288	0	0	same
+lib__kfifo	c216bb7d1af32a9a219c28de5987db529de9e2020e3e9bf728b6db53e538e2b5	23	59	33	1	1	24	0	0	same
+lib__klist	1d797ca0bace530ddd6220a2b9de1f5c038f6f6bc12598040f453854748b4bd1	14	97	24	6	1970	71616	0	0	same
+lib__kobject	4e30718de70b2850ffe003e171249964d130307fbabba1de6f4c8343f777a53b	32	69	51	16	12675	200243	0	0	same
+lib__kobject_uevent	4b54fe463fbc6d28497aa29960a986b668612b85a350945a8ac97c135ffb4318	4	172	9	3	6859	5738096	0	0	same
+lib__kstrtox	9734c9bdfcd2f78a0aee6b8343ef769b8862d2b52f5547ff7bf31f30485476ff	26	7	28	2	2	8	0	0	same
+lib__list_sort	9ff5db442266e39d803d72e8f9a27d41533c63c98e0bf2504f01faa598f757cb	1	0	3	0	0	0	0	0	not entered
+lib__llist	f9f6d6bebafeeb0451b12276395de50b91260f68578ee4f2787d91700bb0c3be	3	5	3	0	0	0	0	0	not entered
+lib__lockref	32cb65853a9f1bd630c3efc3f56b2897eb50228020cbe4dd8120229f1b6a6be1	6	4	6	4	91	584	0	0	same
+lib__logic_pio	18cbfc42c4873728ade4bc6e3616eae2a685a38c1f8bc3c4948c4d45c320bca4	6	14	7	0	0	0	0	0	not entered
+lib__lwq	1cff9ab259bb61d6c3d1ba249a1b3ab3d097dcab007205393d48620a8cc3e127	2	10	4	0	0	0	0	0	not entered
+lib__maple_tree	9f203d34e7c246d2f2528d2a49c25ca9bbe60d81a40a6ddb1354c644e23d94ad	40	56	210	5	119	7891	0	0	same
+lib__math__div64	d9839dd90d6ec85a5248020ca00786137ee33572d795eec517fedffe77db6db5	1	1	1	0	0	0	0	0	not entered
+lib__math__gcd	67a8264105138d2f82577c5e336acf5c1d243dc8a9120c3bed8b7726bf613db0	1	4	2	0	0	0	0	0	not entered
+lib__math__int_log	e6cadec5538146caac1225da8473d5d26e519c86db8deb3e00a6512360bf4af8	2	1	2	0	0	0	0	0	not entered
+lib__math__int_pow	572046dd64b4317c5af1a590ca920bd345c532e17c829f43af6ac74486cf5088	1	0	1	0	0	0	0	0	not entered
+lib__math__int_sqrt	2eb4eda155e99678be1122249d0af39b4f96b4d162b3756d41304ce1cf7ea01d	1	1	1	1	1	0	0	0	same
+lib__math__lcm	5d07026ad5bdc09543bf980543b337de99e38f55821e3a1d057dd67d945d7ba2	2	1	2	0	0	0	0	0	not entered
+lib__math__reciprocal_div	d3b4059fbcf46f9c5cae0fbc8af59db57295b81e75bed32a099c95281a1a7dec	0	3	2	0	0	0	0	0	no function
+lib__memcat_p	3b7c644c9783e1da4c2954be81512a4845460368d3862975c172b6e420923df1	1	4	1	0	0	0	0	0	not entered
+lib__memweight	4b09751949e07fe10123066e1dc331cbdb358d3ae6b299d5bb48ea0e8b0151a5	1	2	2	0	0	0	0	0	not entered
+lib__nmi_backtrace	4a9cd49e28bfdf784caba45ba4e749f0e2b921e9acffdf63fded5dbd8d7b141c	3	96	5	0	0	0	0	0	not entered
+lib__objpool	73a0e30b28b3ac0188c8d7d18d2e1c6ec8fd347b5fec8d5134665e83ef82959e	5	38	9	0	0	0	0	0	not entered
+lib__once	c9e8cae38281dc73e191a676894d57da29f05d3702fc07d7171c0583eb333330	5	43	6	3	6	681	0	0	same
+lib__parser	f2123d137248ac4e601a9f1bdde1390a7ee35dfde7d7a7df53dbc9baad982621	9	0	12	0	0	0	0	0	not entered
+lib__percpu-refcount	4eb9e59ed35f1bd9670fc0c6343d97c77e6da359e9f8346400fbf87648e3785c	11	54	23	0	0	0	0	0	not entered
+lib__plist	39bc32f9ebe26d8d2ee7311de28917de0399ecd512a8657eb9ab71b68da17c07	3	14	4	0	0	0	0	0	not entered
+lib__radix-tree	af60e37b81a05e44a3c1ef0a06e3efd6ceefbcd081498af8fa57a7e0d52f4570	29	35	68	10	247	35764	0	0	same
+lib__random32	e436554d1eab88280c7e63e140a19acc61b1a75b4fe32b7f5ab538a602e79202	3	0	5	2	11	208	0	0	same
+lib__ratelimit	fe1a0de050c656ff3f995ddda17e8dbbaad6d53a3feeb94d5a719059bd895746	1	36	1	0	0	0	0	0	not entered
+lib__rbtree	cc5aa6cc97311dc4c6d52867b0f59663266d020263fff82188693f50474f1e86	14	4	21	5	207	3416	0	0	same
+lib__rcuref	beb1d170f408b7a9936c463eede0dc81bb45ce7b7bb40f3e4e867da0c34177b7	2	15	2	0	0	0	0	0	not entered
+lib__refcount	9d61b8ea65dc57c96135bfc7cf968b444553e7fe70c1fe29d56372b502971e05	6	39	6	0	0	0	0	0	not entered
+lib__rhashtable	7257d0c7dc77640404c734b8086976b545dcf8e9bd230d04da6d8a7f9808d68c	19	128	50	2	3	3953	0	1	same
+lib__scatterlist	be80f659723951861ef1e9fed00f5fd3ce15ce08950a1aa9ccbacc3f946605be	29	103	47	0	0	0	0	0	not entered
+lib__seq_buf	4854ba78d435637aebb96d5e25c0fb9f220aa7159aeb373f5af5598eab698f13	10	42	16	0	0	0	0	0	not entered
+lib__siphash	66e21160cdeac19d7e62a71c23c7dcda29fe06414afd7daecdb022c76e212416	12	2	13	0	0	0	0	0	not entered
+lib__sort	240e5ac4e57ff90dfce5d2dbf74aa5466ff1a8a7be478dc7041961512185e339	4	8	6	1	6	176	0	0	same
+lib__string	051d5206a9c68ce76a0663d92257ebd0fd4df94c6546f5dd1488da170ac18e51	28	6	29	10	9723	775	0	5	same
+lib__string_helpers	16adbc16ddc5308104301f90eafeb7caf4cdecd5c17e5afacc24a45c38773b2f	20	67	30	2	37	51136	0	0	same
+lib__strncpy_from_user	afa25c0fc230296cc69b5c89d6a41bf52f75781d0de5fdcd9fcc95200df4afa5	1	15	2	0	0	0	0	0	not entered
+lib__strnlen_user	9da212b4382baa487359e3135637f7da5d205c5ba36ac60dceab094240ef1e06	1	10	2	0	0	0	0	0	not entered
+lib__sys_info	49bac144556cfb6d84c17b6a98bbffe0d7514d44f03c30b614dee68ad3efe0a8	2	9	3	1	1	0	0	0	same
+lib__syscall	769342e84f93b15f078db821c2e010aae96f8b91509c54f580afb52a0c86e5db	1	73	2	0	0	0	0	0	not entered
+lib__timerqueue	174ce9b30da74e756e4dace5e4634cd67e200c0f28fa7249ae2c1886db96c58b	7	5	8	0	0	0	0	0	not entered
+lib__usercopy	4a0364c73b86520d963aa1fee7907d706328c654ee2b42affa3f86f21d434ab0	3	18	5	0	0	0	0	0	not entered
+lib__uuid	a39b23935dfc73aa81c494686e44bb57c094a1866cfd4870ac4aadf9f792b8e9	7	0	9	0	0	0	0	0	not entered
+lib__vdso__datastore	7d85950978f3d77b13b1122f341c54851997558cb3451241a739e2083bb48303	3	69	5	1	1	16656	0	0	same
+lib__vsprintf	b4175428327e54c64e428b089d6f633fdedd8a05e78235500ef1d6017b615cea	16	198	95	8	1195	7057	0	0	same
+lib__win_minmax	586879a4a1b12c8907d1eb8d47adcc177f45503b475f77e187a2f57fb5ac5131	2	0	4	0	0	0	0	0	not entered
+lib__xarray	7f9b8e9752e260c4c87a7d5196e3108ee6f62214b5080350c2c2c2fdf527be09	32	65	84	8	164	1242	0	0	same
+mm__backing-dev	1065cff46332ba4c9cdb2c6f5c08a0b58cb5061c4f65385c10389bc740d2b707	30	133	41	4	4	5619	0	1	same
+mm__compaction	747430fbec7f6578280967d218faba5cb501c3f281f051809ea507653e0b4909	0	0	0	0	0	0	0	0	no function
+mm__debug	dac391b332d75f99ce1b77c5ff3ad605ea85034ac6e2cb8eb26d40735773f761	1	183	6	0	0	0	0	0	not entered
+mm__dmapool	91e0f06296e4b78fdb180ca2d7c5b6390710f13702f608bf2b86f342088b0fee	9	92	16	0	0	0	0	0	not entered
+mm__early_ioremap	5a2bfdfa3c203219968d7bc0a32f11de57d34fbfd7b49175067dc5c7c27bb3ba	10	2	11	5	12674	973888	0	0	same
+mm__fadvise	4712b7d2230b78a6742718e9ada69d5e532ebaaa61982832e96943363afc0d0d	2	167	3	0	0	0	0	0	not entered
+mm__filemap	68fc103f29a0614afb72de85fdfcb86bc605eca47fa8a6ce1f774f5607569366	75	419	151	1	1	4258	0	0	same
+mm__folio-compat	1c0457a89f63e72cf53159c138d75eba1a82eede8dd548bf2982b05d3672c8cc	11	81	11	0	0	0	0	0	not entered
+mm__folio	a7abdeda94dd1d136d5dc298246485f61bf13f131dff74dbea26040561443aac	24	192	40	0	0	0	0	0	not entered
+mm__gup	4ec87fd453505eb04190896a8cc0d889e6b581f2d3bc81ea0f18b035567a1b07	28	424	90	0	0	0	0	0	not entered
+mm__highmem	747430fbec7f6578280967d218faba5cb501c3f281f051809ea507653e0b4909	0	0	0	0	0	0	0	0	no function
+mm__init-mm	1113b14412206729781cc060957a9ffcd6fd22ffac5c0365488020200549b2d2	1	42	1	1	1	32	0	0	same
+mm__interval_tree	8d9ced8c5e9cfa9d33bc66eaea1d583dcafd68887b9597f445883224882a6a59	15	74	32	0	0	0	0	0	not entered
+mm__list_lru	b7958445394e61ec4e3409093c683a3d06fd5e2d15c51588f761d73e93cc3b34	22	122	31	1	21	1239	0	0	same
+mm__maccess	52a56091c2d436a2f31fdeb0b99ee57e7a4c111c17f2776b9244c3dcef427948	9	85	9	1	97	582	0	0	same
+mm__memblock	1678411d29ddafcd9deb4e399f54f9c765292c065290a36b57100923d41f2294	70	199	103	29	330	80500	0	7	same
+mm__memory	eb45464c78761b478d3a8156af057e74232bbef9a8e05a1802ae55ea326c14ba	54	742	252	7	132	307746	0	0	same
+mm__mempool	fb0b6358468810ee65bc69c639cdbebf80b4d6038674ca60567f31631fd2dc5a	21	112	34	4	35	3052	0	0	same
+mm__mincore	1e5de3c76a8d4df6372b486bb6f0bc5654a8cf8eedbe5916f768f6608801883d	5	252	15	0	0	0	0	0	not entered
+mm__mlock	81e581cfdbf98983dad8f48ecd321944f818849c350151f104b888e952049e53	15	365	42	0	0	0	0	0	not entered
+mm__mm_init	b279639a62a9aa97fe2ebc2aae826b1f4bfe7ed2ac9c4f41a2e2b5a247ac01a8	25	223	101	13	36768	2124016	0	36	same
+mm__mmap	5ec1dc83b3365319008628b8af40e8baf09a373c71a0675171b424f68f92ade4	36	333	75	4	4	330	0	0	same
+mm__mmap_lock	02154ce6f83d80c718cdee685d2d60d2c3219fbf7879461f832683877cea12e1	3	196	5	0	0	0	0	0	not entered
+mm__mmu_gather	d56c8bc611c62687f43ffde31cf9d91d4462102e5b966642ada9797778f1f406	14	156	35	0	0	0	0	0	not entered
+mm__mmzone	0db32f61b56df4351cc253acb531ac290819d0a067a9b664f1699651e88971c3	5	43	6	4	3343	160	0	0	same
+mm__mprotect	4a7a3dd0d06c866a0a33edde1b015b4cb3be87551ec8bb9e2eb717a439df52f2	4	521	38	0	0	0	0	0	not entered
+mm__mremap	c37890faf996ac80a25d8bcb87bb76765b069f1517de843ea094daf629ad5e27	2	480	59	0	0	0	0	0	not entered
+mm__mseal	90fd89b3e8aa0ceca0668ff4a51518a7fa880786e5c7a373936fea52fb7057d1	2	205	7	0	0	0	0	0	not entered
+mm__msync	4a6801e08bf6d86dcb00c7091ae4fd603e3458f0dd9715983fe91a92c374f216	1	182	3	0	0	0	0	0	not entered
+mm__oom_kill	4d983748508ac4e97616e04f505e1ebe6c594eb2f14a49cde99ae303ed530a04	17	291	59	2	2	0	0	1	same
+mm__page-writeback	4a3202dd09e5b1eb44d01806b8a367714a265235ab9fcd4503132e978491e222	39	325	117	5	5	290	0	0	same
+mm__page_alloc	7d5ad820ff37c6408e0070e2146fd521cc0f96d69022ef4742a894be67c9098a	67	363	225	30	9455	3032419	0	28	same
+mm__page_frag_cache	aa948972dab74820b0b7dbed04d52faddbce4825b2e639895d7caba238cbf5bc	4	85	10	0	0	0	0	0	not entered
+mm__page_vma_mapped	60e80019e368e29bf763db588927000ff6ca79c50eaeaf4f64849071b26ef852	1	223	5	0	0	0	0	0	not entered
+mm__pagewalk	75338910c26d413ae332b50e39bc1893f53adac74fbbf30ba907e44239463896	10	236	21	0	0	0	0	0	not entered
+mm__percpu	1907109a333ba2569bf72e40f0907efc85b26920f69f92b3cd0ff061bf2b9faa	12	145	93	8	138	17953	0	1	same
+mm__pgtable-generic	5d5b7edfc22a90be16c99990ef7a075cba4ff42f430acf444bea3b4c9d05386d	8	201	12	2	122	1952	0	0	same
+mm__readahead	1b6adc75c9c3af416e9091a3a21c597dcd48bd26d5f6e150e85a9bf4ad100394	9	255	28	1	1	12	0	0	same
+mm__rmap	1c8f208c8a10cad924be9450fdc20b31c09e7653c3477619d82ad826eb765eff	42	506	106	1	1	326	0	0	same
+mm__shmem	fab6b800ff967919cbef3e8a434b7d9500548d5585423b2b1faac2e61c6f3faf	10	108	17	1	1	7721	0	0	same
+mm__show_mem	2c1d2ecfdfeaf300af4230c87f891228c8203b3bea9a7448422485b64722890e	3	102	12	0	0	0	0	0	not entered
+mm__shrinker	ca8da0e7c67e9caa9fe49f70bb8367f92efe9f158f3dc3036ba56434005a8520	5	117	20	2	24	2642	0	1	same
+mm__slab_common	cad7e3a7da01bccbac82a0b22d5526858497ad9ca263283b020d2ab1c20d3dc6	22	181	33	9	454	11635	0	1	same
+mm__slub	dc0001ad1957894e1d1f790749455f3a00da6b14091cab150857364feabff947	78	296	226	19	5781	856694	0	644	same
+mm__sparse-vmemmap	0c4bbe4bce2f8f649717542a30b078cb9dbe13576051f9b651efde2601f5c544	10	250	29	5	7	17088	0	0	same
+mm__sparse	189a03a6780bb1572d8ad2c0cbea66a5cb3f629b3921902f8b4dbe7d7de6a5f6	5	156	21	3	4	33076	0	0	same
+mm__truncate	595c8119f3b4f7ac32956623f7aab85fd896f0e92a21c0918afe966d7e849d36	17	172	28	0	0	0	0	0	not entered
+mm__util	f1e853f95a664367359ea3ab26d520856c24128aaed24364d61208f9e3d43352	51	301	55	6	1982	38648	0	0	same
+mm__vma	530873ebc9c48d89544028c3dc6c300cfb1a663d0bbb3f5b7a0bd1f277512f8d	27	393	133	0	0	0	0	0	not entered
+mm__vma_exec	a7128086e5c8ccfbbf5c932fc5d5d0990d25dc6473636935d59e7fc8c4b177ac	2	230	3	0	0	0	0	0	not entered
+mm__vma_init	8da4a885e532e064dc9d97cfb51189b1e7615013928bf9768f148e18204beb54	4	212	9	1	1	306	0	0	same
+mm__vmalloc	3dd1801a615c1c7ba0e6fa12725fb0752eadb894ecda5642acfa738c52ab7625	73	388	181	12	63	43231	0	13	same
+mm__vmscan	3c65ac86f5e037dc6ae9c2c7ab956b30e8ce148b3422a6153fb4a12c2fa61c53	23	362	113	3	3	0	0	2	same
+mm__vmstat	d33e06bfdf7ce336f37272c28d21aa17d7b5527e416862275496b8de1ed19c2a	3	9	3	2	2	8	0	1	same
+mm__workingset	ec9e7c6e93bc896bbeec710b4476e231fba819c62fdcd79c2c57d66239fd295e	10	169	24	1	1	498	0	0	same
+security__commoncap	2852d480ec2fe04bd68fdccf9ceb02bdb0efd42b68d7ded85bfb396bfb5cfe4a	21	98	45	0	0	0	0	0	not entered
+security__min_addr	8d640608bed315d45b09ba8e21038f3e515e57cbfb3d795959e504f36825e3f2	2	2	3	1	1	8	0	0	same

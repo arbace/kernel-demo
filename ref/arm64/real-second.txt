@@ -1,0 +1,162 @@
+signals
+two signals caught: 0 0 101
+actions refused: SIGKILL, SIGSTOP, 65, a mask of 4 bytes: -22 -22 -22 -22
+the action read back: 1 0
+SA_SIGINFO by kill: caught, code, own process: 1 0 1
+by tgkill: 2 -6 1
+by sigqueue: result, caught, code, value: 0 3 -1 77
+to the thread: 0 4 -1 78
+the mask before: 0
+held back: caught 0, waiting 0x600000a00
+taken by sigtimedwait: 12 10 34/1 34/2 34/3 35/1 35/2 35/3 -11, waiting 0x0
+nothing for 120 ms: result, not too early, not much too late: -11 1 1
+no time at all: -11
+sigsuspend: result, caught, waiting: -4 1 0
+one ignored while it waits: 0
+the mask, now taken away 0x600000a00
+a read broken off: result, caught: -4 1
+with SA_RESTART: 1 1
+a sleep broken off: result, caught, time left: -4 1 1
+SA_ONSTACK: result, there and said so: 0 11
+without it: 0
+a stack too small, the old one kept: -12 16384
+taken away: 2
+SA_NODEFER: caught, deepest: 3 3
+without it: 3 1 0
+SA_RESETHAND: the action after: 0
+signalfd: empty, a record, its signal: -11 128 10
+the next: a record, its signal, its value: 128 34 0
+faults
+a write to address 16: signal 11, code 1, the address right
+a read of address 24: signal 11, code 1, the address right
+a write to a page to read: signal 11, code 2, the address right
+a read of a page closed: signal 11, code 2, the address right
+the page open again: signal, value: 0 1
+a jump into data: signal 11, code 2, the address right
+a jump to an odd place: signal 7, code 1, the address right
+no instruction: signal 4, code 1
+a breakpoint: signal 5, code 1
+a register of the system's: signal 4, code 1
+a crooked stack: signal, code: 7 1
+SIGFPE sent: 100
+a call to the system that it doesn't have: -38 -38
+one with an address that isn't: -14 -14
+futexes
+another value, no waiter, an odd address, address 0, no such operation: -11 0 -22 -14 -38
+60 ms: result, not too early, not much too late: -110 1 1
+a time gone by, no bit: -110 -22
+one thread: started, woken, gone, its result: 1 1 1 0
+three threads moved, one woken there: 3 1
+moved back: another value, one woken and one moved: -11 2
+left there, left here: 0 1
+gone, their results: 3 0 0 0
+bits: waits, woken by another bit, by its own: 1 0 1
+gone, its result: 1 0
+add 5, wake if it was more than 0: waits, woken, the word: 1 0 5
+flip 1, wake if it was 5: woken, the word, gone: 1 4 1
+two words: woken, gone, which: 1 1 1
+another value, a time gone by, none: -11 -110 -22
+one page at two places: two, woken, gone, its result: 1 1 1 0
+a signal to the waiting thread: came back, gone, its result: 1 1 -4
+a robust list: set, owner gone, the word says so, no owner in it: 0 1 1 0
+the one waiting came back, gone, its result: 1 1 0
+its length, a wrong one: 24 -22
+a PI lock: taken, ours, once more: 0 1 -35
+another thread: gone, tries, waits 60 ms, gives back what it hasn't: 1 -11 -110 -1
+a waiter, given up, gone: 1 0 1
+it took it, was the owner, gave it up, the word: 0 1 0 0
+moved to a PI lock: came, how many: 1 1
+given up, gone: 0 1
+its result, was the owner, gave it up, the word: 0 1 0 0
+polls
+made; wrong flags: 1 -22
+added, twice: 0 -17
+refused: changed or taken out what isn't in, itself, no file, a plain file, no such operation, no event: -2 -2 -22 -9 -1 -22 -14
+wait refused: room for none, another file, an address that isn't: -22 -22 -14
+a pipe with something in it: 1; 1 has 0x1
+and again: 1; 1 has 0x1
+read empty: 0
+60 ms: result, not too early, not much too late: 0 1 1
+20 ms by epoll_pwait2: 0
+edge: written: 1; 2 has 0x1
+again: 0
+written once more: 1; 2 has 0x1
+one shot: written: 1; 3 has 0x1
+written once more: 0
+armed again: 1; 4 has 0x1
+three, two at a time: 2; 2 has 0x1, 3 has 0x1
+the next two: 2; 1 has 0x1, 2 has 0x1
+the next two: 2; 3 has 0x1, 1 has 0x1
+read: eventfd's sum, nothing left: 5 -11
+the pipe alone: 1; 1 has 0x1
+room to write: 1; 4 has 0x4
+no reader any more: 1; 4 has 0xc
+closed: 0
+no writer any more: 1; 1 has 0x10
+taken out: 0
+nothing: 0
+a semaphore of 3: 1, 1, 1, none; its top refused: 1 1 1 -11 -22
+a clock of 40 ms: 1; 6 has 0x1
+set, how often, once more: 0 1 -11
+one in the other, and back: 0 -40
+nothing yet: 0
+from outside: 1; 8 has 0x1
+from inside: 1; 7 has 0x1
+empty again: 0
+a thread that waited: gone, 100 and the data: 1 111
+exclusive: added, changed, with one shot: 0 0 -22 -22
+gone, at least one woken, none broken off: 2 1 1
+a signal let in while it waits: result, caught: -4 1
+closed, used after: 0 -9
+sockets
+a pair; of no such kind: 0 -94
+empty: -11
+looked at: 6 onetwo
+read: 4 onet
+the rest: 2 wo
+how much waits: 0 5
+its kind: 0 1
+one direction shut, the end read after what is left: 0 5 0
+written into it: -32 
+the other direction: 4 back
+a descriptor sent, received, its record's length, level, type: 2 2 20 1 1
+written to it, read at the pipe: 7 through
+closed, the pipe's end: 0
+one that isn't: -9
+who sent it: read, length, type, this process: 2 28 2 1
+datagrams
+  one: 5 first
+  an empty one: 0
+  cut short: read, said so: 3 1
+  nothing left: -11
+  the other gone: write, read: -111 -11
+packets
+  one: 5 first
+  an empty one: 0
+  cut short: read, said so: 3 1
+  nothing left: -11
+  the other gone: write, read: -32 0
+an abstract name
+  nobody there, a name, the name taken, a second name: -111 0 -98 -22
+  not listening yet, listens, no one to accept: -111 0 -11
+  connects, twice: 0 -106
+  accepted: 1
+  the other's name: its length, the same: 17 1
+  the caller has none: length: 2
+  who called: result, length, this process: 0 12 1
+  said: 4 over
+  the other gone: read: 0
+  write: -32 
+a name in a directory
+  nobody there, a name, the name taken, a second name: -2 0 -98 -98
+  not listening yet, listens, no one to accept: -111 0 -11
+  connects, twice: 0 -106
+  accepted: 1
+  the other's name: its length, the same: 11 1
+  the caller has none: length: 2
+  who called: result, length, this process: 0 12 1
+  said: 4 over
+  the other gone: read: 0
+  write: -32 
+the file taken away, and now: 0 -2
+ends

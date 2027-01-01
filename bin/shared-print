@@ -1,0 +1,40 @@
+#!/bin/bash
+# bin/shared-print VERB [NAME] [OPTION...]: Alpine's whole kernel in Rust over one crate of its headers, from the first print to the judged boots, by one command that goes on after a stop (plan/CRATE.md, "The run, as it
+# is started"). bin/lib/shared_print.py. NAME is the kernel's, a word: its records are results/k4/NAME.*, the hardened one's NAMEh.
+#   check NAME   what a run needs is there: nothing is made. A run begins with the same
+#   run NAME     the steps, each skipped when it is done, each behind a look at the disk, each with a check of its own end:
+#     plan       the lots: the units whose lines in plan/copies-kept.tsv and plan/traps-kept.tsv hold for one text alone, first; then those over 1.5 MB, each by itself; then the others, the larger ones first
+#     prints     a lot a ticket: printed (three units at once, two over 0.5 MB, one over 1.5), then compiled, so that what must be read by hand is known the same hour. Every unit whole, by one head, or the run ends here
+#     crate      the headers' crate, rustc's object of it, each unit's whole text and short text compiled and held together (0 may differ), the objects of the short ones
+#     boot       the link, the judged boot
+#     boots      five wider boots, their controls, their record (bin/boot-batch)
+#     hard       the same kernel hardened, the six judgements of bin/hardened-kernel, the smashed stack
+#     hardboots  the five boots on that one
+#     modules    with MODULES: the 25 modules as they are on both kernels (bin/modules-on --as)
+#     sessions   with LISPM: the sessions of github.com/arbace/lisp-machine that a kernel from elsewhere can run, on both kernels
+#     judge      all of it read again from the records, beside an earlier kernel's (--beside, alp-11): what is new there is named
+#   status NAME  how far it is, the seconds a MB so far and what is left by them
+#   stop NAME    no new ticket: the run ends behind those that are at work. The same `run` goes on
+#   judge NAME   the last step alone
+#   same NAME OTHER   the prints in LADDER beside those in OTHER, a LADDER whose c2r ran otherwise or was of another commit: every file the same bytes, or the units that differ (status 1; so with no unit in both)
+#   arm TEXTS KIT OUT   arm64's 169 units of modules, hardened: TEXTS/ID/ID.rs, KIT an unpacked lot (lot/list, lot/o), to OUT/ID.o under C's names; one ticket of 8 GiB. RUSTC, SYSROOT (core for aarch64), ARM64_KERNEL
+#                (gcc's vmlinux with .BTF), ARM64_MAP (its System.map)
+# Options of run: --head SHA the commit of Arbace it is of, refused where ARBACE stands at another (which one a run began with is kept, and every ticket asks again); --side N (3) lots at once, a ticket of 8 GiB each, of those
+#   of 12 one at a time; --floor GIB (8) that stay free, asked before each ticket with what its step will write: where it isn't there the run waits, --patience MINUTES (180), then stops; --until HH:MM (UTC) no ticket is begun behind it;
+#   --units FILE those units alone (a trial); --to STEP the last step; --big-gib N the ticket of every lot (8; 12 for two units, each by itself);
+#   --program compiled|FILE c2r compiled ahead of time (Arbace's bin/core-kernel kernel-exe; KERNEL_EXE says the same) and not evaluated: refused by name where it isn't made of this checkout's files
+# Status: 0 every check holds; 1 one doesn't, it is named; 3 stopped (the file, the hour, the disk, a signal): the same command goes on; 5 something has to be read by hand, NAME/to-read.tsv says what: then the same command.
+# What it deletes: the folders of its own processes that are gone (LADDER/run/PID), and what a step says it made for itself. Never a print, never another's file. LADDER must be this run's alone.
+# Environment: ARBACE (a checkout of one commit without changes, which nobody touches until the end), ARBACE_HOST_EXE (never replaced meanwhile: a print's key has its date), LADDER, KERNEL_DEMO_HEAVY and
+# KERNEL_DEMO_HEAVY_FIRST as for bin/ladder, HARDENED_OBJDUMP; MODULES (a folder of the 25 .ko); LISPM (a checkout), ARBACE_EXE for it.
+set -euo pipefail
+repo=$(cd "$(dirname "$0")/.." && pwd)
+case ${1:-} in check | run | status | stop | judge | same | arm) ;; *) sed -n '2,/^set -/p' "$0" | sed '$d; s/^# \{0,1\}//'; [ $# = 0 ] && exit 2; exit 0 ;; esac
+. "$repo/bin/lib/store.bash"
+export LADDER_REF=alp K1_REF=$KERNEL_DEMO_WORK/alp/a/out
+kd_cc
+export KERNEL_DEMO_HEAVY=${KERNEL_DEMO_HEAVY-$ARBACE/bin/heavy-lock} HARDENED_OBJDUMP=${HARDENED_OBJDUMP:-$ARBACE/.tmp/llvm-23.1.5/bin/llvm-objdump}
+export LADDER=${LADDER:?a folder of this run alone}
+mkdir -p "$LADDER"; LADDER=$(cd "$LADDER" && pwd)
+export K3=$LADDER/k3-alp PYTHONDONTWRITEBYTECODE=1
+exec python3 -I "$repo/bin/lib/shared_print.py" "$@"

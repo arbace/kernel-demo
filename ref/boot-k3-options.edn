@@ -1,0 +1,8 @@
+;; K3's reference (bin/run-k3 ref): K0's build at K3's command line `options` (plan/K3.md, K3-D30), boot 1.
+{:tree "a" :boot 1 :build "ref/build-k0.edn" :transcript "ref/boot-k3-options.txt"
+ :bzImage-sha256 "4de783545681c9efa8c3f10533cc86ca9c19209e3b7984afc3a4c10ff328eec6"
+ :vmm {:source "vmm/" :build "fc59f4ad26404626a86161297880faf519ccce78a286487568251ddf8bdf6c0f go1.27.1"}
+ :cmdline "earlycon=uart8250,io,0x3f8,115200n8 console=ttyS0,115200n8 debug quiet loglevel=7 ignore_loglevel bootconfig rodata=x oops=panic panic_on_taint=0x1000,nousertaint panic_print=0 panic_sys_info= log_buf_len=512K printk.devkmsg=ratelimit no_console_suspend console_msg_format=default reset_devices initcall_blacklist=none,neither init=/sbin/none rdinit=/none ro rw rootwait rootwait=1 rootdelay=1 rootflags=size=1M rootfstype=nofs,ramfs root=nodev unknown_option unknown.value=3 VAR=1 -- one two=2" :typed "hi there\\x7f\\r\\x13\\x11\\u2407\\x03" :after "before mounting root" :mem-mib 128
+ :stop "panic end marker" :elapsed-ns 1485415563 :exits {2 15826}
+ :lines 138 :bytes 8093 :sha256 "9c8563108d91e47c4edb9030d59d77a51f7d30d9aadb5a4587cfaa092440052a"
+ :host {:cpu "AMD EPYC 7763 64-Core Processor" :kernel "7.3.11-0-virt"}}

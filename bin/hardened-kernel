@@ -1,0 +1,39 @@
+#!/bin/bash
+# bin/hardened-kernel [--crate] NAME OBJECTS [DIR]: Alpine's kernel once more with every unit of OBJECTS hardened (plan/HARDENING.md), from the prints there are to the judged boot and the smashed
+# stack, one command. OBJECTS is the list, as bin/ladder writes it, of the kernel WITHOUT the hardening (LADDER/rungs/KERNEL/objects.tsv: a line a unit, its id, C's object, ours, ours with C's names, its print).
+# --crate: the units over the one crate of their prints, as a kernel of bin/ladder batch --crate has them (plan/CRATE.md); without it the whole texts.
+# The steps; 1 and 2 end the command when they fail. 3 to 6 judge the kernel that stands then, each by itself: all of them run, and one that fails is named at the end, with status 1:
+#   1 each unit compiled with the guard and the cleared registers; the returns that a call in the last place spoils turned to a piece that clears them; each object asked at once (bin/lib/harden.py)
+#   2 the pieces that the objects ask for, one object, laid beside the runtime's (hardened.lay, ladder.runtime): both go into the link with the first unit; the link; the first boot, judged
+#   3 the pieces in the linked kernel: what each clears, and that .return_sites lists its return
+#   4 no result cleared: every return of the image by a piece held to the type that gcc's C gives the function (bin/lib/results_kept.py), and the same with one fault planted, which must be told
+#   5 the registers left behind a return where gcc clears them: none. PRINTS made before c2r cleared its wrappers' own leave some: HARDENED_LEFT=told lets them
+#   6 the stack smashed on this kernel, by a module of C and one of Rust (bin/boot-smash; its files in DIR, default LADDER/smash-NAME)
+# The kernel is LADDER/rungs/NAME, its records RESULTS/build-NAME.edn, NAME.txt and NAME.edn (the boot of step 2), NAME.entered.tsv. Made objects are kept, so a second call goes on where the first stopped.
+# Environment: ARBACE (a checkout whose bin/repr-asm objcopy turns jumps: arbace/asm/guard.ae with `retargeted`), HARDENED_OBJDUMP (the pinned llvm-objdump), LADDER, RESULTS, and
+# LADDER_OBJ ("WIDTH GIB LOT", default 8 6 750). Tickets, one after another: 6 GiB for each lot and for the link, 4 for the smash.
+set -euo pipefail
+case ${1:-} in -h | --help | '') sed -n '2,19s/^# \{0,1\}//p' "$0"; exit 2 ;; esac
+repo=$(cd "$(dirname "$0")/.." && pwd)
+. "$repo/bin/lib/store.bash"
+over=(); [ "$1" != --crate ] || { over=(--crate); shift; }
+[ $# = 2 ] || [ $# = 3 ] || { sed -n 2p "$0"; exit 2; }
+name=$1 list=$(realpath "$2")
+: "${HARDENED_OBJDUMP:?the pinned llvm-objdump}" "${ARBACE:?a checkout of Arbace}"
+grep -q '(defn retargeted' "$ARBACE/arbace/asm/guard.ae" 2> /dev/null || { echo "hardened-kernel: ARBACE ($ARBACE) can't turn a jump: arbace/asm/guard.ae has no retargeted" >&2; exit 2; }
+export LADDER=${LADDER:-$KERNEL_DEMO_WORK/k4} RUST_HARDEN=1 LADDER_OBJ=${LADDER_OBJ:-8 6 750}
+mapfile -t ids < <(cut -f1 "$list")
+[ "${#ids[@]}" -gt 0 ] || { echo "hardened-kernel: $list names no unit" >&2; exit 2; }
+to=$LADDER/rungs/$name
+"$repo/bin/ladder" --ref alp swap "$name" "$list" "${over[@]}" "${ids[@]}"
+export K1_REF=$KERNEL_DEMO_WORK/alp/a/out
+bad=()
+judged() { local what=$1; shift; echo "hardened-kernel: $name: $what"; "$@" || { bad+=("$what"); echo "hardened-kernel: $name: $what: NOT AS IT MUST BE"; }; }
+left() { python3 -IB "$repo/bin/lib/harden.py" left "$to/objects.tsv" || [ "${HARDENED_LEFT:-}" = told ]; }
+judged 'the pieces in the image' python3 -IB "$repo/bin/lib/harden.py" image "$to/vmlinux"
+judged 'no result cleared' python3 -IB "$repo/bin/lib/results_kept.py" "$to/vmlinux" "$to/objects.tsv"
+judged 'a planted one told' python3 -IB "$repo/bin/lib/results_kept.py" "$to/vmlinux" "$to/objects.tsv" --planted
+judged 'the registers left' left
+judged 'the smashed stack' "$repo/bin/boot-smash" --image "$to/bzImage" "${3:-$LADDER/smash-$name}"
+[ ${#bad[@]} = 0 ] || { printf 'hardened-kernel: %s: NOT HARDENED AS THE C IS:%s\n' "$name" "$(printf ' %s;' "${bad[@]}")"; exit 1; }
+echo "hardened-kernel: $name: ${#ids[@]} units hardened, linked, booted, judged, and the stack smashed: $to"

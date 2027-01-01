@@ -1,0 +1,11 @@
+;; bin/ladder batch alp-9: a unit, a function of it that is not in Rust, why (the class of c2r's refusal)
+arch__x86__entry__syscall_32	do_int80_emulation	c2r-vla
+arch__x86__entry__syscall_32	fred_int80_emulation	c2r-vla
+arch__x86__entry__syscall_32	__do_fast_syscall_32	c2r-vla
+arch__x86__entry__syscall_64	do_syscall_64	c2r-vla
+drivers__pnp__pnpacpi__rsparser	memcmp	c2r-symbol
+drivers__pnp__pnpacpi__rsparser	vendor_resource_matches	V, not yet
+drivers__pnp__pnpacpi__rsparser	pnpacpi_parse_allocated_vendor	V, not yet
+kernel__bpf__btf	btf_show	c2r-va
+kernel__bpf__btf	btf_type_seq_show_flags	c2r-va
+kernel__bpf__btf	btf_type_snprintf_show	c2r-va

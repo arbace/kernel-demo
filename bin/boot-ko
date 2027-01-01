@@ -1,0 +1,69 @@
+#!/bin/bash
+# bin/boot-ko DIR OUT [--image BZIMAGE BUILD.edn] [--only NAME,...] [BOOT...]: boots of alp's kernel in the guest (bin/kdvmm) whose archive has DIR's NAME.ko in the places of C's
+# modules, each held to C's own transcript by bin/judge-boot, in which the numbers
+# that follow from the archive's size are said for the new one's (bin/lib/ko_ref.py). BOOT: openrc (Alpine's OpenRC from its disk, ref/boot-alp.txt: mbcache, ext2 and virtio_blk),
+# units, modules or more (bin/boot-units' own; modules loads all 25), ko (init/init-ko.sh: the three modules loaded, used on two disks, refused to go, taken out and loaded again; ref/alp/ko.txt). Without BOOT: openrc. --only: just these of DIR's, the others stay C's.
+# --record: no judge, for the transcripts of C's own modules that ref/alp/ko.txt is made of (boots ko and ko-2).
+# bin/boot-ko tty [KDIR]: a terminal in that machine, its root on an ext4 made for it, by our modules: KDIR has a kernel of ours, bzImage, and its 25 modules (the store's work/VERSION/k4/alp-9); `exit` ends it, Ctrl-] pulls the plug.
+# --image: another kernel than the reference's tree a, with the record of its build. No module comes near this host's kernel, and nothing is mounted here: the archive is written anew,
+# file by file, by python. The records and transcripts go to OUT; the host's e2fsck must find each disk clean. Needs /dev/kvm and the store's archives (bin/initramfs-alp, bin/initramfs-units).
+set -euo pipefail
+export LC_ALL=C
+repo=$(cd "$(dirname "$0")/.." && pwd)
+. "$repo/bin/lib/store.bash"
+if [ "${1:-}" = tty ]; then
+  dir=${2:-$KERNEL_DEMO_WORK/k4/${BOOT_KO_KERNEL:-alp-9}}
+  . "$repo/bin/lib/ext4root.bash"; kd_disktools
+  for f in "$dir"/{bzImage,ext2.ko,virtio_blk.ko,ext4.ko,jbd2.ko}; do [ -f "$f" ] || { echo "boot-ko tty: no $f: the kernel and its modules as bin/ladder made them (plan/MODULES-ALP.md)" >&2; exit 1; }; done
+  t=$(mktemp -d "${TMPDIR:-$repo/.tmp}/ko-tty.XXXXXX"); old=
+  vm=; trap 'trap "" HUP TERM; [ -z "$vm" ] || { kill "$vm" 2> /dev/null; wait "$vm" || true; }; [ -z "$old" ] || stty "$old" 2> /dev/null || true; rm -rf "${t:?}"' EXIT; trap 'exit 1' HUP TERM
+  python3 -I "$repo/bin/lib/ko_archive.py" "$KERNEL_DEMO_WORK/alp/units/initramfs.cpio" "$dir" "$t/cpio" "" "init=$repo/init/init-ko-tty.sh" > "$t/said"; kd_ext4root "$t/disk.img" 64
+  live=(-irq); if [ -t 0 ]; then old=$(stty -g); live=(-tty); stty raw -echo; elif [ -n "${BOOT_KO_SESSION:-}" ]; then live=(-session "$BOOT_KO_SESSION" -prompt ' # '); fi
+  kdvmm=$("$repo/bin/kdvmm" --build); kdvmm=${kdvmm%% *}       # (the program itself, not its script: what a closed terminal must end)
+  "$kdvmm" -timeout 24h -mem 1024 -cmdline "console=ttyS0 nokaslr initramfs_async=0 quiet" -rtc "${live[@]}" -initrd "$t/cpio" -disk "$t/disk.img" "$dir/bzImage" <&0 2> "$t/err" & vm=$!
+  st=0; wait "$vm" || st=$?; vm=
+  [ $st = 0 ] || { [ -z "$old" ] || stty "$old"; old=; tail -n 1 "$t/err" >&2; exit 1; }
+  exit 0
+fi
+[ $# -ge 2 ] || { sed -n '2,11s/^# \{0,1\}//p' "$0" >&2; exit 2; }
+ko=$1 to=$2; shift 2
+img=$KERNEL_DEMO_WORK/alp/a/out/arch/x86/boot/bzImage build=$repo/ref/build-alp.edn only= rec=
+while :; do case ${1:-} in --record) rec=1; shift ;; --image) img=$2 build=$(realpath "$3"); shift 3 ;; --only) only=$2; shift 2 ;; *) break ;; esac; done
+[ $# -gt 0 ] || set -- openrc
+sha() { sha256sum < "$1" | cut -d' ' -f1; }
+mkdir -p "$to"; to=$(cd "$to" && pwd) bad=0
+named=$build; case $to/ in "$repo"/*) named=${build#"$repo/"} ;; esac      # (the record names its build from the repository on, as the other records do; one written elsewhere says the whole path)
+for n; do
+  o=$to/$n more=()
+  case $n in
+    openrc) dir=$KERNEL_DEMO_WORK/alp/init ref=$repo/ref/boot-alp disk=$dir/disk.img ;;
+    units) dir=$KERNEL_DEMO_WORK/alp/units ref=$repo/ref/alp/$n disk=$dir/disk.img ;;
+    modules | more) dir=$KERNEL_DEMO_WORK/alp/units ref=$repo/ref/alp/$n disk=$dir/ext4.img ;;
+    ko | ko-2) dir=$to/base ref=$repo/ref/alp/ko disk=$to/base/disk.img more=(-disk2 "$KERNEL_DEMO_WORK/alp/init/disk.img"); mkdir -p "$dir"; cp "$KERNEL_DEMO_WORK/alp/units/disk.img" "$disk"; kd_cc
+      (cd "$repo/init" && "$KERNEL_DEMO_CC" -Wall -Wextra -Werror -O1 -ffreestanding -fno-pic -fno-pie -fno-stack-protector -fcf-protection=none -fno-asynchronous-unwind-tables -fno-ident -mgeneral-regs-only \
+        -c -o "$dir/ko.o" ko.c); ld -static -nostdlib --build-id=none -z noexecstack -s -e ko_start -o "$dir/ko" "$dir/ko.o"
+      python3 -I "$repo/bin/lib/ko_archive.py" "$KERNEL_DEMO_WORK/alp/init/initramfs.cpio" - "$dir/initramfs.cpio" '' "init=$repo/init/init-ko.sh" "ko=$dir/ko" > "$dir/said" ;;
+    *) echo "boot-ko: no boot $n" >&2; exit 2 ;;
+  esac
+  line='console=ttyS0 nokaslr initramfs_async=0'; [ -n "$rec" ] || line=$(edn_str "$ref.edn" cmdline); base=$(sha "$dir/initramfs.cpio")
+  [ -n "$rec" ] || grep -q ":archive-sha256 \"$base\"" "$ref.edn" || { echo "boot-ko: $dir/initramfs.cpio is not the archive of $ref.edn" >&2; exit 1; }
+  in=$(python3 -I "$repo/bin/lib/ko_archive.py" "$dir/initramfs.cpio" "$ko" "$o.cpio" "$only")
+  [ -n "$rec" ] || python3 -I "$repo/bin/lib/ko_ref.py" "$ref" "$o.ref" "$dir/initramfs.cpio" "$o.cpio" "$repo/ref/build-alp.edn"
+  at=$(date +%s.%N)
+  "$repo/bin/kdvmm" -timeout "${BOOT_KO_LIMIT:-300s}" -mem 1024 -cmdline "$line" -rtc -irq -initrd "$o.cpio" -disk "$disk" "${more[@]}" -disk-out "$o.after.img" "$img" > "$o.txt" 2> "$o.err" || true
+  clean=clean; e2fsck -fn "$o.after.img" > "$o.fsck" 2>&1 || { clean='NOT clean'; echo "boot-ko: $n: the disk is not clean: $(head -n 3 "$o.fsck" | tr '\n' ' ')"; bad=1; }
+  { echo ";; bin/boot-ko's boot $n: C's archive with these modules in the places of its own."
+    echo "{:build \"$named\" :transcript \"$n.txt\" :bzImage-sha256 \"$(sha "$img")\""
+    echo " :vmm {:source \"vmm/\" :build \"$("$repo/bin/kdvmm" --build | cut -d' ' -f2-)\"}"
+    echo " :cmdline \"$line\" :mem-mib 1024 :started \"$at\" :irq true :rtc true"
+    echo " :modules {$in}"
+    echo " :initrd {:source \"the reference's, but for :modules\" :archive-sha256 \"$base\"}"
+    echo " :disk {:image-sha256 \"$(sha "$disk")\" :after \"$clean, by e2fsck -fn\"}"
+    echo " :stop \"$(sed -n 's/^kdvmm: \([^;]*\);.*/\1/p' "$o.err" | tail -n 1)\" :elapsed-ns $(sed -n 's/.*; elapsed_ns \([0-9]*\);.*/\1/p' "$o.err" | tail -n 1)"
+    echo " :lines $(grep -c '' "$o.txt" || true) :bytes $(stat -c %s "$o.txt") :sha256 \"$(sha "$o.txt")\""
+    echo " :host {:cpu \"$(grep -m1 '^model name' /proc/cpuinfo | sed 's/.*: //')\" :kernel \"$(uname -r)\"}}"; } > "$o.edn"
+  rm -f "$o.cpio" "$o.after.img"
+  echo "boot-ko: $n with $in"
+  [ -n "$rec" ] || "$repo/bin/judge-boot" "$o.ref.txt" "$o.txt" || bad=1
+done
+exit $bad

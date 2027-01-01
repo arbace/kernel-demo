@@ -1,0 +1,20 @@
+#!/bin/bash
+# bin/ladder [--ref NAME] STEP [ARGS...]: batches of the kernel's units in Rust, one command from the C to the judged boot (bin/lib/ladder.py's header lists
+# the steps; plan/LADDER.md says how). Environment: ARBACE (the checkout whose c2r prints), LADDER (the scratch and its caches; default the
+# store's work/VERSION/k4), K1_SRC (the kernel's tree, bin/run-k1), KERNEL_DEMO_HEAVY (what takes a ticket
+# for each lot of prints, compiles or trials; default ARBACE's bin/heavy-lock, as bin/ref-k0), LADDER_OBJ ("WIDTH GIB LOT [SIDE]" of the compiles, SIDE tickets at once, 8 6 32; "1 2 32" fits a light run), KERNEL_DEMO_HEAVY_FIRST (a command of the host's
+# own to run before each ticket, which returns when no large build waits for one; default none). Each trial is a kernel
+# tree of its own, a plain copy of the reference's, nothing mounted. Needs gcc and rustc at their pins, /dev/kvm.
+# --ref k0 (the default), b2, ...: the reference the batch stands in and is judged by: its build work/VERSION/NAME/a/out, its records ref/*-NAME.*
+set -euo pipefail
+repo=$(cd "$(dirname "$0")/.." && pwd)
+. "$repo/bin/lib/store.bash"
+export LADDER_REF=k0
+if [ "${1:-}" = --ref ]; then LADDER_REF=$2; shift 2; fi
+[ -f "$repo/ref/boot-$LADDER_REF.edn" ] || { echo "ladder: no reference $LADDER_REF (ref/boot-$LADDER_REF.edn)" >&2; exit 2; }
+export K1_REF=$KERNEL_DEMO_WORK/$LADDER_REF/a/out
+kd_cc
+export KERNEL_DEMO_HEAVY=${KERNEL_DEMO_HEAVY-$ARBACE/bin/heavy-lock}
+export LADDER=${LADDER:-$KERNEL_DEMO_WORK/k4}
+export K3=$LADDER/k3-$LADDER_REF
+exec python3 -I "$repo/bin/lib/ladder.py" "$@"

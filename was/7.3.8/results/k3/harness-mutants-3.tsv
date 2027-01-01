@@ -1,0 +1,128 @@
+;; the harness's controls (bin/run-k3 harness-mutants 14 3 2000): a unit, the function, the line of its Rust, the edit, the verdict
+lib__string	the boot's	0	MUTANTS	refused
+lib__string	sized_strscpy	418	wrapping_add( to wrapping_sub(	refused
+lib__string	strnlen	730	!= to ==	refused
+lib__string	strrchr	672	as i32 to as i8 as i32	refused
+lib__string	strcasecmp	329	&& to ||	refused
+lib__string	strlcat	534	!( to (	refused
+lib__string	strnlen	728	wrapping_sub( to wrapping_add(	refused
+lib__string	strchrnul	644	!= to ==	refused
+lib__string	strspn	744	!( to (	refused
+lib__string	strnchr	691	wrapping_sub( to wrapping_add(	refused
+lib__string	strncasecmp	296	as i32 to as i8 as i32	refused
+lib__string	strnlen	730	&& to ||	refused
+lib__string	__tolower	238	as i32 to as i8 as i32	PASSES
+lib__hexdump	the boot's	0	MUTANTS	refused
+lib__hexdump	hex_dump_to_buffer	276	== to !=	refused
+lib__hexdump	print_hex_dump	514	!= to ==	refused
+lib__hexdump	hex2bin	197	wrapping_add( to wrapping_sub(	refused
+lib__hexdump	hex_dump_to_buffer	337	wrapping_add( to wrapping_sub(	refused
+lib__hexdump	hex_dump_to_buffer	480	wrapping_add( to wrapping_sub(	refused
+lib__hexdump	print_hex_dump	523	!( to (	refused by the link
+lib__hexdump	hex_to_bin	166	wrapping_add( to wrapping_sub(	refused
+lib__hexdump	hex_to_bin	170	& to |	refused
+lib__hexdump	hex_dump_to_buffer	476	wrapping_add( to wrapping_sub(	refused
+lib__hexdump	hex_dump_to_buffer	254	!= to ==	refused
+lib__hexdump	print_hex_dump	553	!= to ==	refused
+lib__hexdump	hex_dump_to_buffer	271	== to !=	refused
+lib__kstrtox	_kstrtoul	508	!= to ==	refused
+lib__kstrtox	kstrtol_from_user	1007	!= to ==	refused
+lib__kstrtox	kstrtobool_from_user	835	!= to ==	refused
+lib__kstrtox	_parse_integer_limit	369	wrapping_add( to wrapping_sub(	refused
+lib__kstrtox	kstrtobool	667	return 0 to return 1	refused
+lib__kstrtox	kstrtouint_from_user	1050	!= to ==	refused
+lib__kstrtox	_kstrtoudec64	728	wrapping_add( to wrapping_sub(	refused
+lib__kstrtox	kstrtou16_from_user	1136	!= to ==	refused
+lib__kstrtox	kstrtoul_from_user	964	!= to ==	refused
+lib__kstrtox	_parse_integer_fixup_radix	336	&& to ||	refused
+lib__kstrtox	kstrtouint_from_user	1027	!( to (	refused by the link
+lib__kstrtox	_parse_integer_fixup_radix	336	== to !=	refused
+lib__cmdline	the boot's	0	MUTANTS	refused
+lib__cmdline	memparse	265	!= to ==	refused
+lib__cmdline	next_arg	389	&& to ||	refused
+lib__cmdline	get_options	158	== to !=	refused
+lib__cmdline	next_arg	389	> to >=	refused
+lib__cmdline	next_arg	371	wrapping_add( to wrapping_sub(	refused
+lib__cmdline	get_option	136	== to !=	refused
+lib__cmdline	get_range	71	!= to ==	refused
+lib__cmdline	next_arg	368	wrapping_add( to wrapping_sub(	refused
+lib__cmdline	memparse	227	| to &	rustc
+lib__cmdline	memparse	264	!= to ==	refused
+lib__cmdline	get_options	186	&& to ||	refused
+lib__cmdline	next_arg	389	&& to ||	refused
+lib__sort	__sort_r	462	== to !=	refused
+lib__sort	__sort_r	492	wrapping_add( to wrapping_sub(	refused
+lib__sort	__sort_r	466	wrapping_add( to wrapping_sub(	refused
+lib__sort	__sort_r	411	> to >=	refused
+lib__sort	__sort_r	319	& to |	refused
+lib__sort	__sort_r	495	wrapping_add( to wrapping_sub(	refused
+lib__sort	__sort_r	445	wrapping_add( to wrapping_sub(	refused
+lib__sort	__sort_r	465	&& to ||	refused
+lib__sort	do_swap	175	as i32 to as i8 as i32	refused
+lib__sort	do_swap	153	== to !=	refused
+lib__sort	__sort_r	409	wrapping_sub( to wrapping_add(	refused
+lib__sort	__sort_r	494	== to !=	refused
+lib__bitmap	__bitmap_and	2601	| to &	refused
+lib__bitmap	bitmap_find_next_zero_area_off	2993	wrapping_add( to wrapping_sub(	refused
+lib__bitmap	__bitmap_set	2941	wrapping_add( to wrapping_sub(	refused
+lib__bitmap	__bitmap_shift_right	2460	|| to &&	refused
+lib__bitmap	__bitmap_subset	2763	!= to ==	refused
+lib__bitmap	bitmap_find_next_zero_area_off	3001	wrapping_sub( to wrapping_add(	refused
+lib__bitmap	__bitmap_weighted_or	2869	wrapping_add( to wrapping_sub(	refused
+lib__bitmap	bitmap_pos_to_ord	3012	|| to &&	refused
+lib__bitmap	bitmap_find_next_zero_area_off	3003	< to <=	refused
+lib__bitmap	__bitmap_complement	2439	wrapping_add( to wrapping_sub(	refused
+lib__bitmap	bitmap_find_next_zero_area_off	3003	|| to &&	refused
+lib__bitmap	__bitmap_equal	2382	return 0 to return 1	refused
+lib__ctype	_ctype	0	its first entry one more	refused
+kernel__printk__printk_ringbuffer	get_data	1233	== to !=	refused
+kernel__printk__printk_ringbuffer	prb_next_reserve_seq	2037	wrapping_add( to wrapping_sub(	refused
+kernel__printk__printk_ringbuffer	desc_read_finalized_seq	1885	&& to ||	PASSES
+kernel__printk__printk_ringbuffer	desc_reserve	901	!( to (	PASSES
+kernel__printk__printk_ringbuffer	prb_reserve_in_last	1372	& to |	PASSES
+kernel__printk__printk_ringbuffer	_prb_read_valid	2073	== to !=	refused
+kernel__printk__printk_ringbuffer	_prb_commit	1752	== to !=	PASSES
+kernel__printk__printk_ringbuffer	prb_read_valid	2100	!= to ==	refused
+kernel__printk__printk_ringbuffer	prb_next_reserve_seq	2023	& to |	PASSES
+kernel__printk__printk_ringbuffer	desc_push_tail	836	== to !=	refused
+kernel__printk__printk_ringbuffer	_prb_read_valid	2052	!= to ==	refused
+kernel__printk__printk_ringbuffer	desc_read	622	== to !=	refused
+kernel__params	parse_one	6035	wrapping_add( to wrapping_sub(	refused
+kernel__params	param_set_bool_enable_only	6473	!= to ==	refused
+kernel__params	param_set_charp	6408	!( to (	refused
+kernel__params	parse_one	6034	< to <=	refused
+kernel__params	parse_args	6146	!= to ==	refused
+kernel__params	param_set_bool_enable_only	6479	!= to ==	refused
+kernel__params	param_set_uint_minmax	6374	|| to &&	refused
+kernel__params	param_set_invbool	6507	== to !=	refused
+kernel__params	param_set_bool_enable_only	6463	!= to ==	refused
+kernel__params	parameqn	5973	as i32 to as i8 as i32	refused
+kernel__params	maybe_kfree_parameter	5941	== to !=	refused
+kernel__params	param_set_copystring	6771	wrapping_sub( to wrapping_add(	refused
+arch__x86__kernel__e820	-	2549	wrapping_add( to wrapping_sub(	refused
+arch__x86__kernel__e820	e820__reserve_resources	3852	wrapping_add( to wrapping_sub(	refused
+arch__x86__kernel__e820	-	3592	wrapping_add( to wrapping_sub(	refused
+arch__x86__kernel__e820	e820__update_table	2301	!= to ==	refused
+arch__x86__kernel__e820	e820__setup_pci_gap	2988	wrapping_sub( to wrapping_add(	refused
+arch__x86__kernel__e820	-	3885	< to <=	refused
+arch__x86__kernel__e820	e820__end_of_ram_pfn	3425	!= to ==	refused
+arch__x86__kernel__e820	e820__reserve_resources_late	3944	| to &	refused
+arch__x86__kernel__e820	e820__reserve_resources	3844	== to !=	refused
+arch__x86__kernel__e820	-	2120	< to <=	refused
+arch__x86__kernel__e820	-	3882	== to !=	refused
+arch__x86__kernel__e820	-	1904	wrapping_add( to wrapping_sub(	refused
+arch__x86__boot__startup__gdt_idt	startup_64_load_idt	283	!= to ==	refused
+lib__vsprintf	-	14129	wrapping_add( to wrapping_sub(	refused
+lib__vsprintf	-	15936	&& to ||	refused
+lib__vsprintf	-	15739	& to |	refused
+lib__vsprintf	-	13523	as i32 to as i8 as i32	PASSES
+lib__vsprintf	-	14833	wrapping_add( to wrapping_sub(	refused
+lib__vsprintf	vsscanf	18041	wrapping_sub( to wrapping_add(	refused
+lib__vsprintf	-	16104	!= to ==	refused
+lib__vsprintf	-	15251	wrapping_add( to wrapping_sub(	refused
+lib__vsprintf	-	16325	!= to ==	PASSES
+lib__vsprintf	-	15933	!= to ==	refused
+lib__vsprintf	num_to_str	13489	wrapping_add( to wrapping_sub(	refused
+lib__vsprintf	-	16116	!= to ==	refused
+lib__vsprintf	-	13291	wrapping_add( to wrapping_sub(	refused
+lib__vsprintf	vsscanf	18035	wrapping_add( to wrapping_sub(	refused

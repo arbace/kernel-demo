@@ -1,0 +1,21 @@
+;; K4's build record (bin/ladder batch): the reference build with the units of :rust replaced by their Rust (c2r, rustc), relinked
+;; by Kbuild: the facts of the build, none of its products.
+{:tree "k4/alp-sched-core" :rust ["kernel__sched__core"]
+ :c2r {"be7c18a7689f8d558300e3c12dff194398d66bdb" ["kernel__sched__core"]}  ;; Arbace's commit that printed each
+ :origin {:rustc 536 :rustc-bytes 91632 :gcc 1 :gcc-bytes 298 :replaced 0}  ;; the units' functions in vmlinux, by the object their bytes came from
+ :units {  ;; :gcc the shim's; :c-whole a function of the unit that is C whole; :replaced a weak one, by a strong one elsewhere
+  "kernel__sched__core" {:rs "631be121781cd703325ce1ac322538ccfe6412e1b2a98eb11e5c051102dd2094" :shim "a46c5268bc52598c437f47e6c38bceb5f346eff5025aed168a95b0724e29c809" :rustc 536 :gcc 1 :c-whole ["dup_user_cpus_ptr"]}}
+ :kernel {:pin "pin/linux.edn" :version "7.3.11" :sha256 "8113b22d40f3b971283e134e5c666b3ad7f3874d9c1e9bbc0356ca3ff6cfc65e"}
+ :work "alp-sched-core"  ;; a scratch outside the store
+ :reference "work/7.3.11/alp/a/out"
+ :config {:fragment "plan/alp.config" :fragment-sha256 "99fe8a8776a1918ef5a05030b47f4fa10dca46120789291c1d24f2117b4df824"
+          :options-y 1723 :dotconfig-sha256 "dda7ed336b617d360b567a1ea9e57b9419801f2597a589559d8f5fad8fd8a79b"}
+ :toolchain {:gcc "gcc (Alpine 15.2.0) 15.2.0" :ld "GNU ld (GNU Binutils) 2.45.1" :make "GNU Make 4.4.1"
+             :pin "pin/toolchain.edn" :pin-sha256 "d8fb7e47e7dd8fcc9d546ef4647fa41901c718b6212d2f48a7b6560f8374cbed"}
+ :knobs {:KBUILD_BUILD_TIMESTAMP "2026-12-23 12:06:21" :KBUILD_BUILD_USER "kd" :KBUILD_BUILD_HOST "kd" :KBUILD_BUILD_VERSION "1-Alpine"}
+ :banner "Linux version 7.3.11-0-virt (kd@kd) (gcc (Alpine 15.2.0) 15.2.0, GNU ld (GNU Binutils) 2.45.1) #1-Alpine SMP PREEMPT_DYNAMIC 2026-12-23 12:06:21"
+ :vmlinux {:bytes 346931224 :sha256 "37ac21edde5c412902de0da4364c7447cee023196e5da9db0a9d8add52aee6b8" :text 28921366 :data 11315894 :bss 3609980
+           :objects 2284}
+ :bzImage {:bytes 13177344 :sha256 "f73a8f4d695aeebd57dadcd340b3af768a13c65fa1e339c43ab9b533311caadc"}
+ :system-map-sha256 "620cb7e661ebe097ae15daf251a0920f16c4a8a68288b7aee3618510fabb4bc9"
+ :symbols {"_text" "ffffffff81000000" "_stext" "ffffffff81000000" "_etext" "ffffffff81f15da8" "_sinittext" "ffffffff83248000" "_einittext" "ffffffff832ccf5f" "__start_rodata" "ffffffff82000000" "__end_rodata" "ffffffff82a8f000" "__end_rodata_hpage_align" "ffffffff82c00000" "_sdata" "ffffffff82c00000" "_edata" "ffffffff82e1cd80" "__init_begin" "ffffffff83248000" "__init_end" "ffffffff834fb000" "__bss_start" "ffffffff834fb000" "__bss_stop" "ffffffff83800000" "_brk_end" "ffffffff82c42ba0" "kvm_guest_apic_eoi_write" "ffffffff812e4cb0"}}

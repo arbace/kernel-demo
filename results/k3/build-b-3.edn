@@ -1,0 +1,137 @@
+;; K3's build record (bin/run-k3 boot): the reference build with the units of :rust replaced by their Rust (c2r, rustc), relinked
+;; by Kbuild: the facts of the build, none of its products.
+{:tree "k3/b-3" :rust ["lib__ctype" "lib__hexdump" "lib__cmdline" "lib__sort" "lib__string" "lib__kstrtox" "lib__bitmap" "kernel__printk__printk_ringbuffer" "init__do_mounts" "kernel__panic" "arch__x86__boot__startup__gdt_idt" "arch__x86__boot__startup__map_kernel" "arch__x86__kernel__e820" "kernel__params" "arch__x86__kernel__head64" "kernel__printk__nbcon" "kernel__printk__printk" "drivers__tty__serial__8250__8250_port" "drivers__tty__serial__8250__8250_core" "init__main" "arch__x86__kernel__setup" "lib__vsprintf" "drivers__tty__serial__serial_core" "fs__namespace" "fs__namei" "fs__dcache" "drivers__base__core" "drivers__tty__tty_io" "arch__x86__kernel__cpu__cacheinfo" "arch__x86__kernel__cpu__perfctr-watchdog" "arch__x86__kernel__dumpstack" "arch__x86__kernel__ebda" "arch__x86__kernel__i8253" "arch__x86__kernel__pci-dma" "arch__x86__lib__insn-eval" "arch__x86__mm__cpu_entry_area" "arch__x86__mm__ioremap" "arch__x86__mm__pgprot" "drivers__base__topology" "drivers__char__misc" "drivers__hid__hid-generic" "drivers__input__input-compat" "drivers__input__input-mt" "drivers__input__keyboard__atkbd" "drivers__input__mouse__byd" "drivers__input__mouse__cypress_ps2" "drivers__input__mouse__focaltech" "drivers__input__mouse__logips2pp" "drivers__input__mouse__psmouse-base" "drivers__input__mouse__trackpoint" "drivers__input__serio__i8042" "drivers__rtc__lib" "drivers__rtc__rtc-mc146818-lib" "drivers__tty__n_null" "drivers__tty__pty" "drivers__tty__serial__8250__8250_early" "drivers__tty__serial__8250__8250_platform" "drivers__tty__serial__earlycon" "drivers__tty__tty_jobctrl" "drivers__tty__tty_ldsem" "drivers__tty__tty_port" "drivers__tty__vt__keyboard" "fs__devpts__inode" "fs__fs_struct" "fs__init" "fs__kernel_read_file" "kernel__iomem" "kernel__nscommon" "kernel__rcu__update" "kernel__unwind__deferred" "lib__bitmap-str" "lib__bucket_locks" "lib__nmi_backtrace" "lib__percpu-refcount" "lib__strnlen_user" "lib__syscall" "mm__interval_tree" "mm__maccess" "mm__mempool" "mm__mmzone" "mm__pgtable-generic" "mm__shrinker" "mm__sparse" "arch__x86__events__intel__knc" "arch__x86__events__intel__p4" "arch__x86__kernel__bootflag" "arch__x86__kernel__hw_breakpoint" "arch__x86__kernel__perf_regs" "arch__x86__kernel__pvclock" "arch__x86__lib__usercopy_64" "arch__x86__mm__mmap" "arch__x86__mm__pat__memtype" "drivers__char__random" "drivers__input__mouse__alps" "drivers__input__serio__serport" "drivers__tty__n_tty" "drivers__tty__serial__serial_ctrl" "drivers__tty__serial__serial_port" "drivers__tty__tty_ldisc" "drivers__tty__vt__vc_screen" "fs__fs_context" "fs__fs_parser" "fs__fserror" "fs__seq_file" "kernel__irq__matrix" "kernel__pid" "kernel__softirq" "kernel__task_work" "kernel__time__alarmtimer" "kernel__time__hrtimer" "kernel__time__timer_list" "kernel__user" "lib__scatterlist" "mm__compaction" "mm__mmap_lock" "mm__truncate" "mm__vma_init"]
+ :c2r {"2e04ffe0bb00e70f418afa5a86d2a652a252c377" ["lib__ctype" "lib__hexdump" "lib__cmdline" "lib__sort" "lib__string" "lib__bitmap" "kernel__printk__printk_ringbuffer" "init__do_mounts" "kernel__panic" "arch__x86__boot__startup__gdt_idt" "arch__x86__boot__startup__map_kernel" "arch__x86__kernel__e820" "kernel__params" "arch__x86__kernel__head64" "kernel__printk__nbcon" "kernel__printk__printk" "drivers__tty__serial__8250__8250_port" "drivers__tty__serial__8250__8250_core" "init__main" "arch__x86__kernel__setup" "lib__vsprintf"] "aff05b98132fe3185f2bcb1f5e9a8c8a6824ce8d" ["lib__kstrtox" "drivers__tty__serial__serial_core" "fs__namespace" "fs__namei" "fs__dcache" "drivers__base__core" "drivers__tty__tty_io" "arch__x86__kernel__cpu__cacheinfo" "arch__x86__kernel__cpu__perfctr-watchdog" "arch__x86__kernel__dumpstack" "arch__x86__kernel__ebda" "arch__x86__kernel__i8253" "arch__x86__kernel__pci-dma" "arch__x86__lib__insn-eval" "arch__x86__mm__cpu_entry_area" "arch__x86__mm__ioremap" "arch__x86__mm__pgprot" "drivers__base__topology" "drivers__char__misc" "drivers__input__input-compat" "drivers__input__input-mt" "drivers__input__mouse__byd" "drivers__input__mouse__cypress_ps2" "drivers__input__mouse__focaltech" "drivers__input__mouse__logips2pp" "drivers__input__mouse__trackpoint" "drivers__input__serio__i8042" "drivers__rtc__lib" "drivers__rtc__rtc-mc146818-lib" "drivers__tty__n_null" "drivers__tty__pty" "drivers__tty__serial__8250__8250_early" "drivers__tty__serial__earlycon" "drivers__tty__tty_jobctrl" "drivers__tty__tty_ldsem" "drivers__tty__tty_port" "fs__devpts__inode" "fs__fs_struct" "fs__init" "fs__kernel_read_file" "kernel__iomem" "kernel__nscommon" "kernel__rcu__update" "kernel__unwind__deferred" "lib__bitmap-str" "lib__bucket_locks" "lib__nmi_backtrace" "lib__percpu-refcount" "lib__strnlen_user" "lib__syscall" "mm__interval_tree" "mm__maccess" "mm__mempool" "mm__mmzone" "mm__pgtable-generic" "mm__shrinker" "mm__sparse" "arch__x86__events__intel__knc" "arch__x86__events__intel__p4" "arch__x86__kernel__bootflag" "arch__x86__kernel__hw_breakpoint" "arch__x86__kernel__perf_regs" "arch__x86__kernel__pvclock" "arch__x86__lib__usercopy_64" "arch__x86__mm__mmap" "arch__x86__mm__pat__memtype" "drivers__char__random" "drivers__input__mouse__alps" "drivers__input__serio__serport" "drivers__tty__n_tty" "drivers__tty__serial__serial_ctrl" "drivers__tty__serial__serial_port" "drivers__tty__tty_ldisc" "drivers__tty__vt__vc_screen" "fs__fs_context" "fs__fs_parser" "fs__fserror" "fs__seq_file" "kernel__irq__matrix" "kernel__pid" "kernel__softirq" "kernel__task_work" "kernel__time__alarmtimer" "kernel__time__hrtimer" "kernel__time__timer_list" "kernel__user" "lib__scatterlist" "mm__compaction" "mm__mmap_lock" "mm__truncate" "mm__vma_init"] "f93feb265edc3cf86d0fbe2c35622d44f102c486" ["drivers__hid__hid-generic" "drivers__input__keyboard__atkbd" "drivers__input__mouse__psmouse-base" "drivers__tty__serial__8250__8250_platform" "drivers__tty__vt__keyboard"]}  ;; Arbace's commit that printed each
+ :origin {:rustc 3304 :rustc-bytes 434232 :gcc 30 :gcc-bytes 1866 :replaced 10}  ;; the units' functions in vmlinux, by the object their bytes came from
+ :units {  ;; :gcc the shim's; :c-whole a function of the unit that is C whole; :replaced a weak one, by a strong one elsewhere
+  "lib__ctype" {:rs "0d7d1a0c37f2e409e1449ceaaeab135de4c789cf738293f49932df342bc5fc04" :shim "-" :rustc 0 :gcc 0}
+  "lib__hexdump" {:rs "8a08fcb321420908e177a67c03fd9e3181aa3021c995a4de7f3d0536bccead58" :shim "-" :rustc 5 :gcc 0}
+  "lib__cmdline" {:rs "3d5973bafa5b2b06737c35a1b6ecc93b6041ffb0d74f687a992893bff5ba2cdc" :shim "-" :rustc 5 :gcc 0}
+  "lib__sort" {:rs "95e0acdee7760425cea8b1dd347cf44539936495a5c397e35f367c8119cdf4dc" :shim "-" :rustc 7 :gcc 0}
+  "lib__string" {:rs "351c7ad8a221710e7befc5a612bacb17b22a3e5fd1fe09622d084c622abb0f40" :shim "-" :rustc 28 :gcc 0}
+  "lib__kstrtox" {:rs "ed87ab3c3fb30b8bac84d071bc69dcd22986494d936d58dac7d75884761f30b2" :shim "-" :rustc 28 :gcc 0}
+  "lib__bitmap" {:rs "ab554a88936f80ea3b78f9bdda24066f545775e92ceb8a95c6ba1437302c702e" :shim "-" :rustc 33 :gcc 0}
+  "kernel__printk__printk_ringbuffer" {:rs "0c581c60a333190ab25428d2d5f36f14b82874bb0aa530dfe05f099caefb9642" :shim "-" :rustc 22 :gcc 0}
+  "init__do_mounts" {:rs "8dc52609b17aadfea518b3fc45daf36dfb373d520a4e3c39cc5eafe689eb18d7" :shim "-" :rustc 20 :gcc 0}
+  "kernel__panic" {:rs "0c54af7c42ae7dd611c0649f8cb701dd7ad58181392c80ea7d0fa21cfe46fffa" :shim "-" :rustc 35 :gcc 0}
+  "arch__x86__boot__startup__gdt_idt" {:rs "70b10e369f6f3ce15cd95621ab7539f9f3b8e8b3df6afc88e3b61479b9ad34ab" :shim "a07726ec6be23f12f62451c29328972b0f830b0b1d6cff9b402787f684ab9ca9" :rustc 2 :gcc 2}
+  "arch__x86__boot__startup__map_kernel" {:rs "5a5d10628ab29d65260f228451b050d61211b38ca3cfb9049162c64e1bca5cfc" :shim "0dd2a94a3c3d6c19cfb40167b43bf7187e8ae17cf51c7ff1432c485f28849861" :rustc 1 :gcc 6}
+  "arch__x86__kernel__e820" {:rs "0e80f4fc7bce6d15483d8fde9ed47833a370dcfe8a81ddefaddc65d0865be4d6" :shim "-" :rustc 38 :gcc 0}
+  "kernel__params" {:rs "37e9037d488c985f07326ec5b5f3e3c0339209d57d78a1271e72a2beb46eb8e6" :shim "-" :rustc 38 :gcc 0}
+  "arch__x86__kernel__head64" {:rs "5c473d7cdb08a6919884078decd7ce46f88893f585b514c2582e9dcbb51c2a55" :shim "-" :rustc 9 :gcc 0}
+  "kernel__printk__nbcon" {:rs "0d9df15f6882f5ebf011d5381bda9878b96876b1ee97d606deec83b5a84eacfa" :shim "-" :rustc 42 :gcc 0}
+  "kernel__printk__printk" {:rs "058ad9b84f7a55d7e2464371da3cbc5a922823491382d62e488feae7fadb6433" :shim "-" :rustc 99 :gcc 0}
+  "drivers__tty__serial__8250__8250_port" {:rs "fac34ccdbd713f5c31a70db827597f636e38da2c8b9307d8f09ecf840f7ea5e0" :shim "-" :rustc 138 :gcc 0}
+  "drivers__tty__serial__8250__8250_core" {:rs "6fa85e129b33f86e13c32f4f0301da02df66f64ab4f73dfd1ab20d89cf120fac" :shim "-" :rustc 45 :gcc 0}
+  "init__main" {:rs "2677c85cc0469ea11a9d067ef8b1e29b5ec24ddcc4cfabd9fa4ed4b218588ad8" :shim "-" :rustc 49 :gcc 0 :replaced ["arch_post_acpi_subsys_init" "free_initmem" "poking_init" "trap_init"]}
+  "arch__x86__kernel__setup" {:rs "6849bfe85d9d6ec19a1fb2b54657516f8f25e47bacf8c44d068a8091912db3ce" :shim "-" :rustc 16 :gcc 0}
+  "lib__vsprintf" {:rs "c66fcd6dddca3c934c7b10c2d1edcec7ddb2d0f0195e361a7d8be138a678fecf" :shim "-" :rustc 71 :gcc 0}
+  "drivers__tty__serial__serial_core" {:rs "876f903ccd68982690efdfc8408d5ebb7752dd5946ea26c34525e4eb717f7379" :shim "-" :rustc 159 :gcc 0}
+  "fs__namespace" {:rs "e62d86a85cc33479231cbadaf0f703fe9c4d627c339975d6896ce666f8340510" :shim "9977ff79c8f99f708a1957e874c39e4e9374fd9336ff9d3c7eb3894b6dfc51c7" :rustc 232 :gcc 8 :c-whole ["wants_mount_setattr" "wants_mount_setattr"]}
+  "fs__namei" {:rs "829639e70b537f49ba38ff54c363cbdee57bd2feb3981d13c47e96870922b40c" :shim "-" :rustc 190 :gcc 0}
+  "fs__dcache" {:rs "6e031f59de6b0e0265bf4ffda5e8e17807bfa35168d3245328efca540b0be8f3" :shim "-" :rustc 98 :gcc 0}
+  "drivers__base__core" {:rs "9d0c781ffd14f9d3ff159e6219d7ef7974a6557e275ba85dc957730dae35f368" :shim "-" :rustc 183 :gcc 0}
+  "drivers__tty__tty_io" {:rs "64b23373dec7e4266933de9bc5bf3cfb2a83cca5aab68468f36bea2065f0146a" :shim "6ec1fc29d39bb73f131145df10cc55bda05447969a709310fdd8ced7d5929975" :rustc 121 :gcc 14}
+  "arch__x86__kernel__cpu__cacheinfo" {:rs "2bf73ed296281a3994bdcf6aa1984d2d566c7a7afe34b5572985145d877ef17b" :shim "-" :rustc 20 :gcc 0}
+  "arch__x86__kernel__cpu__perfctr-watchdog" {:rs "e5d31141cf8446fe671ecad2063a3f5d4dde03dfe5052cb8bd588a2d37259ce6" :shim "-" :rustc 6 :gcc 0}
+  "arch__x86__kernel__dumpstack" {:rs "91ad0f196c140f41b3194e5bca8e40c22ffee8e91f8f0ceb8d474521b7e4ee62" :shim "-" :rustc 17 :gcc 0}
+  "arch__x86__kernel__ebda" {:rs "3d500ce6dc0d371ba5544bb75f6afd743b095a13185b76815ac4fcddee3c9641" :shim "-" :rustc 1 :gcc 0}
+  "arch__x86__kernel__i8253" {:rs "0bf10662f0d67039b3921d735bc48b6f25695405ae9e8852c439bdbaaec995de" :shim "-" :rustc 2 :gcc 0}
+  "arch__x86__kernel__pci-dma" {:rs "9455f36a472816c573f5f47813877dc05d3b96a17884a86564acf8d1a84cf852" :shim "-" :rustc 4 :gcc 0}
+  "arch__x86__lib__insn-eval" {:rs "8a49a15483027251d610869eb0853be20b0e388ec55d0eb3ec74e29161c4b0eb" :shim "-" :rustc 21 :gcc 0}
+  "arch__x86__mm__cpu_entry_area" {:rs "c6813e97826b93643ab256b6982d7b3b290f1e91f9dc192d3d06e4a095f8792d" :shim "-" :rustc 7 :gcc 0}
+  "arch__x86__mm__ioremap" {:rs "c07e4d3714f04b9fa769e7758a74d1b5f29ec4a23b90a0d9851c386701a18b3a" :shim "-" :rustc 27 :gcc 0}
+  "arch__x86__mm__pgprot" {:rs "e74f20201b790d2dd7731e7e955b78a794d5136d70b3c5f8959b1865181e143b" :shim "-" :rustc 2 :gcc 0}
+  "drivers__base__topology" {:rs "dc08e9322dcb7058ebf426c16cb03151a7c559a89bf4d12829bce26771675879" :shim "-" :rustc 9 :gcc 0}
+  "drivers__char__misc" {:rs "112feaa78fb990d6a9b77ca349d5f369117d856944673efa5f215b179f473a7f" :shim "-" :rustc 7 :gcc 0}
+  "drivers__hid__hid-generic" {:rs "8b0789d2120e8bd4854a43e916d46edb4e2b78ae43e97ca3f0d0838279b5d097" :shim "-" :rustc 6 :gcc 0}
+  "drivers__input__input-compat" {:rs "028e3c1104bdb0dd8d9296f3e474efa0136a072574b60a4980cc1fd12a6183f0" :shim "-" :rustc 4 :gcc 0}
+  "drivers__input__input-mt" {:rs "3305293af4ea6097146b7612d38025250560efb4d88d38c2dc837e72401fec95" :shim "-" :rustc 17 :gcc 0}
+  "drivers__input__keyboard__atkbd" {:rs "6b3292900575cfed7fd39ecc487c95252706fd92ef3286cdbca4261e34bef4bd" :shim "-" :rustc 51 :gcc 0}
+  "drivers__input__mouse__byd" {:rs "72478e4330a4dcbc5b09e200e2c2ca42bae4ba04935c53c5cac00269ba240419" :shim "-" :rustc 9 :gcc 0}
+  "drivers__input__mouse__cypress_ps2" {:rs "71a85c35dfca04a702e3fb54d89cafdf03bc98124c45fd110f0a4644b121e52c" :shim "-" :rustc 11 :gcc 0}
+  "drivers__input__mouse__focaltech" {:rs "dcffa1f9f3d069907fd5e645d31625bc69d6e6988e09281afca62dfd809d9b7f" :shim "-" :rustc 10 :gcc 0}
+  "drivers__input__mouse__logips2pp" {:rs "13c90884bc1ea60326330d1113b0af06fb94f95aba1ce54ae8441e74abca34d5" :shim "-" :rustc 8 :gcc 0}
+  "drivers__input__mouse__psmouse-base" {:rs "6789cb52175b8b298256abbd3a4b2096a74279004e741479cc8d451c6cdf086b" :shim "-" :rustc 63 :gcc 0}
+  "drivers__input__mouse__trackpoint" {:rs "711110f000876f3270df451c962ce73d054793e8aada77cbebc4b44a9d6a6f7e" :shim "-" :rustc 10 :gcc 0}
+  "drivers__input__serio__i8042" {:rs "b901a3c3329031fc4d842d7e97c2ca570f96cd2a92f73327cddc40b6613f4d52" :shim "-" :rustc 55 :gcc 0}
+  "drivers__rtc__lib" {:rs "2ee9f864cba8fcfe152ce7a8e29435e5b1498b4c944708184ee9be8fca428d67" :shim "-" :rustc 7 :gcc 0}
+  "drivers__rtc__rtc-mc146818-lib" {:rs "fc55c32a2be3612d26c9702e844968c20efab0813b532797b13e4bbfa13ac985" :shim "-" :rustc 5 :gcc 0}
+  "drivers__tty__n_null" {:rs "76138e41f2f93c6cc30bb54f8e784761b62efeaa83dc48386c6fb860cd09d12f" :shim "-" :rustc 4 :gcc 0}
+  "drivers__tty__pty" {:rs "1f9ad3f61995f5e539cd2a22dc360ce9dd24bf5db0c251244d47679b76001582" :shim "-" :rustc 52 :gcc 0}
+  "drivers__tty__serial__8250__8250_early" {:rs "ba34a45c646cf7422bdddc27096979a993c8a45d4059674354dbed28513b68d8" :shim "-" :rustc 8 :gcc 0}
+  "drivers__tty__serial__8250__8250_platform" {:rs "c10c04df21062b00c80258b681ea6faa27b7fa77c10fe36b243213d0ed22a8de" :shim "-" :rustc 11 :gcc 0}
+  "drivers__tty__serial__earlycon" {:rs "a76c829558a16c6bc268558d9dc7d656a7d7fcc190affd023a9e8b4e172221a1" :shim "-" :rustc 8 :gcc 0}
+  "drivers__tty__tty_jobctrl" {:rs "7d4a41c2b3579aaed1a804766ac43ef8814deccd98908db23db27a7b4407b37d" :shim "-" :rustc 20 :gcc 0}
+  "drivers__tty__tty_ldsem" {:rs "555328c1bfc2ccf4696458f5eacd43ade6e1d6b68200250705231d134506284c" :shim "-" :rustc 10 :gcc 0}
+  "drivers__tty__tty_port" {:rs "d2de929484b66fbf71f6288256c502b5fa56668c1951600c98f10db90316f17c" :shim "-" :rustc 58 :gcc 0}
+  "drivers__tty__vt__keyboard" {:rs "de3ffab08c0ce2fe74960cd6776b3f031618124d96ff10161ada96758d466916" :shim "-" :rustc 152 :gcc 0}
+  "fs__devpts__inode" {:rs "8f753078d06675d40e9f6a39ee7aee54edd87ca614e8d2653ca6d3dd472ca68a" :shim "-" :rustc 18 :gcc 0}
+  "fs__fs_struct" {:rs "2848cb33c223be2387599300589898789d443cf17db53dd7f8862ce0d409d88a" :shim "-" :rustc 12 :gcc 0}
+  "fs__init" {:rs "e50c1f62a9fe43ca0463137caba2b7f3da68cf0f18a8305d9f3e36b1efc7556c" :shim "-" :rustc 27 :gcc 0}
+  "fs__kernel_read_file" {:rs "81757a52f82b2374788002f1f23eafa86d17ee41d82db8acaa902555edd51d1e" :shim "-" :rustc 6 :gcc 0}
+  "kernel__iomem" {:rs "8f68f070f0071352b042d420c5215b5963e91b8b82835576b1f0417074736147" :shim "-" :rustc 6 :gcc 0}
+  "kernel__nscommon" {:rs "e7f6d3a89430e42945d5652d70b2c6add53b1f79074985835a493e95072ddad1" :shim "-" :rustc 7 :gcc 0}
+  "kernel__rcu__update" {:rs "a8a6c63bdb6b985c335cb7c0259da9c38c75895301c1eaf2deb5c5ab679bd1a2" :shim "-" :rustc 7 :gcc 0}
+  "kernel__unwind__deferred" {:rs "d91100d68dbe2a3ee438040dd71f786f8440d538e5b07071d1a46836d5aa1aa9" :shim "-" :rustc 18 :gcc 0}
+  "lib__bitmap-str" {:rs "3c59bc0093763a0e775a8075deb41ff71974f01277f1322cf3bf052cd7114908" :shim "-" :rustc 8 :gcc 0}
+  "lib__bucket_locks" {:rs "beb2a5e5b3b17aa0ba6371cf4a61cb7fce4ea6b611059ede725cbf6e255f26f5" :shim "-" :rustc 2 :gcc 0}
+  "lib__nmi_backtrace" {:rs "8ab65d37429c4fc193707bcdf15109b4167f9d8c3f80c663855a0d2b53dd2abf" :shim "-" :rustc 4 :gcc 0}
+  "lib__percpu-refcount" {:rs "f7128af92c88e3884611ee5d0add60a72bd6182b06c3cc25aea5adf3a076fce6" :shim "-" :rustc 15 :gcc 0}
+  "lib__strnlen_user" {:rs "b85dba6c0eb797612c64417504e2bc22290004c75c15fc15f4df870b73b985de" :shim "-" :rustc 1 :gcc 0}
+  "lib__syscall" {:rs "a40261c23e68cf7655fb3884f8568c6130dfc5df65298d657cf715c1999e4745" :shim "-" :rustc 2 :gcc 0}
+  "mm__interval_tree" {:rs "fef0ab94f304766867c64379d6002588f5150071d6cf443d008bbfc56ed9f571" :shim "-" :rustc 14 :gcc 0}
+  "mm__maccess" {:rs "4625941ffc06c2e4c4b1120421d4f49a5074a6f03160ddcbf364bd92db453a62" :shim "-" :rustc 9 :gcc 0 :replaced ["copy_from_kernel_nofault_allowed"]}
+  "mm__mempool" {:rs "1ecc05f0d48f7bd0ab18b006786f661a7b15868951ac6a987bf600593ce01550" :shim "-" :rustc 26 :gcc 0}
+  "mm__mmzone" {:rs "20ca4d9cd71fba1c82fdd9f081613127e864c8dafe59fdaa9803759163b4181e" :shim "-" :rustc 5 :gcc 0}
+  "mm__pgtable-generic" {:rs "41753ac9ffa122e3617b3a3da611f30591d53d22671b09f9bc104f63e473db9c" :shim "-" :rustc 9 :gcc 0}
+  "mm__shrinker" {:rs "1b12cde6255214b4ae2128b3ca3644a807895743101878c25762992695798707" :shim "-" :rustc 7 :gcc 0}
+  "mm__sparse" {:rs "dbd752f449488b60fcf33e70876e2ce5e8202015a89df393a5e4fe628dfbc54e" :shim "-" :rustc 13 :gcc 0 :replaced ["vmemmap_populate_print_last"]}
+  "arch__x86__events__intel__knc" {:rs "4c7ae41839e9045e697398fdd92a219c66488edb585619a477aa3ec3df385afa" :shim "-" :rustc 12 :gcc 0}
+  "arch__x86__events__intel__p4" {:rs "a83d7c41a09452f4f93350107f5a2e9ce036e2a3975e533dc7354eea891ac150" :shim "-" :rustc 14 :gcc 0}
+  "arch__x86__kernel__bootflag" {:rs "1a2b03a1545210c9d747654ae389aad89ab6840e327d68b9357a8e7a8c02585f" :shim "-" :rustc 3 :gcc 0}
+  "arch__x86__kernel__hw_breakpoint" {:rs "4406a338ada7e3079ac7b4e9551aee6e56874a5b41ca52ed27814170610bcb0c" :shim "-" :rustc 11 :gcc 0}
+  "arch__x86__kernel__perf_regs" {:rs "ffac583c916613e6024a6178a0c366a4c1b33cf87d1f67006889f633b57dcc55" :shim "-" :rustc 4 :gcc 0}
+  "arch__x86__kernel__pvclock" {:rs "9603342914ca280f3440deadb132ab49f8814b704598d3dc38aa463e0e0cf969" :shim "-" :rustc 10 :gcc 0}
+  "arch__x86__lib__usercopy_64" {:rs "55495952e91c37f7d0c1531926e2a4c8d979bc41c7aa5c4323a63daaf13ceaf5" :shim "-" :rustc 3 :gcc 0}
+  "arch__x86__mm__mmap" {:rs "4da08e9f8cefa47dedead394fd0c0bc5ffcb081993531f7e07292a04651b110d" :shim "-" :rustc 9 :gcc 0}
+  "arch__x86__mm__pat__memtype" {:rs "98c446b6233736504375e724c79cc2025e6a618e8e912c16b0ab0ddc59760ec1" :shim "-" :rustc 25 :gcc 0}
+  "drivers__char__random" {:rs "4d77a608d9bbd2930c91a72db30a0dc87a562352807cd4cb9d9c41f420aa24a8" :shim "-" :rustc 43 :gcc 0}
+  "drivers__input__mouse__alps" {:rs "0974ae9d1bff4b3c18dfe5d9f6a1e4cbc621cba28f2ac87460b4fbfd5aee7672" :shim "-" :rustc 61 :gcc 0}
+  "drivers__input__serio__serport" {:rs "d8ebbfe18eacbd962550e2da1b543cd694a5257d9c171d3012763ec0b510ef2e" :shim "-" :rustc 23 :gcc 0}
+  "drivers__tty__n_tty" {:rs "39504e088437b50e2c330b4c1de091765c688ed96a550f341fc11230e6cf0049" :shim "-" :rustc 66 :gcc 0}
+  "drivers__tty__serial__serial_ctrl" {:rs "784aba3d137bc4cd7505f2dc4143d7a313d562e6f2b34402afe7f1e061441182" :shim "-" :rustc 6 :gcc 0}
+  "drivers__tty__serial__serial_port" {:rs "24c88d3f825bfc1b444390101293bfb4c015f00e2a5a76556ad65300cbb10d75" :shim "-" :rustc 13 :gcc 0}
+  "drivers__tty__tty_ldisc" {:rs "903fdee9fdd660ef8b8c633d36110842c6837891da5d9e7412df624a92106514" :shim "-" :rustc 28 :gcc 0}
+  "drivers__tty__vt__vc_screen" {:rs "57681c23cc138524f09cf068934b435b3a205b137a687da490d8ec63b68d4253" :shim "-" :rustc 20 :gcc 0}
+  "fs__fs_context" {:rs "4ccfa96cd6e2730a7ed836a966f82ae8fb42a5e9500133cc29a7b78f52133d3d" :shim "-" :rustc 18 :gcc 0}
+  "fs__fs_parser" {:rs "831aac9db64335e39ca9c5dfd574ff67c81d04f725cd43bc34f4577f32307f41" :shim "-" :rustc 14 :gcc 0}
+  "fs__fserror" {:rs "3ca66ce6585dfda4f76ca26e06150abc3b12b8b8e32e335579d95332bdeb64cf" :shim "-" :rustc 6 :gcc 0}
+  "fs__seq_file" {:rs "802512db3e9bb918438f35c8a12ec7ccf9425ee448cb3cb19e2c6b3f88d8f32a" :shim "-" :rustc 48 :gcc 0}
+  "kernel__irq__matrix" {:rs "a0dc75e5583e25431be1ecff66d58862ef806c2c3e8f7c503a46dfc60fecfd07" :shim "-" :rustc 16 :gcc 0}
+  "kernel__pid" {:rs "7635c39ba33db7badcc764b612b4c63aa566faa918250f004781f5cbac96323d" :shim "f645ec5930c398782909e66643e6fef2aebcae31dd4a2adf8980ac044cf661ef" :rustc 37 :gcc 0}
+  "kernel__softirq" {:rs "45c3c82efbbcfae5a27aa9685f941603c1cbf6d5974a06c4e75b922573bf9688" :shim "-" :rustc 37 :gcc 0 :replaced ["arch_dynirq_lower_bound" "arch_early_irq_init" "arch_probe_nr_irqs" "early_irq_init"]}
+  "kernel__task_work" {:rs "ad805985c387daa1da411c0db781219caa180e5e50e87908644394bb2f535f42" :shim "-" :rustc 7 :gcc 0}
+  "kernel__time__alarmtimer" {:rs "1468b4847adf857bcc1b69ab9bb8af6c0ca9ffd4606683f7da3083aa43646f39" :shim "-" :rustc 21 :gcc 0}
+  "kernel__time__hrtimer" {:rs "9576acb751885b3a77a38e641ed27c9f567d4ea9c81a0fa3de50adb3255c1dbe" :shim "-" :rustc 49 :gcc 0}
+  "kernel__time__timer_list" {:rs "c29819ed15dcd4682a1159062ce5b4e289cf6996966019c2e6bdc4fc55d7df0d" :shim "-" :rustc 3 :gcc 0}
+  "kernel__user" {:rs "d479770834fed5d00df52aeef7d1b9b6015aebe21b6928771331e38868840506" :shim "-" :rustc 5 :gcc 0}
+  "lib__scatterlist" {:rs "763b56da5d190728c4772aa769e75c8dd8cf879dafa418b214d0c2ca6111976f" :shim "-" :rustc 30 :gcc 0}
+  "mm__compaction" {:rs "747430fbec7f6578280967d218faba5cb501c3f281f051809ea507653e0b4909" :shim "-" :rustc 0 :gcc 0}
+  "mm__mmap_lock" {:rs "4ebb4a5ac131f6e4673969006482cc58b30181cdfd45b2ae127382c824900344" :shim "-" :rustc 3 :gcc 0}
+  "mm__truncate" {:rs "d90efac648cd2fd568f3b095f1a80921cd88be3984befc6ba423e6e8a5c6b310" :shim "-" :rustc 23 :gcc 0}
+  "mm__vma_init" {:rs "cbaf4d2342fbb7e9a26164a3af074d3e77d6b943208a53b9b4276b846f6faa12" :shim "-" :rustc 4 :gcc 0}}
+ :kernel {:pin "pin/linux.edn" :version "7.3.11" :sha256 "8113b22d40f3b971283e134e5c666b3ad7f3874d9c1e9bbc0356ca3ff6cfc65e"}
+ :work "work/7.3.11/k3/b-3"  ;; in the store (KERNEL_DEMO_STORE)
+ :reference "work/7.3.11/k0/a/out"
+ :config {:fragment "plan/k0.config" :fragment-sha256 "345090f8fe6ee89813fb7a785c6785363b776415305c7958a430ff305782706f"
+          :options-y 493 :dotconfig-sha256 "8c7ca5a38e8fb0bc1359afb2f95a966e3309a99ef38964ed254886f5595ccee0"}
+ :toolchain {:gcc "gcc (Alpine 15.2.0) 15.2.0" :ld "GNU ld (GNU Binutils) 2.45.1" :make "GNU Make 4.4.1"
+             :pin "pin/toolchain.edn" :pin-sha256 "d8fb7e47e7dd8fcc9d546ef4647fa41901c718b6212d2f48a7b6560f8374cbed"}
+ :knobs {:KBUILD_BUILD_TIMESTAMP "2026-12-23" :KBUILD_BUILD_USER "kd" :KBUILD_BUILD_HOST "kd" :KBUILD_BUILD_VERSION "1"}
+ :banner "Linux version 7.3.11 (kd@kd) (gcc (Alpine 15.2.0) 15.2.0, GNU ld (GNU Binutils) 2.45.1) #1 PREEMPT 2026-12-23"
+ :vmlinux {:bytes 8658304 :sha256 "d28e0c8ae3024e97b5e9ca6d065e771d8902b8de6494d701b26b616acf62dc87" :text 1730734 :data 1525660 :bss 335872
+           :objects 568}
+ :bzImage {:bytes 951296 :sha256 "bf3ac3d686b857bfc5e953fb8ecf990b591d7238ab2e6c082fd264b73aa9f2be"}
+ :system-map-sha256 "837cdd922e3b6ba2b9e6e931046c31c1696084087cb7c4e34b6c3e80a81cd502"
+ :symbols {"_text" "ffffffff81000000" "_stext" "ffffffff81000000" "_etext" "ffffffff81179b70" "_sinittext" "ffffffff814bc000" "_einittext" "ffffffff814e0377" "__start_rodata" "ffffffff81200000" "__end_rodata" "ffffffff81255000" "__end_rodata_hpage_align" "ffffffff81400000" "_sdata" "ffffffff81400000" "_edata" "ffffffff814bb080" "__init_begin" "ffffffff814bc000" "__init_end" "ffffffff8154f000" "__bss_start" "ffffffff8154f000" "__bss_stop" "ffffffff81589000" "_brk_end" "ffffffff8142f5b8" "kvm_guest_apic_eoi_write" "ffffffff8102b530"}}

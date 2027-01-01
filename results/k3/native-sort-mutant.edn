@@ -1,0 +1,8 @@
+;; K3's boot record (bin/run-k3 boot): the VMM's run of the build results/k3/build-native-sort-mutant.edn.
+{:tree "k3/native-sort-mutant" :boot 1 :build "results/k3/build-native-sort-mutant.edn" :transcript "results/k3/native-sort-mutant.txt"
+ :bzImage-sha256 "6246833b765139e57d30c1e3f805270f2f0dc22cd6c5f8a15c79109ef1237cc7"
+ :vmm {:source "vmm/" :build "6a0119165b7ce4bcac91f0681036ee24c3d7200540cbbe042801f5306661e505 go1.27.1"}
+ :cmdline "console=ttyS0 ignore_loglevel" :mem-mib 128
+ :stop "panic end marker" :elapsed-ns 996614962 :exits {2 12677}
+ :lines 135 :bytes 6688 :sha256 "65f481379257003b67d2cbd1d80499f9e2d7f266b4b852c8d35c284872e5e142"
+ :host {:cpu "AMD EPYC 7763 64-Core Processor" :kernel "7.3.11-0-virt"}}

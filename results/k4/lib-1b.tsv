@@ -1,0 +1,16 @@
+;; bin/ladder batch lib-1b (2026-12-25 23:56 UTC), Linux 7.3.11, reference k0: a unit, what became of it, how, c2r's commit (+ the digest of what differed from it), its Rust's SHA-256
+lib__extable	printed	7 functions in Rust, 0 in C	2583a6a8e27f0616e374cfa8b723b0afab7424f1	e314787c0d4b67a8236784ad0a57d9b2e8329a1b0e121b8b86baf31aadae2d7b
+lib__ratelimit	printed	38 functions in Rust, 0 in C	2583a6a8e27f0616e374cfa8b723b0afab7424f1	e87c328ed25cb9eff17a826f54597d4a637d67c3f3f90d5535ee1b91a9c2624a
+lib__random32	printed	6 functions in Rust, 0 in C	2583a6a8e27f0616e374cfa8b723b0afab7424f1	4af72bccd03e9b24c192194f479d0dba5c0f91c2559fc0db4eee8361bf6c9da6
+lib__errseq	printed	12 functions in Rust, 0 in C	2583a6a8e27f0616e374cfa8b723b0afab7424f1	f7d69070d4ee98fa4261ca92244a27969e1b5403144fba43f032de4cbe4e8cb4
+lib__crypto__chacha-block-generic	printed	7 functions in Rust, 0 in C	2583a6a8e27f0616e374cfa8b723b0afab7424f1	69e3dce0f28e6b81829883a71c350037db6b9e067ca30fdfb9cd591067e873eb
+lib__vdso__datastore	printed	40 functions in Rust, 0 in C	2583a6a8e27f0616e374cfa8b723b0afab7424f1	6d95018c035d92bc772e6fd54ae0acec262e233f60eeabb0e81eaa23ee7ec3aa
+lib__once	printed	45 functions in Rust, 0 in C	2583a6a8e27f0616e374cfa8b723b0afab7424f1	8e58c37e206d9e5a0c1cf0f67a218c382bbcc93e72bc4b5a0e471db4a332aacb
+lib__plist	printed	18 functions in Rust, 0 in C	2583a6a8e27f0616e374cfa8b723b0afab7424f1	8dbb5aa2d6246150d35b259434172f52cbffbb277ac20b67fd814b8aa899de21
+lib__refcount	printed	45 functions in Rust, 0 in C	2583a6a8e27f0616e374cfa8b723b0afab7424f1	3eb8c785896cbe67108d32256fa08ad4a264665fc69bfece1a15e2bbc20c568b
+lib__lockref	printed	11 functions in Rust, 0 in C	2583a6a8e27f0616e374cfa8b723b0afab7424f1	19e794a3a1229897fcc61fcfaebcd73a0d600ac1839e2a0a82e7329d97b1f878
+lib__crypto__blake2s	printed	32 functions in Rust, 0 in C	2583a6a8e27f0616e374cfa8b723b0afab7424f1	f27abb8ea5ba1502b07be92881c8460e7e7aea1c9f21afcab188f9bbe0a86b69
+lib__flex_proportions	printed	73 functions in Rust, 0 in C	2583a6a8e27f0616e374cfa8b723b0afab7424f1	f1ceca71fbf7f6995c01fe8d2d1650c0fc0d7ac3e1ee4a00c4155cd9155693dc
+lib__find_bit	printed	29 functions in Rust, 0 in C	2583a6a8e27f0616e374cfa8b723b0afab7424f1	d7b82e5168706489451f1b4a8e2bca0ecbca0162a987f79d0a51f2a52cd662bd
+lib__siphash	printed	16 functions in Rust, 0 in C	2583a6a8e27f0616e374cfa8b723b0afab7424f1	d60bebb78e2038efdf259d5559d108fad00f91ec80c54cbfa14f633c8b56ee14
+lib__klist	printed	89 functions in Rust, 0 in C	2583a6a8e27f0616e374cfa8b723b0afab7424f1	aa7c7a29743ff909fdbc3072c3fca6ea47b90a89ea9b2d14b53edff61ee52846

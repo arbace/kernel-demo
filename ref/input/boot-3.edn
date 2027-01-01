@@ -1,0 +1,12 @@
+;; The record of a boot with a keyboard and a mouse (bin/ref-input boot): the VMM's run of the build ref/build-b3.edn.
+{:tree "a" :boot 3 :build "ref/build-b3.edn" :transcript "ref/input/boot-3.txt"
+ :bzImage-sha256 "d72eb24ba9118ae942c3be0cd767964c5d205ac459c90f6ff6160c7c6bf8bd7c"
+ :vmm {:source "vmm/" :build "f03f9633ee3ba5cfbf756f813086b2c9fc61bf875dc55686460aae73d7ae307b go1.27.1"}
+ :cmdline "console=ttyS0 rdinit=/init initramfs_async=0" :mem-mib 128
+ :irq true :initrd {:source "init/" :source-sha256 "925c1ce61226cde64c20c45cabbead670a2fbd0afe3eeadb8cbcd751a79fd344"
+          :archive-sha256 "b4701ac80e3408857b71a169c6f4787721d5af8996e636cd565f9ceb89764e20"
+          :program-sha256 "2e1efa399973676a98d6ce13a560b0ce76a14a59a0030514231a72d8e1e5d038"}
+ :ps2 {:script-sha256 "927ea656201e86e9655e63b94a03725bd94161fc0c316a10185290b9cd98c985" :given 122 :unattended 0 :left 0 :lights 0 :rate 100 :resolution 2}
+ :stop "system halted" :elapsed-ns 5558891428 :exits {2 26285}
+ :lines 183 :bytes 12837 :sha256 "3f9780333a822ddeffcab6a729dd4abf672217e12f598ff04c774af19a4381e3"
+ :host {:cpu "AMD EPYC 7763 64-Core Processor" :kernel "7.3.11-0-virt"}}

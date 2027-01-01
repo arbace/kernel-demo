@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Every BUG() or WARN() of the C that a record of kernels (results/k4/*.bugs.tsv, bin/lib/bugs.py --list) says the Rust's objects lack has its reading in plan/bugs-less.tsv; the control: a plan without one line is told
+set -euo pipefail
+cd "$(dirname "$0")/.."
+t=$(mktemp -d "${TMPDIR:-.tmp}/bugs-read.XXXXXX"); trap 'rm -rf "$t"' EXIT
+for f in results/k4/*.bugs.tsv; do
+  python3 -I bin/lib/bugs.py --unread "$f" plan/bugs-less.tsv > "$t/all" || { cat "$t/all"; exit 1; }
+  echo "$f: $(tail -1 "$t/all")"
+done
+grep -v '^mm__page_reporting' plan/bugs-less.tsv > "$t/plan"
+if python3 -I bin/lib/bugs.py --unread results/k4/alp-9.bugs.tsv "$t/plan" > "$t/out"; then echo "CONTROL FAILED: a plan without mm__page_reporting's line passes"; exit 1; fi
+[ "$(grep -c '^NOT READ' "$t/out")" = 1 ] && grep -q '^NOT READ	mm__page_reporting	' "$t/out" || { echo "CONTROL FAILED:"; cat "$t/out"; exit 1; }
+echo "ok: the control, a plan without a line, is told"

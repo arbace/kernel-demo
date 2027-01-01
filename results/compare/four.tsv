@@ -1,0 +1,6 @@
+# run: {"arbace": "0912d10a61bb42a2eacb109c25a58535edbe4fd5", "build": "results/k3/build-four.edn", "build_is_of_this_image": true, "bytes": 945, "c_vmlinux": "e2113e39985639c7953fab92316138e775ac22a69f559d9a92e3e7642d56a9cb", "calls": 10397, "cmdline": "console=ttyS0", "date": "2026-12-26T01:54Z", "differences": 0, "functions": 12, "order_differences": 0, "order_same": 865296, "reference": "k0", "rust_held_to_build": true, "version": "7.3.11", "vmlinux": "fb66afffca5d6913a9b5c3d8244326c98a6a486c0a266e76997868eaad4bc322"}
+unit	rust_sha256	functions	shared	rust	entered	calls	bytes	differences	left_out	verdict
+lib__cmdline	3d5973bafa5b2b06737c35a1b6ecc93b6041ffb0d74f687a992893bff5ba2cdc	5	0	5	2	15	170	0	0	same
+lib__ctype	3a92759a7dd9341721c4d9b013d7a65eae152f8d0371b79b5d8f37e8854444f3	0	0	0	0	0	0	0	0	no function
+lib__hexdump	64fd81b6470092129d2c221a46e4b27a43281dcc2ce914f18fc6ad68c3a4c3c1	5	0	4	0	0	0	0	0	not entered
+lib__string	3fbc33b5ec326b8fc3f12d53416fca6ca00f4a3b3d02d0c508256c83e98d9b80	28	0	25	10	10382	775	0	1	same

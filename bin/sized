@@ -1,0 +1,17 @@
+#!/bin/bash
+# bin/sized [--ref NAME] TO [UNIT...]: which of the reference's C units ask the size of an object (__builtin_object_size, __builtin_dynamic_object_size) in a function that stays, and which
+# checks gcc's object of each makes with one, a table TO (bin/lib/sized.py); no print. Units TO has already are left alone, so a run cut short goes on. SIZED_WIDTH texts at once (default 4).
+# bin/sized --texts TO DIR: the same of the texts DIR/UNIT.i of any build, without the objects' column.
+set -euo pipefail
+repo=$(cd "$(dirname "$0")/.." && pwd)
+[ "${1:-}" != --texts ] || exec python3 -IB "$repo/bin/lib/sized.py" "$@"
+. "$repo/bin/lib/store.bash"
+ref=k0
+if [ "${1:-}" = --ref ]; then ref=$2; shift 2; fi
+[ $# -ge 1 ] || { echo "usage: bin/sized [--ref NAME] TO [UNIT...]" >&2; exit 2; }
+export LADDER_REF=$ref K1_REF=$KERNEL_DEMO_WORK/$ref/a/out
+kd_cc
+export LADDER=${LADDER:-$KERNEL_DEMO_WORK/k4}
+export K3=$LADDER/k3-$ref
+to=$1; shift
+exec python3 -IB "$repo/bin/lib/sized.py" "$to" "${SIZED_WIDTH:-4}" "$@"

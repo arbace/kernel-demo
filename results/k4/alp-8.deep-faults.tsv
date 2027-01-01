@@ -1,0 +1,25 @@
+; faults planted in alp-8 (init/deep/plant.py, seed 1228), one start each with one processor, 2026-12-28: number, unit, function, kind, instruction, place, set, noticed (yes; stops: the kernel complains or a part does not end; no). Judged against two starts of C, one of alp-8 and the control start of the same set, all without a fault; 24 of the 48 drawn were tried
+01	kernel__auditfilter	audit_free_rule	condition	jae  ffffffff8142b4d8	+0x5b	s6	no
+02	security__apparmor__mount	aa_remount	condition	jne  ffffffff817ff923	+0x1a9	s8	no
+03	mm__hugetlb	make_huge_pte	number	and  $0x42,%edx	+0x13	s4	no
+04	kernel__bpf__verifier	process_spin_lock	condition	je   ffffffff814bc056	+0x1c0	s3	yes
+05	kernel__bpf__bpf_lsm	bpf_lsm_get_retval_range	condition	je   ffffffff8154e209	+0xf	s3	yes
+06	kernel__bpf__verifier	invalidate_rcu_protected_refs	number	mov  $0x0,%r14d	+0x163	s3	stops
+07	kernel__sched__fair	tg_throttle_down	condition	jne  ffffffff81342b68	+0x40	s4	no
+08	kernel__module__main	c2r_ra_perf_trace_module_refcnt	condition	jae  ffffffff813c47fd	+0x59	s5	stops
+09	ipc__sem	sem_lock	number	cmpl  $0x0,0xc0(%rbx)	+0x63	s2	no
+10	kernel__bpf__core	bpf_prog_ksym_find	condition	jb   ffffffff814993a0	+0x76	s3	stops
+11	block__bfq-wf2q	bfq_put_idle_entity	condition	je   ffffffff8187f139	+0x5c	s5	no
+12	mm__mmap	__traceiter_vm_unmapped_area	number	cmpq  $0x0,0x18(%r15)	+0x38	s6	stops
+13	kernel__cgroup__cpuset	partition_is_populated	condition	jne  ffffffff8141b728	+0x12	s4	stops
+14	fs__open	__ia32_sys_fchmod	condition	je   ffffffff816ac9e9	+0x36	s2	stops
+15	kernel__bpf__rqspinlock	resilient_queued_spin_lock_slowpath	number	movq  $0x0,0x10(%rsp)	+0x15	s3	no
+16	net__bpf__bpf_dummy_struct_ops	dummy_ops_call_op	condition	je   ffffffff81d32f21	+0x3	s3	stops
+17	kernel__trace__trace_events	p_start	condition	je   ffffffff81469e89	+0x2c	s5	yes
+18	ipc__shm	mmap_write_lock_killable	number	mov  $0x1,%esi	+0x3e	s5	no
+19	mm__vmscan	__traceiter_mm_vmscan_memcg_reclaim_end	condition	jne  ffffffff815b1110	+0x41	s6	no
+20	mm__hugetlb	hugetlb_vma_trylock_write	condition	je   ffffffff81662fdb	+0x2c	s4	stops
+21	kernel__bpf__btf	btf_func_resolve	number	cmpl  $0x0,0xc(%rax,%r8,8)	+0x88	s3	yes
+22	security__landlock__trace	c2r_ra_perf_trace_landlock_create_domain	condition	je   ffffffff81811dcd	+0xf2	s5	no
+23	kernel__bpf__verifier	is_kfunc_arg_dynptr	condition	jne  ffffffff814c0a77	+0x2f	s3	yes
+24	io_uring__io_uring	__bpf_trace_io_uring_queue_async_work	number	movq  $0x0,(%rsp)	+0x3a	s6	no

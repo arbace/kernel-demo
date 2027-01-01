@@ -1,0 +1,40 @@
+#!/bin/bash
+# bin/boot-fs DIR|- OUT [--image BZIMAGE] [--from IMG] [--count] day|old|wide|fast|odd|bare 1|2, or root 2: one start of ext4's day of work (init/init-fs.sh, init/fs.c) in the guest (bin/kdvmm), with DIR's NAME.ko in the
+# places of C's modules, `-` for C's own. The disk is a file made here by the host's mke2fs (nothing is mounted): day, as mke2fs makes an ext4 today, with small files in their inodes; old, blocks of
+# 1 KiB and no extents, its data through the journal; wide, clusters of 64 KiB and words in inodes of their own; fast, the journal's fast commits; odd, a guard against two mounts, sealed (verity) and locked (encrypted) files, handles, swap, shutdown; bare, the same without a
+# journal, unmounted at the end of step 1. Step 2 starts from --from, the disk that a step 1 left when its power
+# went (OUT.img). OUT.txt has the lines that must be the same for C and Rust, OUT.all everything, OUT.fsck what e2fsck -fn says of the disk after step 2. root: Alpine's OpenRC (the
+# files of alp's own disk) with its root on an ext4, once. Needs /dev/kvm and alp's archive.
+set -euo pipefail
+export LC_ALL=C
+repo=$(cd "$(dirname "$0")/.." && pwd)
+. "$repo/bin/lib/store.bash"
+. "$repo/bin/lib/ext4root.bash"
+[ $# -ge 4 ] || { sed -n '2,6s/^# \{0,1\}//p' "$0" >&2; exit 2; }
+ko=$1 o=$2 img=$KERNEL_DEMO_WORK/alp/a/out/arch/x86/boot/bzImage from= count=; shift 2
+while :; do case ${1:-} in --image) img=$2; shift 2 ;; --from) from=$2; shift 2 ;; --count) count=' COUNT=1'; shift ;; *) break ;; esac; done
+fs=$1 step=$2; kd_disktools; kd_cc; mkdir -p "$(dirname "$o")"; o=$(realpath "$(dirname "$o")")/$(basename "$o")
+(cd "$repo/init" && "$KERNEL_DEMO_CC" -Wall -Wextra -Werror -O1 -ffreestanding -fno-pic -fno-pie -fno-stack-protector -fcf-protection=none -fno-asynchronous-unwind-tables -fno-ident -mgeneral-regs-only -c -o "$o.o" fs.c)
+ld -static -nostdlib --build-id=none -z noexecstack -s -e fs_start -o "$o.fs" "$o.o"
+first=init-fs.sh; [ "$fs" != root ] || first=init-root4.sh
+only=$([ "$ko" = - ] || echo virtio_blk,mbcache,crc16,jbd2,ext4)
+python3 -I "$repo/bin/lib/ko_archive.py" "$KERNEL_DEMO_WORK/alp/units/initramfs.cpio" "$ko" "$o.cpio" "$only" "init=$repo/init/$first" "fs=$o.fs" > "$o.mods"
+if [ -z "$from" ]; then
+  from=$o.new; rm -f "$from"; u=6b64656d-6f00-4000-8000-0000000000
+  e() { SOURCE_DATE_EPOCH=0 mke2fs -q -t ext4 -I 256 -m 0 -L "$fs" -U ${u}1$1 -E "hash_seed=${u}2$1,root_owner=0:0,lazy_itable_init=0,lazy_journal_init=0$2" "${@:3}"; }
+  case $fs in
+    day) truncate -s 512M "$from"; e 0 '' -O inline_data,project -b 4096 -N 40000 "$from" 448M ;;
+    old) truncate -s 64M "$from"; e 1 ',resize=100000' -O ^extent,^64bit,^metadata_csum,^metadata_csum_seed,^flex_bg,^huge_file,^orphan_file,resize_inode -b 1024 -N 20000 -J size=8 "$from" 56M ;;
+    odd) truncate -s 160M "$from"; e 5 ',stride=8,stripe_width=16' -O mmp,verity,encrypt,inline_data -b 4096 -N 20000 "$from" 112M ;;
+    bare) truncate -s 160M "$from"; e 6 '' -O ^has_journal,verity,encrypt,uninit_bg,^metadata_csum,^metadata_csum_seed,^orphan_file -b 4096 -N 20000 "$from" 112M ;;
+    fast) truncate -s 128M "$from"; e 3 '' -O fast_commit,inline_data -b 4096 -N 20000 "$from" 112M ;;
+    wide) truncate -s 256M "$from"; e 2 '' -O bigalloc,ea_inode,large_dir,^orphan_file -C 65536 -b 4096 -N 20000 "$from" 224M ;;
+    root) kd_ext4root "$from" 64 ;;
+    *) echo "boot-fs: day, old, wide, fast, odd, bare or root" >&2; exit 2 ;;
+  esac
+fi
+"$repo/bin/kdvmm" -timeout "${BOOT_FS_LIMIT:-560s}" -mem 256 -cmdline "console=ttyS0 nokaslr initramfs_async=0 quiet FS=$fs STEP=$step$count" -rtc -irq -initrd "$o.cpio" -disk "$from" -disk-out "$o.img" "$img" > "$o.all" 2> "$o.err" || true
+tr -d '\r' < "$o.all" | grep -v '^c: \|^\[ ' > "$o.txt" || true
+rm -f "$o.cpio" "$o.o" "$o.fs" "$o.new"
+echo "boot-fs: $fs $step: $(grep -c '' "$o.txt") lines, $(sha256sum < "$o.txt" | cut -c1-16); $(tail -n 1 "$o.err" | cut -c1-120)"
+[ "$step" = 1 ] || { e2fsck -fn "$o.img" > "$o.fsck" 2>&1 && echo "boot-fs: $fs: e2fsck finds the disk clean" || { echo "boot-fs: $fs: e2fsck: $(head -n 6 "$o.fsck" | tr '\n' ' ')"; exit 1; }; }

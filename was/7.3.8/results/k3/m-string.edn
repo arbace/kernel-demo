@@ -1,0 +1,8 @@
+;; K3's boot record (bin/run-k3 boot): the VMM's run of the build results/k3/build-m-string.edn.
+{:tree "k3/m-string" :boot 1 :build "results/k3/build-m-string.edn" :transcript "results/k3/m-string.txt"
+ :bzImage-sha256 "f804cc502c6d87ff8d8b86d12178f3234db48a633f202ea58fd0e216e02407bc"
+ :vmm {:source "vmm/" :build "9e1d4f933322c51b7b93623d50738deb65a955d0b59efad265f05fc0b1951359 go1.27.1"}
+ :cmdline "console=ttyS0" :mem-mib 128
+ :stop "timeout" :elapsed-ns 60061589523 :exits {}
+ :lines 0 :bytes 0 :sha256 "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ :host {:cpu "AMD EPYC 7763 64-Core Processor" :kernel "7.3.9-0-virt"}}

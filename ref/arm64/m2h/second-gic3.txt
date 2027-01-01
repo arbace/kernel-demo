@@ -1,0 +1,420 @@
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x414fd0c1]
+[    0.000000] Linux version 7.3.11-0-virt (reference@localhost) (cc (Alpine 15.2.0) 15.2.0, GNU ld (GNU Binutils) 2.45.1) #1-Alpine SMP PREEMPT_DYNAMIC 2026-12-23 12:06:21
+[    0.000000] random: crng init done
+[    0.000000] Machine model: linux,dummy-virt
+[    0.000000] efi: UEFI not found.
+[    0.000000] earlycon: pl11 MMIO:0x0000000009000000 (options '')
+[    0.000000] printk: legacy bootconsole [pl11] enabled
+[    0.000000] OF: reserved mem: Reserved memory: No reserved-memory node in the DT
+[    0.000000] NUMA: Faking a node at [mem 0x0000000040000000-0x000000007fffffff]
+[    0.000000] NODE_DATA(0) allocated [mem 0x7fbf0680-0x7fbf2bbf]
+[    0.000000] psci: probing for conduit method from DT.
+[    0.000000] psci: PSCIv1.1 detected in firmware.
+[    0.000000] psci: Using standard PSCI v0.2 function IDs
+[    0.000000] psci: Trusted OS migration not required
+[    0.000000] psci: SMC Calling Convention v1.0
+[    0.000000] Zone ranges:
+[    0.000000]   DMA      [mem 0x0000000040000000-0x000000007fffffff]
+[    0.000000]   DMA32    empty
+[    0.000000]   Normal   empty
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000040000000-0x000000007fffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000040000000-0x000000007fffffff]
+[    0.000000] percpu: Embedded 36 pages/cpu s106752 r8192 d32512 u147456
+[    0.000000] Detected PIPT I-cache on CPU0
+[    0.000000] CPU features: detected: GICv3 CPU interface
+[    0.000000] CPU features: detected: Spectre-v4
+[    0.000000] CPU features: detected: Spectre-BHB
+[    0.000000] CPU features: detected: Broken broadcast TLBI completion
+[    0.000000] CPU features: detected: SSBS not fully self-synchronizing
+[    0.000000] alternatives: applying boot alternatives
+[    0.000000] Kernel command line: console=ttyAMA0 earlycon rdinit=/init panic=-1 nokaslr printk.time=0 lsm=landlock,lockdown,yama,loadpin,safesetid,integrity,apparmor
+Unknown kernel command line parameters "nokaslr", will be passed to user space.
+printk: log buffer data + meta data: 131072 + 557056 = 688128 bytes
+Dentry cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+Inode-cache hash table entries: 65536 (order: 7, 524288 bytes, linear)
+software IO TLB: SWIOTLB bounce buffer size adjusted to 1MB
+software IO TLB: area num 1.
+software IO TLB: mapped [mem 0x000000007e900000-0x000000007ea00000] (1MB)
+Fallback order for Node 0: 0 
+Built 1 zonelists, mobility grouping on.  Total pages: 262144
+Policy zone: DMA
+mem auto-init: stack:all(zero), heap alloc:on, heap free:off
+SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+Dynamic Preempt: lazy
+rcu: Preemptible hierarchical RCU implementation.
+rcu: 	RCU restricting CPUs from NR_CPUS=4096 to nr_cpu_ids=1.
+	Trampoline variant of Tasks RCU enabled.
+	Tracing variant of Tasks RCU enabled.
+rcu: RCU calculated value of scheduler-enlistment delay is 100 jiffies.
+rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=1
+RCU Tasks: Setting shift to 0 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=1.
+NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+GICv3: 256 SPIs implemented
+GICv3: 0 Extended SPIs implemented
+Root IRQ handler: gic_handle_irq
+GICv3: GICv3 features: 16 PPIs
+GICv3: GICD_CTLR.DS=1, SCR_EL3.FIQ=0
+GICv3: CPU0: found redistributor 0 region 0:0x00000000080a0000
+ITS [mem 0x08080000-0x0809ffff]
+ITS@0x0000000008080000: allocated 8192 Devices @42910000 (indirect, esz 8, psz 64K, shr 1)
+ITS@0x0000000008080000: allocated 8192 Interrupt Collections @42920000 (flat, esz 8, psz 64K, shr 1)
+GICv3: using LPI property table @0x0000000042930000
+GICv3: CPU0: using allocated LPI pending table @0x0000000042940000
+rcu: srcu_init: Setting srcu_struct sizes based on contention.
+clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1911260446275000 ns
+arch_timer: cp15 timer running at 62.50MHz (virt).
+clocksource: arch_sys_counter: mask: 0x1ffffffffffffff max_cycles: 0x1cd42e208c, max_idle_ns: 881590405314 ns
+sched_clock: 57 bits at 63MHz, resolution 16ns, wraps every 4398046511096ns
+kfence: initialized - using 2097152 bytes for 255 objects at 0x(____ptrval____)-0x(____ptrval____)
+Console: colour dummy device 80x25
+Calibrating delay loop (skipped), value calculated using timer frequency.. 125.00 BogoMIPS (lpj=62500)
+pid_max: default: 32768 minimum: 301
+landlock: Up and running.
+Yama: becoming mindful.
+AppArmor: AppArmor initialized
+VFS: Disk quotas dquot_6.6.0
+VFS: Dquot-cache hash table entries: 512 (4096 bytes)
+Mount-cache hash table entries: 2048 (order: 2, 16384 bytes, linear)
+Mountpoint-cache hash table entries: 2048 (order: 2, 16384 bytes, linear)
+VFS: Finished mounting rootfs on nullfs
+rcu: Hierarchical SRCU implementation.
+rcu: 	Max phase no-delay instances is 400.
+EFI services will not be available.
+smp: Bringing up secondary CPUs ...
+smp: Brought up 1 node, 1 CPU
+SMP: Total of 1 processors activated.
+CPU: All CPU(s) started at EL1
+CPU features: detected: 32-bit EL0 Support
+CPU features: detected: Data cache clean to the PoU not required for I/D coherence
+CPU features: detected: Common not Private translations
+CPU features: detected: CRC32 instructions
+CPU features: detected: RCpc load-acquire (LDAPR)
+CPU features: detected: LSE atomic instructions
+CPU features: detected: Privileged Access Never
+CPU features: detected: RAS Extension Support
+CPU features: detected: XNX
+CPU features: detected: Speculative Store Bypassing Safe (SSBS)
+alternatives: applying system-wide alternatives
+CPU features: detected: Hardware dirty bit management on CPU0
+Memory: 982212K/1048576K available (13632K kernel code, 2134K rwdata, 9300K rodata, 1920K init, 9264K bss, 61336K reserved, 0K cma-reserved)
+devtmpfs: initialized
+posixtimers hash table entries: 512 (order: 1, 8192 bytes, linear)
+futex hash table entries: 256 (16384 bytes on 1 NUMA nodes, total 16 KiB, linear).
+23616 pages in range for non-PLT usage
+515136 pages in range for PLT usage
+DMI: not present or invalid.
+NET: Registered PF_NETLINK/PF_ROUTE protocol family
+DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+audit: initializing netlink subsys (disabled)
+audit: type=2000 audit(0.222:1): state=initialized audit_enabled=0 res=1
+thermal_sys: Registered thermal governor 'step_wise'
+cpuidle: using governor ladder
+cpuidle: using governor menu
+hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+ASID allocator initialised with 65536 entries
+Serial: AMBA PL011 UART driver
+9000000.pl011: ttyAMA0 MMIO:0x0000000009000000 (irq = 13, base_baud = 0) is a PL011 rev1
+printk: console [ttyAMA0] enabled
+printk: console [ttyAMA0] enabled
+printk: legacy bootconsole [pl11] disabled
+printk: legacy bootconsole [pl11] disabled
+HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+HugeTLB: 0 KiB vmemmap can be freed for a 1.00 GiB page
+HugeTLB: registered 32.0 MiB page size, pre-allocated 0 pages
+HugeTLB: 0 KiB vmemmap can be freed for a 32.0 MiB page
+HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+HugeTLB: 0 KiB vmemmap can be freed for a 2.00 MiB page
+HugeTLB: registered 64.0 KiB page size, pre-allocated 0 pages
+HugeTLB: 0 KiB vmemmap can be freed for a 64.0 KiB page
+ACPI: Interpreter disabled.
+iommu: Default domain type: Translated
+iommu: DMA domain TLB invalidation policy: lazy mode
+clocksource: Switched to clocksource arch_sys_counter
+AppArmor: AppArmor Filesystem Enabled
+pnp: PnP ACPI: disabled
+NET: Registered PF_INET protocol family
+IP idents hash table entries: 16384 (order: 5, 131072 bytes, linear)
+tcp_listen_portaddr_hash hash table entries: 512 (order: 1, 8192 bytes, linear)
+TCP established hash table entries: 8192 (order: 4, 65536 bytes, linear)
+TCP bind hash table entries: 8192 (order: 6, 262144 bytes, linear)
+TCP: Hash tables configured (established 8192 bind 8192)
+MPTCP token hash table entries: 1024 (order: 3, 24576 bytes, linear)
+UDP hash table entries: 512 (order: 3, 32768 bytes, linear)
+NET: Registered PF_UNIX/PF_LOCAL protocol family
+NET: Registered PF_XDP protocol family
+PCI: CLS 0 bytes, default 64
+kvm [1]: HYP mode not available
+Initialise system trusted keyrings
+Unpacking initramfs...
+workingset: timestamp_bits=44 (anon: 39) max_order=18 bucket_order=0 (anon: 0)
+Key type asymmetric registered
+Asymmetric key parser 'x509' registered
+Block layer SCSI generic (bsg) driver version 0.4 loaded (major 248)
+io scheduler mq-deadline registered
+Freeing initrd memory: 64K
+io scheduler kyber registered
+io scheduler bfq registered
+pci-host-generic 4010000000.pcie: host bridge /pcie@10000000 ranges:
+pci-host-generic 4010000000.pcie:       IO 0x003eff0000..0x003effffff -> 0x0000000000
+pci-host-generic 4010000000.pcie:      MEM 0x0010000000..0x003efeffff -> 0x0010000000
+pci-host-generic 4010000000.pcie:      MEM 0x8000000000..0xffffffffff -> 0x8000000000
+pci-host-generic 4010000000.pcie: Memory resource size exceeds max for 32 bits
+pci-host-generic 4010000000.pcie: ECAM at [mem 0x4010000000-0x401fffffff] for [bus 00-ff]
+pci-host-generic 4010000000.pcie: PCI host bridge to bus 0000:00
+pci_bus 0000:00: root bus resource [bus 00-ff]
+pci_bus 0000:00: root bus resource [io  0x0000-0xffff]
+pci_bus 0000:00: root bus resource [mem 0x10000000-0x3efeffff]
+pci_bus 0000:00: root bus resource [mem 0x8000000000-0xffffffffff]
+pci 0000:00:00.0: [1b36:0008] type 00 class 0x060000 conventional PCI endpoint
+pci_bus 0000:00: resource 4 [io  0x0000-0xffff]
+pci_bus 0000:00: resource 5 [mem 0x10000000-0x3efeffff]
+pci_bus 0000:00: resource 6 [mem 0x8000000000-0xffffffffff]
+Serial: 8250/16550 driver, 4 ports, IRQ sharing enabled
+rtc-pl031 9010000.pl031: registered as rtc0
+rtc-pl031 9010000.pl031: setting system clock to 2026-12-29T18:09:07 UTC (1798567747)
+NET: Registered PF_INET6 protocol family
+Segment Routing with IPv6
+In-situ OAM (IOAM) with IPv6
+registered taskstats version 1
+Loading compiled-in X.509 certificates
+Loaded X.509 cert 'alpinelinux.org: Build time autogenerated kernel key: 27d7549d291f60cd9ef83a9241854835f4af586f'
+Demotion targets for Node 0: null
+Key type .fscrypt registered
+Key type fscrypt-provisioning registered
+AppArmor: AppArmor sha256 policy hashing enabled
+clk: Disabling unused clocks
+PM: genpd: Disabling unused power domains
+Freeing unused kernel memory: 1920K
+Run /init as init process
+init: begins, process 1
+init: part signals
+two signals caught: 0 0 101
+actions refused: SIGKILL, SIGSTOP, 65, a mask of 4 bytes: -22 -22 -22 -22
+the action read back: 1 0
+SA_SIGINFO by kill: caught, code, own process: 1 0 1
+by tgkill: 2 -6 1
+by sigqueue: result, caught, code, value: 0 3 -1 77
+to the thread: 0 4 -1 78
+the mask before: 0
+held back: caught 0, waiting 0x600000a00
+taken by sigtimedwait: 12 10 34/1 34/2 34/3 35/1 35/2 35/3 -11, waiting 0x0
+nothing for 120 ms: result, not too early, not much too late: -11 1 1
+no time at all: -11
+sigsuspend: result, caught, waiting: -4 1 0
+one ignored while it waits: 0
+the mask, now taken away 0x600000a00
+a read broken off: result, caught: -4 1
+with SA_RESTART: 1 1
+a sleep broken off: result, caught, time left: -4 1 1
+SA_ONSTACK: result, there and said so: 0 11
+without it: 0
+a stack too small, the old one kept: -12 16384
+taken away: 2
+SA_NODEFER: caught, deepest: 3 3
+without it: 3 1 0
+SA_RESETHAND: the action after: 0
+signalfd: empty, a record, its signal: -11 128 10
+the next: a record, its signal, its value: 128 34 0
+init: part signals: through
+init: part faults
+a write to address 16: signal 11, code 1, the address right
+a read of address 24: signal 11, code 1, the address right
+a write to a page to read: signal 11, code 2, the address right
+a read of a page closed: signal 11, code 2, the address right
+the page open again: signal, value: 0 1
+a jump into data: signal 11, code 2, the address right
+a jump to an odd place: signal 7, code 1, the address right
+no instruction: signal 4, code 1
+a breakpoint: signal 5, code 1
+a register of the system's: signal 4, code 1
+a crooked stack: signal, code: 0 0
+SIGFPE sent: 100
+a call to the system that it doesn't have: -38 -38
+one with an address that isn't: -14 -14
+init: part faults: through
+init: part futexes
+another value, no waiter, an odd address, address 0, no such operation: -11 0 -22 -14 -38
+60 ms: result, not too early, not much too late: -110 1 1
+a time gone by, no bit: -110 -22
+one thread: started, woken, gone, its result: 1 1 1 0
+three threads moved, one woken there: 3 1
+moved back: another value, one woken and one moved: -11 2
+left there, left here: 0 1
+gone, their results: 3 0 0 0
+bits: waits, woken by another bit, by its own: 1 0 1
+gone, its result: 1 0
+add 5, wake if it was more than 0: waits, woken, the word: 1 0 5
+flip 1, wake if it was 5: woken, the word, gone: 1 4 1
+two words: woken, gone, which: 1 1 1
+another value, a time gone by, none: -11 -110 -22
+one page at two places: two, woken, gone, its result: 1 1 1 0
+a signal to the waiting thread: came back, gone, its result: 1 1 -4
+a robust list: set, owner gone, the word says so, no owner in it: 0 1 1 0
+the one waiting came back, gone, its result: 1 1 0
+its length, a wrong one: 24 -22
+a PI lock: taken, ours, once more: 0 1 -35
+another thread: gone, tries, waits 60 ms, gives back what it hasn't: 1 -11 -110 -1
+a waiter, given up, gone: 1 0 1
+it took it, was the owner, gave it up, the word: 0 1 0 0
+moved to a PI lock: came, how many: 1 1
+given up, gone: 0 1
+its result, was the owner, gave it up, the word: 0 1 0 0
+init: part futexes: through
+init: part polls
+made; wrong flags: 1 -22
+added, twice: 0 -17
+refused: changed or taken out what isn't in, itself, no file, a plain file, no such operation, no event: -2 -2 -22 -9 -1 -22 -14
+wait refused: room for none, another file, an address that isn't: -22 -22 -14
+a pipe with something in it: 1; 1 has 0x1
+and again: 1; 1 has 0x1
+read empty: 0
+60 ms: result, not too early, not much too late: 0 1 1
+20 ms by epoll_pwait2: 0
+edge: written: 1; 2 has 0x1
+again: 0
+written once more: 1; 2 has 0x1
+one shot: written: 1; 3 has 0x1
+written once more: 0
+armed again: 1; 4 has 0x1
+three, two at a time: 2; 2 has 0x1, 3 has 0x1
+the next two: 2; 1 has 0x1, 2 has 0x1
+the next two: 2; 3 has 0x1, 1 has 0x1
+read: eventfd's sum, nothing left: 5 -11
+the pipe alone: 1; 1 has 0x1
+room to write: 1; 4 has 0x4
+no reader any more: 1; 4 has 0xc
+closed: 0
+no writer any more: 1; 1 has 0x10
+taken out: 0
+nothing: 0
+a semaphore of 3: 1, 1, 1, none; its top refused: 1 1 1 -11 -22
+a clock of 40 ms: 1; 6 has 0x1
+set, how often, once more: 0 1 -11
+one in the other, and back: 0 -40
+nothing yet: 0
+from outside: 1; 8 has 0x1
+from inside: 1; 7 has 0x1
+empty again: 0
+a thread that waited: gone, 100 and the data: 1 111
+exclusive: added, changed, with one shot: 0 0 -22 -22
+gone, at least one woken, none broken off: 2 1 1
+a signal let in while it waits: result, caught: -4 1
+closed, used after: 0 -9
+init: part polls: through
+init: part sockets
+a pair; of no such kind: 0 -94
+empty: -11
+looked at: 6 onetwo
+read: 4 onet
+the rest: 2 wo
+how much waits: 0 5
+its kind: 0 1
+one direction shut, the end read after what is left: 0 5 0
+written into it: -32 
+the other direction: 4 back
+a descriptor sent, received, its record's length, level, type: 2 2 20 1 1
+written to it, read at the pipe: 7 through
+closed, the pipe's end: 0
+one that isn't: -9
+who sent it: read, length, type, this process: 2 28 2 1
+datagrams
+  one: 5 first
+  an empty one: 0
+  cut short: read, said so: 3 1
+  nothing left: -11
+  the other gone: write, read: -111 -11
+packets
+  one: 5 first
+  an empty one: 0
+  cut short: read, said so: 3 1
+  nothing left: -11
+  the other gone: write, read: -32 0
+an abstract name
+  nobody there, a name, the name taken, a second name: -111 0 -98 -22
+  not listening yet, listens, no one to accept: -111 0 -11
+  connects, twice: 0 -106
+  accepted: 1
+  the other's name: its length, the same: 17 1
+  the caller has none: length: 2
+  who called: result, length, this process: 0 12 1
+  said: 4 over
+  the other gone: read: 0
+  write: -32 
+a name in a directory
+  nobody there, a name, the name taken, a second name: -2 0 -98 -98
+  not listening yet, listens, no one to accept: -111 0 -11
+  connects, twice: 0 -106
+  accepted: 1
+  the other's name: its length, the same: 11 1
+  the caller has none: length: 2
+  who called: result, length, this process: 0 12 1
+  said: 4 over
+  the other gone: read: 0
+  write: -32 
+the file taken away, and now: 0 -2
+init: part sockets: through
+init: part children
+a child: ended itself, 7
+once more, and none: -10 -3
+signal 15 sent, 0: ended by signal 15
+signal 9 sent, 0: ended by signal 9
+signal 12 sent, 0: ended by signal 12
+signal 40 sent, 0: ended by signal 40
+one that ignores SIGTERM: 0
+SIGKILL: ended by signal 9
+a value sent to a child: 0
+it: ended itself, 33
+by its descriptor: 1 0
+it: ended itself, 0
+gone: -3
+a fault nobody catches: ended by signal 11
+SIGSTOP: stopped by 19
+nothing more to say: 0
+SIGCONT: goes on
+its sleep to the end: ended itself, 42
+SIGTSTP in a group with no one outside to look after it: 0
+SIGTSTP: stopped by 20
+caught SIGCONT: ended itself, 18
+SIGTERM to one that stands: 0
+it goes on: ended by signal 15
+a group of two: 0 0 0
+the first: ended by signal 2
+the second: ended by signal 2
+the group now: -3
+SIGCHLD: caught, code, status: 1 1 7
+for a stop: 1 5 19
+for an end by a signal: 1 2 9
+waitid, only looking: result, code, status: 0 2 9
+and taken: ended by signal 9
+SA_NOCLDSTOP: told of a stop: 0
+SA_NOCLDWAIT: nothing to wait for: -10
+a lock in a common page, its owner killed: 1
+init: part children: through
+init: part traced
+a child that lets itself be followed: stopped by 19
+options, wrong ones: 0 -22
+its memory: read, the value, written, an address that isn't: 0 5 0 -5
+why it stands: result, signal, code: 0 19 -6
+stepped to the place: stopped by 5
+there: 1
+the path, in instructions, and the sum: 1/2 1/4 2/4 1/8; at the end: 1
+why it stands: result, signal, code: 0 5 2
+on to its next signal: stopped by 10
+that one taken away, the next: stopped by 12
+another put in its place, on to a call: stopped by 133
+at the end of getppid: number, right, changed: 173 1 0
+on to the brk: stopped by 5
+there, moved on: 1 0
+on to its end: stopped by 5, event 6
+what it will say: result, state: 0 42
+the end: ended itself, 42
+one that isn't followed: -3
+another, seized, broken off: 0 0
+it: stopped by 5, event 128
+let go, ended: 0 0
+it: ended by signal 15
+init: part traced: through
+init: ends
+reboot: Power down

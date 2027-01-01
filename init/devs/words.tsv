@@ -1,0 +1,42 @@
+; starts by the kernel words that arch/x86 and drivers/ read: name, the machine (QEMU: MACH machine, CPU processor, MEM memory, QX more options, _ for a blank), words; the program runs its part modules_ alone
+base			
+noacpi		acpi=off apic=debug show_lapic=all
+pirq		acpi=off noapic nolapic pci=routeirq
+noirq		acpi=noirq pci=noacpi,routeirq apic=verbose
+nohpet		nohpet notsc pmtmr=0x608 no-kvmclock
+unstable		tsc=unstable hpet=verbose,force clocksource=acpi_pm nopat debugpat
+timer		nolapic_timer apicpmtimer lapic_timer_c2_ok apic=debug
+timer2		nox2apic apic_extnmi=all no_timer_check alloc_mptable update_mptable no_ipi_broadcast=1 cpu_init_udelay=100
+timer3		disable_timer_pin_1 hpet=disable apic=debug
+guarded	CPU=Skylake-Client	spectre_v2=retpoline,generic spectre_v2_user=on spectre_bhi=on mds=full,nosmt l1tf=full,force tsx_async_abort=full mmio_stale_data=full retbleed=auto srbds=on gather_data_sampling=force spec_store_bypass_disable=on spec_rstack_overflow=safe-ret reg_file_data_sampling=on tsa=on vmscape=force indirect_target_selection=on l1d_flush=on pti=on tsx=auto split_lock_detect=warn
+open_	CPU=Haswell	nospectre_v1 nospectre_v2 mds=off l1tf=off tsx_async_abort=off mmio_stale_data=off retbleed=off srbds=off gather_data_sampling=off nospec_store_bypass_disable spec_rstack_overflow=off reg_file_data_sampling=off tsa=off vmscape=off indirect_target_selection=off nopti tsx=off split_lock_detect=off spectre_bhi=off
+amd	CPU=EPYC-Genoa	spectre_v2=eibrs,retpoline spec_rstack_overflow=ibpb retbleed=ibpb tsa=user
+nehalem	CPU=Nehalem	spectre_v2=retpoline,lfence spectre_v2_user=prctl,ibpb nopti
+hygon	CPU=Dhyana	retbleed=unret,nosmt
+zhaoxin	CPU=YongFeng	spectre_v2=ibrs
+oldest	CPU=qemu64	nopcid noinvpcid nofsgsbase rdrand=force
+fewer		clearcpuid=smap,umip setcpuid=ibpb nopcid noinvpcid nofsgsbase nopku ibt=off tlbi=off nosgx unwind_debug debug-alternative=-1 random.trust_cpu=off random.trust_bootloader=off ia32_emulation=off vdso=0 vsyscall=none
+mtrr		enable_mtrr_cleanup mtrr_chunk_size=64M mtrr_gran_size=1M mtrr_spare_reg_nr=1 mtrr=debug nogbpages
+mtrr3	MEM=3G	enable_mtrr_cleanup mtrr=debug disable_mtrr_trim gbpages
+mce		mce=2,1000 unknown_nmi_panic memory_corruption_check=1 memory_corruption_check_period=1 memory_corruption_check_size=64K
+nomce		mce=off nomce int_pln_enable
+mce2		mce=no_cmci,ignore_ce,dont_log_ce,bootlog,no_lmce,bios_cmci_threshold,recovery,print_all
+pci1		pci=nommconf,nocrs,earlydump,bfsort,assign-busses,realloc=on,hpbussize=2,hpiosize=1K,hpmemsize=1M,nomsi,noaer pcie_aspm=off pcie_ports=compat pcie_port_pm=off
+pci2		pci=conf1,use_crs,nobfsort,pcie_bus_safe,cbiosize=512,cbmemsize=1M,resource_alignment=20@00:1f.2,ecrc=on,big_root_window,skip_isa_align,rom,norom,nobar,noats,no_e820 pcie_aspm=force pcie_pme=nomsi pcie_ports=native pcie_port_pm=force
+pci3		pci=conf2,noearly,pcie_bus_perf,check_enable_amd_mmconf,lastbus=3,irqmask=0x20,noscan,scan_all,disable_acs_redir=pci:8086:2918,config_acs=0000001@pci:8086:2918 pcie_aspm=force
+pci4		pci=off
+iommu	QX=-device_intel-iommu,intremap=on,scalable-mode=on,caching-mode=on,device-iotlb=on MACH=q35,kernel-irqchip=split	intel_iommu=on,sm_on iommu.strict=1 iommu.forcedac=1
+iommu2	QX=-device_intel-iommu,intremap=on MACH=q35,kernel-irqchip=split	intel_iommu=on,strict,forcedac,sp_off iommu=pt,force intremap=nosid,no_x2apic_optout
+iommu3	QX=-device_intel-iommu,intremap=on MACH=q35,kernel-irqchip=split	intel_iommu=on intremap=off nointremap iommu=nopt
+viommu	QX=-device_virtio-iommu-pci	iommu.passthrough=0
+pc	MACH=pc	acpi=off
+pcacpi	MACH=pc	
+pcpirq	MACH=pc	acpi=off noapic nolapic pci=routeirq,biosirq
+nonuma		numa=fake=4 numa=noacpi
+osi		acpi_osi=! acpi_osi=Darwin acpi_osi="Windows_2009" acpi_os_name=Ours acpi_no_auto_serialize acpi_no_static_ssdt acpi_force_table_verification acpi_force_32bit_fadt_addr acpi_enforce_resources=lax acpi=strict acpica_no_return_repair acpi_sci=level acpi_irq_nobalance acpi_irq_isa=5 acpi_irq_pci=11 acpi_mask_gpe=0x02 acpi_no_memhotplug
+osi2		acpi=rsdt,force acpi=copy_dsdt acpi_osi= acpi_sci=low acpi_irq_balance acpi_skip_timer_override acpi_sleep=s3_bios,s3_mode,nonvs,old_ordering,nobl,s4_hwsig acpi_enforce_resources=strict acpi_pm_good acpi_backlight=vendor bert_disable erst_disable hest_disable
+pnp		pnpacpi=off noisapnp pnp_reserve_irq=5 pnp_reserve_dma=1 pnp_reserve_io=0x300,16 pnp_reserve_mem=0xd0000,4096
+early		earlycon=uart8250,io,0x3f8,115200 nomodeset video=640x480 no-scroll sysrq_always_enabled fw_devlink=permissive fw_devlink.strict=1 fw_devlink.sync_state=timeout deferred_probe_timeout=5 driver_async_probe=serial8250 noefi idle=poll
+idle		idle=nomwait io_delay=0xed cachesize=512 ring3mwait=disable x2apic_phys highmem=512M
+idle2		idle=halt io_delay=udelay memmap=exactmap memmap=640K@0 memmap=1020M@1M add_efi_memmap possible_cpus=2 split_llc
+md		raid=noautodetect md=0,/dev/ram0,/dev/ram1 md=d1,0,4,0,/dev/ram2 intel_pstate=disable amd_pstate=passive strict_sas_size=1

@@ -1,0 +1,149 @@
+;; bin/run-kh own: a unit's functions on cases that begin with half of its own integers at another value (units.tsv is of the values they start with):
+;; the unit, the integers drawn, its functions, those held, void (no such case on which gcc's object ended), differing; the calls compared; the cases void from a
+;; call on in which C itself leaves an array, and the functions that do ('-': none); the pairs without a check of bounds; cases a function, seed, c2r, the Rust's SHA-256
+arch__x86__entry__vdso__vma	2	12	12	0	0	8298	0	-	-	300	1	356bfdbd64	3f0c0c78b17265ddffcbd8224d4c5c760484242233d060158750edfc2c6182c3
+arch__x86__events__amd__core	2	58	58	0	0	17390	327	amd_pmu_event_map amd_pmu_addr_offset amd_pmu_wait_on_overflow	-	120	1	4209171b32	239784475fd90e4c6273af59b96aabc295985d3ade611c66b1a30bacb8c52577
+arch__x86__events__amd__ibs	1	70	69	1	0	17897	2	perf_ibs_handle_irq	-	120	1	4209171b32	d107769f6234a7d4fe3b8dd31aa8daac67510b54d6ac55361378c89a81656bf5
+arch__x86__events__core	1	106	106	0	0	25670	483	x86_add_exclusive x86_del_exclusive x86_perf_event_set_period perf_sched_save_state perf_sched_restore_state perf_sched_find_counter collect_event x86_assign_hw_event match_prev_assignment x86_pmu_del	-	120	1	61a5f66fa9	02b5d6068078c958976386f1ba72cacdb360e6b453f876515aedb43234948be0
+arch__x86__events__intel__core	1	213	210	3	0	50045	1005	intel_pmu_event_map __intel_pmu_update_event_ext intel_pmu_config_acr intel_pmu_enable_acr intel_pmu_enable_event_ext __intel_shared_reg_get_constraints __intel_shared_reg_put_constraints __intel_get_event_constraints intel_commit_scheduling intel_get_event_constraints intel_put_shared_regs_event_constraints intel_put_event_constraints intel_pmu_freq_start_period intel_pmu_hw_config hsw_hw_config hsw_get_event_constraints icl_get_event_constraints glc_get_event_constraints glp_get_event_constraints tnt_get_event_constraints tfa_get_event_constraints adl_get_event_constraints cmt_get_event_constraints rwc_get_event_constraints mtl_get_event_constraints arl_h_get_event_constraints __intel_pmu_check_dyn_constr	-	120	1	61a5f66fa9	a45c3ca0a83f167685b257fa7986838d18f02532503a56fa570461a3022ef2b9
+arch__x86__events__msr	1	14	14	0	0	4547	0	-	-	120	1	4209171b32	ce5f8f63f13cb5e093501691d34f45748c92a7999066dfaa9fe19e82a071ae77
+arch__x86__kernel__alternative	5	48	48	0	0	9002	1	prep_patch_site	-	120	1	4209171b32	3b6ff15c0acdc9c2eb7d3d4256d4df0ad9db359e2df1746455265ad4cc5e9e55
+arch__x86__kernel__apic__apic	24	92	92	0	0	29952	33	reserve_eilvt_offset	-	120	1	61a5f66fa9	c3bfe52de9e834c67dd3091dd312c888a872a3b41736c252a4aa76036fdae157
+arch__x86__kernel__apic__io_apic	7	115	106	9	0	22854	1409	mp_save_irq arch_early_ioapic_init clear_IO_APIC save_ioapic_entries mask_ioapic_entries restore_ioapic_entries mp_map_gsi_to_irq IO_APIC_get_PCI_irq_vector print_IO_APICs enable_IO_APIC setup_IO_APIC mp_find_ioapic mp_register_ioapic mp_unregister_ioapic mp_ioapic_registered mp_irqdomain_alloc mp_irqdomain_activate mp_irqdomain_deactivate alloc_ioapic_saved_registers free_ioapic_saved_registers io_apic_base io_apic_modify_irq io_apic_sync mask_ioapic_irq unmask_ioapic_irq find_irq_entry find_isa_irq_pin find_isa_irq_apic irq_active_low irq_is_level __acpi_get_override_irq pin_2_irq setup_IO_APIC_irqs startup_ioapic_irq ioapic_ack_level ioapic_ir_ack_level ioapic_configure_entry unlock_ExtINT_logic ioapic_destroy_irqdomain ioapic_suspend ioapic_resume io_apic_unique_id mp_irqdomain_get_attr	-	120	1	4209171b32	77405ac41f28149ddaf12ed2cf11559d284f74456ac8964a19a26d0dc83b701f
+arch__x86__kernel__apic__vector	1	48	48	0	0	9068	27	chip_data_update assign_irq_vector_any_locked clear_irq_vector x86_vector_deactivate activate_reserved x86_vector_free_irqs vector_configure_legacy	-	120	1	4209171b32	526e94e43a04a025901f7a756170b7590d3a9d842a70551c0b28d1121e7c65a6
+arch__x86__kernel__apic__x2apic_phys	2	14	14	0	0	12824	0	-	-	300	1	356bfdbd64	a39c516f32dd54f590aecba14acafc8131382fed842dd415a84035903af4798f
+arch__x86__kernel__bootflag	1	4	4	0	0	3000	0	-	-	300	1	356bfdbd64	f45ffdc3dda563f56fac40d3084e88baa5aaafc19b85b868c7e3514174a74cd4
+arch__x86__kernel__cpu__amd	1	36	36	0	0	32892	5	bsp_init_amd	-	300	1	4209171b32	7402a76d033e216e3c53199b6aa4efc7838e7e1139bdf0a08f46820cfc81e4ca
+arch__x86__kernel__cpu__bugs	35	105	105	0	0	37532	78	cpu_select_mitigations mds_update_mitigation rfds_update_mitigation gds_apply_mitigation spectre_v1_apply_mitigation retbleed_update_mitigation its_update_mitigation spectre_v2_update_mitigation srso_update_mitigation	-	120	1	4209171b32	6bdaecd81d1119ea6092b0a82fad4280624aee09d6832fbcff51377e541fc912
+arch__x86__kernel__cpu__cacheinfo	3	34	34	0	0	9183	248	populate_cache_leaves legacy_amd_cpuid4 amd_fill_cpuid4_info ci_info_init	-	120	1	4209171b32	d0c60f6bb3acbdf2a6e46715fbe281f002e0362e297c74809eebd7a31c90b673
+arch__x86__kernel__cpu__common	18	71	67	4	0	17833	0	-	-	120	1	61a5f66fa9	3d7aa80ef25b76f18dbb6016cc996988d2f0699d191a1714bd49a84e6b868c87
+arch__x86__kernel__cpu__hypervisor	2	4	4	0	0	2423	0	-	-	300	1	356bfdbd64	c2f64f517cf7cf421a4245355e547a1412b68766872e9a8d93d0a7692a6cbd2a
+arch__x86__kernel__cpu__intel	1	17	17	0	0	15148	0	-	-	300	1	356bfdbd64	a37db121ae6f8af6a9e3d949784619a43100344002fb1c4136bc95f366872d40
+arch__x86__kernel__cpu__microcode__amd	1	44	44	0	0	15648	0	-	-	120	1	4209171b32	b703e0a6bf3116ed7c0993de8d0261c3c110af365a668065c1fe40faff7f7dd2
+arch__x86__kernel__cpu__microcode__core	4	15	15	0	0	9914	639	version_show processor_flags_show	-	300	1	356bfdbd64	8c2074cf017224097b2952678a7d06c92d70eb6e61fcff12ffe3c45b4dfa2ffd
+arch__x86__kernel__cpu__microcode__intel	1	42	40	2	0	9650	71	init_intel_microcode calc_llc_size_per_core	-	120	1	356bfdbd64	154bbe0d2be4bd5d8f5a95170ef1ebad56acc1f6a018cfcfc3917c57fd51d6e8
+arch__x86__kernel__cpu__mshyperv	1	9	9	0	0	3087	0	-	-	120	1	356bfdbd64	302cfcff6d4eaad10a6b272f0480cbc94e940871ded9b732d94866f703c087ca
+arch__x86__kernel__cpu__topology	3	18	18	0	0	15075	793	topology_get_logical_id topology_unit_count topo_lookup_cpuid topo_get_cpunr topo_unit_count topo_register_apic	-	300	1	356bfdbd64	388487469d6e246e0a1d8bf0d98078ce349d22f45290f89b67240c1489717893
+arch__x86__kernel__cpu__topology_common	1	10	10	0	0	7326	97	topology_set_dom	-	300	1	356bfdbd64	147a28ec54a9cdbeaa2e69357756f400574725aeb4f6a6b7d242c90e47de9eb3
+arch__x86__kernel__cpu__tsx	1	8	8	0	0	7314	0	-	-	300	1	356bfdbd64	d93a592090a9a3d55ac65eef20765721a19a6574c8e89c5e78ab5779a5e19bcb
+arch__x86__kernel__cpu__umwait	2	12	12	0	0	4243	0	-	-	120	1	356bfdbd64	75ff8f6aada0dfe4f15ddce9e0c444921e4e84ce7cf6a0d0de8bb2d00c3789aa
+arch__x86__kernel__cpu__vmware	5	23	23	0	0	7991	0	-	-	120	1	356bfdbd64	87b3557d1d4539eb3930abd143b713580ac541e76302ff2b826458d37c026fc8
+arch__x86__kernel__dumpstack	2	18	18	0	0	11310	0	-	-	300	1	356bfdbd64	bd9c545e8368b040942dc4c7c8f5016059f295b201a8d0872409bf60544ac902
+arch__x86__kernel__e820	2	43	43	0	0	31154	5	e820__register_nosave_regions	-	300	1	4209171b32	a82a1f9c3269fb7be33810e2962791d8b8afca50a8b59c383c23840af1edf589
+arch__x86__kernel__fpu__core	2	26	21	5	0	4510	0	-	-	120	1	4209171b32	37ac7c82cecc41757886bda4b37ff0123823b4acfe3675bee3060c662598e424
+arch__x86__kernel__fpu__init	1	8	8	0	0	2063	0	-	-	300	1	356bfdbd64	b38cb06e2034c3c9c1a9899769e965c13611797b181430902b1137d37105e258
+arch__x86__kernel__head64	8	10	9	1	0	5298	0	-	-	300	1	4209171b32	e5800192eff31b9131bcec043a2bb565b8cd3d7646f821c1376a459a2ae3992e
+arch__x86__kernel__hpet	8	35	35	0	0	25328	0	-	-	300	1	356bfdbd64	6c51fdf2bcadde4850c9872b39b6ea336f4519b3d60144dfe2d692da4f42aaf0
+arch__x86__kernel__hw_breakpoint	1	17	16	1	0	4751	0	-	-	120	1	7f31f6b123	c1c60999b0383b97728a8ab4641b93c32dabf13ce82612928df9439ec48ce3d3
+arch__x86__kernel__i8259	4	24	24	0	0	22948	0	-	-	300	1	356bfdbd64	5b4cdb6941305726bacedc1ce9db68ba1e0511c3034f555a4f15903d60a73ae0
+arch__x86__kernel__idt	1	11	11	0	0	9754	0	-	-	300	1	356bfdbd64	9104efbb9f9b00608024f86eee274369932382cc8e460e12d541304180f265f0
+arch__x86__kernel__io_delay	1	4	4	0	0	3112	0	-	-	300	1	356bfdbd64	754863360206f9d19e22013231cd49a6d7c9f1a9882ba6f548767c5f3ca832ef
+arch__x86__kernel__irq	1	10	10	0	0	2095	327	irq_stat_inc_and_enable reevaluate_vector call_irq_handler __common_interrupt	-	120	1	4209171b32	d0a38f8f9b77837f7c0a9c07464d22e3be5137ab277e39d09f1ae46da5e286af
+arch__x86__kernel__irq_64	1	2	2	0	0	1957	0	-	-	300	1	925b2495c7	5f588997b12c7b4e9fa3f67218d1346da5d7609d9e9d5b5005d0b9b52a3c0066
+arch__x86__kernel__kvm	5	44	44	0	0	15095	0	-	-	120	1	4209171b32	0afd6841f45e7e352b7133abc4231ff16da1bc08e73d41b86fde7a89c3efa3c4
+arch__x86__kernel__kvmclock	5	21	20	1	0	6985	0	-	-	120	1	7f31f6b123	6e952e9570a75e9bae4bfcc658228dd6970d6a3480e71a5894a4e7b3468fd876
+arch__x86__kernel__mpparse	7	31	30	1	0	7963	21	get_MP_intsrc_index check_irq_src replace_intsrc_all	-	120	1	356bfdbd64	cfdd8f6793afecf58073585122fb9d6f30187d1ead42a93615efae485729edd1
+arch__x86__kernel__nmi	9	13	13	0	0	2989	657	__register_nmi_handler unregister_nmi_handler set_emergency_nmi_handler nmi_handle	-	120	1	4209171b32	152f3d2fdd679fe3acae8d6a6ebae1f7d2e34060a81530f6789452986c40dc2a
+arch__x86__kernel__pci-dma	6	4	4	0	0	3368	0	-	-	300	1	356bfdbd64	d600ec70919ecc0d5bc103cba193b32d42a6d7cc305ab22481128eadcd8d50c0
+arch__x86__kernel__process	4	44	43	1	0	11519	0	-	-	120	1	4209171b32	4254918d74f71fd15bff853d921648e4fbfb54a9ab0a75bf4de2c19340940459
+arch__x86__kernel__pvclock	1	10	10	0	0	4172	0	-	-	300	1	356bfdbd64	3887c84b685958643e4f8a21e68210e09cd5cbd4de4fc0838267e234e49a593d
+arch__x86__kernel__quirks	3	17	17	0	0	15755	0	-	-	300	1	356bfdbd64	4a583e37c8da8def5063e14d984527962f244e38ce8359facbee70c67a41326e
+arch__x86__kernel__reboot	2	23	23	0	0	11864	0	-	-	300	1	356bfdbd64	4a2ca381f32c70b10ecfe2cd862706ff47a00a402ab4c99ca25f3bcb77bfdf05
+arch__x86__kernel__setup	6	24	24	0	0	6909	0	-	-	120	1	4209171b32	525c14ba837ad1e3880467a735ac8d10c267c57775d0542aa3de9f94e1b81c5b
+arch__x86__kernel__signal	3	14	14	0	0	3947	0	-	-	120	1	356bfdbd64	73f67d0145b7ab08f0e48ebcb172f98e45229155d318c9b8642072b3ee351493
+arch__x86__kernel__tsc	8	49	49	0	0	15960	472	recalibrate_cpu_khz tsc_init calc_hpet_ref calc_pmtimer_ref pit_calibrate_tsc pit_hpet_ptimer_calibrate_cpu native_calibrate_cpu determine_cpu_tsc_frequencies	-	120	1	356bfdbd64	622b962a2d72c56f6becb0aab130d67ada51add292177c6d569c2d6750ca81f6
+arch__x86__kernel__tsc_sync	1	6	6	0	0	5146	0	-	-	300	1	356bfdbd64	8866a61ab29b8dfd923165ce4bab88d02ab80aad251f8b90e51f884d2e26ef9d
+arch__x86__mm__cpu_entry_area	1	9	9	0	0	6845	0	-	-	300	1	356bfdbd64	980f566b3c0afca2e7d1c7a77b2c504f87c912d05a3fa3feeb5405ae13676491
+arch__x86__mm__fault	1	31	31	0	0	7716	0	-	-	120	1	4209171b32	8996913a23d59b9e597403b097baa9d543456632b0d9419aa9494c110f020fcc
+arch__x86__mm__init	8	29	29	0	0	7938	320	cachemode2protval pfn_range_is_mapped update_cache_mode_entry	-	120	1	ff61666abb	15b7e11a8634d135afabb4bfafc8115240e7f353cc555a1489e84499bc54e356
+arch__x86__mm__init_64	8	63	58	5	0	8488	0	-	-	120	1	61a5f66fa9	4463345e4a4f148c3a5cd2ed126f1bd920fdd7a31b405d9a01aa05884f5c0ba5
+arch__x86__mm__pat__memtype	3	33	33	0	0	10470	0	-	-	120	1	356bfdbd64	383dc7480236eeb02acde6269e2a3bbc611feca92f17087e9416d90a7c4d2de2
+arch__x86__mm__pgtable	1	37	33	4	0	9708	0	-	-	120	1	356bfdbd64	2ae874dc0aab86d5f52b70ae204cf2a64b042d7341687f0628b5ca6685578ce0
+arch__x86__mm__tlb	3	56	56	0	0	16563	0	-	-	120	1	4209171b32	86111db2eb4d0e5237e8fef06d45159a9de5a3562738a36d095faa61df4573c7
+drivers__base__cacheinfo	1	43	43	0	0	38596	0	-	-	300	1	356bfdbd64	7ef12c31a228ced76717f05219b45822128f65fef8cfd3764979bc2ff466c75d
+drivers__base__core	5	210	209	1	0	49059	2	class_dir_child_ns_type	-	120	1	61a5f66fa9	baf2b6a4463b98d727a23d50b7fb35a9fefc747657d0b564dbf5ad1ca9516b17
+drivers__base__cpu	1	22	22	0	0	19584	0	-	-	300	1	356bfdbd64	8be98fec012f96959f8756431fb569c39f666019ffc52723e168a2be00f40d59
+drivers__base__dd	5	53	50	3	0	34754	0	-	-	300	1	356bfdbd64	8d16e7e1959c6ca4a745c452e0e60a322b1ec51704cdf05d9b75cf2bb17e2b64
+drivers__base__topology	1	20	20	0	0	14747	694	thread_siblings_read thread_siblings_list_read core_cpus_read core_cpus_list_read core_siblings_read core_siblings_list_read package_cpus_read package_cpus_list_read	-	300	1	356bfdbd64	fb0c57fdcbd218483097382b866d276370e46b882282274af6d5f1bf9b094514
+drivers__char__random	4	45	45	0	0	12688	127	entropy_timer	-	120	1	4209171b32	ab114e8b68b4b5a9a9686585ce756282577b8f1c89a46b45af845b3038db23db
+drivers__hid__hid-core	1	108	102	6	0	43292	903	hiddev_free hid_open_report hid_find_field hid_register_field complete_usage hid_concatenate_last_usage_page hid_parser_main hid_free_report hid_close_report hid_device_release hid_scan_collection hid_scan_main	-	300	1	4209171b32	3e0a56de78766118fbdc8baf5c5100addf11b9ba67ccc799cab028750a6a2574
+drivers__input__keyboard__atkbd	8	66	66	0	0	33072	0	-	-	300	1	4209171b32	33007dec348bebd989802586f0e19b46fae4443851499f5ae40ec9df3032e3bd
+drivers__input__mouse__psmouse-base	7	55	55	0	0	36918	97	psmouse_receive_byte	-	300	1	4209171b32	32a009dc9e06f26fa78076c3e53097c68b35973a49134bfe86270b75d6ac43c9
+drivers__input__serio__i8042	24	48	48	0	0	41935	557	i8042_set_reset i8042_create_aux_port	-	300	1	4209171b32	b169aecfbbe6a82c7fc1adce10313969b0ddc53882a89b02c9bb9d0245722264
+drivers__tty__pty	1	32	32	0	0	15543	0	-	-	300	1	356bfdbd64	8429240f5b038e2db61be184de06bdcd6325218a76987a9a0e1aa1c39b8442ef
+drivers__tty__serial__8250__8250_core	1	30	30	0	0	22270	0	-	-	300	1	4209171b32	35d6ed3d4f7e09a4275ec310c0d6a354a9b515b544101e8d520730a86563f351
+drivers__tty__serial__8250__8250_platform	2	11	11	0	0	4012	0	-	-	300	1	356bfdbd64	0ccdf2cf1aac3cdacb9b3f040f7841223d1be97e30f472d98041ed970687836a
+drivers__tty__serial__earlycon	1	8	8	0	0	6068	0	-	-	300	1	356bfdbd64	3e255791fa4d5247fc053c571dee81659116b0de1d8f1c1a4c5c44d21d7a742c
+drivers__tty__serial__serial_base_bus	1	12	12	0	0	8544	0	-	-	300	1	356bfdbd64	822de9131251ee15ceb649e56513c5dfa740ee2fa4fc4e6b3c923d68ea83ad8d
+drivers__tty__tty_ldisc	1	36	36	0	0	22986	572	get_ldops tty_ldiscs_seq_show	-	300	1	356bfdbd64	78582526a4787c9a2e18e564d9c17d1027448e63975d0e9ed4d75d9dcc7a15b5
+drivers__tty__vt__keyboard	11	103	103	0	0	25865	2710	vt_get_leds vt_set_led_state vt_kbd_con_start vt_kbd_con_stop vt_do_diacrit vt_do_kdskbmode vt_do_kdskbmeta vt_do_kdsk_ioctl vt_do_kdskled vt_do_kdgkbmode vt_do_kdgkbmeta vt_reset_unicode vt_reset_keyboard vt_get_kbd_mode_bit vt_set_kbd_mode_bit vt_clr_kbd_mode_bit k_dead k_cur k_pad k_shift k_slock kbd_rawcode kbd_keycode vt_do_kdgkbdiacr	-	120	1	7baa29c8d4	c0627bb551b42de77edcf5798a4fd7d34d284a71d1531b6c8c45064d6fcf24ad
+drivers__tty__vt__vt	17	176	171	5	0	28886	687	redraw_screen mouse_reporting set_console do_take_over_console do_blank_screen poke_blanked_console vc_uniscr_alloc visual_init vc_t416_color csi_m csi_DEC_hl csi_hl csi_RSB vc_setGx csi_DEC csi_ECMA console_callback vt_console_print	-	120	1	7baa29c8d4	289ae6f84d8a5ed4c963bb58ed8c0a3dc0ee7b9e910031e21ecad69bc7f2ea0c
+drivers__tty__vt__vt_ioctl	2	25	25	0	0	18978	422	vt_in_use vt_busy vt_reldisp vt_disallocate	-	300	1	4209171b32	ccd95849da7a34ae2aa9f46507162afd7897ab7708f5fe0e36abae9cd9a67cdb
+drivers__video__console__vgacon	24	31	31	0	0	16739	314	vgacon_scrolldelta vgacon_switch vgacon_adjust_height	-	300	1	356bfdbd64	a7108b457d31e2bc0cc432ab86179d3473af0bba87262f2174f398720ee053ba
+fs__dcache	7	123	119	4	0	16664	0	-	-	120	1	61a5f66fa9	1b12ddf721e1a77889b574dfec44dcb1cfa0d87b89694dd5c1ea577bde93865e
+fs__exec	1	61	61	0	0	13116	0	-	-	120	1	7baa29c8d4	ff568092881356a652acf1beb14bffac10c24133e06903375cc4a012efc88825
+fs__file	3	71	51	20	0	5074	0	-	-	120	1	356bfdbd64	3494fd02c7e2683d39336129e1fd034926c2eed5fe3006a773d89138338fbc56
+fs__inode	6	104	94	10	0	15601	0	-	-	120	1	61a5f66fa9	79ed18c67993b601ee83061bd4fe237da01d64d65071e1c1d29b7290c5ed54a9
+fs__namei	4	223	222	1	0	22539	0	-	-	120	1	61a5f66fa9	7d786d40c37fe43deb334b26a857038e326ab7d90001b62ca640be93b619be23
+fs__namespace	9	277	260	17	0	36391	0	-	-	120	1	7baa29c8d4	b65caaa71e3d24a6412b7ed05999691680bd905f1057a29e254313b3e1165bd2
+init__calibrate	3	6	6	0	0	1530	0	-	-	300	1	356bfdbd64	c470bdc1162c4e97bfe63f1916a5945ba614e367a4caccb1725296e2e833c468
+init__do_mounts	4	23	23	0	0	5714	0	-	-	120	1	4209171b32	f7e9553f226ab4218f5f13a843a44acc2fe9695b9caa4f022773dcbe27fd09e9
+init__main	10	57	54	3	0	14116	93	do_initcall_level	-	120	1	4209171b32	a82dd7ba4d1754a532419c063d1db29c34a56460487436a472e30120fe2fd5fa
+kernel__async	1	12	12	0	0	6499	0	-	-	300	1	356bfdbd64	5265af77b777d51e0143decbc0b030048bd3a4d4774e2400aa83523305ffbb42
+kernel__capability	1	5	5	0	0	1299	0	-	-	120	1	356bfdbd64	87cb29b238cc14f0fdef64bc1b534be10182e2c5381300799de2583a78f4484d
+kernel__cpu	1	24	24	0	0	22689	17	__cpuhp_state_add_instance_cpuslocked __cpuhp_state_add_instance cpuhp_store_callbacks cpuhp_get_teardown_cb	-	300	1	356bfdbd64	c3af6a9b2b98daea28e8d72731b2b18071985ef91c10bdc62aab8cb1096af78d
+kernel__dma__direct	1	32	32	0	0	13868	0	-	-	300	1	7f31f6b123	e975d2af5bc5156f616cd2cfa3f3cd51b66aa5690ef46169a774ddf1bf2178a5
+kernel__dma__swiotlb	4	42	42	0	0	23339	206	swiotlb_init_remap swiotlb_init swiotlb_init_late __swiotlb_tbl_unmap_single swiotlb_init_io_tlb_pool swiotlb_release_slots	-	300	1	356bfdbd64	4519cd0189eefc0cb07ba8521dd2ecad2fd3c6e0c1f4021fc4b1730f2f3e5603
+kernel__events__callchain	2	14	14	0	0	4243	180	put_callchain_entry	-	120	1	356bfdbd64	02135ab87c2aa16520e032f7b3c8412507affc8ec5eddfc381a5f8f88259c783
+kernel__events__core	15	519	503	16	0	94338	223	perf_event_print_debug perf_event_refresh __perf_event_task_sched_out perf_get_regs_user perf_sample_regs_intr perf_event__output_id_sample perf_report_aux_output_id perf_swevent_set_period perf_get_event perf_event_init_task perf_event_max_sample_rate_handler perf_read_group __perf_read perf_swevent_overflow perf_swevent_add sw_perf_event_destroy	-	120	1	54c82d1466	9191452d3f70938b84bb8e04d5576eb3b41efcf5c0d0c2f5c3886c9c49033065
+kernel__events__hw_breakpoint	2	43	42	1	0	11627	255	bp_slots_histogram_add max_bp_pinned_slots toggle_bp_slot	-	120	1	4209171b32	c27ad33b4cd0c36ed7d669d5238662f75063997813c2c3b351fa06ee95e3829d
+kernel__extable	1	7	7	0	0	6200	0	-	-	300	1	356bfdbd64	e70d177f664652ce05d941f16b83351a6c7e19ae2fd13b05a9e3660bff5a7f40
+kernel__fork	6	110	109	1	0	24841	51	init_task_pid	-	120	1	7baa29c8d4	1e18a5947f68d2d1384952c4b9d6625569df9ee594ba1e47d6ee72e0e25c8661
+kernel__irq__handle	1	9	9	0	0	3689	0	-	-	300	1	356bfdbd64	70719d7ad87bf9908fa1cbcf0557aec7dfaf7ad74acbc2b541847098a1eb1f9d
+kernel__irq__irqdesc	1	44	44	0	0	25836	0	-	-	300	1	356bfdbd64	19c2242a3688b93cae84b6dcace7fcf8ab9c07b63e87633acb9457efe48b6a63
+kernel__irq__spurious	3	11	11	0	0	7821	0	-	-	300	1	356bfdbd64	04ddfcb7a0668de1fc34e30e57146123a746bca65a6ae321c4f544c061293d0c
+kernel__panic	14	37	37	0	0	11554	0	-	-	300	1	4209171b32	a5778dde63f6dd0d83eb8f53e92a244a9d9e2e98e2e91d723458407eeceb4616
+kernel__pid	1	42	38	4	0	5499	81	alloc_pid pid_task get_pid_task	-	120	1	4209171b32	b7025a9ee74ac0efc8260b97f5e22f2e5f29da87ff97e0caafc19cdee877c3d8
+kernel__printk__nbcon	3	51	51	0	0	35273	0	-	-	300	1	4209171b32	65c5fd9170d88d6ebac52bd0da676fd6ae873991e004ec4228c4e223fb4cc38d
+kernel__printk__printk	33	132	132	0	0	39479	0	-	-	120	1	7baa29c8d4	b30ba3b41ece2dbd01c32a4df91c9365de7199f67619165ed63c3c33af41dc54
+kernel__printk__printk_safe	1	9	9	0	0	8315	0	-	-	300	1	356bfdbd64	4c6167f8f2a02d03d1c37c2eb13213e7fd4d67a810417d580e70f83194abedbd
+kernel__rcu__srcutiny	2	14	14	0	0	10366	506	__srcu_read_unlock	-	300	1	356bfdbd64	790ac7aa640cc85cd8203ffe13efa3412919b02877ba921451cd50a181edb845
+kernel__rcu__update	2	6	6	0	0	4192	0	-	-	300	1	356bfdbd64	9169af2cdebb53db77280f4bc79c308df1c6f0ef369e7784263b823c684ea5d3
+kernel__reboot	10	50	49	1	0	15734	0	-	-	120	1	356bfdbd64	176debed8dbea1b9fafb45ef4b60227340e0101782019e5d52e915af825599b1
+kernel__sched__build_policy	5	382	367	15	0	59482	203	account_system_index_time sched_init_dl_servers dl_server_swap_bw dl_clear_root_domain_cpu dl_bw_free __enqueue_rt_entity enqueue_rt_entity enqueue_task_rt task_group_account_field kcpustat_field_dyntick get_cpu_sleep_time_us __dl_sub __dl_add task_non_contending __dl_server_detach_bw_locked inactive_task_timer	-	120	1	7baa29c8d4	aae8a340b9acd85ff26b8a6b670aafe9653032a8f49252d1772bad975bee56f5
+kernel__sched__build_utility	11	236	221	15	0	53416	339	sysrq_sched_debug_show cpupri_set sched_debug_header __cpupri_find	-	120	1	61a5f66fa9	138610f7809863b3975ca09dac2b02f7e4550f17454031af56088366640b3ed8
+kernel__sched__core	6	198	192	6	0	31991	198	set_load_weight sched_fork	-	120	1	61a5f66fa9	f236430d1e4f45dc837441c44bae0bbd7e19aee6d9d8e9dacf3ab73e42a741a6
+kernel__sched__fair	5	298	292	6	0	60448	594	avg_vruntime pick_task_fair __calc_delta calc_delta_fair entity_lag update_entity_lag set_protect_slice update_protect_slice update_deadline update_curr update_curr_fair rescale_entity reweight_eevdf reweight_task_fair attach_entity_load_avg place_entity enqueue_entity requeue_delayed_task enqueue_hierarchy update_curr_eevdf enqueue_task_fair dequeue_hierarchy __dequeue_task dequeue_task_fair put_prev_task_fair yield_task_fair update_idle_cpu_scan calculate_imbalance task_tick_fair attach_entity_cfs_rq attach_task_cfs_rq switched_to_fair set_next_task_fair	-	120	1	7baa29c8d4	f1f416240def949adb7165e120d8a4d12375c2888218511af7f384bbb44fc36a
+kernel__signal	1	185	185	0	0	38964	1636	unhandled_signal send_signal_locked do_send_sig_info force_sig_info send_sig_info force_sig force_fatal_sig force_exit_sig force_sig_fault_to_task force_sig_fault force_sig_fault_trapno send_sig_fault_trapno kernel_sigaction sig_handler sig_task_ignored sig_ignored complete_signal __send_signal_locked force_sig_info_to_task	-	120	1	4209171b32	d266c12108475957e585f42c54f6117f5d5ac2d2e5b875e6b2772debb4185775
+kernel__softirq	2	53	53	0	0	38641	160	__local_bh_enable_ip do_softirq __do_softirq irq_exit_rcu irq_exit invoke_softirq handle_softirqs run_ksoftirqd run_ktimerd	-	300	1	356bfdbd64	ebd34f7c36d27bad5e1b94b105340acdf579f34beedf0325f1796c3f09a132dd
+kernel__static_call_inline	1	22	22	0	0	13266	0	-	-	300	1	356bfdbd64	87afc68e266ee4a86ecb9527db12890e03eecd58c753d7aa928c4daaa721e46f
+kernel__sys	4	109	106	3	0	23170	0	-	-	120	1	4209171b32	4688248c88803362bb0d7ca0947e9239ddf213a33b112a28b65b2388b4ae1bf7
+kernel__time__clocksource	1	60	59	1	0	43240	381	watchdog_check_skew	-	300	1	356bfdbd64	ab4309539f9a09733492b7c609c2a42ba067f72a5de33fc824a7ccdf6e918ec3
+kernel__time__jiffies	1	13	13	0	0	9441	0	-	-	300	1	356bfdbd64	407399b5f278282afc69569ba6094029a62784b13f34327bbd5a1d4e073d9410
+kernel__time__tick-common	2	17	17	0	0	4215	0	-	-	120	1	356bfdbd64	5aa0a368f9e7009d83cd602ac8ab8a043fd4b9918d8712c7d69970096998281f
+kernel__time__timekeeping	4	106	104	2	0	18336	1337	ktime_get_with_offset ktime_get_coarse_with_offset ktime_mono_to_any ktime_real_to_base_clock timekeeping_notify timekeeping_init ktime_get_ntp_seconds tk_setup_internals tk_update_ns_to_cyc timekeeping_update_from_shadow scale64_check_overflow convert_ns_to_cs __timekeeping_inject_offset timekeeping_adjust	-	120	1	4209171b32	4c0070391646a58616e782a46bc2212fd052729a345e8a2556e29ef4718ba0ff
+kernel__time__timer	1	67	67	0	0	20501	0	-	-	120	1	4209171b32	d10b7c3417c6c976b7d13aed081e0b97d36bf4d63208f0dc7796983a528979e6
+kernel__umh	1	15	15	0	0	4767	0	-	-	120	1	356bfdbd64	37f128348f33ae48575c8de7ed2dfc7fcbf5da821e620f64d9b2e1d5d845f837
+kernel__unwind__deferred	2	12	12	0	0	9357	0	-	-	300	1	356bfdbd64	3a2a5b7b02df3a11c8b32f232df963d5e60b59267e8abc88a8718d9b535cc9b1
+kernel__workqueue	8	224	218	6	0	40759	299	queue_work_on delayed_work_timer_fn queue_delayed_work_on mod_delayed_work_on destroy_workqueue __queue_work insert_wq_barrier flush_workqueue_prep_pwqs wqattrs_pod_type wq_affn_dfl_get llc_calc_shard_layout llc_populate_cpu_shard_id cpus_share_cache_shard	-	120	1	61a5f66fa9	bc3bcdad25b1f20b90e3ff3f33fea74b29d95d03d00a21d253a6efc2530b0dec
+lib__debug_locks	2	1	1	0	0	609	0	-	-	300	1	356bfdbd64	499414a672711ea572ae01ea41d1c628a79961d87eff457a1c3121ac90d82090
+lib__nmi_backtrace	2	3	3	0	0	2782	0	-	-	300	1	356bfdbd64	4a9cd49e28bfdf784caba45ba4e749f0e2b921e9acffdf63fded5dbd8d7b141c
+lib__vsprintf	5	85	85	0	0	19794	0	-	-	120	1	61a5f66fa9	b4175428327e54c64e428b089d6f633fdedd8a05e78235500ef1d6017b615cea
+mm__backing-dev	1	43	43	0	0	35584	0	-	-	300	1	356bfdbd64	1065cff46332ba4c9cdb2c6f5c08a0b58cb5061c4f65385c10389bc740d2b707
+mm__early_ioremap	2	12	12	0	0	10585	0	-	-	300	1	356bfdbd64	5a2bfdfa3c203219968d7bc0a32f11de57d34fbfd7b49175067dc5c7c27bb3ba
+mm__memblock	11	93	92	0	1	27790	137	reserve_mem_find_by_name reserve_mem_release_by_name reserved_mem_add reserve_mem_find_by_name_nolock	-	120	1	7baa29c8d4	2fd17267ef646756a3a288b0ffbda946d5901b9e3f562448945bbda69e209cfb
+mm__memory	3	183	181	2	0	31198	0	-	-	120	1	61a5f66fa9	eb45464c78761b478d3a8156af057e74232bbef9a8e05a1802ae55ea326c14ba
+mm__mm_init	12	59	59	0	0	16362	1055	alloc_large_system_hash mm_core_init_early find_zone_movable_pfns_for_nodes adjust_zone_range_for_zone_movable zone_spanned_pages_in_node calculate_node_totalpages zone_init_internals free_area_init_node free_area_init	-	120	1	ff61666abb	ae6944d070875cf545c1612b986145bfe29a7d5c420a1673cea287c1c69b08eb
+mm__mmap	4	55	55	0	0	15797	0	-	-	120	1	4209171b32	5ec1dc83b3365319008628b8af40e8baf09a373c71a0675171b424f68f92ade4
+mm__oom_kill	1	39	36	3	0	6978	0	-	-	120	1	4209171b32	4d983748508ac4e97616e04f505e1ebe6c594eb2f14a49cde99ae303ed530a04
+mm__page-writeback	6	90	88	2	0	15639	818	wb_calc_thresh cgwb_calc_thresh balance_dirty_pages_ratelimited_flags balance_dirty_pages_ratelimited wb_over_bg_thresh __wb_calc_thresh wb_update_dirty_ratelimit wb_min_pause wb_dirty_limits domain_dirty_freerun balance_domain_limits wb_dirty_freerun balance_wb_limits balance_dirty_pages wb_bg_dirty_limits domain_over_bg_thresh writeback_get_folio	-	120	1	4209171b32	4a3202dd09e5b1eb44d01806b8a367714a265235ab9fcd4503132e978491e222
+mm__page_alloc	8	193	184	9	0	23102	1834	find_suitable_fallback __putback_isolated_page __zone_watermark_ok zone_watermark_ok __folio_alloc_noprof get_free_pages_noprof get_zeroed_page_noprof alloc_pages_exact_nid_noprof setup_per_zone_wmarks init_per_zone_wmark_min __add_to_free_list move_to_free_list __del_page_from_free_list del_page_from_free_list get_page_from_free_area __free_one_page free_pcppages_bulk expand page_del_and_expand __rmqueue_smallest __move_freepages_block try_to_claim_block __rmqueue_claim __rmqueue_steal __rmqueue rmqueue_bulk free_frozen_page_commit rmqueue_buddy __rmqueue_pcplist rmqueue unreserve_highatomic_pageblock zone_watermark_fast get_page_from_freelist __alloc_pages_cpuset_fallback __alloc_pages_may_oom should_compact_retry __alloc_pages_direct_reclaim should_reclaim_retry __alloc_pages_slowpath __setup_per_zone_wmarks min_free_kbytes_sysctl_handler watermark_scale_factor_sysctl_handler	-	120	1	7baa29c8d4	26cda95fea6d0361c4c70b8f3b8a0fd18411371a621b371429ceccf33907dc23
+mm__percpu	14	74	65	9	0	28706	1018	pcpu_setup_first_chunk pcpu_dump_alloc_info	-	300	1	7baa29c8d4	f94c1a0699b39eea005e8ad657acb559538b0c674a14d68ebb2be716b64cb250
+mm__show_mem	2	8	8	0	0	4296	0	-	-	300	1	356bfdbd64	2c1d2ecfdfeaf300af4230c87f891228c8203b3bea9a7448422485b64722890e
+mm__slab_common	2	33	33	0	0	8518	62	new_kmalloc_cache	-	120	1	356bfdbd64	cad7e3a7da01bccbac82a0b22d5526858497ad9ca263283b020d2ab1c20d3dc6
+mm__slub	3	224	217	7	0	38295	1969	kmem_cache_alloc_node_noprof kmem_cache_prefill_sheaf kmem_cache_refill_sheaf __kmalloc_node_noprof __kmalloc_noprof _kmalloc_nolock_noprof __kmalloc_node_track_caller_noprof __kmalloc_cache_node_noprof __kmalloc_flags_noprof krealloc_node_align_noprof __kvmalloc_node_noprof kvrealloc_node_align_noprof do_kmem_cache_create get_node get_barn_node order_objects oo_make __alloc_empty_sheaf alloc_empty_sheaf get_from_partial ___slab_alloc slab_alloc_node __kmalloc_nolock_noprof calc_slab_order calculate_order init_percpu_sheaves slab_memory_callback	-	120	1	61a5f66fa9	dc0001ad1957894e1d1f790749455f3a00da6b14091cab150857364feabff947
+mm__sparse	1	16	16	0	0	2209	0	-	-	120	1	356bfdbd64	189a03a6780bb1572d8ad2c0cbea66a5cb3f629b3921902f8b4dbe7d7de6a5f6
+mm__util	6	50	50	0	0	15344	0	-	-	120	1	4209171b32	f1e853f95a664367359ea3ab26d520856c24128aaed24364d61208f9e3d43352
+mm__vmalloc	4	161	158	3	0	26250	146	ioremap_page_range find_vmap_area find_vm_area remove_vm_area vrealloc_node_align_noprof free_vm_area vmalloc_dump_obj addr_to_node_id addr_to_node free_vmap_area free_vmap_area_noflush find_unlink_vmap_area	-	120	1	7baa29c8d4	16f262b2980f8ecb7c2d613ecb96485b08cf346d1a4108a36e40d22e2638cd9c
+mm__vmscan	1	84	83	1	0	15218	102	balance_pgdat	-	120	1	4209171b32	3c65ac86f5e037dc6ae9c2c7ab956b30e8ce148b3422a6153fb4a12c2fa61c53
+security__min_addr	2	3	3	0	0	2644	0	-	-	300	1	356bfdbd64	8d640608bed315d45b09ba8e21038f3e515e57cbfb3d795959e504f36825e3f2

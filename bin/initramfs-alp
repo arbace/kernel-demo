@@ -1,0 +1,23 @@
+#!/bin/bash
+# bin/initramfs-alp OUT DIR: what alp's kernel boots with (plan/ALP.md). DIR/disk.img, the disk of Alpine's busybox and OpenRC (bin/alpineimage's b4, a copy);
+# DIR/initramfs.cpio, the files of that disk, init/init-alpine.sh as the first program, and the build OUT's modules mbcache, ext2 and virtio_blk without
+# their debugging sections. Prints the SHA-256 of each and of each module.
+set -euo pipefail
+export LC_ALL=C
+repo=$(cd "$(dirname "$0")/.." && pwd)
+. "$repo/bin/lib/store.bash"
+[ $# = 2 ] && [ -n "$1" ] && [ -n "$2" ] || { sed -n '2,4s/^# \{0,1\}//p' "$0" >&2; exit 2; }
+out=$1 dir=$2 img=$KERNEL_DEMO_WORK/b4/alpine/alpine.img
+kd_disktools
+[ -f "$img" ] || "$repo/bin/alpineimage" b4 > /dev/null
+mkdir -p "$dir"
+t=$(mktemp -d "$dir/tree.XXXXXX")
+cp "$img" "$dir/disk.img"
+debugfs -R "rdump / $t" "$img" 2> "$dir/debugfs.err"
+rmdir "${t:?}/lost+found"; mkdir "$t/mod"
+for m in fs/mbcache fs/ext2/ext2 drivers/block/virtio_blk; do strip -g -o "$t/mod/${m##*/}.ko" "$out/$m.ko"; done
+install -m 755 "$repo/init/init-alpine.sh" "$t/init"
+chmod 755 "$t"
+python3 -I "$repo/init/mktree.py" "$t" "$dir/initramfs.cpio"
+(cd "$dir" && sha256sum initramfs.cpio disk.img && cd "$t/mod" && sha256sum *.ko)
+rm -rf "${t:?}"

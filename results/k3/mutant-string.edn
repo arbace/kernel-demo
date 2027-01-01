@@ -1,0 +1,8 @@
+;; K3's boot record (bin/run-k3 boot): the VMM's run of the build results/k3/build-mutant-string.edn.
+{:tree "k3/mutant-string" :boot 1 :build "results/k3/build-mutant-string.edn" :transcript "results/k3/mutant-string.txt"
+ :bzImage-sha256 "bd5f342d28876cb8b3760db70d247040585f00ba408ed6e4e7acd41f597e9b20"
+ :vmm {:source "vmm/" :build "fc8fc5324f7bf05e7f602d01f35f454a07c24be9544b0d91e9c50cda1479e620 go1.27.1"}
+ :cmdline "console=ttyS0 ignore_loglevel" :mem-mib 128
+ :stop "timeout at rip 0xffffffff81164619, stack [0xffffffff8100253a 0xffffffff81168c60 0xffffffff810025a5 0xffffffff8122949b 0xffffffff81168d54 0xffffffff8101d28c 0xffffffff81168c60 0xffffffff81005661]" :elapsed-ns 60104873883 :exits {2 72}
+ :lines 0 :bytes 0 :sha256 "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ :host {:cpu "AMD EPYC 7763 64-Core Processor" :kernel "7.3.11-0-virt"}}

@@ -1,0 +1,9 @@
+;; bin/boot-batch's boot line of the batch b4-552.
+{:build "results/k4/build-b4-552.edn" :transcript "results/k4/boots/b4-552/line.txt" :bzImage-sha256 "e693632932a9ae6cb524f3abfb62b09fa9285ffc88c59a6e339a69c2fd59ce3b"
+ :vmm {:source "vmm/" :build "6f33861dcf736c4f175e84b82443f298fa95b70e8c930363d274d7eef4266d8b go1.27.1"}
+ :cmdline "console=ttyS0 rdinit=/init initramfs_async=0 hostname=kd sev=debug nolapic" :mem-mib 128
+ :irq true :initrd {:source "init/init4.c" :archive-sha256 "faa370dac4325891a16471bdbdfb255a9a6f4a6e1b140a247da8f1aee8b8fb21" :program-sha256 "3d479869b7118fa78aa24fa3faf6c3b29404aac207427b6955816d3a0051445b"}
+ :disk {:image-sha256 "6e08242097168dab8057feca5fb10784da1565182f0a1301f0c434cd59270665" :after "clean, by e2fsck -fn"}
+ :stop "system halted" :elapsed-ns 1096083078
+ :lines 135 :bytes 9204 :sha256 "417ada585d76672422cb73b43241810d61f1a9e13ffa07ef8d90c7c3e0fae6f7"
+ :host {:cpu "AMD EPYC 7763 64-Core Processor" :kernel "7.3.11-0-virt"}}

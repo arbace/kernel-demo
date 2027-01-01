@@ -1,0 +1,17 @@
+/* The machine goes to sleep and is woken by its own clock card: by idling and by the firmware's way (S3), with devices of ours that write down what they are asked, and with one that refuses. Ours. */
+#include "devs.h"
+#include <linux/time_types.h>
+static void clock_in(const char *w) { path_("/sys/class/rtc/rtc0/wakealarm", "0"); path_("/sys/class/rtc/rtc0/wakealarm", w); }
+static long gap(void) { struct __kernel_timespec a, b; sys(clock_gettime, 7, &a); sys(clock_gettime, 1, &b); return (a.tv_sec - b.tv_sec) * 1000 + (a.tv_nsec - b.tv_nsec) / 1000000; }
+static void night(const char *way, const char *state) { long g = gap(); s("== a night: "); s(way); s(", "); s(state); end(); if (way[0]) path_("/sys/power/mem_sleep", way); clock_in("+3"); int idle = way[0] == 's' && way[1] == '2'; if (idle) inside("nights_line"); path_("/sys/power/state", state); if (idle) inside("nights_line"); g = gap() - g; tell("  the steady clock left out more than half a second", g > 500); tell("  and never ran ahead", g > -50); inside("nights_told"); path_("/sys/class/rtc/rtc0/wakealarm", "0"); }
+void asleep(void) {
+  static const char *const no[] = { "wakeup_count", "pm_wakeup_irq", 0 };
+  tree("/sys/power", 2, no); inside("nights"); tree("/sys/devices/platform/night.0/power", 1, none_); tree("/sys/devices/platform/night.0/night.1/power", 1, none_);
+  path_("/sys/devices/platform/night.0/night.1/power/pm_qos_latency_tolerance_us", "11"); path_("/sys/devices/platform/night.0/night.1/power/pm_qos_latency_tolerance_us", "auto"); path_("/sys/devices/platform/night.0/night.1/power/pm_qos_latency_tolerance_us", "any"); look("/sys/devices/platform/night.0/night.1/power/pm_qos_latency_tolerance_us");
+  path_("/sys/devices/platform/night.0/power/pm_qos_no_power_off", "0"); path_("/sys/devices/platform/night.0/power/pm_qos_no_power_off", "2"); path_("/sys/devices/platform/night.0/power/wakeup", "disabled"); path_("/sys/devices/platform/night.0/power/wakeup", "enabled"); path_("/sys/devices/platform/night.0/power/wakeup", "maybe"); path_("/sys/devices/platform/night.0/power/autosuspend_delay_ms", "5"); path_("/sys/devices/platform/night.0/power/async", "enabled"); path_("/sys/devices/platform/night.0/power/async", "disabled");
+  look("/sys/class/rtc/rtc0/range"); look("/sys/class/rtc/rtc0/offset"); path_("/sys/class/rtc/rtc0/offset", "1"); path_("/sys/class/rtc/rtc0/max_user_freq", "128"); path_("/sys/class/rtc/rtc0/wakealarm", "1000"); path_("/sys/class/rtc/rtc0/wakealarm", "+100"); path_("/sys/class/rtc/rtc0/wakealarm", "+100"); path_("/sys/class/rtc/rtc0/wakealarm", "+=5");
+  path_("/sys/power/pm_async", "0"); night("s2idle", "freeze"); night("s2idle", "mem"); night("deep", "mem"); path_("/sys/power/pm_async", "1"); night("deep", "mem"); night("s2idle", "freeze"); night("", "standby"); night("shallow", "nothing");
+  for (int i = 0; i < 8; i++) { inside("nights_refuse"); if (i < 7) { night(i & 1 ? "deep" : "s2idle", "mem"); } } look("/sys/power/suspend_stats/last_failed_dev"); look("/sys/power/suspend_stats/last_failed_step");
+  inside("nights_stir"); { char b[40]; long f = sys(openat, -100, "/sys/power/wakeup_count", 2, 0), n = sys(read, f, b, 39); tell("counted", n > 0); tell("the count given back", sys(write, f, b, n)); inside("nights_stir"); tell("  and after a stir", sys(write, f, b, n)); sys(close, f); } night("deep", "mem"); night("deep", "mem");
+  tree("/sys/power/suspend_stats", 1, none_); inside("nights_gone");
+}

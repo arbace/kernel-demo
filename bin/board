@@ -1,0 +1,3 @@
+#!/bin/sh
+# bin/board: how far every C unit of the kernel is, from records (plan/BOARD.md); writes results/board/board.{tsv,md}.
+exec python3 -I "$(dirname "$0")/lib/board.py" "$@"

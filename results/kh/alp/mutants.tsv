@@ -1,0 +1,521 @@
+;; the generated harness's controls (bin/run-kh mutants): a unit, a function, the line of its Rust, the kind of fault, the verdict
+arch__x86__hyperv__irqdomain	get_rid_cb	8139	operator	found by get_rid_cb
+arch__x86__hyperv__irqdomain	hv_build_devid_type_pci	8161	arguments	PASSES
+arch__x86__hyperv__irqdomain	hv_build_devid_type_pci	8207	operator	not reached
+arch__x86__hyperv__irqdomain	hv_init_dev_msi_info	8451	operator	found by hv_init_dev_msi_info
+arch__x86__hyperv__irqdomain	hv_map_interrupt	8024	store	not reached
+arch__x86__hyperv__irqdomain	hv_map_ioapic_interrupt	8586	store	not reached
+arch__x86__hyperv__irqdomain	hv_map_ioapic_interrupt	8593	operator	not reached
+arch__x86__hyperv__irqdomain	hv_msi_domain_alloc	8471	arguments	not Rust
+arch__x86__hyperv__irqdomain	hv_msi_domain_alloc	8481	operator	found by hv_msi_domain_alloc
+arch__x86__hyperv__irqdomain	hv_msi_domain_alloc	8492	constant	found by hv_msi_domain_alloc
+arch__x86__hyperv__irqdomain	hv_msi_domain_free	8506	operator	found by hv_msi_domain_free
+arch__x86__hyperv__irqdomain	hv_msi_domain_free	8513	constant	PASSES
+arch__x86__kernel__crash_dump_64	copy_oldmem_page	318	arguments	not Rust
+arch__x86__kernel__crash_dump_64	copy_oldmem_page_encrypted	329	constant	the same code
+arch__x86__kernel__crash_dump_64	elfcorehdr_read	344	constant	PASSES
+arch__x86__kernel__crash_dump_64	elfcorehdr_read	347	arguments	PASSES
+arch__x86__kernel__crash_dump_64	elfcorehdr_read	355	operator	found by elfcorehdr_read
+block__bsg-lib	bsg_queue_rq	7517	operator	not reached
+block__bsg-lib	bsg_setup_queue	7635	arguments	not Rust
+block__bsg-lib	bsg_setup_queue	7665	constant	found by bsg_setup_queue
+block__bsg-lib	bsg_setup_queue	7668	store	found by bsg_setup_queue
+block__bsg-lib	bsg_setup_queue	7694	arguments	not Rust
+block__bsg-lib	bsg_setup_queue	7707	operator	found by bsg_setup_queue
+block__bsg-lib	bsg_transport_sg_io_fn	7108	constant	not reached
+block__bsg-lib	bsg_transport_sg_io_fn	7108	operator	not reached
+block__bsg-lib	bsg_transport_sg_io_fn	7203	operator	not reached
+block__bsg-lib	bsg_transport_sg_io_fn	7213	operator	not reached
+block__bsg-lib	bsg_transport_sg_io_fn	7227	operator	not reached
+block__bsg-lib	bsg_transport_sg_io_fn	7291	store	not reached
+crypto__api	crypto_alloc_base	7006	operator	not reached
+crypto__api	crypto_alloc_base	7012	operator	PASSES
+crypto__api	crypto_alloc_base	7014	constant	found by crypto_alloc_base
+crypto__api	crypto_req_done	7222	store	found by crypto_req_done
+crypto__api	crypto_request_clone	7279	operator	found by crypto_request_clone
+crypto__api	crypto_schedule_test	6607	operator	found by crypto_schedule_test
+crypto__api	crypto_schedule_test	6610	constant	not Rust
+crypto__api	crypto_schedule_test	6610	operator	not Rust
+crypto__api	crypto_schedule_test	6614	operator	the same code
+crypto__api	crypto_shoot_alg	6915	store	found by crypto_shoot_alg
+crypto__cts	crypto_cts_create	6764	constant	the same code
+crypto__cts	crypto_cts_create	6793	constant	found by crypto_cts_create
+crypto__cts	crypto_cts_create	6853	store	not reached
+crypto__cts	crypto_cts_decrypt	6648	operator	not Rust
+crypto__cts	crypto_cts_decrypt_done	6529	arguments	not Rust
+crypto__cts	crypto_cts_encrypt	6327	operator	PASSES
+crypto__cts	crypto_cts_encrypt	6348	operator	not reached
+crypto__cts	crypto_cts_init_tfm	6700	store	found by crypto_cts_init_tfm
+crypto__cts	crypto_cts_init_tfm	6710	operator	found by crypto_cts_init_tfm
+crypto__cts	cts_cbc_decrypt	6428	operator	the same code
+crypto__cts	cts_cbc_encrypt	6226	operator	PASSES
+crypto__cts	cts_cbc_encrypt	6240	arguments	not reached
+crypto__scatterwalk	memcpy_from_scatterwalk	5604	arguments	not Rust
+crypto__scatterwalk	memcpy_from_scatterwalk	5627	operator	the same code
+crypto__scatterwalk	memcpy_from_scatterwalk	5628	operator	found by memcpy_from_scatterwalk
+crypto__scatterwalk	memcpy_from_scatterwalk	5646	constant	the same code
+crypto__scatterwalk	memcpy_from_scatterwalk	5673	arguments	not Rust
+crypto__scatterwalk	memcpy_sglist	5837	operator	found by memcpy_sglist
+crypto__scatterwalk	memcpy_sglist	5945	operator	PASSES
+crypto__scatterwalk	memcpy_to_scatterwalk	5697	constant	not Rust
+crypto__scatterwalk	memcpy_to_scatterwalk	5714	operator	found by memcpy_to_scatterwalk
+crypto__scatterwalk	scatterwalk_skip	5582	operator	found by scatterwalk_skip in more cases
+crypto__scatterwalk	scatterwalk_skip	5590	store	found by scatterwalk_skip in more cases
+crypto__scatterwalk	scatterwalk_skip	5593	store	found by scatterwalk_skip
+drivers__acpi__acpica__exserial	acpi_ex_read_gpio	1066	arguments	not Rust
+drivers__acpi__acpica__exserial	acpi_ex_read_serial_bus	1112	operator	found by acpi_ex_read_serial_bus
+drivers__acpi__acpica__exserial	acpi_ex_read_serial_bus	1117	constant	found by acpi_ex_read_serial_bus
+drivers__acpi__acpica__exserial	acpi_ex_read_serial_bus	1137	operator	found by acpi_ex_read_serial_bus
+drivers__acpi__acpica__exserial	acpi_ex_read_serial_bus	1143	operator	found by acpi_ex_read_serial_bus
+drivers__acpi__acpica__exserial	acpi_ex_read_serial_bus	1149	operator	found by acpi_ex_read_serial_bus
+drivers__acpi__acpica__exserial	acpi_ex_read_serial_bus	1184	store	found by acpi_ex_read_serial_bus
+drivers__acpi__acpica__exserial	acpi_ex_write_gpio	1091	arguments	not Rust
+drivers__acpi__acpica__exserial	acpi_ex_write_serial_bus	1223	operator	found by acpi_ex_write_serial_bus
+drivers__acpi__acpica__exserial	acpi_ex_write_serial_bus	1223	operator	found by acpi_ex_write_serial_bus
+drivers__acpi__acpica__exserial	acpi_ex_write_serial_bus	1247	operator	found by acpi_ex_read_serial_bus
+drivers__acpi__acpica__exserial	acpi_ex_write_serial_bus	1252	constant	found by acpi_ex_write_serial_bus
+drivers__acpi__acpica__exserial	acpi_ex_write_serial_bus	1256	constant	found by acpi_ex_read_serial_bus
+drivers__acpi__acpica__exserial	acpi_ex_write_serial_bus	1282	constant	not Rust
+drivers__acpi__acpica__exserial	acpi_ex_write_serial_bus	1301	operator	found by acpi_ex_write_serial_bus
+drivers__acpi__acpica__exserial	acpi_ex_write_serial_bus	1302	operator	found by acpi_ex_write_serial_bus
+drivers__acpi__acpica__exserial	acpi_ex_write_serial_bus	1320	operator	not Rust
+drivers__acpi__acpica__exserial	acpi_ex_write_serial_bus	1350	arguments	not Rust
+drivers__acpi__acpica__exserial	acpi_ex_write_serial_bus	1356	store	found by acpi_ex_write_serial_bus
+drivers__ata__libata-trace	libata_trace_parse_host_stat	135	arguments	not Rust
+drivers__ata__libata-trace	libata_trace_parse_qc_flags	295	operator	found by libata_trace_parse_qc_flags
+drivers__ata__libata-trace	libata_trace_parse_qc_flags	340	arguments	not Rust
+drivers__ata__libata-trace	libata_trace_parse_status	63	operator	found by libata_trace_parse_status
+drivers__ata__libata-trace	libata_trace_parse_status	68	operator	the same code
+drivers__ata__libata-trace	libata_trace_parse_subcmd	413	constant	found by libata_trace_parse_subcmd
+drivers__ata__libata-trace	libata_trace_parse_subcmd	427	operator	the same code
+drivers__ata__libata-trace	libata_trace_parse_tf_flags	376	operator	found by libata_trace_parse_tf_flags
+drivers__ata__libata-trace	libata_trace_parse_tf_flags	386	constant	found by libata_trace_parse_tf_flags
+drivers__ata__libata-trace	libata_trace_parse_tf_flags	386	operator	found by libata_trace_parse_tf_flags
+drivers__base__platform-msi	platform_device_msi_free_irqs_all	6307	arguments	not Rust
+drivers__base__platform-msi	platform_device_msi_init_and_alloc_irqs	6280	operator	found by platform_device_msi_init_and_alloc_irqs
+drivers__base__platform-msi	platform_device_msi_init_and_alloc_irqs	6286	constant	found by platform_device_msi_init_and_alloc_irqs
+drivers__base__platform-msi	platform_device_msi_init_and_alloc_irqs	6294	operator	found by platform_device_msi_init_and_alloc_irqs
+drivers__base__platform-msi	platform_device_msi_init_and_alloc_irqs	6298	arguments	not Rust
+drivers__base__platform-msi	platform_device_msi_init_and_alloc_irqs	6298	constant	found by platform_device_msi_init_and_alloc_irqs
+drivers__base__platform-msi	platform_device_msi_init_and_alloc_irqs	6298	operator	found by platform_device_msi_init_and_alloc_irqs
+drivers__base__platform-msi	platform_msi_set_desc	6265	store	found by platform_msi_set_desc
+drivers__base__platform-msi	platform_msi_set_desc	6268	store	found by platform_msi_set_desc
+drivers__iommu__intel__nested	intel_iommu_domain_alloc_nested	12946	operator	found by intel_iommu_domain_alloc_nested
+drivers__iommu__intel__nested	intel_iommu_domain_alloc_nested	12950	operator	not reached
+drivers__iommu__intel__nested	intel_iommu_domain_alloc_nested	12956	constant	not reached
+drivers__iommu__intel__nested	intel_iommu_domain_alloc_nested	12988	operator	the same code
+drivers__iommu__intel__nested	intel_iommu_domain_alloc_nested	12997	arguments	not Rust
+drivers__iommu__intel__nested	intel_iommu_domain_alloc_nested	13016	store	not reached
+drivers__iommu__intel__nested	intel_iommu_domain_alloc_nested	13035	constant	not reached
+drivers__iommu__intel__nested	intel_nested_attach_dev	12685	arguments	not Rust
+drivers__iommu__intel__nested	intel_nested_cache_invalidate_user	12807	operator	found by intel_nested_cache_invalidate_user
+drivers__iommu__intel__nested	intel_nested_cache_invalidate_user	12810	operator	PASSES
+drivers__iommu__intel__nested	intel_nested_cache_invalidate_user	12832	store	found by intel_nested_cache_invalidate_user
+drivers__iommu__intel__nested	intel_nested_set_dev_pasid	12867	operator	found by intel_nested_set_dev_pasid
+drivers__iommu__io-pgfault	iommu_report_device_fault	7590	constant	PASSES
+drivers__iommu__io-pgfault	iommu_report_device_fault	7610	arguments	not Rust
+drivers__iommu__io-pgfault	iommu_report_device_fault	7621	operator	found by iommu_report_device_fault
+drivers__iommu__io-pgfault	iommu_report_device_fault	7634	operator	found by iommu_report_device_fault
+drivers__iommu__io-pgfault	iommu_report_device_fault	7651	store	found by iommu_report_device_fault in more cases
+drivers__iommu__io-pgfault	iommu_report_device_fault	7665	operator	found by iommu_report_device_fault in more cases
+drivers__iommu__io-pgfault	iommu_report_device_fault	7675	constant	found by iommu_report_device_fault in more cases
+drivers__iommu__io-pgfault	iopf_queue_add_device	7889	arguments	not Rust
+drivers__iommu__io-pgfault	iopf_queue_add_device	7913	store	found by iopf_queue_add_device in more cases
+drivers__iommu__io-pgfault	iopf_queue_flush_dev	7714	operator	not Rust
+drivers__iommu__io-pgfault	iopf_queue_remove_device	7982	operator	found by iopf_queue_remove_device
+drivers__iommu__io-pgfault	iopf_queue_remove_device	8017	operator	found by iopf_queue_remove_device
+drivers__misc__mei__bus-fixup	mei_fwver	6951	constant	the same code
+drivers__misc__mei__bus-fixup	mei_fwver	6957	arguments	the same code
+drivers__misc__mei__bus-fixup	mei_fwver	6983	constant	found by mei_fwver
+drivers__misc__mei__bus-fixup	mei_fwver	6988	operator	found by mei_fwver
+drivers__misc__mei__bus-fixup	mei_fwver	6989	operator	PASSES
+drivers__misc__mei__bus-fixup	mei_fwver	7047	operator	found by mei_fwver
+drivers__misc__mei__bus-fixup	mei_mkhi_fix	7124	operator	found by mei_mkhi_fix
+drivers__misc__mei__bus-fixup	mei_nfc	7513	arguments	not Rust
+drivers__misc__mei__bus-fixup	mei_nfc	7584	operator	found by mei_nfc
+drivers__misc__mei__bus-fixup	mei_nfc	7610	store	found by mei_nfc
+drivers__misc__mei__bus-fixup	mei_nfc	7631	operator	found by mei_nfc
+drivers__misc__mei__bus-fixup	vt_support	7643	store	found by vt_support
+drivers__net__phy__mii_timestamper	register_mii_timestamper	9967	operator	found by register_mii_timestamper
+drivers__net__phy__mii_timestamper	register_mii_timestamper	9971	operator	found by register_mii_timestamper
+drivers__net__phy__mii_timestamper	register_mii_timestamper	9973	store	found by register_mii_timestamper
+drivers__net__phy__mii_timestamper	register_mii_tstamp_controller	9866	arguments	the same code
+drivers__net__phy__mii_timestamper	register_mii_tstamp_controller	9866	constant	found by register_mii_tstamp_controller
+drivers__net__phy__mii_timestamper	register_mii_tstamp_controller	9870	operator	the same code
+drivers__net__phy__mii_timestamper	register_mii_tstamp_controller	9879	arguments	not Rust
+drivers__net__phy__mii_timestamper	register_mii_tstamp_controller	9879	constant	found by register_mii_tstamp_controller
+drivers__net__phy__mii_timestamper	register_mii_tstamp_controller	9895	store	found by register_mii_tstamp_controller
+drivers__net__phy__mii_timestamper	unregister_mii_timestamper	10015	operator	found by unregister_mii_timestamper
+drivers__net__phy__mii_timestamper	unregister_mii_tstamp_controller	9925	operator	found by unregister_mii_tstamp_controller
+drivers__net__phy__mii_timestamper	unregister_mii_tstamp_controller	9929	operator	found by unregister_mii_tstamp_controller
+drivers__pps__kapi	pps_echo_client_default	5781	operator	PASSES
+drivers__pps__kapi	pps_event	5961	constant	the same code
+drivers__pps__kapi	pps_event	5964	operator	not Rust
+drivers__pps__kapi	pps_event	5973	operator	found by pps_event
+drivers__pps__kapi	pps_event	6016	operator	found by pps_event
+drivers__pps__kapi	pps_event	6064	store	found by pps_event
+drivers__pps__kapi	pps_register_source	5821	constant	found by pps_register_source
+drivers__pps__kapi	pps_register_source	5830	operator	the same code
+drivers__pps__kapi	pps_register_source	5834	arguments	not Rust
+drivers__pps__kapi	pps_register_source	5839	arguments	not Rust
+drivers__pps__kapi	pps_register_source	5853	store	found by pps_register_source
+drivers__pps__kapi	pps_register_source	5927	operator	found by pps_register_source
+drivers__scsi__scsicam	scsi_bios_ptable	6263	arguments	not Rust
+drivers__scsi__scsicam	scsi_partsize	6301	constant	the same code
+drivers__scsi__scsicam	scsi_partsize	6316	constant	found by scsi_partsize
+drivers__scsi__scsicam	scsi_partsize	6339	operator	PASSES
+drivers__scsi__scsicam	scsi_partsize	6349	operator	PASSES
+drivers__scsi__scsicam	scsi_partsize	6361	operator	PASSES
+drivers__scsi__scsicam	scsi_partsize	6368	operator	PASSES
+drivers__scsi__scsicam	scsicam_bios_param	6455	arguments	not Rust
+drivers__scsi__scsicam	scsicam_bios_param	6456	operator	found by scsicam_bios_param
+drivers__scsi__scsicam	scsicam_bios_param	6465	operator	found by scsicam_bios_param
+drivers__scsi__scsicam	scsicam_bios_param	6491	store	found by scsicam_bios_param
+drivers__scsi__scsicam	scsicam_bios_param	6495	store	found by scsicam_bios_param in more cases
+drivers__thermal__thermal_helpers	__thermal_cdev_update	6568	operator	found by __thermal_cdev_update
+drivers__thermal__thermal_helpers	__thermal_cdev_update	6571	operator	PASSES
+drivers__thermal__thermal_helpers	__thermal_cdev_update	6574	arguments	not Rust
+drivers__thermal__thermal_helpers	__thermal_zone_get_temp	6469	constant	the same code
+drivers__thermal__thermal_helpers	get_tz_trend	6387	constant	found by get_tz_trend
+drivers__thermal__thermal_helpers	get_tz_trend	6398	operator	PASSES
+drivers__thermal__thermal_helpers	thermal_cdev_update	6623	store	found by thermal_cdev_update
+drivers__thermal__thermal_helpers	thermal_trip_is_bound_to_cdev	6436	operator	not Rust
+drivers__thermal__thermal_helpers	thermal_trip_is_bound_to_cdev	6454	arguments	not Rust
+drivers__thermal__thermal_helpers	thermal_trip_is_bound_to_cdev	6455	operator	found by thermal_trip_is_bound_to_cdev
+drivers__thermal__thermal_helpers	thermal_zone_get_temp	6524	operator	found by thermal_zone_get_temp
+drivers__xen__acpi	xen_acpi_get_gsi_info	6712	constant	found by xen_acpi_get_gsi_info
+drivers__xen__acpi	xen_acpi_get_gsi_info	6716	operator	found by xen_acpi_get_gsi_info
+drivers__xen__acpi	xen_acpi_get_gsi_info	6721	operator	found by xen_acpi_get_gsi_info
+drivers__xen__acpi	xen_acpi_get_gsi_info	6722	constant	found by xen_acpi_get_gsi_info
+drivers__xen__acpi	xen_acpi_get_gsi_info	6727	operator	found by xen_acpi_get_gsi_info
+drivers__xen__acpi	xen_acpi_get_gsi_info	6731	operator	found by xen_acpi_get_gsi_info
+drivers__xen__acpi	xen_acpi_get_gsi_info	6741	operator	found by xen_acpi_get_gsi_info
+drivers__xen__acpi	xen_acpi_get_gsi_info	6756	operator	found by xen_acpi_get_gsi_info
+drivers__xen__acpi	xen_acpi_get_gsi_info	6763	store	found by xen_acpi_get_gsi_info
+drivers__xen__acpi	xen_acpi_get_gsi_info	6766	store	found by xen_acpi_get_gsi_info
+drivers__xen__acpi	xen_acpi_notify_hypervisor_extended_sleep	6701	arguments	not Rust
+drivers__xen__acpi	xen_acpi_notify_hypervisor_sleep	6691	arguments	not Rust
+drivers__xen__grant-dma-ops	xen_grant_dma_alloc	7000	operator	found by xen_grant_dma_alloc in more cases
+drivers__xen__grant-dma-ops	xen_grant_dma_alloc	7003	constant	found by xen_grant_dma_alloc
+drivers__xen__grant-dma-ops	xen_grant_dma_alloc_pages	7067	arguments	not Rust
+drivers__xen__grant-dma-ops	xen_grant_dma_free	7024	operator	found by xen_grant_dma_free
+drivers__xen__grant-dma-ops	xen_grant_dma_free	7050	operator	found by xen_grant_dma_free
+drivers__xen__grant-dma-ops	xen_grant_dma_free	7053	arguments	found by xen_grant_dma_free
+drivers__xen__grant-dma-ops	xen_grant_dma_map_phys	7115	constant	found by xen_grant_dma_map_phys
+drivers__xen__grant-dma-ops	xen_grant_dma_map_phys	7115	operator	found by xen_grant_dma_map_phys
+drivers__xen__grant-dma-ops	xen_grant_dma_map_sg	7309	operator	found by xen_grant_dma_map_sg
+drivers__xen__grant-dma-ops	xen_grant_dma_map_sg	7330	store	found by xen_grant_dma_map_sg in more cases
+drivers__xen__grant-dma-ops	xen_grant_dma_map_sg	7346	store	found by xen_grant_dma_map_sg
+drivers__xen__grant-dma-ops	xen_grant_dma_unmap_phys	7195	operator	found by xen_grant_dma_unmap_phys
+drivers__xen__swiotlb-xen	mfn_to_pfn	7101	operator	found by mfn_to_pfn
+drivers__xen__swiotlb-xen	range_straddles_page_boundary	7276	operator	found by range_straddles_page_boundary
+drivers__xen__swiotlb-xen	xen_swiotlb_alloc_coherent	7393	arguments	not Rust
+drivers__xen__swiotlb-xen	xen_swiotlb_alloc_coherent	7393	store	found by xen_swiotlb_alloc_coherent
+drivers__xen__swiotlb-xen	xen_swiotlb_alloc_coherent	7399	operator	found by xen_swiotlb_alloc_coherent
+drivers__xen__swiotlb-xen	xen_swiotlb_alloc_coherent	7410	operator	found by xen_swiotlb_alloc_coherent
+drivers__xen__swiotlb-xen	xen_swiotlb_fixup	7336	constant	found by xen_swiotlb_fixup
+drivers__xen__swiotlb-xen	xen_swiotlb_free_coherent	7479	constant	PASSES
+drivers__xen__swiotlb-xen	xen_swiotlb_map_phys	7525	operator	found by xen_swiotlb_map_phys
+drivers__xen__swiotlb-xen	xen_swiotlb_map_sg	7783	store	found by xen_swiotlb_map_sg in more cases
+drivers__xen__swiotlb-xen	xen_swiotlb_map_sg	7786	operator	found by xen_swiotlb_map_sg in more cases
+drivers__xen__swiotlb-xen	xen_swiotlb_unmap_phys	7640	arguments	not Rust
+drivers__xen__time	xen_manage_runstate_time	5745	arguments	PASSES
+drivers__xen__time	xen_manage_runstate_time	5757	operator	found: other imports or variables
+drivers__xen__time	xen_manage_runstate_time	5763	constant	the same code
+drivers__xen__time	xen_manage_runstate_time	5778	operator	the same code
+drivers__xen__time	xen_manage_runstate_time	5786	operator	the same code
+drivers__xen__time	xen_manage_runstate_time	5789	arguments	not Rust
+drivers__xen__time	xen_manage_runstate_time	5831	constant	the same code
+drivers__xen__time	xen_manage_runstate_time	5902	operator	found by xen_manage_runstate_time
+drivers__xen__time	xen_manage_runstate_time	5955	store	not reached
+drivers__xen__time	xen_setup_runstate_info	6048	operator	not Rust
+drivers__xen__time	xen_steal_clock	6015	operator	PASSES
+kernel__irq__migration	__irq_move_irq	5496	constant	found by __irq_move_irq
+kernel__irq__migration	__irq_move_irq	5505	operator	found by __irq_move_irq
+kernel__irq__migration	irq_fixup_move_pending	5378	operator	found by irq_fixup_move_pending
+kernel__irq__migration	irq_fixup_move_pending	5386	operator	found by irq_fixup_move_pending
+kernel__irq__migration	irq_fixup_move_pending	5388	operator	found by irq_fixup_move_pending
+kernel__irq__migration	irq_move_masked_irq	5435	constant	found by irq_move_masked_irq
+kernel__irq__migration	irq_move_masked_irq	5463	operator	not Rust
+kernel__irq__migration	irq_move_masked_irq	5473	operator	not reached
+kernel__vhost_task	vhost_task_create	7992	constant	PASSES
+kernel__vhost_task	vhost_task_create	7996	arguments	the same code
+kernel__vhost_task	vhost_task_create	8000	operator	the same code
+kernel__vhost_task	vhost_task_create	8004	arguments	not Rust
+kernel__vhost_task	vhost_task_create	8037	store	found by vhost_task_create
+kernel__vhost_task	vhost_task_create	8052	store	found by vhost_task_create
+kernel__vhost_task	vhost_task_fn	7806	operator	found by vhost_task_fn
+kernel__vhost_task	vhost_task_fn	7818	constant	found by vhost_task_fn
+kernel__vhost_task	vhost_task_fn	7886	operator	found by vhost_task_fn
+kernel__vhost_task	vhost_task_fn	7901	operator	not reached
+kernel__vhost_task	vhost_task_fn	7914	operator	not Rust
+kernel__vhost_task	vhost_task_stop	7945	operator	not Rust
+lib__base64	base64_decode	1140	constant	not Rust
+lib__base64	base64_decode	1145	operator	found by base64_decode
+lib__base64	base64_decode	1154	operator	found by base64_decode
+lib__base64	base64_decode	1188	operator	found by base64_decode
+lib__base64	base64_decode	1202	operator	found by base64_decode
+lib__base64	base64_decode	1228	operator	found by base64_decode in more cases
+lib__base64	base64_decode	1243	constant	found by base64_decode in more cases
+lib__base64	base64_encode	1014	operator	found by base64_encode
+lib__base64	base64_encode	1028	operator	found by base64_encode
+lib__base64	base64_encode	1042	constant	found by base64_encode
+lib__base64	base64_encode	1060	operator	found by base64_encode
+lib__base64	base64_encode	1073	constant	found by base64_encode
+lib__base64	base64_encode	1108	operator	found by base64_encode
+lib__base64	base64_encode	1121	operator	found by base64_encode
+lib__closure	__closure_sync	4989	store	found by __closure_sync
+lib__closure	__closure_sync_timeout	5152	store	found by __closure_sync_timeout
+lib__closure	__closure_sync_timeout	5168	operator	found by __closure_sync_timeout
+lib__closure	__closure_sync_timeout	5171	constant	found by __closure_sync_timeout
+lib__closure	__closure_sync_timeout	5195	constant	found by __closure_sync_timeout
+lib__closure	__closure_sync_timeout	5198	operator	found by __closure_sync_timeout
+lib__closure	__closure_sync_timeout	5200	constant	the same code
+lib__closure	__closure_sync_timeout	5206	operator	found by __closure_sync_timeout
+lib__closure	__closure_sync_timeout	5232	operator	found by __closure_sync_timeout
+lib__closure	__closure_wake_up	4930	arguments	not Rust
+lib__closure	closure_put	4910	arguments	not Rust
+lib__closure	closure_put_after_sub	4851	operator	found by closure_put_after_sub
+lib__closure	closure_put_after_sub_checks	4774	operator	found by closure_put_after_sub_checks
+lib__closure	closure_put_after_sub_checks	4781	operator	PASSES
+lib__closure	closure_put_after_sub_checks	4832	constant	PASSES
+lib__closure	closure_return_sync	5075	operator	found by closure_return_sync
+lib__closure	closure_return_sync	5083	operator	not reached
+lib__closure	closure_sub	4901	arguments	not Rust
+lib__closure	closure_sync_fn	4970	store	found by closure_sync_fn
+lib__closure	closure_wait	4942	operator	found by closure_wait
+lib__closure	closure_wait	4945	store	found by closure_wait
+lib__closure	closure_wait	4947	arguments	not Rust
+lib__crypto__md5	hmac_md5_final	1422	constant	found by hmac_md5_final
+lib__crypto__md5	hmac_md5_final	1459	operator	found by hmac_md5_final
+lib__crypto__md5	hmac_md5_final	1459	operator	the same code
+lib__crypto__md5	hmac_md5_final	1460	operator	found by hmac_md5_final
+lib__crypto__md5	hmac_md5_final	1478	operator	not Rust
+lib__crypto__md5	hmac_md5_final	1486	operator	not Rust
+lib__crypto__md5	hmac_md5_final	1496	operator	not Rust
+lib__crypto__md5	hmac_md5_init	1377	store	found by hmac_md5
+lib__crypto__md5	hmac_md5_init	1383	store	found by hmac_md5
+lib__crypto__md5	hmac_md5_usingrawkey	1538	constant	not Rust
+lib__crypto__mpi__mpi-mul	mpi_mul	108	operator	found by mpi_mul
+lib__crypto__mpi__mpi-mul	mpi_mul	112	operator	found by mpi_mul
+lib__crypto__mpi__mpi-mul	mpi_mul	131	operator	found by mpi_mul
+lib__crypto__mpi__mpi-mul	mpi_mul	146	operator	found by mpi_mul
+lib__crypto__mpi__mpi-mul	mpi_mul	148	store	found by mpi_mul
+lib__crypto__mpi__mpi-mul	mpi_mul	150	operator	found by mpi_mul
+lib__crypto__mpi__mpi-mul	mpi_mul	153	operator	found by mpi_mul
+lib__crypto__mpi__mpi-mul	mpi_mul	164	constant	PASSES
+lib__crypto__mpi__mpi-mul	mpi_mul	165	operator	found by mpi_mul
+lib__crypto__mpi__mpi-mul	mpi_mul	167	operator	PASSES
+lib__crypto__mpi__mpi-mul	mpi_mul	167	store	PASSES
+lib__crypto__mpi__mpi-mul	mpi_mul	169	constant	PASSES
+lib__crypto__mpi__mpi-mul	mpi_mul	178	arguments	found by mpi_mul
+lib__crypto__mpi__mpi-mul	mpi_mul	181	operator	found by mpi_mulm
+lib__crypto__mpi__mpi-mul	mpi_mul	194	operator	found by mpi_mul
+lib__crypto__mpi__mpi-mul	mpi_mul	196	arguments	not Rust
+lib__crypto__mpi__mpi-mul	mpi_mul	200	store	found by mpi_mul
+lib__crypto__mpi__mpi-mul	mpi_mul	203	store	found by mpi_mul
+lib__crypto__mpi__mpi-mul	mpi_mul	56	constant	the same code
+lib__crypto__mpi__mpi-mul	mpi_mulm	222	arguments	found by mpi_mulm
+lib__crypto__mpi__mpi-mul	mpi_mulm	224	constant	found by mpi_mulm
+lib__crypto__mpi__mpicoder	mpi_get_buffer	5737	operator	found by mpi_get_buffer
+lib__crypto__mpi__mpicoder	mpi_get_buffer	5742	constant	the same code
+lib__crypto__mpi__mpicoder	mpi_get_buffer	5760	arguments	not Rust
+lib__crypto__mpi__mpicoder	mpi_read_buffer	5625	store	found by mpi_read_buffer
+lib__crypto__mpi__mpicoder	mpi_read_buffer	5675	operator	found by mpi_read_buffer
+lib__crypto__mpi__mpicoder	mpi_read_buffer	5721	operator	found by mpi_read_buffer
+lib__crypto__mpi__mpicoder	mpi_read_from_buffer	5539	operator	found by mpi_read_from_buffer
+lib__crypto__mpi__mpicoder	mpi_read_from_buffer	5540	operator	found by mpi_read_from_buffer
+lib__crypto__mpi__mpicoder	mpi_read_from_buffer	5548	constant	found by mpi_read_from_buffer
+lib__crypto__mpi__mpicoder	mpi_read_from_buffer	5550	operator	found by mpi_read_from_buffer
+lib__crypto__mpi__mpicoder	mpi_read_from_buffer	5572	store	found by mpi_read_from_buffer
+lib__dim__dim	dim_calc_stats	387	operator	the same code
+lib__dim__dim	dim_calc_stats	390	operator	found by dim_calc_stats
+lib__dim__dim	dim_calc_stats	392	operator	found by dim_calc_stats
+lib__dim__dim	dim_calc_stats	393	operator	found: other imports or variables
+lib__dim__dim	dim_calc_stats	431	operator	found by dim_calc_stats
+lib__dim__dim	dim_calc_stats	435	store	found by dim_calc_stats
+lib__dim__dim	dim_calc_stats	436	constant	found by dim_calc_stats
+lib__dim__dim	dim_calc_stats	436	operator	found by dim_calc_stats
+lib__dim__dim	dim_calc_stats	438	operator	found by dim_calc_stats
+lib__dim__dim	dim_calc_stats	448	operator	found by dim_calc_stats
+lib__dim__dim	dim_on_top	297	operator	not Rust
+lib__dim__dim	dim_on_top	303	constant	found by dim_on_top
+lib__dim__dim	dim_on_top	312	operator	found by dim_on_top
+lib__dim__dim	dim_on_top	315	constant	the same code
+lib__dim__dim	dim_park_on_top	354	store	found by dim_park_on_top
+lib__dim__dim	dim_park_tired	366	store	found by dim_park_tired
+lib__dim__dim	dim_turn	328	store	found by dim_turn
+lib__dim__dim	dim_turn	336	constant	found by dim_turn
+lib__earlycpio	find_cpio_data	137	constant	found by find_cpio_data
+lib__earlycpio	find_cpio_data	140	arguments	found by find_cpio_data
+lib__earlycpio	find_cpio_data	156	operator	PASSES
+lib__earlycpio	find_cpio_data	161	constant	PASSES
+lib__earlycpio	find_cpio_data	173	operator	PASSES
+lib__earlycpio	find_cpio_data	182	operator	PASSES
+lib__earlycpio	find_cpio_data	184	operator	PASSES
+lib__earlycpio	find_cpio_data	210	operator	not reached
+lib__earlycpio	find_cpio_data	215	operator	not reached
+lib__earlycpio	find_cpio_data	216	constant	not reached
+lib__earlycpio	find_cpio_data	216	operator	not reached
+lib__earlycpio	find_cpio_data	223	operator	not reached
+lib__earlycpio	find_cpio_data	223	operator	not reached
+lib__earlycpio	find_cpio_data	224	arguments	not reached
+lib__earlycpio	find_cpio_data	228	store	not reached
+lib__earlycpio	find_cpio_data	231	constant	not reached
+lib__earlycpio	find_cpio_data	231	operator	not reached
+lib__earlycpio	find_cpio_data	251	store	not reached
+lib__earlycpio	find_cpio_data	252	store	not reached
+lib__math__int_log	intlog10	323	operator	found by intlog10
+lib__math__int_log	intlog10	340	constant	found by intlog10
+lib__math__int_log	intlog2	301	constant	PASSES
+lib__math__int_log	intlog2	301	constant	not Rust
+lib__math__int_log	intlog2	305	operator	the same code
+lib__math__int_log	intlog2	307	operator	found by intlog2
+lib__math__int_log	intlog2	312	constant	found by intlog2
+lib__math__int_log	intlog2	312	operator	found by intlog2
+lib__math__int_log	intlog2	314	operator	found by intlog2
+lib__math__int_log	intlog2	316	operator	found by intlog2
+lib__math__int_log	intlog2	316	operator	found by intlog2
+lib__math__int_log	intlog2	317	operator	found by intlog2
+lib__math__int_log	intlog2	319	operator	found by intlog2
+lib__math__int_log	intlog2	319	operator	found by intlog2
+lib__min_heap	__min_heap_del	1133	arguments	not Rust
+lib__min_heap	__min_heap_del	1134	constant	not reached
+lib__min_heap	__min_heap_del	1134	operator	not reached
+lib__min_heap	__min_heap_full	1052	constant	found by __min_heap_full
+lib__min_heap	__min_heap_full	1052	operator	found by __min_heap_full
+lib__min_heap	__min_heap_init	1039	arguments	not Rust
+lib__min_heap	__min_heap_pop	1097	arguments	not Rust
+lib__min_heap	__min_heap_pop	1098	constant	not reached
+lib__min_heap	__min_heap_pop	1098	operator	not reached
+lib__min_heap	__min_heap_push	1122	constant	not reached
+lib__min_heap	__min_heap_push	1122	operator	not reached
+lib__min_heap	__min_heap_sift_up	1075	arguments	not Rust
+lib__net_utils	mac_pton	52	arguments	not Rust
+lib__net_utils	mac_pton	54	constant	found by mac_pton
+lib__net_utils	mac_pton	54	operator	found by mac_pton
+lib__net_utils	mac_pton	62	operator	found by mac_pton
+lib__net_utils	mac_pton	62	operator	found by mac_pton
+lib__net_utils	mac_pton	62	operator	the same code
+lib__net_utils	mac_pton	63	operator	found by mac_pton
+lib__net_utils	mac_pton	66	operator	found by mac_pton
+lib__net_utils	mac_pton	66	operator	found by mac_pton
+lib__net_utils	mac_pton	66	operator	the same code
+lib__net_utils	mac_pton	70	operator	found by mac_pton
+lib__net_utils	mac_pton	76	constant	found by mac_pton
+lib__net_utils	mac_pton	81	store	found by mac_pton
+lib__net_utils	mac_pton	83	operator	found by mac_pton
+lib__net_utils	mac_pton	88	constant	found by mac_pton
+lib__net_utils	mac_pton	90	constant	found by mac_pton
+lib__percpu-refcount	percpu_ref_reinit	1651	constant	found by percpu_ref_reinit
+lib__percpu-refcount	percpu_ref_reinit	1651	operator	found by percpu_ref_reinit
+lib__percpu-refcount	percpu_ref_reinit	1651	operator	the same code
+lib__percpu-refcount	percpu_ref_reinit	1652	operator	found by percpu_ref_reinit
+lib__percpu-refcount	percpu_ref_reinit	1655	operator	not Rust
+lib__percpu-refcount	percpu_ref_reinit	1659	constant	the same code
+lib__percpu-refcount	percpu_ref_reinit	1659	operator	the same code
+lib__percpu-refcount	percpu_ref_switch_to_atomic	1469	store	found by percpu_ref_switch_to_atomic
+lib__percpu-refcount	percpu_ref_switch_to_atomic_sync	1503	arguments	not reached
+lib__percpu-refcount	percpu_ref_switch_to_atomic_sync	1503	constant	not reached
+lib__percpu-refcount	percpu_ref_switch_to_atomic_sync	1503	constant	not reached
+lib__textsearch	get_linear_data	5420	store	found by get_linear_data
+lib__textsearch	textsearch_find_continuous	5436	constant	found by textsearch_find_continuous
+lib__textsearch	textsearch_find_continuous	5442	store	found by textsearch_find_continuous
+lib__textsearch	textsearch_find_continuous	5445	store	found by textsearch_find_continuous
+lib__textsearch	textsearch_find_continuous	5448	arguments	not Rust
+lib__textsearch	textsearch_prepare	5467	operator	found by textsearch_prepare
+lib__textsearch	textsearch_prepare	5467	operator	found by textsearch_prepare
+lib__textsearch	textsearch_prepare	5487	store	not reached
+lib__textsearch	textsearch_register	5309	operator	found by textsearch_register
+lib__textsearch	textsearch_register	5335	operator	found by textsearch_register
+lib__textsearch	textsearch_register	5342	operator	found by textsearch_register
+lib__textsearch	textsearch_register	5350	operator	found by textsearch_register
+lib__textsearch	textsearch_register	5354	constant	found by textsearch_register
+lib__textsearch	textsearch_register	5354	operator	found by textsearch_register
+lib__textsearch	textsearch_register	5357	constant	found by textsearch_register
+lib__textsearch	textsearch_register	5366	operator	not Rust
+lib__textsearch	textsearch_unregister	5385	operator	found by textsearch_unregister
+lib__textsearch	textsearch_unregister	5390	operator	found by textsearch_unregister
+lib__textsearch	textsearch_unregister	5400	constant	found by textsearch_unregister
+lib__ucs2_string	ucs2_as_utf8	292	arguments	not Rust
+lib__ucs2_string	ucs2_as_utf8	295	operator	found by ucs2_as_utf8
+lib__ucs2_string	ucs2_as_utf8	297	operator	found by ucs2_as_utf8
+lib__ucs2_string	ucs2_as_utf8	316	operator	found by ucs2_as_utf8
+lib__ucs2_string	ucs2_as_utf8	323	constant	found by ucs2_as_utf8
+lib__ucs2_string	ucs2_as_utf8	335	constant	the same code
+lib__ucs2_string	ucs2_as_utf8	335	operator	found by ucs2_as_utf8
+lib__ucs2_string	ucs2_as_utf8	342	operator	found by ucs2_as_utf8
+lib__ucs2_string	ucs2_as_utf8	347	operator	found by ucs2_as_utf8
+lib__ucs2_string	ucs2_as_utf8	358	store	found by ucs2_as_utf8
+lib__ucs2_string	ucs2_strlen	195	arguments	not Rust
+lib__ucs2_string	ucs2_strscpy	206	operator	found by ucs2_strscpy
+lib__ucs2_string	ucs2_strscpy	211	constant	the same code
+lib__ucs2_string	ucs2_strscpy	225	store	found by ucs2_strscpy
+lib__ucs2_string	ucs2_strscpy	227	operator	found by ucs2_strscpy
+lib__ucs2_string	ucs2_strscpy	233	operator	found by ucs2_strscpy
+lib__ucs2_string	ucs2_strscpy	233	store	found by ucs2_strscpy
+lib__ucs2_string	ucs2_utf8size	269	constant	found by ucs2_utf8size
+lib__ucs2_string	ucs2_utf8size	277	operator	found by ucs2_utf8size
+lib__union_find	uf_find	17	operator	found by uf_find
+lib__union_find	uf_find	22	store	found by uf_find
+lib__union_find	uf_union	36	operator	found by uf_union
+lib__union_find	uf_union	41	operator	found by uf_union
+lib__union_find	uf_union	45	store	found by uf_union
+lib__union_find	uf_union	49	operator	found by uf_union
+lib__union_find	uf_union	57	store	found by uf_union
+lib__union_find	uf_union	60	constant	found by uf_union
+lib__union_find	uf_union	60	operator	found by uf_union
+lib__union_find	uf_union	60	store	found by uf_union
+lib__xarray	xa_get_mark	4509	operator	not reached
+lib__xarray	xas_create_range	2383	operator	the same code
+lib__xarray	xas_pause	3245	operator	found by xas_pause
+lib__xarray	xas_pause	3274	store	found by xas_pause
+lib__xarray	xas_split	2847	constant	found by xas_split
+lib__xarray	xas_split	2916	arguments	not Rust
+lib__xarray	xas_split	2943	arguments	not Rust
+lib__xarray	xas_split	2978	operator	found by xas_split
+lib__xarray	xas_split	2996	store	found by xas_split
+lib__xarray	xas_split_alloc	2777	operator	found by xas_split_alloc
+lib__xarray	xas_split_alloc	2781	constant	the same code
+lib__xarray	xas_split_alloc	2797	operator	not reached
+lib__zstd__common__zstd_common	ZSTD_versionNumber	22	constant	found by ZSTD_versionNumber
+lib__zstd__compress__zstd_fast	ZSTD_compressBlock_fast_dictMatchState	1811	arguments	not Rust
+lib__zstd__compress__zstd_fast	ZSTD_compressBlock_fast_dictMatchState	1821	arguments	not Rust
+lib__zstd__compress__zstd_fast	ZSTD_compressBlock_fast_extDict_generic	1854	constant	the same code
+lib__zstd__compress__zstd_fast	ZSTD_compressBlock_fast_extDict_generic	1924	operator	found by ZSTD_compressBlock_fast_extDict_generic
+lib__zstd__compress__zstd_fast	ZSTD_compressBlock_fast_extDict_generic	1931	constant	found by ZSTD_compressBlock_fast_extDict_generic
+lib__zstd__compress__zstd_fast	ZSTD_compressBlock_fast_extDict_generic	2037	operator	found by ZSTD_compressBlock_fast_extDict_generic
+lib__zstd__compress__zstd_fast	ZSTD_compressBlock_fast_extDict_generic	2114	operator	found by ZSTD_compressBlock_fast_extDict_7_0 in more cases
+lib__zstd__compress__zstd_fast	ZSTD_compressBlock_fast_extDict_generic	2152	operator	PASSES
+lib__zstd__compress__zstd_fast	ZSTD_compressBlock_fast_extDict_generic	2174	operator	found by ZSTD_compressBlock_fast_extDict in more cases
+lib__zstd__compress__zstd_fast	ZSTD_compressBlock_fast_extDict_generic	2214	operator	not Rust
+lib__zstd__compress__zstd_fast	ZSTD_compressBlock_fast_extDict_generic	2216	store	not reached
+lib__zstd__compress__zstd_fast	ZSTD_compressBlock_fast_extDict_generic	2269	store	not reached
+lib__zstd__compress__zstd_opt	ZSTD_btGetAllMatches_dictMatchState_5	2838	constant	PASSES
+lib__zstd__compress__zstd_opt	ZSTD_btGetAllMatches_dictMatchState_6	2863	constant	PASSES
+lib__zstd__compress__zstd_opt	ZSTD_compressBlock_btopt	3797	arguments	not Rust
+lib__zstd__compress__zstd_opt	ZSTD_compressBlock_btultra_dictMatchState	3907	arguments	not Rust
+lib__zstd__compress__zstd_opt	ZSTD_count_2segments	979	operator	found by ZSTD_count_2segments
+lib__zstd__compress__zstd_opt	ZSTD_count_2segments	980	operator	PASSES
+lib__zstd__compress__zstd_opt	ZSTD_count_2segments	988	operator	found by ZSTD_count_2segments
+lib__zstd__compress__zstd_opt	ZSTD_count_2segments	988	operator	found by ZSTD_count_2segments
+lib__zstd__compress__zstd_opt	ZSTD_count_2segments	993	operator	found by ZSTD_count_2segments
+lib__zstd__compress__zstd_opt	ZSTD_count_2segments	995	operator	found by ZSTD_count_2segments
+net__ipv4__tcp_plb	tcp_plb_check_rehash	16216	constant	found by tcp_plb_check_rehash
+net__ipv4__tcp_plb	tcp_plb_check_rehash	16221	operator	PASSES
+net__ipv4__tcp_plb	tcp_plb_check_rehash	16230	operator	found by tcp_plb_check_rehash
+net__ipv4__tcp_plb	tcp_plb_check_rehash	16238	operator	PASSES
+net__ipv4__tcp_plb	tcp_plb_check_rehash	16239	operator	found by tcp_plb_check_rehash
+net__ipv4__tcp_plb	tcp_plb_check_rehash	16265	store	not reached
+net__ipv4__tcp_plb	tcp_plb_check_rehash	16295	constant	not reached
+net__ipv4__tcp_plb	tcp_plb_check_rehash	16299	operator	PASSES
+net__ipv4__tcp_plb	tcp_plb_check_rehash	16301	operator	not Rust
+net__ipv4__tcp_plb	tcp_plb_check_rehash	16304	operator	the same code
+net__ipv4__tcp_plb	tcp_plb_check_rehash	16318	operator	the same code
+net__ipv4__tcp_plb	tcp_plb_update_state	16187	store	found by tcp_plb_update_state
+net__ipv4__tcp_plb	tcp_plb_update_state	16191	operator	the same code
+net__ipv4__tcp_plb	tcp_plb_update_state	16197	store	found by tcp_plb_update_state
+net__ipv4__tcp_plb	tcp_plb_update_state	16201	operator	found by tcp_plb_update_state
+net__ipv4__tcp_plb	tcp_plb_update_state_upon_rto	16336	constant	found by tcp_plb_update_state_upon_rto
+net__ipv4__tcp_plb	tcp_plb_update_state_upon_rto	16343	constant	found by tcp_plb_update_state_upon_rto
+net__ipv4__tcp_plb	tcp_plb_update_state_upon_rto	16359	store	found by tcp_plb_update_state_upon_rto

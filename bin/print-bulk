@@ -1,0 +1,37 @@
+#!/bin/bash
+# bin/print-bulk VERB [OPTION...]: every C unit of a reference printed as Rust, a lot at a time, by one light process after another; what is printed stays in bin/ladder's cache, where its batches find it.
+#   plan  [--ref R] [--lot N] [--have NAME...]   OUT/plan.tsv: the units in their order, a lot's number before each: those a boot of the C kernel enters first (ref/reach-R.tsv), then the others, then the drivers
+#                              that a boot enters, then the rest of the drivers; within a lot the small ones first. Left out: the units that a recorded kernel NAME has whole. OUT/objects.tsv: for each unit gcc's
+#                              object of the same text, in the reference's build (which is read, never copied), with the two sums: the text's (gcc -E) and the object's. Nothing is printed
+#         --order FILE       the lots as FILE says them (lot, unit, its kind a line); needs no ref/reach-R.tsv
+#   run   --head SHA [--lots A[-B]] [--chunk N] [--free GIB] [--threads N] [--gib N] [--seconds N] [--unit-seconds N] [--accepted]   the plan's units from lot A to lot B that have no print by the Arbace SHA yet, N (1) a process; refused where ARBACE stands at another commit or has changes in c2r's paths.
+#                              It ends between two processes when fewer than GIB (27) are free, or when OUT/stop is there; started again it goes on. After each lot its table
+#                              A process of several units is cut after --seconds (570) and its rest printed by the next; a unit alone after --unit-seconds (0: never), then `no row`.
+#                              --prints N (1): so many processes at once, of N units each; --calls N: status 4 after so many calls of bin/ladder, so that one ticket around it ends.
+#                              --once: a call is one round of processes, each cut after --seconds: what they did not begin waits for the next call, the unit that had half of the time or more
+#                              goes to OUT/slow.tsv and waits for a run with --slow, which prints those alone (give it a larger --gib and --unit-seconds)
+#                              --accepted: bin/ladder's, gcc's object of the text beside it. OUT/seconds.tsv: a unit, its seconds, its process's peak in MiB
+#   compile --lots A[-B] [--accepted]    the lots' prints compiled by bin/ladder --to obj, nothing linked: OUT/lots/N.obj.tsv; traps that rustc left are counted
+#   pack | unpack --lots A[-B] a lot's prints out of the cache into OUT/lots/N.tar.xz, their records beside it, and back again, where a batch wants them
+#   adopt --head SHA --lots N --accepted --from DIR --sums DIR [--some]   a lot that another host printed at the same head: DIR/ID/ID.* and ID.row; refused where the text, gcc's object, or what c2r was told (the options, the switches: `words`, sent in ID.o.sums) isn't this run's.
+#                               --some: only the units that are there.
+#                              OUT/heads.tsv: the commits a lot was printed by, the newest last; a unit counts as its last one printed it. run --anew: a lot again by another
+#   words [--lots A[-B]] [--accepted]   a unit and one digest of all that c2r is told of it beside its text. A print of the same text and commit that was told something else is none for run, compile and adopt
+#   table                      OUT/table.tsv: a line for each unit of the plan: whole, part (functions in C, or a run-time size check fewer than gcc's, once `compile` has seen it), refused, no row (the light process ended without it: too large, or out of time), or - (not printed yet); how many functions, those
+#                              in C, why, the sizes lost, the options that are not in it, c2r's commit, the Rust's digest, and the two sums again; at the end the sums by lot
+#   --crate, of each verb (the reference k0: without a word; --no-crate: not): the prints of bin/ladder's --crate, made with the forms that the shared crate is made of; OUT is then LADDER/bulk-R-crate
+# OUT is LADDER/bulk-R. The other variables are bin/ladder's: ARBACE, ARBACE_HOST_EXE, LADDER, KERNEL_DEMO_HEAVY (what starts a process: a light run's wrapper here, no ticket; with --threads
+# and --gib over their 1 and 2 it must be one that takes a ticket).
+set -euo pipefail
+repo=$(cd "$(dirname "$0")/.." && pwd)
+. "$repo/bin/lib/store.bash"
+case ${1:-} in '' | -h | --help) sed -n '2,24s/^# \{0,1\}//p' "$0"; exit ;; esac
+export LADDER_REF=k0 a=
+for x in "$@"; do [ "$a" != --ref ] || LADDER_REF=$x; a=$x; done
+export -n a
+case " $* " in *' plan '*'--order '*) ;; ' plan '*) [ -f "$repo/ref/reach-$LADDER_REF.tsv" ] || { echo "print-bulk: no ref/reach-$LADDER_REF.tsv" >&2; exit 2; } ;; esac
+export K1_REF=$KERNEL_DEMO_WORK/$LADDER_REF/a/out
+kd_cc
+export LADDER=${LADDER:-$KERNEL_DEMO_WORK/k4}
+export K3=$LADDER/k3-$LADDER_REF
+exec python3 -IB "$repo/bin/lib/print_bulk.py" "$@"

@@ -1,0 +1,4 @@
+#!/bin/bash
+# bin/ref-b4 STEP...: the first kernel with a disk (plan/B4.md): the pinned kernel in C with plan/b4.config, a program that mounts an ext2 of
+# bin/diskimage's, reads and writes it, booted by bin/kdvmm to its halt. bin/ref-k0's steps, with B4's names: the header there says what each is.
+exec "$(dirname "$0")/ref-k0" --ref b4 "$@"

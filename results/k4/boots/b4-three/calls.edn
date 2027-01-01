@@ -1,0 +1,9 @@
+;; bin/boot-batch's boot calls of the batch b4-three.
+{:build "results/k4/build-b4-three.edn" :transcript "results/k4/boots/b4-three/calls.txt" :bzImage-sha256 "e42d45ea24771ba6dd9a1f5450df44269290b06b7de11c69ba6f8ab100152f56"
+ :vmm {:source "vmm/" :build "1ffa77a7630be37ded3fac9bfe0629c4933ef29e2bbeaf533c7ca490dc051831 go1.27.1"}
+ :cmdline "console=ttyS0 rdinit=/init initramfs_async=0" :mem-mib 128
+ :irq true :initrd {:source "init/reach.c" :archive-sha256 "abe8197a475a6bf8a835ac2076ec21b30e5300c0bcf92a283314eb7885afd05f" :program-sha256 "5798baed8207ef96ce5beeac75d8d81cfd4a8a019517d462a71e8891b40f49c2"}
+ :disk {:image-sha256 "6e08242097168dab8057feca5fb10784da1565182f0a1301f0c434cd59270665" :after "clean, by e2fsck -fn"}
+ :stop "system halted" :elapsed-ns 1514583922
+ :lines 145 :bytes 10693 :sha256 "ff48015d93a4b95a05f5b5d2ec4ebb6c8ebb5bd82589d9f4f6143d94a73a9946"
+ :host {:cpu "AMD EPYC 7763 64-Core Processor" :kernel "7.3.11-0-virt"}}

@@ -1,0 +1,11 @@
+;; K3's boot record (B4's kernel of our own objects): the VMM's run of the build results/k3/build-b4-native-1.edn.
+{:tree "k3/b4-native-1" :boot 1 :build "results/k3/build-b4-native-1.edn" :transcript "results/k3/b4-native-1.txt"
+ :bzImage-sha256 "e885667283f2ae9a581b01fb07a4d63d93d75e2552ebc04d06141ddf256f93f1"
+ :vmm {:source "vmm/" :build "6f33861dcf736c4f175e84b82443f298fa95b70e8c930363d274d7eef4266d8b go1.27.1"}
+ :cmdline "console=ttyS0 rdinit=/init initramfs_async=0" :irq true :initrd {:source "init/" :source-sha256 "51609f59002ff483aae53411aaa892b7f742085596c71590d7cf247cc0887eee"
+          :archive-sha256 "faa370dac4325891a16471bdbdfb255a9a6f4a6e1b140a247da8f1aee8b8fb21"
+          :program-sha256 "3d479869b7118fa78aa24fa3faf6c3b29404aac207427b6955816d3a0051445b"}
+ :disk {:image-sha256 "6e08242097168dab8057feca5fb10784da1565182f0a1301f0c434cd59270665" :after "clean, by e2fsck -fn"} :mem-mib 128
+ :stop "system halted" :elapsed-ns 1002838835 :exits {2 17688 6 165}
+ :lines 130 :bytes 8976 :sha256 "d83cc29c66193e5391a8e47fa5c3de8d96e9f448aa184bc13f13980383e6a171"
+ :host {:cpu "AMD EPYC 7763 64-Core Processor" :kernel "7.3.11-0-virt"}}

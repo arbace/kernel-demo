@@ -1,0 +1,13 @@
+# The kernels of ref/arm64/. size_kib: the size that the image states in its own header; rodata_kib: from its table of symbols (c: as its transcripts say).
+# code_kib to bss_kib and percpu: the sizes that the kernel states of itself, fixed at the link. link: c, laid out as the C kernel, objects of Rust in the places of gcc's; own, every part of its own size: there the judge holds these sizes, and no clock is the C one's, for other instructions are counted.
+# Neither the images nor the tables of symbols are here: they hold the kernel (GPL-2.0).
+kernel	units	size_kib	rodata_kib	image_bytes	image_sha256	what	code_kib	rwdata_kib	init_kib	bss_kib	percpu	link
+c	0	37312	9192	28559872	984c798fdc502084d356be675657c4a757b39ad39b505efd0e2322d560908435	all C, by gcc 15.2.0	14208	2098	2176	9268	106904	c
+six	6	37312	9216	28559872	022e971e0f05e8b5bc3bc07b2941569af8dee6427b5123f8b7b7084c42e5cb5e	six units in Rust	14208	2098	2176	9268	106904	c
+twentytwo	22	37376	9276	28625408	e6df7989e6439c5e86acaa36be0c11ded01e593b768af5d9623e9b68fc6a1ff5	twenty-two units in Rust	14208	2098	2176	9268	106904	c
+planted	6	37312	9216	28559872	a1beeb1f714bb4b6f9c2c225015aa4c8f45eb4b7c99950db5273f49c8aee91a7	the six units, one operator changed by hand in kernel/futex/core.c	14208	2098	2176	9268	106904	c
+fifteen	15	37376	9252	28625408	73587de4ba607131b28023d07ca6cada82e47ee167f89759323b3abad3b396a8	fifteen units in Rust; the one of arch/arm64/kernel/signal.c had a fault of the translation	14208	2098	2176	9268	106904	c
+m1	1694	35392	9324	26626560	fd311c9bdb91471cf387eadabab5504db9c99b40257e9a55b8472f821edb2138	1,694 units in Rust and the 24 of nVHE, linked by Arbace's own linker (cbc4e12054)	12480	2130	1856	9264	106752	own
+m2	2097	35136	9296	26368512	f22e32d7e332d57da3441e2889c46ebb6a974b1757c22e00c5c9a3988d8a615f	every C unit that has code but lib/crc/crc64-neon in Rust: 2,054 of the kernel proper and the 43 early ones (nVHE's 24 besides, in the place of its object); linked by Arbace's own linker, the vDSO and nVHE as well	12224	2134	1856	9264	106752	own
+m2n	2097	35136	9300	26368512	d70976986bca0bb354879c2faa75a8639ab7040960df0b3e06280cf384810b82	m2's code and data; 654 static functions have the names of their gcc counterparts with .isra.0, so the kernel's table of names is 3,168 bytes longer; linked by Arbace's own linker	12224	2134	1856	9264	106752	own
+m2h	2097	36608	9300	27875840	d68f2288ac498c4cc0f9cc948173ab4a18e5ee4d00ba7fab977e94c4b213e338	every C unit that has code but lib/crc/crc64-neon in Rust, as m2n, and hardened as C's build is: stack guard, signed return addresses, cleared registers; linked by Arbace's own linker	13632	2134	1920	9264	106752	own

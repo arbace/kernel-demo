@@ -1,0 +1,4 @@
+#!/bin/bash
+# bin/ref-b4c STEP...: the kernel with sockets and no card (plan/B4C.md): the pinned kernel in C with plan/b4c.config and a program that talks to itself
+# over lo, booted by bin/kdvmm to its halt. bin/ref-k0's steps, with B4c's names: the header there says what each is.
+exec "$(dirname "$0")/ref-k0" --ref b4c "$@"

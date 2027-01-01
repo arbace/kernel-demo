@@ -1,0 +1,8 @@
+;; bin/ladder batch lib-1c (2026-12-26 00:32 UTC), Linux 7.3.11, reference k0: a unit, what became of it, how, c2r's commit (+ the digest of what differed from it), its Rust's SHA-256
+lib__bsearch	boots	2 functions in Rust, 0 in C	f2bc35af1468027ed2a2b2914eefbd37f5832103	b986f25a85027b1d51afea8a56facb3df391cd9d505f52f2d378ee54d7f44b43
+lib__bust_spinlocks	boots	1 functions in Rust, 0 in C	f2bc35af1468027ed2a2b2914eefbd37f5832103	8683e550f11076650f78b8cd245a47d66c31491e4eac4686e23fef8da80b9696
+lib__debug_locks	boots	6 functions in Rust, 0 in C	f2bc35af1468027ed2a2b2914eefbd37f5832103	d00a151a6798f02817f988969049fc4cf0bbd98aadf49f1b3f6e1c515e76585c
+lib__rcuref	boots	19 functions in Rust, 0 in C	f2bc35af1468027ed2a2b2914eefbd37f5832103	6a20844658e8c9cdbd4608fb8e86de36373e081f90d9d2c34ed9eeb3dca10e72
+lib__kasprintf	boots	4 functions in Rust, 0 in C	f2bc35af1468027ed2a2b2914eefbd37f5832103	111a82e62e84e9a29c74f24959c96f85f87c7d1738ec74680753467b0133fd20
+lib__timerqueue	boots	13 functions in Rust, 0 in C	f2bc35af1468027ed2a2b2914eefbd37f5832103	35f85b7575f5aa5781bdf969ef468409231560e4760a0f7a44656afc0a03b1d1
+lib__sys_info	boots	14 functions in Rust, 0 in C	f2bc35af1468027ed2a2b2914eefbd37f5832103	5c0ca94caf728618043f1e165d7a85831644fd5d512f00e7ba288a0767eb9329

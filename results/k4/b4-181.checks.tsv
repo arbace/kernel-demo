@@ -1,0 +1,2 @@
+;; bin/ladder batch b4-181: a unit, a function, a check of a copy, and: constant (asked of a size that is a number, which C exempts), asked (that too, but gcc's object asks it at as many places, of an argument), more (the Rust's object makes it, gcc's does not), fewer (the other way round); bin/lib/checks.py
+fs__binfmt_elf	load_elf_binary	__copy_overflow	more

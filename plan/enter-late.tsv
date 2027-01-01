@@ -1,0 +1,207 @@
+# The units of lots 20 and 21 that are in alp-5: no boot of the C kernel enters one, so none of alp-5's does either. For each: its Rust functions with a symbol, the lot, what would enter it,
+# QEMU's name for that on x86-64 (-: it has none), and whether kdvmm could have it: now, little (a table, a module, a small device on virtio-mmio), work (a bus or a controller) or no.
+# Written 2026-12-27 from the units' names, the configuration and what is known of QEMU: read, NOT tried; there is no QEMU for x86-64 on this host. An entry says that one function would run, not all.
+unit	functions	lot	what enters it	QEMU	kdvmm
+drivers__acpi__acpi_lpat	4	20	a sensor whose driver is a module	-	little: a thermal zone in the DSDT, the module thermal
+drivers__acpi__acpica__exconfig	5	20	ACPI's tables with what the table's row names	any machine	little: a table or a method more
+drivers__acpi__acpica__exdump	0	20	no function with a symbol	-	-
+drivers__acpi__acpica__exserial	4	20	a method that writes to a serial bus or a mailbox	-	little: a method with an SMBus field
+drivers__acpi__acpica__rsdumpinfo	0	20	no function with a symbol	-	-
+drivers__acpi__acpica__rsinfo	0	20	no function with a symbol	-	-
+drivers__acpi__acpica__rsio	0	20	no function with a symbol	-	-
+drivers__acpi__acpica__rsirq	0	20	no function with a symbol	-	-
+drivers__acpi__acpica__tbfind	1	20	ACPI's tables with what the table's row names	any machine	little: a table or a method more
+drivers__acpi__acpica__uterror	5	20	ACPI's tables with what the table's row names	any machine	little: a table or a method more
+drivers__acpi__acpica__utnonansi	3	20	ACPI's tables with what the table's row names	any machine	little: a table or a method more
+drivers__acpi__apei__apei-base	29	20	the table ERST or EINJ	-device acpi-erst	little: our own table ERST
+drivers__acpi__ioapic	5	20	a second IOAPIC by ACPI on PCI	-	work: PCI
+drivers__ata__libahci	63	20	an AHCI controller with a disk	ich9-ahci, ide-hd	work: PCI and AHCI
+drivers__ata__libata-eh	46	20	an AHCI controller with a disk	ich9-ahci, ide-hd	work: PCI and AHCI
+drivers__ata__libata-sata	38	20	an AHCI controller with a disk	ich9-ahci, ide-hd	work: PCI and AHCI
+drivers__base__auxiliary_sysfs	2	20	a device on the auxiliary bus with interrupts	-	no
+drivers__base__regmap__regcache-maple	9	20	a chip behind a map of registers	-	no
+drivers__base__regmap__regcache-rbtree	10	20	a chip behind a map of registers	-	no
+drivers__clocksource__hyperv_timer	26	20	Hyper-V's CPUID, synthetic interrupts and VMBus	-cpu hv-..; -device vmbus-bridge, hv-balloon	no
+drivers__cpufreq__amd-pstate-trace	21	20	a processor that can change its frequency	-	little: ACPI's _PSS in the DSDT, the module acpi_cpufreq
+drivers__cpufreq__cpufreq_governor_attr_set	5	20	a processor that can change its frequency	-	little: ACPI's _PSS in the DSDT, the module acpi_cpufreq
+drivers__cpufreq__freq_table	9	20	a processor that can change its frequency	-	little: ACPI's _PSS in the DSDT, the module acpi_cpufreq
+drivers__cpuidle__poll_state	2	20	the governor haltpoll or a processor with C states	-cpu host with kvm-hint-dedicated=on	now: the word cpuidle_haltpoll.force=1
+drivers__dma-buf__dma-fence-chain	12	20	a shared buffer and a fence from a driver (a module: virtio_gpu, vgem)	virtio-gpu-pci	little: the module vgem and a program, no device
+drivers__dma-buf__sync_file	7	20	a shared buffer and a fence from a driver (a module: virtio_gpu, vgem)	virtio-gpu-pci	little: the module vgem and a program, no device
+drivers__dma__acpi-dma	8	20	a serial port with a DMA channel by ACPI	-	no
+drivers__firmware__efi__cper	13	20	an error record of the firmware: table BERT	acpi-erst keeps records, writes none	little: our own table BERT, as on arm64
+drivers__firmware__efi__cper-x86	1	20	an error record of the firmware: table BERT	acpi-erst keeps records, writes none	little: our own table BERT, as on arm64
+drivers__firmware__efi__efi-bgrt	1	20	a start by UEFI's firmware	with the package ovmf, another download	no
+drivers__firmware__efi__memattr	2	20	a start by UEFI's firmware	with the package ovmf, another download	no
+drivers__firmware__efi__vars	12	20	a start by UEFI's firmware	with the package ovmf, another download	no
+drivers__hv__channel_mgmt	23	20	VMBus with a device on it	-device vmbus-bridge, hv-balloon	no
+drivers__hv__hv_common	30	20	Hyper-V's CPUID, synthetic interrupts and VMBus	-cpu hv-..; -device vmbus-bridge, hv-balloon	no
+drivers__i2c__i2c-boardinfo	1	20	a driver that uses this helper: none is built in	-	no
+drivers__input__ff-core	7	20	a driver of a touch screen, a pad or a wheel	-	no
+drivers__input__input-compat	4	20	a 32-bit program that reads /dev/input (a module)	any machine	now: -ps2, the module evdev, a 32-bit call
+drivers__input__input-mt	10	20	a driver of a touch screen, a pad or a wheel	-	no
+drivers__input__input-poller	14	20	a driver of a touch screen, a pad or a wheel	-	no
+drivers__input__touch-overlay	5	20	a driver of a touch screen, a pad or a wheel	-	no
+drivers__iommu__generic_pt__fmt__iommu_vtdss	18	20	Intel's remapping unit	-device intel-iommu on q35	no
+drivers__iommu__intel__perfmon	59	20	the remapping unit's counters	-	no
+drivers__iommu__intel__prq	5	20	an IOMMU with process address spaces and page requests	intel-iommu,x-scalable-mode=on; page requests in part	no
+drivers__iommu__intel__trace	35	20	Intel's remapping unit	-device intel-iommu on q35	no
+drivers__iommu__iommu-traces	37	20	Intel's remapping unit	-device intel-iommu on q35	no
+drivers__iommu__iommufd__driver	8	20	dirty pages of a passed-through card	vfio-pci with intel-iommu: the module vfio	no
+drivers__irqchip__irq-msi-lib	2	20	MSI through a domain of its own kind	intel-iommu with interrupt remapping	no
+drivers__misc__mei__bus-fixup	12	20	Intel's Management Engine on PCI	-	no
+drivers__misc__mei__mei-trace	21	20	Intel's Management Engine on PCI	-	no
+drivers__net__hyperv__netvsc_bpf	8	20	Hyper-V's network card	-	no
+drivers__net__hyperv__rndis_filter	23	20	Hyper-V's network card	-	no
+drivers__net__phy__mii_timestamper	4	20	a network card whose PHY stamps the time	-	no
+drivers__nvdimm__badrange	6	20	a region of persistent memory and names made in it by a program	-M nvdimm=on, -device nvdimm,label-size=..	little: a table NFIT with labels, the module nfit
+drivers__nvdimm__claim	10	20	a region of persistent memory and names made in it by a program	-M nvdimm=on, -device nvdimm,label-size=..	little: a table NFIT with labels, the module nfit
+drivers__nvdimm__nd_perf	8	20	a counter of persistent memory: its driver is for another architecture	-	no
+drivers__nvdimm__region_devs	80	20	a region of persistent memory by ACPI (NFIT); its driver is a module	-M nvdimm=on, -device nvdimm	little: a table NFIT, the module nfit
+drivers__pci__access	39	20	a PCI bus with a card on it, its files under /sys and /proc	any card	work: a host bridge and one virtio card on PCI
+drivers__pci__ats	23	20	a card with address translation services behind an IOMMU	virtio-net-pci,ats=on with intel-iommu	no
+drivers__pci__bus	22	20	a PCI bus with a card on it, its files under /sys and /proc	any card	work: a host bridge and one virtio card on PCI
+drivers__pci__hotplug__pciehp_ctrl	8	20	a PCI Express port with a slot, a card put in and taken out	pcie-root-port on q35, device_add	work: PCI Express and its slot
+drivers__pci__hotplug__pciehp_hpc	29	20	a PCI Express port with a slot, a card put in and taken out	pcie-root-port on q35, device_add	work: PCI Express and its slot
+drivers__pci__hotplug__pciehp_pci	3	20	a PCI Express port with a slot, a card put in and taken out	pcie-root-port on q35, device_add	work: PCI Express and its slot
+drivers__pci__iomap	4	20	a PCI bus with a card on it, its files under /sys and /proc	any card	work: a host bridge and one virtio card on PCI
+drivers__pci__irq	12	20	a PCI bus with a card on it, its files under /sys and /proc	any card	work: a host bridge and one virtio card on PCI
+drivers__pci__mmap	2	20	a PCI bus with a card on it, its files under /sys and /proc	any card	work: a host bridge and one virtio card on PCI
+drivers__pci__msi__msi	23	20	a card that interrupts by MSI-X	virtio-*-pci, nvme	work: PCI, MSI-X
+drivers__pci__pci-sysfs	79	20	a PCI bus with a card on it, its files under /sys	any card	work: a host bridge and one virtio card on PCI
+drivers__pci__rebar	11	20	a card whose BAR can change its size	virtio-gpu? not known	work: PCI and a capability
+drivers__pci__remove	7	20	a PCI bus with a card on it, its files under /sys and /proc	any card	work: a host bridge and one virtio card on PCI
+drivers__pci__rom	4	20	a card with a ROM, read through /sys	e1000, virtio-net-pci	work: PCI
+drivers__pci__setup-res	12	20	a PCI bus with a card on it, its files under /sys and /proc	any card	work: a host bridge and one virtio card on PCI
+drivers__pci__trace	21	20	trace points: they only run when tracing is on, their other functions at the start of tracing	any card, trace_event=pci:*	work: PCI
+drivers__pci__vc	4	20	a PCI Express card with virtual channels	not known	work: PCI Express, a capability
+drivers__pnp__card	15	20	an ISA card that describes itself	-	no
+drivers__ptp__ptp_chardev	10	20	a clock device: ptp_kvm, a module	any machine with KVM	little: the module ptp_kvm and a program, no device
+drivers__scsi__scsi_bsg	6	20	a SCSI disk and a program that asks it	ich9-ahci with ide-hd, the module sd_mod	work: PCI and AHCI
+drivers__scsi__scsi_common	10	20	a SCSI host with a disk; by virtio too, whose driver is a module	ich9-ahci; virtio-scsi	little: virtio-scsi on virtio-mmio, the module virtio_scsi
+drivers__scsi__scsi_ioctl	10	20	a SCSI disk and a program that asks it	ich9-ahci with ide-hd, the module sd_mod	work: PCI and AHCI
+drivers__scsi__scsi_trace	1	20	trace points of a disk controller	ich9-ahci, trace_event=libata:*,scsi:*	work: PCI and AHCI
+drivers__tty__serial__8250__8250_early	6	20	the word earlycon=uart8250,io,0x3f8	any machine	now: a word on the command line
+drivers__tty__vt__consolemap_deftbl	0	20	no function with a symbol	-	-
+drivers__usb__host__pci-quirks	17	20	a USB host on PCI at the start	piix3-usb-uhci, usb-ehci, qemu-xhci	work: PCI and the registers of one USB host
+drivers__video__aperture	7	20	a display driver (a module) that takes a screen over	bochs-display, virtio-vga	little: the module simpledrm on a screen by the start's parameters
+drivers__video__display_timing	1	20	a display with HDMI	-	no
+drivers__video__hdmi	27	20	a display with HDMI	-	no
+drivers__video__nomodeset	2	20	the word nomodeset	any machine	now: a word on the command line
+drivers__video__videomode	2	20	a display with HDMI	-	no
+drivers__virtio__virtio_pci_legacy	12	20	a virtio card of the old kind on PCI	virtio-rng-pci,disable-modern=on	work: PCI and our virtio disk behind it
+drivers__virtio__virtio_pci_legacy_dev	12	20	a virtio card of the old kind on PCI	virtio-rng-pci,disable-modern=on	work: PCI and our virtio disk behind it
+drivers__xen__biomerge	1	20	a paravirtual Xen guest or its balloon	-	no
+drivers__xen__dbgp	2	20	the first domain of a Xen host	-	no
+drivers__xen__events__events_base	76	20	Xen's hypercalls, event channels and bus	-accel kvm,xen-version=..; xen-disk, xen-net-device, xen-console	no
+drivers__xen__events__events_fifo	16	20	Xen's hypercalls, event channels and bus	-accel kvm,xen-version=..; xen-disk, xen-net-device, xen-console	no
+drivers__xen__features	1	20	Xen's hypercalls, event channels and bus	-accel kvm,xen-version=..; xen-disk, xen-net-device, xen-console	no
+drivers__xen__mem-reservation	4	20	a paravirtual Xen guest or its balloon	-	no
+drivers__xen__swiotlb-xen	15	20	a paravirtual Xen guest or its balloon	-	no
+drivers__xen__time	5	20	Xen's hypercalls, event channels and bus	-accel kvm,xen-version=..; xen-disk, xen-net-device, xen-console	no
+drivers__xen__xen-balloon	10	20	Xen's hypercalls, event channels and bus	-accel kvm,xen-version=..; xen-disk, xen-net-device, xen-console	no
+drivers__xen__xenbus__xenbus_client	29	20	Xen's store and a front end for a disk or a network	xen-disk, xen-net-device	no
+drivers__xen__xenbus__xenbus_xs	27	20	Xen's store and a front end for a disk or a network	xen-disk, xen-net-device	no
+drivers__xen__xlate_mmu	6	20	Xen's hypercalls, event channels and bus	-accel kvm,xen-version=..; xen-disk, xen-net-device, xen-console	no
+drivers__acpi__acpica__hwpci	1	21	a card whose interrupt or register ACPI names	the machine pc	work: PCI and the table _PRT
+drivers__acpi__acpica__nsdump	0	21	no function with a symbol	-	-
+drivers__acpi__acpica__psopcode	0	21	no function with a symbol	-	-
+drivers__acpi__acpica__rsmemory	0	21	no function with a symbol	-	-
+drivers__acpi__acpica__rsserial	0	21	no function with a symbol	-	-
+drivers__acpi__acpica__utbuffer	2	21	ACPI's tables with what the table's row names	any machine	little: a table or a method more
+drivers__acpi__acpica__utglobal	0	21	no function with a symbol	-	-
+drivers__acpi__acpica__utresdecode	0	21	no function with a symbol	-	-
+drivers__acpi__acpica__utxfmutex	2	21	ACPI's tables with what the table's row names	any machine	little: a table or a method more
+drivers__acpi__nhlt	9	21	a table NHLT and a sound driver (a module)	-	no
+drivers__acpi__nvs	6	21	a sleep (S3, S4) or memory marked NVS	any machine	little: S3 or S4 in the monitor
+drivers__acpi__pci_irq	4	21	a card whose interrupt or register ACPI names	the machine pc	work: PCI and the table _PRT
+drivers__acpi__reboot	1	21	a restart by ACPI's reset register	any machine, a restart	now: -acpi full and a restart
+drivers__acpi__thermal_lib	9	21	a sensor whose driver is a module	-	little: a thermal zone in the DSDT, the module thermal
+drivers__ata__libata-acpi	20	21	a disk controller with ACPI's methods (_GTF)	the machine pc in part	work: PCI, AHCI and methods
+drivers__ata__libata-pmp	13	21	a port multiplier	-	no
+drivers__ata__libata-trace	7	21	trace points of a disk controller	ich9-ahci, trace_event=libata:*,scsi:*	work: PCI and AHCI
+drivers__base__firmware_loader__builtin__main	0	21	no function with a symbol	-	-
+drivers__base__platform-msi	4	21	other MSI domains: interrupt remapping, or a device not on PCI	intel-iommu with interrupt remapping	no
+drivers__base__power__generic_ops	20	21	a sleep down to the devices	any machine, S3	little: a sleep and an alarm in the monitor
+drivers__base__regmap__regcache	23	21	a chip behind a map of registers	-	no
+drivers__base__regmap__regcache-flat	7	21	a chip behind a map of registers	-	no
+drivers__dma-buf__dma-buf-mapping	2	21	a buffer of a passed-through card	-	no
+drivers__dma-buf__dma-fence-array	14	21	a shared buffer and a fence from a driver (a module: virtio_gpu, vgem)	virtio-gpu-pci	little: the module vgem and a program, no device
+drivers__dma-buf__dma-fence-unwrap	5	21	a shared buffer and a fence from a driver (a module: virtio_gpu, vgem)	virtio-gpu-pci	little: the module vgem and a program, no device
+drivers__dma-buf__dma-resv	17	21	a shared buffer and a fence from a driver (a module: virtio_gpu, vgem)	virtio-gpu-pci	little: the module vgem and a program, no device
+drivers__firmware__efi__cper_cxl	1	21	an error record of the firmware: table BERT	acpi-erst keeps records, writes none	little: our own table BERT, as on arm64
+drivers__firmware__efi__memmap	4	21	a start by UEFI's firmware	with the package ovmf, another download	no
+drivers__firmware__efi__runtime-wrappers	23	21	a start by UEFI's firmware	with the package ovmf, another download	no
+drivers__firmware__efi__tpm	2	21	EFI with a TPM	ovmf with tpm-tis and a TPM program	no
+drivers__firmware__sysfb_simplefb	2	21	a screen given by the boot loader	a screen by the start's parameters	now, by the start's parameters (screen_info)
+drivers__hv__channel	30	21	VMBus with a device on it	-device vmbus-bridge, hv-balloon	no
+drivers__hv__connection	8	21	VMBus with a device on it	-device vmbus-bridge, hv-balloon	no
+drivers__hv__hv	11	21	Hyper-V's CPUID, synthetic interrupts and VMBus	-cpu hv-..; -device vmbus-bridge, hv-balloon	no
+drivers__hv__hv_trace	139	21	VMBus with a device on it	-device vmbus-bridge, hv-balloon	no
+drivers__hv__ring_buffer	10	21	VMBus with a device on it	-device vmbus-bridge, hv-balloon	no
+drivers__input__serio__libps2	13	21	a keyboard on the i8042	any machine	now: -ps2, the program ends in a word typed
+drivers__input__touchscreen	3	21	a driver of a touch screen, a pad or a wheel	-	no
+drivers__input__vivaldi-fmap	1	21	a Chromebook's keyboard	-	no
+drivers__iommu__generic_pt__fmt__iommu_x86_64	16	21	Intel's remapping unit	-device intel-iommu on q35	no
+drivers__iommu__intel__cache	11	21	Intel's remapping unit	-device intel-iommu on q35	no
+drivers__iommu__intel__iommu	88	21	Intel's remapping unit	-device intel-iommu on q35	no
+drivers__iommu__intel__pasid	18	21	an IOMMU with process address spaces and page requests	intel-iommu,x-scalable-mode=on; page requests in part	no
+drivers__iommu__io-pgfault	10	21	an IOMMU with process address spaces and page requests	intel-iommu,x-scalable-mode=on; page requests in part	no
+drivers__iommu__iommu-pages	5	21	Intel's remapping unit	-device intel-iommu on q35	no
+drivers__iommu__iommufd__device	36	21	/dev/iommu with a device given to it; without one a program meets their refusals	vfio-pci with intel-iommu: the module vfio	now, the refusals alone: a program on /dev/iommu
+drivers__iommu__iommufd__eventq	17	21	/dev/iommu with a device given to it; without one a program meets their refusals	vfio-pci with intel-iommu: the module vfio	now, the refusals alone: a program on /dev/iommu
+drivers__iommu__iommufd__hw_pagetable	14	21	/dev/iommu with a device given to it; without one a program meets their refusals	vfio-pci with intel-iommu: the module vfio	now, the refusals alone: a program on /dev/iommu
+drivers__iommu__iommufd__iova_bitmap	4	21	dirty pages of a passed-through card	vfio-pci with intel-iommu: the module vfio	no
+drivers__iommu__iommufd__viommu	12	21	/dev/iommu with a device given to it; without one a program meets their refusals	vfio-pci with intel-iommu: the module vfio	now, the refusals alone: a program on /dev/iommu
+drivers__md__md-autodetect	5	21	the word md=	any machine	now: a word on the command line
+drivers__misc__eeprom__eeprom_93cx6	10	21	Intel's Management Engine on PCI	-	no
+drivers__misc__mei__client	55	21	Intel's Management Engine on PCI	-	no
+drivers__misc__mei__debugfs	9	21	Intel's Management Engine on PCI	-	no
+drivers__misc__mei__dma-ring	7	21	Intel's Management Engine on PCI	-	no
+drivers__misc__mei__hbm	27	21	Intel's Management Engine on PCI	-	no
+drivers__misc__mei__hw-me	42	21	Intel's Management Engine on PCI	-	no
+drivers__misc__mei__init	11	21	Intel's Management Engine on PCI	-	no
+drivers__misc__mei__interrupt	7	21	Intel's Management Engine on PCI	-	no
+drivers__net__hyperv__netvsc_trace	30	21	Hyper-V's network card	-	no
+drivers__net__phy__stubs	0	21	no function with a symbol	-	-
+drivers__nvdimm__btt_devs	15	21	a region of persistent memory and names made in it by a program	-M nvdimm=on, -device nvdimm,label-size=..	little: a table NFIT with labels, the module nfit
+drivers__nvdimm__dimm_devs	50	21	a region of persistent memory by ACPI (NFIT); its driver is a module	-M nvdimm=on, -device nvdimm	little: a table NFIT, the module nfit
+drivers__nvdimm__namespace_devs	50	21	a region of persistent memory and names made in it by a program	-M nvdimm=on, -device nvdimm,label-size=..	little: a table NFIT with labels, the module nfit
+drivers__pci__devres	23	21	a driver that holds a card by managed calls	ich9-ahci	work: PCI and AHCI
+drivers__pci__host-bridge	6	21	a PCI bus with a card on it, its files under /sys and /proc	any card	work: a host bridge and one virtio card on PCI
+drivers__pci__hotplug__acpi_pcihp	4	21	PCI slots by ACPI's methods	the machine pc, device_add	work: PCI and the methods in our DSDT
+drivers__pci__hotplug__acpiphp_glue	21	21	PCI slots by ACPI's methods	the machine pc, device_add	work: PCI and the methods in our DSDT
+drivers__pci__iov	47	21	a card with virtual functions	igb, nvme with sriov_max_vfs	work: PCI and a capability
+drivers__pci__msi__api	15	21	a card that interrupts by MSI-X	virtio-*-pci, nvme	work: PCI, MSI-X
+drivers__pci__msi__irqdomain	20	21	a card that interrupts by MSI-X	virtio-*-pci, nvme	work: PCI, MSI-X
+drivers__pci__msi__pcidev_msi	2	21	other MSI domains: interrupt remapping, or a device not on PCI	intel-iommu with interrupt remapping	no
+drivers__pci__pci-label	9	21	a card with a name in the firmware's tables, its file under /sys	not known	work: PCI and a table of ours
+drivers__pci__pcie__rcec	6	21	an event collector in a root complex	-	work: PCI Express, a capability of ours
+drivers__pci__vpd	19	21	a card with vital product data, or /sys's file vpd	not known	work: PCI and a capability
+drivers__pps__kapi	4	21	a clock device: ptp_kvm, a module	any machine with KVM	little: the module ptp_kvm and a program, no device
+drivers__ptp__ptp_sysfs	23	21	a clock device: ptp_kvm, a module	any machine with KVM	little: the module ptp_kvm and a program, no device
+drivers__scsi__scsi_debugfs	1	21	a SCSI disk and a program that asks it	ich9-ahci with ide-hd, the module sd_mod	work: PCI and AHCI
+drivers__scsi__scsi_error	35	21	a SCSI host with a disk; by virtio too, whose driver is a module	ich9-ahci; virtio-scsi	little: virtio-scsi on virtio-mmio, the module virtio_scsi
+drivers__scsi__scsi_lib	79	21	a SCSI host with a disk; by virtio too, whose driver is a module	ich9-ahci; virtio-scsi	little: virtio-scsi on virtio-mmio, the module virtio_scsi
+drivers__scsi__scsi_lib_dma	2	21	a SCSI host with a disk; by virtio too, whose driver is a module	ich9-ahci; virtio-scsi	little: virtio-scsi on virtio-mmio, the module virtio_scsi
+drivers__scsi__scsi_logging	11	21	a SCSI host with a disk; by virtio too, whose driver is a module	ich9-ahci; virtio-scsi	little: virtio-scsi on virtio-mmio, the module virtio_scsi
+drivers__scsi__scsi_pm	16	21	a SCSI host with a disk; by virtio too, whose driver is a module	ich9-ahci; virtio-scsi	little: virtio-scsi on virtio-mmio, the module virtio_scsi
+drivers__scsi__scsi_scan	25	21	a SCSI host with a disk; by virtio too, whose driver is a module	ich9-ahci; virtio-scsi	little: virtio-scsi on virtio-mmio, the module virtio_scsi
+drivers__scsi__scsicam	3	21	a SCSI disk and a program that asks it	ich9-ahci with ide-hd, the module sd_mod	work: PCI and AHCI
+drivers__thermal__gov_step_wise	1	21	a thermal zone	-	little: a thermal zone in the DSDT, the module thermal
+drivers__thermal__thermal_helpers	9	21	a thermal zone	-	little: a thermal zone in the DSDT, the module thermal
+drivers__thermal__thermal_thresholds	8	21	a thermal zone	-	little: a thermal zone in the DSDT, the module thermal
+drivers__tty__vt__defkeymap	0	21	no function with a symbol	-	-
+drivers__video__cmdline	3	21	the word video= and a display driver that asks for it (a module)	any machine	now, its parser alone, with a driver that asks
+drivers__video__fbdev__core__fb_notify	3	21	a display driver (a module) that takes a screen over	bochs-display, virtio-vga	little: the module simpledrm on a screen by the start's parameters
+drivers__virt__coco__guest__tsm-mr	28	21	an encrypted guest	-	no
+drivers__virtio__virtio_pci_admin_legacy_io	8	21	a virtio card with an admin queue that offers the old kind's registers	-	work: PCI, a feature of virtio 1.3
+drivers__virtio__virtio_pci_modern	30	21	a virtio card of the new kind on PCI	virtio-rng-pci,disable-legacy=on	work: PCI and our virtio disk behind it
+drivers__virtio__virtio_pci_modern_dev	23	21	a virtio card of the new kind on PCI	virtio-rng-pci,disable-legacy=on	work: PCI and our virtio disk behind it
+drivers__xen__acpi	6	21	the first domain of a Xen host	-	no
+drivers__xen__efi	15	21	EFI under Xen	-	no
+drivers__xen__events__events_2l	13	21	Xen's hypercalls, event channels and bus	-accel kvm,xen-version=..; xen-disk, xen-net-device, xen-console	no
+drivers__xen__grant-dma-ops	10	21	Xen's hypercalls, event channels and bus	-accel kvm,xen-version=..; xen-disk, xen-net-device, xen-console	no
+drivers__xen__privcmd-buf	6	21	the first domain of a Xen host	-	no
+drivers__xen__xenbus__xenbus_comms	4	21	Xen's store and a front end for a disk or a network	xen-disk, xen-net-device	no
+drivers__xen__xenfs__xenstored	5	21	Xen's store and a front end for a disk or a network	xen-disk, xen-net-device	no

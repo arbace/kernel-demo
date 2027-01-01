@@ -1,0 +1,183 @@
+[    0.000000] Linux version 7.3.11 (kd@kd) (gcc (Alpine 15.2.0) 15.2.0, GNU ld (GNU Binutils) 2.45.1) #1 PREEMPT 2026-12-23
+[    0.000000] Command line: console=ttyS0 rdinit=/init initramfs_async=0
+[    0.000000] BIOS-provided physical RAM map:
+[    0.000000] BIOS-e820: [mem 0x0000000000000000-0x000000000009fbff]  System RAM
+[    0.000000] BIOS-e820: [mem 0x000000000009fc00-0x000000000009ffff]  device reserved
+[    0.000000] BIOS-e820: [gap 0x00000000000a0000-0x00000000000effff]
+[    0.000000] BIOS-e820: [mem 0x00000000000f0000-0x00000000000fffff]  device reserved
+[    0.000000] BIOS-e820: [mem 0x0000000000100000-0x0000000007ffffff]  System RAM
+[    0.000000] NX (Execute Disable) protection: active
+[    0.000000] APIC: Static calls initialized
+[    0.000000] Hypervisor detected: KVM
+[    0.000000] last_pfn = 0x8000 max_arch_pfn = 0x400000000
+[    0.000000] kvm-clock: Using msrs 4b564d01 and 4b564d00
+[    0.000001] kvm-clock: using sched offset of 125563304 cycles
+[    0.000003] clocksource: kvm-clock: mask: 0xffffffffffffffff max_cycles: 0x1cd42e4dffb, max_idle_ns: 881590591483 ns
+[    0.000006] tsc: Detected 2445.404 MHz processor
+[    0.000095] last_pfn = 0x8000 max_arch_pfn = 0x400000000
+[    0.000096] x86/PAT: PAT support disabled because CONFIG_X86_PAT is disabled in the kernel.
+[    0.000111] x86/PAT: Configuration [0-7]: WB  WT  UC- UC  WB  WT  UC- UC  
+[    0.004219] Using GB pages for direct mapping
+[    0.004454] RAMDISK: [mem 0x07ff7000-0x07ffffff]
+[    0.004458] TSC deadline timer available
+[    0.004527] CPU topo: Max. logical packages:   1
+[    0.004529] CPU topo: Max. logical nodes:      1
+[    0.004530] CPU topo: Num. nodes per package:  1
+[    0.004533] CPU topo: Max. logical dies:       1
+[    0.004533] CPU topo: Max. dies per package:   1
+[    0.004540] CPU topo: Max. threads per core:   1
+[    0.004541] CPU topo: Num. cores per package:     1
+[    0.004542] CPU topo: Num. threads per package:   1
+[    0.004542] CPU topo: Allowing 1 present CPUs plus 0 hotplug CPUs
+[    0.004587] kvm-guest: APIC: eoi() replaced with kvm_guest_apic_eoi_write()
+[    0.004756] [gap 0x08000000-0xffffffff] available for PCI devices
+[    0.004759] Booting paravirtualized kernel on KVM
+[    0.004760] clocksource: refined-jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1910969940391419 ns
+[    0.005841] Zone ranges:
+[    0.005842]   DMA32    [mem 0x0000000000001000-0x0000000007ffffff]
+[    0.005845]   Normal   empty
+[    0.005846] Movable zone start for each node
+[    0.005846] Early memory node ranges
+[    0.005847]   node   0: [mem 0x0000000000001000-0x000000000009efff]
+[    0.005848]   node   0: [mem 0x0000000000100000-0x0000000007ffffff]
+[    0.005850] Initmem setup node 0 [mem 0x0000000000001000-0x0000000007ffffff]
+[    0.009792] On node 0, zone DMA32: 1 pages in unavailable ranges
+[    0.010502] On node 0, zone DMA32: 97 pages in unavailable ranges
+[    0.010549] Kernel command line: console=ttyS0 rdinit=/init initramfs_async=0
+[    0.010585] random: crng init done
+[    0.010586] printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
+[    0.010635] Dentry cache hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    0.010679] Inode-cache hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    0.010778] Built 1 zonelists, mobility grouping on.  Total pages: 32670
+[    0.010781] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.011134] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+[    0.014910] NR_IRQS: 4352, nr_irqs: 24, preallocated irqs: 16
+[    0.015701] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1911260446275000 ns
+[    0.015798] Console: colour dummy device 80x25
+[    0.016411] printk: console [ttyS0] enabled
+[    0.435957] APIC: ACPI MADT or MP tables are not detected
+[    0.442407] APIC: Switch to virtual wire mode setup with no configuration
+[    0.458356] Not enabling interrupt remapping due to skipped IO-APIC setup
+[    0.467557] clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x233fc319723, max_idle_ns: 440795258057 ns
+[    0.480218] Calibrating delay loop (skipped) preset value.. 4890.80 BogoMIPS (lpj=2445404)
+[    0.481215] x86/cpu: User Mode Instruction Prevention (UMIP) activated
+[    0.481215] Last level iTLB entries: 4KB 512, 2MB 255, 4MB 127
+[    0.481215] Last level dTLB entries: 4KB 512, 2MB 255, 4MB 127, 1GB 0
+[    0.481215] CPU: AMD 19/01 (family: 0x19, model: 0x1, stepping: 0x1)
+[    0.481215] mitigations: Enabled attack vectors: SMT mitigations: off
+[    0.481215] Speculative Store Bypass: Vulnerable
+[    0.481215] Spectre V2 : Vulnerable
+[    0.481215] Speculative Return Stack Overflow: Vulnerable
+[    0.481215] Spectre V1 : Vulnerable: __user pointer sanitization and usercopy barriers only; no swapgs barriers
+[    0.481215] x86/fpu: Supporting XSAVE feature 0x001: 'x87 floating point registers'
+[    0.481215] x86/fpu: Supporting XSAVE feature 0x002: 'SSE registers'
+[    0.481215] x86/fpu: Supporting XSAVE feature 0x004: 'AVX registers'
+[    0.481215] x86/fpu: xstate_offset[2]:  576, xstate_sizes[2]:  256
+[    0.481215] x86/fpu: Enabled xstate features 0x7, context size is 832 bytes, using 'compacted' format.
+[    0.481215] pid_max: default: 32768 minimum: 301
+[    0.481215] landlock: Up and running.
+[    0.481215] Yama: becoming mindful.
+[    0.481215] Mount-cache hash table entries: 512 (order: 0, 4096 bytes, linear)
+[    0.481215] Mountpoint-cache hash table entries: 512 (order: 0, 4096 bytes, linear)
+[    0.481215] VFS: Finished mounting rootfs on nullfs
+[    0.481215] Performance Events: Fam17h+ core perfctr, AMD PMU driver.
+[    0.481215] ... version:                   0
+[    0.481215] ... bit width:                 48
+[    0.481215] ... generic counters:          6
+[    0.481215] ... generic bitmap:            000000000000003f
+[    0.481215] ... fixed-purpose counters:    0
+[    0.481215] ... fixed-purpose bitmap:      0000000000000000
+[    0.481215] ... value mask:                0000ffffffffffff
+[    0.481215] ... max period:                00007fffffffffff
+[    0.481215] ... global_ctrl mask:          000000000000003f
+[    0.481215] signal: max sigframe size: 1360
+[    0.481215] Memory: 117700K/130680K available (2810K kernel code, 799K rwdata, 988K rodata, 644K init, 280K bss, 11956K reserved, 0K cma-reserved)
+[    0.481469] devtmpfs: initialized
+[    0.482607] posixtimers hash table entries: 512 (order: 0, 4096 bytes, linear)
+[    0.483251] futex hash table entries: 256 (6144 bytes on 1 NUMA nodes, total 6 KiB, linear).
+[    0.484286] LSM: failed LSM lockdown core initcall with errno -19
+[    0.485624] clocksource: Switched to clocksource kvm-clock
+[    0.499781] Unpacking initramfs...
+[    0.499891] Freeing initrd memory: 36K
+[    0.499923] clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x233fc319723, max_idle_ns: 440795258057 ns
+[    0.499941] platform rtc_cmos: registered fallback platform RTC device
+[    0.500153] workingset: timestamp_bits=62 (anon: 57) max_order=15 bucket_order=0 (anon: 0)
+[    0.500254] Serial: 8250/16550 driver, 4 ports, IRQ sharing enabled
+[    0.501785] serial8250: ttyS0 I/O:0x3f8 (irq = 4, base_baud = 115200) is a 16550A
+[    0.637700] serio: i8042 KBD port at 0x60,0x64 irq 1
+[    0.637734] serio: i8042 AUX port at 0x60,0x64 irq 12
+[    0.663926] input: AT Translated Set 2 keyboard as /devices/platform/i8042/serio0/input/input0
+[    0.705208] Freeing unused kernel image (initmem) memory: 644K
+[    0.705215] Write protecting the kernel read-only data: 6144k
+[    0.736189] Freeing unused kernel image (text/rodata gap) memory: 1284K
+[    0.736432] Freeing unused kernel image (rodata/data gap) memory: 1060K
+[    0.736440] Run /init as init process
+[    0.841322] input: PS/2 Generic Mouse as /devices/platform/i8042/serio1/input/input2
+arbace input: a keyboard yes a mouse yes the terminal ok
+keyboard: port description 'i8042 KBD port' modalias 'serio:ty06pr00id00ex00' id/type '06' id/proto '00' id/id '00' id/extra '00' bind_mode 'auto' firmware_id ''
+keyboard: input device name 'AT Translated Set 2 keyboard' phys 'isa0060/serio0/input0' uniq '' modalias 'input:b0011v0001p0001eAB41-e0,1,4,11,14,k71,72,73,74,75,76,77,79,7A,7B,7C,7D,7E,7F,80,8C,8E,8F,9B,9C,9D,9E,9F,A3,A4,A5,A6,AC,AD,B7,B8,B9,BA,BB,BC,BD,BE,BF,C0,C1,C2,D9,E2,ram4,l0,1,2,sfw' properties '0' inhibited '0' id/bustype '0011' id/vendor '0001' id/product '0001' id/version 'ab41' capabilities/ev '120013' capabilities/key '402000007 ff803078f800d001 feffffdfffcfffff fffffffffffffffe' capabilities/rel '0' capabilities/abs '0' capabilities/msc '10' capabilities/led '7' capabilities/snd '0' capabilities/ff '0' capabilities/sw '0'
+mouse: port description 'i8042 AUX port' modalias 'serio:ty01pr00id00ex00' id/type '01' id/proto '00' id/id '00' id/extra '00' bind_mode 'auto' firmware_id ''
+mouse: input device name 'PS/2 Generic Mouse' phys 'isa0060/serio1/input0' uniq '' modalias 'input:b0011v0002p0001e0000-e0,1,2,k110,111,112,r0,1,amlsfw' properties '1' inhibited '0' id/bustype '0011' id/vendor '0002' id/product '0001' id/version '0000' capabilities/ev '7' capabilities/key '70000 0 0 0 0' capabilities/rel '3' capabilities/abs '0' capabilities/msc '0' capabilities/led '0' capabilities/snd '0' capabilities/ff '0' capabilities/sw '0'
+keyboard: driver set '2' extra '0' scroll '0' softrepeat '0' softraw '1' force_release '369-370' err_count '0' function_row_physmap -2
+mouse: driver protocol 'PS/2' rate '100' resolution '200' resetafter '5' resync_time '0'
+keys: a word
+  read bytes 6:hello<10>
+keys: capitals and digits
+  read bytes 10:ABc 2026D<10>
+keys: a line corrected
+  read bytes 6:wrong<10>
+keys: arrows
+  read bytes 13:<27>[A<27>[B<27>[D<27>[C<10>
+keys: none
+  read nothing 0
+mouse: moves
+  interrupts of the mouse 9
+mouse: buttons
+  interrupts of the mouse 21
+mouse: still
+  interrupts of the mouse 0
+lights: scroll 0 they are 1 all 0 they are 7 none 0 they are 0 as the keys have them 0 they are 0
+inhibited: the keyboard 1 inhibited '1' the mouse 1
+keys: while inhibited
+  read nothing 0
+inhibited no more: the keyboard 1 the mouse 1
+keys: again
+  read bytes 6:again<10>
+[    2.954708] input: AT Translated Set 2 keyboard as /devices/platform/i8042/serio0/input/input3
+set: rate 2 now '40' resolution 2 now '50' resetafter 1 now '3' no number -22 repeat by the kernel 1 now '1' and an input device yes two -22
+[    3.139144] input: PS/2 Generic Mouse as /devices/platform/i8042/serio1/input/input4
+protocol: bare 4 now 'PS/2' none such -22 any 4 now 'PS/2' name 'PS/2 Generic Mouse'
+[    3.198193] input: PS/2 Generic Mouse as /devices/platform/i8042/serio1/input/input5
+protocol by name: imps 4 now 'PS/2' rate '40'
+[    3.270289] input: PS/2 Generic Mouse as /devices/platform/i8042/serio1/input/input6
+protocol by name: exps 4 now 'PS/2' rate '40'
+[    3.333833] input: PS/2 Generic Mouse as /devices/platform/i8042/serio1/input/input7
+protocol by name: logitech 8 now 'PS/2' rate '40'
+[    3.407724] input: PS/2 Generic Mouse as /devices/platform/i8042/serio1/input/input8
+protocol by name: thinkps 7 now 'PS/2' rate '40'
+[    3.496600] input: PS/2 Generic Mouse as /devices/platform/i8042/serio1/input/input9
+protocol by name: cypress 7 now 'PS/2' rate '40'
+[    3.554903] input: PS/2 Generic Mouse as /devices/platform/i8042/serio1/input/input10
+protocol by name: alps 4 now 'PS/2' rate '40'
+[    3.611764] input: PS/2 Generic Mouse as /devices/platform/i8042/serio1/input/input11
+protocol by name: focaltech 9 now 'PS/2' rate '40'
+[    3.671716] input: PS/2 Generic Mouse as /devices/platform/i8042/serio1/input/input12
+protocol by name: synaptics 9 now 'PS/2' rate '40'
+[    3.718495] input: PS/2 Generic Mouse as /devices/platform/i8042/serio1/input/input13
+protocol by name: byd 3 now 'PS/2' rate '40'
+protocol: bare 4 now 'PS/2'
+mouse: plain again
+  interrupts of the mouse 3
+taken away: the mouse 4 gone yes the keyboard 4 gone yes
+keys: to nobody
+[    4.003440] input: AT Translated Set 2 keyboard as /devices/platform/i8042/serio0/input/input14
+  read nothing 0
+[    4.659127] input: PS/2 Generic Mouse as /devices/platform/i8042/serio1/input/input16
+[    4.696199] input: AT Translated Set 2 keyboard as /devices/platform/i8042/serio0/input/input17
+given back: the mouse to a keyboard's driver -19 to no driver's -22 the mouse 7 there yes the keyboard 5 there yes all once more 9 name 'AT Translated Set 2 keyboard' name 'PS/2 Generic Mouse'
+keys: the last
+  read bytes 5:done<10>
+mouse: the last
+  interrupts of the mouse 3
+arbace input: the end
+[    4.969109] reboot: Power off not available: System halted instead

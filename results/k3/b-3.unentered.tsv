@@ -1,0 +1,41 @@
+;; bin/run-k3 unentered b-3: a unit of which the boot of results/k3/b-3.entered.tsv enters no Rust function, its Rust functions in the image, and what enters or would enter it.
+;; boot: these boots of the C kernels do, with the number of functions (bin/reach: k0, options: this kernel; b2, b3, b4, b4c: other configurations, each with a first program; alpine: Alpine's userspace;
+;; calls, line, oom: a first program's calls, words on the command line, memory run out; input: a keyboard; clock: no KVM clock, a CMOS one). The others by plan/unreached-117.tsv: cpu: another CPU than the
+;; host's; program, line, monitor: a call, a word or a device not there yet; harness: nothing in these images calls it, so a caller of our own.
+lib__ctype	0	no function	data alone, or nothing in this configuration
+lib__hexdump	5	boot	b2 2, b3 1, b4 1, alpine 1, calls 2, line 1, oom 1, b4c 1, input 1, clock 1
+arch__x86__kernel__cpu__perfctr-watchdog	4	boot	calls 4
+arch__x86__kernel__dumpstack	17	boot	b2 1, b3 2, oom 7
+arch__x86__mm__pgprot	2	boot	b2 1, b3 1, b4 1, alpine 1, calls 1, line 1, oom 1, b4c 1, input 1, clock 1
+drivers__input__input-compat	4	boot	input 1
+drivers__input__input-mt	15	boot	input 2
+drivers__input__mouse__byd	9	boot	input 1
+drivers__input__mouse__cypress_ps2	11	boot	input 4
+drivers__input__mouse__focaltech	10	boot	input 1
+drivers__input__mouse__logips2pp	8	boot	input 1
+drivers__input__mouse__trackpoint	10	boot	input 1
+drivers__rtc__lib	7	boot	clock 1
+drivers__rtc__rtc-mc146818-lib	4	boot	clock 3
+drivers__tty__serial__8250__8250_early	8	boot	options 5
+drivers__tty__tty_jobctrl	20	boot	options 3, b2 7, b3 6, b4 2, alpine 5, calls 4, line 2, oom 2, b4c 2, input 4, clock 2
+fs__kernel_read_file	6	harness	nothing in the C images names it: only its exports
+kernel__iomem	6	boot	b3 2
+lib__bitmap-str	6	boot	calls 1
+lib__bucket_locks	2	harness	nothing in the C images names it: only its exports
+lib__nmi_backtrace	4	line	a panic with panic_sys_info=all_bt; its stacks need a class in the judge (sysrq l is of SMP kernels alone)
+lib__percpu-refcount	9	boot	b3 6, b4 6, alpine 6, calls 9, line 6, oom 6, clock 6
+lib__strnlen_user	1	boot	b2 1, b3 1, b4 1, alpine 1, calls 1, line 1, oom 1, b4c 1, input 1, clock 1
+lib__syscall	2	boot	calls 2
+mm__interval_tree	14	boot	b2 14, b3 7, b4 4, alpine 7, calls 9, line 4, oom 6, b4c 6, input 4, clock 4
+arch__x86__events__intel__knc	12	cpu	an Intel model with its PMU: one model for each
+arch__x86__events__intel__p4	14	cpu	an Intel model with its PMU: one model for each
+arch__x86__kernel__perf_regs	4	boot	calls 3
+arch__x86__lib__usercopy_64	3	harness	its callers are drivers, tracing or a broken state that these images do not have
+arch__x86__mm__mmap	9	boot	b2 3, b3 3, b4 2, alpine 3, calls 3, line 2, oom 2, b4c 2, input 2, clock 2
+drivers__input__mouse__alps	61	boot	input 3
+kernel__task_work	7	boot	options 4, b2 5, b3 3, b4 3, alpine 3, calls 3, line 3, oom 3, b4c 3, input 2, clock 3
+kernel__time__timer_list	3	boot	b2 1, b3 1, b4 1, alpine 1, calls 9, line 1, oom 1, b4c 1, input 1, clock 1
+lib__scatterlist	30	boot	b4 2, alpine 2, calls 2, line 2, oom 2, clock 2
+mm__compaction	0	no function	data alone, or nothing in this configuration
+mm__mmap_lock	3	boot	b2 1, b3 1, b4 1, alpine 1, calls 1, line 1, oom 1, b4c 1, input 1, clock 1
+mm__truncate	23	boot	b2 10, b3 10, b4 5, alpine 9, calls 8, line 5, oom 5, b4c 2, input 2, clock 5

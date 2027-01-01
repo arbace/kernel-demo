@@ -1,0 +1,7 @@
+;; Functions with a differing call that was read by hand and has no automatic proof: unit, function, why it is no fault of the translator's (bin/run-kh ends puts it beside the function)
+arch__x86__events__intel__ds	intel_pmu_drain_bts_buffer	a loop between two drawn addresses, very far apart, that does nothing in this case: gcc leaves it out, the Rust counts through it
+arch__x86__xen__setup	xen_remap_memory	the unit's own page as a number
+arch__x86__xen__setup	xen_do_set_identity_and_remap_chunk	the unit's own page as a number
+kernel__bpf__core	bpf_jit_get_func_addr	a function's address with a drawn number added
+arch__x86__kernel__cpu__mtrr__cleanup	mtrr_calc_range_state	a stand-in answers with more ranges than the table has, and both sides print what lies behind it
+arch__x86__mm__fault	page_fault_oops	gcc's: the opened function has a register for a local that the reference's own object doesn't

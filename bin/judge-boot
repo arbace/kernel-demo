@@ -1,11 +1,14 @@
 #!/bin/bash
-# bin/judge-boot REF.txt RESULT.txt | --controls: the boot judge (KDS6 (a); bin/lib/judge_boot.py, test/classes-k0.edn).
+# bin/judge-boot REF.txt RESULT.txt | --controls [b2|b3|b4] | --records [b2|b3|b4]: the boot judge (KDS6 (a); bin/lib/judge_boot.py, test/classes-k0.edn).
 #   REF.txt RESULT.txt  a transcript against the reference, each with its boot record beside it (X.edn) and the build record
 #                       that names: byte for byte but the recorded classes, each classed number checked against its own
 #                       source (the clock, the image's symbols, the host). Exit 0 pass, 1 fail.
 #   --controls          over the committed records: the reference's second boot and the build at another path must pass;
 #                       the crossed, mutant and tampered transcripts and the masked-number mutants (size, clock, address)
 #                       must fail; tree b's vmlinux and bzImage must be tree a's. Exit 0 when every check is as it must be.
+#   --controls b2|b3    the same for the second and third references (plan/B2.md, plan/B3.md; their own class in test/classes-b2.edn)
+#   --controls b4       the first kernel with a disk (plan/B4.md)
+#   --records [NAME]    the committed records of K0 (and K3's reference), or of b2, b3 or b4, against the pins and their transcripts
 # Light: reads ref/ and test/ only.
 set -euo pipefail
 repo=$(cd "$(dirname "$0")/.." && pwd)

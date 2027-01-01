@@ -1,0 +1,6 @@
+;; bin/ladder batch x-three: a unit; changed (a static function whose arguments or result LLVM or Rust's convention has otherwise than C's prototype: NAME.isra.0 in the image) or unread (a function whose unread arguments a call of its unit gives nothing for); the function; what (bin/lib/llvm_args.py)
+fs__ext2__balloc	unread	__WARN_validate_printf	fmt
+fs__ext2__dir	changed	ext2_get_folio	quiet gone
+drivers__block__virtio_blk	changed	virtblk_freeze_priv	result gone
+drivers__block__virtio_blk	changed	virtblk_name_format	result gone; prefix gone; buflen gone; c2r_os0_0 gone; c2r_os0_1 gone; c2r_os2_1 gone
+drivers__block__virtio_blk	changed	virtblk_prep_rq	hctx gone; vblk gone

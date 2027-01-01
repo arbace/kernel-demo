@@ -1,0 +1,73 @@
+;; bin/run-k3 unentered b-1: a unit of which the boot of results/k3/b-1.entered.tsv enters no Rust function, its Rust functions in the image, and what enters or would enter it.
+;; boot: these boots of the C kernels do, with the number of functions (bin/reach: k0, options: this kernel; b2, b3, b4, b4c: other configurations, each with a first program; alpine: Alpine's userspace;
+;; calls, line, oom: a first program's calls, words on the command line, memory run out; input: a keyboard; clock: no KVM clock, a CMOS one). The others by plan/unreached-117.tsv: cpu: another CPU than the
+;; host's; program, line, monitor: a call, a word or a device not there yet; harness: nothing in these images calls it, so a caller of our own.
+lib__ctype	0	no function	data alone, or nothing in this configuration
+lib__hexdump	5	boot	b2 2, b3 1, b4 1, alpine 1, calls 2, line 1, oom 1, b4c 1, input 1, clock 1
+arch__x86__kernel__cpu__capflags	0	no function	data alone, or nothing in this configuration
+arch__x86__kernel__cpu__powerflags	0	no function	data alone, or nothing in this configuration
+arch__x86__lib__csum-partial_64	2	boot	b4c 2
+arch__x86__lib__misc	1	harness	nothing in the C images names it: only its exports
+arch__x86__virt__svm__cmdline	1	boot	line 1
+drivers__base__firmware_loader__builtin__main	0	no function	data alone, or nothing in this configuration
+drivers__tty__vt__consolemap_deftbl	0	no function	data alone, or nothing in this configuration
+drivers__tty__vt__ucs	3	boot	calls 3, input 1
+kernel__capability	5	boot	b2 5, b3 7, b4 2, alpine 4, calls 2, line 2, oom 2, b4c 6, input 2, clock 2
+kernel__events__ring_buffer	22	boot	calls 10
+kernel__irq__dummychip	3	harness	its callers are drivers, tracing or a broken state that these images do not have
+kernel__static_call	1	harness	its callers are drivers, tracing or a broken state that these images do not have
+kernel__sys_ni	237	boot	b2 11, b3 3, alpine 2
+kernel__time__timecounter	3	harness	nothing in the C images names it: only its exports
+lib__base64	2	harness	nothing in the C images names it: only its exports
+lib__bcd	2	boot	clock 1
+lib__clz_ctz	4	harness	its callers are drivers, tracing or a broken state that these images do not have
+lib__decompress	1	boot	b3 1
+lib__earlycpio	1	cpu	no hypervisor bit, and an initial RAM disk with a microcode file
+lib__iomap_copy	2	harness	nothing in the C images names it: only its exports
+lib__iomem_copy	0	no function	data alone, or nothing in this configuration
+lib__list_sort	3	harness	its callers are drivers, tracing or a broken state that these images do not have
+lib__math__div64	1	harness	nothing in the C images names it: only its exports
+lib__math__gcd	1	boot	calls 1
+lib__math__int_log	2	harness	nothing in the C images names it: only its exports
+lib__math__int_pow	1	harness	its callers are drivers, tracing or a broken state that these images do not have
+lib__math__lcm	2	harness	its callers are drivers, tracing or a broken state that these images do not have
+lib__memweight	1	harness	nothing in the C images names it: only its exports
+lib__uuid	8	boot	b2 1, b3 1, b4 1, alpine 1, calls 1, line 1, oom 1, b4c 1, input 1, clock 1
+mm__mlock	23	boot	b2 1, b3 1, b4 1, alpine 1, calls 1, line 1, oom 1, b4c 1, clock 1
+mm__mremap	18	boot	b2 8, b3 3, b4 3, alpine 3, calls 3, line 3, oom 3, b4c 3, input 3, clock 3
+arch__x86__kernel__cpu__aperfmperf	4	boot	k0 2, b2 3, b3 3; 4 of its functions unwatched here
+arch__x86__kernel__cpu__centaur	2	cpu	vendor hygon, centaur, zhaoxin
+arch__x86__kernel__cpu__cpuid_0x2_table	0	no function	data alone, or nothing in this configuration
+arch__x86__kernel__cpu__feat_ctl	2	cpu	an Intel model with FEAT_CTL; an Atom whose clock is in an MSR
+arch__x86__kernel__cpu__zhaoxin	2	cpu	vendor hygon, centaur, zhaoxin
+arch__x86__kernel__resource	1	harness	its callers are drivers, tracing or a broken state that these images do not have
+arch__x86__kernel__stacktrace	6	boot	b3 1
+arch__x86__kernel__trace_clock	1	harness	nothing in the C images names it: only its exports
+arch__x86__lib__copy_mc	3	boot	b2 1, b3 1; 2 of its functions unwatched here
+arch__x86__lib__csum-wrappers_64	3	boot	b4c 2
+arch__x86__lib__iomem	3	harness	its callers are drivers, tracing or a broken state that these images do not have
+arch__x86__lib__msr-reg-export	0	no function	data alone, or nothing in this configuration
+arch__x86__lib__pc-conf-reg	0	no function	data alone, or nothing in this configuration
+arch__x86__lib__usercopy	1	boot	b2 1, b3 1, calls 1, oom 1
+drivers__base__attribute_container	17	harness	its callers are drivers, tracing or a broken state that these images do not have
+drivers__base__transport_class	15	harness	nothing in the C images names it: only its exports
+drivers__input__serio__libps2	18	boot	input 10
+drivers__input__vivaldi-fmap	1	harness	its one function shows a row of keys that firmware describes: a plain keyboard (ref/input) never calls it
+drivers__tty__vt__defkeymap	0	no function	data alone, or nothing in this configuration
+fs__fs_dirent	3	boot	b2 2, b3 1, b4 2, alpine 3, calls 1, line 2, input 1, clock 2
+kernel__regset	5	boot	b3 2
+kernel__time__timeconv	1	boot	b4 1, alpine 1, calls 1, line 1, clock 1
+kernel__unwind__user	1	boot	calls 1
+lib__argv_split	2	harness	its callers are drivers, tracing or a broken state that these images do not have
+lib__dec_and_lock	4	boot	calls 1
+lib__devres	19	boot	b4 2, alpine 2, calls 3, line 2, oom 2, clock 2
+lib__group_cpus	1	boot	b4 1, alpine 1, calls 1, line 1, oom 1, clock 1
+lib__iomap	26	boot	b4 1, alpine 1, calls 1, line 1, oom 1, clock 1
+lib__irq_regs	0	no function	data alone, or nothing in this configuration
+lib__lwq	2	harness	nothing in the C images names it: only its exports
+lib__memcat_p	1	harness	nothing in the C images names it: only its exports
+lib__objpool	7	harness	nothing in the C images names it: only its exports
+lib__parser	10	boot	calls 1
+lib__seq_buf	11	boot	b4 1, alpine 1, calls 1, line 1, oom 3, clock 1
+lib__usercopy	3	boot	b2 3, b3 2, b4 2, alpine 2, calls 2, line 2, oom 2, b4c 2, input 2, clock 2
+lib__win_minmax	3	boot	b4c 1

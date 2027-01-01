@@ -1,0 +1,47 @@
+#!/bin/bash
+# bin/boot-deep STEP..: Alpine's x86-64 kernel with init/deep as process 1: what no other boot enters of files, memory, the block layer, security, BPF, tracing, io_uring, timers, scheduling and the rest (plan/DEEP.md).
+#   program DIR                         DIR/init, DIR/deep.cpio. CLANG, LLD: the pinned ones; MODULES: a folder of .ko that the parts load; BPF objects are compiled by the same clang
+#   run MACHINE KERNEL OUT [WORD..]     one start: MACHINE kd (bin/kdvmm, one processor), q1 or q2 (QEMU under /dev/kvm with one processor or two), n2 (two and two memory nodes), t1 or t2 (QEMU's emulation, one processor counted in instructions, or two); KERNEL c, a directory with bzImage, or a kernel's file.
+#                                       OUT.txt as the console said it, OUT.t from the program's first line on. LIST=FILE with kd: OUT.hits, the functions entered. MEASURE=1 with t1, t2: OUT.asm
+#   judge OURS C.t C.t..                bin/lib/judge_deep.py: OURS against several starts of C's kernel
+set -uo pipefail
+repo=$(cd "$(dirname "$0")/.." && pwd)
+case ${1:-} in judge) shift; exec python3 -I "$repo/bin/lib/judge_deep.py" "$@" ;; program | run) ;; *) sed -n '2,8s/^# \{0,1\}//p' "$0"; exit 2 ;; esac
+. "$repo/bin/lib/store.bash"
+alp=$KERNEL_DEMO_WORK/alp out=$KERNEL_DEMO_WORK/alp/a/out d=$repo/init/deep
+if [ $1 = program ]; then
+  : "${CLANG:?}" "${LLD:?}"; o=$2; mkdir -p "$o/o" "$o/bpf" || exit 1; k=$KERNEL_DEMO_TREE
+  inc=(-nostdinc -I "$d" -I "$d/stub" -isystem "$k/arch/x86/include/uapi" -isystem "$out/arch/x86/include/generated/uapi" -isystem "$k/include/uapi" -isystem "$out/include/generated/uapi" -D__user= -D__force= -D__always_inline=inline -D__attribute_const__=  '-D__bitwise=' '-Wno-#warnings')
+  fl=(--target=x86_64-linux-gnu -std=gnu11 -O1 -Wall -Wno-unused -Wno-unsequenced -Wno-misleading-indentation -Wno-c23-extensions -Wno-int-conversion -Wno-gnu-variable-sized-type-not-at-end -Wno-address-of-packed-member -Wno-missing-braces -Wno-incompatible-pointer-types-discards-qualifiers -Wno-incompatible-library-redeclaration
+    -ffreestanding -fno-stack-protector -fno-builtin -fno-pie -fno-vectorize -fno-slp-vectorize -fno-unwind-tables -fno-asynchronous-unwind-tables -mgeneral-regs-only -mno-red-zone -mcmodel=large)
+  objs=(); args=(mods= bpf=)
+  for c in "$d"/*.c; do b=${c##*/}; b=$o/o/${b%.c}.o; objs+=("$b"); if [ ! -e "$b" ] || [ -n "$(find "$d" -maxdepth 1 \( -name '*.h' -o -path "$c" \) -newer "$b")" ]; then "$CLANG" "${fl[@]}" "${inc[@]}" -c "$c" -o "$b" || exit 1; fi; done
+  "$LLD" -static --build-id=none -z noexecstack -s "${objs[@]}" -o "$o/init" || exit 1
+  for c in "$d"/bpf/*.c; do [ -e "$c" ] || continue; b=$o/bpf/$(basename "$c" .c).o; "$CLANG" --target=bpf -mcpu=v4 -std=gnu11 -O2 -g -Wall -Wno-unused -Wno-missing-declarations "${inc[@]}" -I "$d/bpf" -c "$c" -o "$b" || exit 1; args+=("bpf/${b##*/}=$b"); done
+  "$CLANG" --target=i386-linux-gnu -march=pentium4 -std=gnu11 -O1 -Wall -Wno-unused -Wno-unsequenced -Wno-misleading-indentation -Wno-int-conversion -Wno-missing-braces -ffreestanding -fno-stack-protector -fno-builtin -fno-pie -fno-vectorize -fno-slp-vectorize -mno-sse -mno-mmx -fno-unwind-tables -fno-asynchronous-unwind-tables "${inc[@]}" -c "$d/old/old.c" -o "$o/o/old.o32" && "$LLD" -m elf_i386 -static --build-id=none -z noexecstack -s "$o/o/old.o32" -o "$o/old32" || exit 1; args+=("old32=$o/old32")
+  for m in ${MODULES:+"$MODULES"/*.ko}; do args+=("mods/${m##*/}=$m"); done
+  rm -f "$o/ext4.img"; truncate -s 16M "$o/ext4.img" && E2FSPROGS_FAKE_TIME=1798459200 mke2fs -q -F -t ext4 -b 4096 -I 256 -N 512 -J size=4 -O quota,project,encrypt,verity,casefold,inline_data,stable_inodes -U 11111111-2222-3333-4444-555555555555 -E hash_seed=66666666-7777-8888-9999-aaaaaaaaaaaa,quotatype=usrquota:grpquota:prjquota,lazy_itable_init=0,lazy_journal_init=0,encoding=utf8 "$o/ext4.img" || exit 1
+  python3 -I "$d/mkexfat.py" "$o/exfat.img" 8 || exit 1
+  args+=(disk=); for z in zlib xz zstd bad; do python3 -I "$d/mkpacked.py" "$o/sq-$z" "$z" || exit 1; args+=("disk/sq-$z=$o/sq-$z"); done
+  args+=(disk/ext4.z="$o/ext4.img" disk/exfat.z="$o/exfat.img")
+  for f in ${FILES:-}; do args+=("$f"); done
+  exec python3 -I "$d/mkcpio.py" "$o/deep.cpio" init="$o/init" "${args[@]}"
+fi
+m=$2 k=$3 o=$4; shift 4; : "${CPIO:?made by bin/boot-deep program}"
+[ "$k" = c ] && i=$out/arch/x86/boot/bzImage || i=$k/bzImage; [ ! -f "$k" ] || i=$k
+A="console=ttyS0 nokaslr rdinit=/init panic=-1 printk.time=0 initramfs_async=0 lsm=landlock,lockdown,yama,loadpin,safesetid,integrity,bpf,apparmor norandmaps psi=1 $*"
+rm -f "$o.txt" "$o.hits"
+case $m in
+ kd) x=(); [ -z "${LIST:-}" ] || x+=(-trace "$LIST" -hits "$o.hits"); [ -z "${DISK:-}" ] || x+=(-disk "$DISK" -disk-out "$o.disk")
+  "$repo/bin/kdvmm" -timeout "${LIMIT:-600}s" -mem 1024 -cmdline "$A" -acpi full -rtc -irq -initrd "$CPIO" "${x[@]}" "$i" > "$o.txt" 2> "$o.err"; r=$?; rm -f "$o.disk" ;;
+ q1 | q2 | n2 | t1 | t2 | u2)
+  : "${QEMU:?a qemu-system-x86_64}"; n=${m#?} ACC=(-accel kvm -cpu host,kvm=off) f=(); case $m in q* | n*) false ;; esac && { ACC=(-accel tcg -cpu max); [ $n = 2 ] || ACC+=(-icount shift=1,sleep=off); }; [ -z "${CPU:-}" ] || ACC+=(-cpu "$CPU")
+  M="-m 1G"; [ "${m#[nu]}" = "$m" ] || M="-m 1G,slots=4,maxmem=4G -object memory-backend-ram,id=n0,size=512M -object memory-backend-ram,id=n1,size=512M -numa node,nodeid=0,memdev=n0,cpus=0 -numa node,nodeid=1,memdev=n1,cpus=1 -numa dist,src=0,dst=1,val=20 -object memory-backend-ram,id=m1,size=128M -device pc-dimm,memdev=m1,id=dimm1,node=1"
+  D=(); [ -z "${DISK:-}" ] || D=(-drive "if=none,id=a,file=$DISK,format=raw,snapshot=on" -device virtio-blk-pci,drive=a,serial=one,num-queues=2)
+  [ -z "${LOAD:-}" ] || { python3 -I "$d/mkcore.py" "$o.core" "${LOAD%@*}" "${LOAD#*@}" || exit 1; D+=(-device "loader,file=$o.core,addr=${LOAD#*@},force-raw=on"); }
+  if [ -n "${MEASURE:-}" ]; then rm -f "$o.pipe"; mkfifo "$o.pipe"; f=(-d in_asm -dfilter 0xffffffff81000000+0x4000000 -D "$o.pipe"); (grep -a -o '^0x[0-9a-f]*' | cut -c3- | awk '!s[$0]++'; echo end) < "$o.pipe" > "$o.asm" & p=$!; fi
+  timeout "${LIMIT:-600}" "$QEMU" -M q35 "${ACC[@]}" -smp ${SMP:-$n} -seed 7 -rtc base=2026-12-28T12:00:00,clock=${RTC:-vm} $M "${D[@]}" -nodefaults -nographic -no-reboot -monitor none -serial stdio -kernel "$i" -initrd "$CPIO" -append "$A" "${f[@]}" ${MORE:-} < <([ -z "${WAKE:-}" ] || for ((i = 0; i < 40; i++)); do sleep "$WAKE"; echo; done) > "$o.txt" 2> "$o.err"; r=$?; [ -z "${MEASURE:-}" ] || { wait $p; rm -f "$o.pipe"; } ;;
+ *) echo "boot-deep: no machine $m" >&2; exit 2 ;;
+esac
+tr -d '\r' < "$o.txt" | sed -n '/^init: begins/,$p' > "$o.t"
+echo "$(basename "$o") rc $r, $(wc -l < "$o.t") lines, $(grep -a -c '^init: part .*: through' "$o.t") through, $(grep -a -c '^init: part .*\(NOT THROUGH\|BADLY\)' "$o.t") not, $(grep -a -c 'cut here\|WARNING:\|BUG:\|Oops\|panic - ' "$o.txt") alarms, ended $(grep -a -c '^init: ends' "$o.txt")"
